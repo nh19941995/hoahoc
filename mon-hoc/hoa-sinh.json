@@ -1,0 +1,5385 @@
+{
+  "title": "Hóa sinh",
+  "subject": "hoa-sinh",
+  "source": {
+    "file": "gửi sinh viên tham khảo. bản sửa 15.11.2026. Test_Hoa_sinh_2026.xlsx",
+    "sheet": "Hóa sinh. tham khảo ",
+    "questionCount": 300,
+    "revision": "15.11.2026",
+    "note": "Đáp án tham khảo được biên soạn từ đề, không phải đáp án chính thức của giảng viên. Giữ nguyên câu hỏi, phương án và số STT trong file. Những câu thiếu căn cứ hoặc có lỗi phương án được tách riêng, không tính điểm."
+  },
+  "references": [
+    {
+      "title": "IUPAC – Phân loại saccharid (câu 2)",
+      "url": "https://goldbook.iupac.org/terms/view/S05441"
+    },
+    {
+      "title": "OpenStax – Nước trong các mô (câu 47, 121, 123, 136)",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-1-body-fluids-and-fluid-compartments"
+    },
+    {
+      "title": "Epstein – Nhu cầu chuyển hóa của thận (câu 55, 143)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/221318/"
+    },
+    {
+      "title": "Nghiên cứu chuyển hóa bilirubin ở trẻ sơ sinh (câu 36)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10749414/"
+    },
+    {
+      "title": "NCBI Bookshelf – Tiêu hóa và hấp thu lipid",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK6420/"
+    },
+    {
+      "title": "Đại học Utah – Tổng hợp, oxy hóa acid béo và thể ceton",
+      "url": "https://library.med.utah.edu/NetBiochem/FattyAcids/faq.html"
+    },
+    {
+      "title": "Cleveland Clinic – Diễn giải xét nghiệm gan",
+      "url": "https://my.clevelandclinic.org/departments/digestive/medical-professionals/hepatology/liver-tests."
+    },
+    {
+      "title": "MSD Manual – Bilirubin và màu phân sơ sinh (câu 36)",
+      "url": "https://www.msdmanuals.com/professional/pediatrics/perinatal-physiology/perinatal-physiology"
+    },
+    {
+      "title": "Nghiên cứu tổ chức protein hồng cầu (câu 33)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9764456/"
+    }
+  ],
+  "chapters": [
+    {
+      "name": "Phần 1 – Đúng/sai cơ bản (câu 1–67)",
+      "questions": [
+        {
+          "id": "hs-001",
+          "sourceNo": 1,
+          "sourceRow": 3,
+          "q": "α-Amylase có tác dụng thuỷ phân liên kết b 1-4 glucosid",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "α-Amylase cắt liên kết α-1,4-glucosid, không cắt liên kết β-1,4 như trong cellulose.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-002",
+          "sourceNo": 2,
+          "sourceRow": 4,
+          "q": "Oligosaccarid gồm từ 2-14 gốc monosaccarid liên kết với nhau bằng liên kết glucosid",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Đáp án B theo đáp án bổ sung do người cung cấp bộ đề gửi, chưa xác nhận bằng đáp án giảng viên. Mốc 2–14 không phải quy ước thông dụng: nhiều giáo trình dùng 2–10, còn IUPAC tách disaccarid (2) và oligosaccarid (3–10). Cần theo quy ước giáo trình khi ôn thi.",
+          "answer": "B",
+          "answerOrigin": "user-provided"
+        },
+        {
+          "id": "hs-003",
+          "sourceNo": 3,
+          "sourceRow": 5,
+          "q": "Ở vi sinh vật, polysaccarid là cấu tử quan trọng của thành tế bào vi khuẩn",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Thành tế bào vi khuẩn chứa peptidoglycan, có các chuỗi đường liên kết với các đoạn peptid.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-004",
+          "sourceNo": 4,
+          "sourceRow": 6,
+          "q": "Công thức cấu tạo của a D-Glucose chỉ khác với a D-Mannose ở C2",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "D-Glucose và D-mannose là hai epimer khác cấu hình tại C2; so sánh cùng dạng vòng và cùng cấu hình α.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-005",
+          "sourceNo": 5,
+          "sourceRow": 7,
+          "q": "Cellulose không  có giá trị đối với cơ thể người sử dụng",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Người không có cellulase để tiêu hóa cellulose, nhưng cellulose là chất xơ có ích cho nhu động ruột và tạo khối phân.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-006",
+          "sourceNo": 6,
+          "sourceRow": 8,
+          "q": "Tiêu hóa glucid là quá trình thủy phân các polysaccarid, oligosacarid thành các monosacarid",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Enzym tiêu hóa cắt liên kết glycosid để tạo các đường đơn có thể hấp thu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-007",
+          "sourceNo": 7,
+          "sourceRow": 9,
+          "q": "Cơ có thể dự trữ glycogen và cung cấp glucose tự do vào máu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Cơ thiếu glucose-6-phosphatase nên glycogen cơ chủ yếu cung cấp năng lượng tại cơ, không trực tiếp giải phóng glucose tự do vào máu.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-008",
+          "sourceNo": 8,
+          "sourceRow": 10,
+          "q": "Gan là bộ máy điều hòa, dự trữ và cung cấp glucose cho toàn cơ thể.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Gan dự trữ glycogen, phân giải glycogen và tân tạo glucose để góp phần ổn định đường huyết.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-009",
+          "sourceNo": 9,
+          "sourceRow": 11,
+          "q": "Não sử dụng năng lượng do quá trình thoái hóa glucose theo đường hiếu khí là nguồn duy nhất.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Glucose là nhiên liệu chủ yếu của não trong điều kiện thông thường, nhưng khi nhịn đói kéo dài não còn sử dụng thể ceton; từ “duy nhất” không đúng.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-010",
+          "sourceNo": 10,
+          "sourceRow": 12,
+          "q": "Não sử dụng glucose tự do từ máu",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Não tiếp nhận glucose từ máu qua các chất vận chuyển glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-011",
+          "sourceNo": 11,
+          "sourceRow": 13,
+          "q": "Glucid là thức ăn chủ yếu của người và động vật, cung cấp nguồn năng lượng chính cho cơ thể.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Trong khẩu phần thông thường, glucid cung cấp phần lớn năng lượng; tỷ lệ thực tế tùy khẩu phần.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-012",
+          "sourceNo": 12,
+          "sourceRow": 14,
+          "q": "Monosacarid là polyhydroxy aldehyd = aldose hoặc polyhydroxy ceton= cetose.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Monosaccarid điển hình là polyhydroxy aldehyd (aldose) hoặc polyhydroxy ceton (cetose).",
+          "answer": "A"
+        },
+        {
+          "id": "hs-013",
+          "sourceNo": 13,
+          "sourceRow": 15,
+          "q": "Glucose là thành phần cấu tạo của nhiều glucid quan trọng đối với động vật và người như sacarose, lactose, glycogen, tinh bột….",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Saccarose chứa glucose và fructose; lactose chứa glucose và galactose; glycogen và tinh bột là polymer của glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-014",
+          "sourceNo": 14,
+          "sourceRow": 16,
+          "q": "Sacarose có nhiều trong mầm lúa, men bia, mạch nha.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Mầm hạt và mạch nha đặc trưng bởi maltose; saccarose có nhiều trong mía và củ cải đường.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-015",
+          "sourceNo": 15,
+          "sourceRow": 17,
+          "q": "Maltose có nhiều trong mía, củ cải đường.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Đường chủ yếu trong mía, củ cải đường là saccarose, không phải maltose.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-016",
+          "sourceNo": 16,
+          "sourceRow": 18,
+          "q": "Acid béo bảo hòa có công thức chung CnH2n - 1   COOH:",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid béo no mạch hở đơn chức có dạng CnH2n+1COOH khi n là số carbon của gốc hydrocarbon; công thức toàn phân tử là CmH2mO2.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-017",
+          "sourceNo": 17,
+          "sourceRow": 19,
+          "q": "Lipase chỉ tác dụng đặc hiệu trên liên kết este ở C1 và C2 của phân tử triglycerid.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Lipase tụy ưu tiên thủy phân vị trí sn-1 và sn-3 của triglycerid, không phải C1 và C2.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-018",
+          "sourceNo": 18,
+          "sourceRow": 20,
+          "q": "Triglycerid bị thủy phân hoàn toàn ở hành tá tràng tạo thành glycerol và acid béo.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Tiêu hóa triglycerid ở ruột tạo chủ yếu 2-monoglycerid và acid béo; không phải toàn bộ đều bị thủy phân hoàn toàn thành glycerol ngay tại hành tá tràng.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-019",
+          "sourceNo": 19,
+          "sourceRow": 21,
+          "q": "Acid béo mạch ngắn (dưới 10C) được hấp thu qua màng ruột vào máu và di chuyển trong máu dưới dạng kết hợp với aLbumin:",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid béo chuỗi ngắn có thể vào tuần hoàn cửa, vận chuyển trong huyết tương ở dạng không ester hóa, gắn albumin.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-020",
+          "sourceNo": 20,
+          "sourceRow": 22,
+          "q": "Các acid béo mạch dài (≥ 10C), mono, diglycerid được hấp thu qua màng ruột vào máu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid béo chuỗi dài được tái ester hóa trong tế bào ruột, đóng gói vào chylomicron rồi chủ yếu theo bạch huyết trước khi vào máu.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-021",
+          "sourceNo": 21,
+          "sourceRow": 23,
+          "q": "Lipid từ nguồn gốc thức ăn xuống ruột non được nhũ tương hóa nhờ muối mật.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Muối mật giúp phân tán các giọt lipid, tăng diện tích tiếp xúc với enzym và hỗ trợ tạo micelle.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-022",
+          "sourceNo": 22,
+          "sourceRow": 24,
+          "q": "DHA (Docosahexaenoic) là acid béo có 22C, 6 liên kết đôi cần thiết cho sự phát triển của tế bào não ở thời kì đầu của quá trình sinh trưởng trẻ em.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "DHA là acid béo 22:6 thuộc nhóm omega-3, có vai trò cấu trúc ở não và võng mạc.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-023",
+          "sourceNo": 23,
+          "sourceRow": 25,
+          "q": "Các acid béo cần thiết có nhiều trong dầu thực vật như: Dầu mè, dầu đậu nành, dầu bắp, dầu ôliu….",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Các dầu thực vật có thể cung cấp acid linoleic và/hoặc α-linolenic; hàm lượng khác nhau, dầu ôliu chủ yếu giàu acid oleic không phải acid béo thiết yếu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-024",
+          "sourceNo": 24,
+          "sourceRow": 26,
+          "q": "Monoglycerid là dạng dự trữ lipid quan trọng nhất của cơ thể, chiếm lượng quan trọng trong dầu thực vật và mỡ động vật.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Dạng dự trữ lipid chủ yếu là triglycerid, không phải monoglycerid.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-025",
+          "sourceNo": 25,
+          "sourceRow": 27,
+          "q": "Triglycerid là dạng dự trữ lipid quan trọng của cơ thể, chiếm lượng quan trọng trong dầu thực vật và mỡ động vật.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Triglycerid là dạng tích trữ năng lượng quan trọng ở mô mỡ và thành phần chính của nhiều loại dầu, mỡ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-026",
+          "sourceNo": 26,
+          "sourceRow": 28,
+          "q": "Glycogen ở cơ thoái hóa cung cấp glucose cho máu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Cơ không có đủ glucose-6-phosphatase để xuất glucose tự do; glycogen cơ phục vụ chính cơ đó.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-027",
+          "sourceNo": 27,
+          "sourceRow": 29,
+          "q": "Peptid có trọng lượng phân tử lớn hơn 6000.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Theo cách phân loại đơn giản của đề, peptid có phân tử lượng nhỏ hơn khoảng 6.000 Da. Đây là mốc quy ước, không phải ranh giới phổ quát giữa peptid và protein.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-028",
+          "sourceNo": 28,
+          "sourceRow": 30,
+          "q": "Khi pH= pHi thì acid amin di chuyển sang cực âm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Tại pH bằng pI, điện tích tổng của acid amin bằng 0 nên không có sự di chuyển điện di thuần về một cực.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-029",
+          "sourceNo": 29,
+          "sourceRow": 31,
+          "q": "Các acid amin và peptid đơn giản không bị biến tính dưới tác dụng của tia X, acid, base, kim loại nặng….",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid amin và peptid đơn giản không có cấu trúc không gian bậc cao như protein để bị “biến tính”. Tuy nhiên chúng vẫn có thể bị biến đổi hóa học hoặc thủy phân trong điều kiện thích hợp.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-030",
+          "sourceNo": 30,
+          "sourceRow": 32,
+          "q": "Các acid amin tự do nhanh chóng được hấp thu qua niêm mạc ruột vào tĩnh mạch cửa.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid amin được hấp thu qua tế bào niêm mạc ruột và vào tuần hoàn cửa tới gan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-031",
+          "sourceNo": 31,
+          "sourceRow": 33,
+          "q": "Quá trình trao đổi amin là chuyển nhóm  amin từ một amin này sang một amin khác.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Trao đổi amin thường chuyển nhóm amin từ một acid amin sang một acid α-cetonic, không phải từ “một amin sang một amin khác”.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-032",
+          "sourceNo": 32,
+          "sourceRow": 34,
+          "q": "Chu trình ure cung cấp urat cho chu trình citric.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Chu trình urê tạo fumarat có thể liên hệ với chu trình citric; urat là sản phẩm chuyển hóa purin.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-033",
+          "sourceNo": 33,
+          "sourceRow": 35,
+          "q": "Hemoglobin chiếm ¾ tổng trọng lượng protein trong hồng cầu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Hemoglobin chiếm phần rất lớn protein hồng cầu, thường khoảng 95% lượng protein nội bào, không phải 3/4. Cần phân biệt tỷ lệ protein với tỷ lệ khối lượng toàn hồng cầu.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-034",
+          "sourceNo": 34,
+          "sourceRow": 36,
+          "q": "Đời sống trung bình của hồng cầu khoảng 120 ngày.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Tuổi thọ trung bình của hồng cầu người khoảng 120 ngày.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-035",
+          "sourceNo": 35,
+          "sourceRow": 37,
+          "q": "Phân thường màu vàng do có Stercobilin .",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Stercobilin góp phần tạo màu vàng nâu đặc trưng của phân; diễn đạt chính xác hơn là nâu hoặc vàng nâu, không chỉ vàng.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-036",
+          "sourceNo": 36,
+          "sourceRow": 38,
+          "q": "Ở trẻ sơ sinh những ngày đầu sau sinh do thiếu enzym của vi khuẩn đường ruột nên phân có màu vàng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Đáp án B được chấm theo đáp án bổ sung do người cung cấp bộ đề gửi, chưa xác nhận bằng đáp án giảng viên. Nếu hiểu “những ngày đầu” là phân su, phân thường xanh đen, không phải vàng. Tuy nhiên, ở trẻ sơ sinh, hệ vi khuẩn chưa trưởng thành có thể khiến bilirubin chưa chuyển hóa còn trong phân và tạo màu vàng (MSD Manual, Perinatal Physiology). Vì vậy không thể khẳng định “phải có vi khuẩn định cư thì phân mới vàng”; cần đối chiếu cách diễn đạt trong giáo trình.",
+          "answer": "B",
+          "answerOrigin": "user-provided"
+        },
+        {
+          "id": "hs-037",
+          "sourceNo": 37,
+          "sourceRow": 39,
+          "q": "Sản phẩm khử amin oxy hóa của một acid amin gồm acid α-cetonic và NH3.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Khử amin oxy hóa tạo bộ khung acid α-cetonic và giải phóng nitơ dưới dạng amoniac/amoni.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-038",
+          "sourceNo": 38,
+          "sourceRow": 40,
+          "q": "Mọi tế bào và mô đều có những protein làm cơ sở cấu trúc",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Protein tham gia cấu trúc tế bào, bộ xương tế bào và chất nền ngoại bào.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-039",
+          "sourceNo": 39,
+          "sourceRow": 41,
+          "q": "Trong cơ thể, muối nước là nguồn cung cấp năng lượng chính.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Nước và muối khoáng không cung cấp năng lượng hóa học như glucid, lipid, protein.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-040",
+          "sourceNo": 40,
+          "sourceRow": 42,
+          "q": "Chuyển hóa muối nước liên quan đến chuyển hóa các chất hữu cơ.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Nước và điện giải ảnh hưởng môi trường phản ứng, vận chuyển và hoạt động enzym trong chuyển hóa chất hữu cơ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-041",
+          "sourceNo": 41,
+          "sourceRow": 43,
+          "q": "Nước tham gia quá trình lý hóa của cơ thể.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Nước là dung môi, môi trường phản ứng, đồng thời tham gia trực tiếp nhiều phản ứng như thủy phân.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-042",
+          "sourceNo": 42,
+          "sourceRow": 44,
+          "q": "Áp lực thủy tĩnh là áp lực của dòng máu ép vào thành mạch.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Trong ngữ cảnh mao mạch, áp lực thủy tĩnh của máu tác động lên thành mạch và thúc đẩy dịch lọc ra ngoài.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-043",
+          "sourceNo": 43,
+          "sourceRow": 45,
+          "q": "Nước tiểu nước chiếm 90% hàm lượng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Nước tiểu bình thường thường chứa khoảng 95% nước, không phải con số cố định 90%.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-044",
+          "sourceNo": 44,
+          "sourceRow": 46,
+          "q": "Chức năng khử độc của gan: Cố định, thải trừ chất độc và chuyển hoá chất độc thành chất không độc.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Gan góp phần xử lý chất độc bằng thu giữ, chuyển hóa và bài tiết. Không phải mọi phản ứng chuyển hóa đều làm chất ít độc hơn, nhưng đây là mô tả chức năng khử độc tổng quát.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-045",
+          "sourceNo": 45,
+          "sourceRow": 47,
+          "q": "Bệnh tắc mật, xét nghiệm muối mật niệu(-)",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Tắc mật có thể làm các thành phần mật tăng trong máu và xuất hiện trong nước tiểu; muối mật niệu không được mặc định âm tính.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-046",
+          "sourceNo": 46,
+          "sourceRow": 48,
+          "q": "Cố định và thải trừ là cơ chế khử độc thường xuyên của cơ thể",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Trong cách phân loại chức năng khử độc của gan, chuyển hóa hóa học là cơ chế thường xuyên; không nên đồng nhất với riêng cố định và thải trừ.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-047",
+          "sourceNo": 47,
+          "sourceRow": 49,
+          "q": "Gan có 70% là nước, chất khô chiếm 30%.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Con số khoảng 70% nước và 30% chất khô là mô tả thành phần gần đúng của mô gan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-048",
+          "sourceNo": 48,
+          "sourceRow": 50,
+          "q": "Gan bài tiết khoảng 1 lit mật/ngày.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Gan tiết dịch mật với thể tích cỡ 0,5–1 lít/ngày ở người trưởng thành; 1 lít là con số gần đúng, không cố định.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-049",
+          "sourceNo": 49,
+          "sourceRow": 51,
+          "q": "Khi gan bị tổn thương, enzym transaminase trong máu tăng nhiều (nhất là GOT).",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Tổn thương tế bào gan có thể tăng AST/GOT và ALT/GPT, nhưng không thể nói luôn “nhất là GOT”. Viêm gan virus cấp thường có ALT trội hơn AST.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-050",
+          "sourceNo": 50,
+          "sourceRow": 52,
+          "q": "Nghiệm pháp galactose được thực hiện để thăm dò chức năng gan",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Khả năng chuyển hóa galactose từng được dùng để thăm dò chức năng gan; đây là nghiệm pháp kinh điển, không đồng nghĩa xét nghiệm thường quy hiện nay.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-051",
+          "sourceNo": 51,
+          "sourceRow": 53,
+          "q": "Thể tích nước tiểu phụ thuộc vào tuổi, chế độ ăn, chế độ làm việc và tình trạng bệnh lý.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Lượng nước tiểu thay đổi theo lượng dịch đưa vào, tuổi, hoạt động, môi trường và tình trạng bệnh lý.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-052",
+          "sourceNo": 52,
+          "sourceRow": 54,
+          "q": "Nước tiểu có màu đỏ gặp trong bệnh lý về gan",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Bệnh gan có bilirubin niệu thường làm nước tiểu sẫm/vàng nâu; màu đỏ gợi ý máu, hemoglobin hoặc các sắc tố khác, không phải dấu hiệu đặc trưng của bệnh gan.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-053",
+          "sourceNo": 53,
+          "sourceRow": 55,
+          "q": "Hai thận ở người trưởng thành nặng khoảng 300g.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Hai thận người trưởng thành có khối lượng tổng cộng xấp xỉ 300 g, có biến thiên theo thể trạng.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-054",
+          "sourceNo": 54,
+          "sourceRow": 56,
+          "q": "90% lượng máu qua thận làm nhiệm vụ dinh dưỡng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Lưu lượng máu thận rất lớn chủ yếu phục vụ lọc và điều hòa nội môi, không phải 90% chỉ để dinh dưỡng mô thận.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-055",
+          "sourceNo": 55,
+          "sourceRow": 57,
+          "q": "Thận sử dụng 8 – 10% lượng oxy toàn bộ cơ thể.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Đáp án A theo đáp án bổ sung do người cung cấp bộ đề gửi, sử dụng quy ước 8–10% và nhất quán với câu 143. Tỷ lệ này là gần đúng, phụ thuộc tài liệu và điều kiện đo; tài liệu khác nêu khoảng 7%. Chưa xác nhận con số bằng giáo trình gốc.",
+          "answer": "A",
+          "answerOrigin": "user-provided"
+        },
+        {
+          "id": "hs-056",
+          "sourceNo": 56,
+          "sourceRow": 58,
+          "q": "Chức năng của thận là bài tiết và cô đặc nước tiểu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Bài tiết và cô đặc nước tiểu là các chức năng của thận. Thận còn điều hòa nước, điện giải, acid–base và có chức năng nội tiết.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-057",
+          "sourceNo": 57,
+          "sourceRow": 59,
+          "q": "Mỗi ngày có khoảng 1800 lít nước tiểu đầu được hình thành.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Dịch lọc cầu thận khoảng 180 lít/ngày ở người trưởng thành khỏe mạnh, không phải 1.800 lít.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-058",
+          "sourceNo": 58,
+          "sourceRow": 60,
+          "q": "Nước tiểu đỏ khi đái ra máu hoặc hemoglobin.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Hồng cầu hoặc hemoglobin trong nước tiểu có thể làm nước tiểu đỏ; màu sắc đơn độc không xác định được nguyên nhân.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-059",
+          "sourceNo": 59,
+          "sourceRow": 61,
+          "q": "Protid là thức ăn chủ yếu của người và động vật, cung cấp nguồn năng lượng chính cho cơ thể.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Protein chủ yếu phục vụ cấu trúc và chức năng; glucid thường là nguồn năng lượng chính trong khẩu phần thông thường.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-060",
+          "sourceNo": 60,
+          "sourceRow": 62,
+          "q": "Các acid béo chưa no có nhiều liên kết đôi mà cơ thể không thể tổng hợp được mà phải nhập từ ngoài vào ngoài vào gọi là acid béo không cần thiết.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid béo cơ thể không tự tổng hợp đủ và phải nhận từ thức ăn được gọi là acid béo thiết yếu (cần thiết).",
+          "answer": "B"
+        },
+        {
+          "id": "hs-061",
+          "sourceNo": 61,
+          "sourceRow": 63,
+          "q": "Phản ứng thủy phân triglycerid trong kiềm gọi là phản ứng oxy hóa.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Thủy phân triglycerid bằng kiềm tạo glycerol và muối acid béo là phản ứng xà phòng hóa.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-062",
+          "sourceNo": 62,
+          "sourceRow": 64,
+          "q": "Glycogen ở gan thoái hóa cung cấp glucose cho máu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Gan có glucose-6-phosphatase nên có thể tạo glucose tự do từ glycogen và đưa vào máu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-063",
+          "sourceNo": 63,
+          "sourceRow": 65,
+          "q": "Đời sống trung bình của hồng cầu khoảng 1200 ngày.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Tuổi thọ hồng cầu khoảng 120 ngày, không phải 1.200 ngày.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-064",
+          "sourceNo": 64,
+          "sourceRow": 66,
+          "q": "Phân thường màu vàng do có Urobilin .",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Stercobilin là sắc tố tạo màu phân; urobilin gắn với màu vàng nước tiểu.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-065",
+          "sourceNo": 65,
+          "sourceRow": 67,
+          "q": "Trong cơ thể, muối nước không cung cấp năng lượng",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Nước và điện giải có vai trò sống còn nhưng không phải nguồn sinh năng lượng.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-066",
+          "sourceNo": 66,
+          "sourceRow": 68,
+          "q": "Protein là loại protid quan trọng nhất, gồm hàng trăm đến hàng ngàn acid amin có phân tử lượng lớn hơn 6000, cấu trúc phức tạp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Phù hợp cách phân loại nhập môn của đề: protein là chuỗi acid amin có cấu trúc phức tạp. Mốc 6.000 Da và “hàng trăm” chỉ là quy ước, có protein nhỏ hơn.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-067",
+          "sourceNo": 67,
+          "sourceRow": 69,
+          "q": "Nước kết hợp có thể không đông ở 0 độ C",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Nước liên kết với đại phân tử có tính chất khác nước tự do, có thể không đông tại 0°C.",
+          "answer": "A"
+        }
+      ]
+    },
+    {
+      "name": "Phần 2 – Trắc nghiệm cơ bản (câu 68–144)",
+      "questions": [
+        {
+          "id": "hs-068",
+          "sourceNo": 68,
+          "sourceRow": 70,
+          "q": "Năm nguyên tố chính chiếm 97,5% thân trọng:",
+          "options": [
+            "C, H, O, N, Fe",
+            "C, H, O, Ca, Fe",
+            "C, H, O, N, Ca",
+            "C, H, O, I, Fe",
+            "C, H, N, Na, K"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "O, C, H, N và Ca là năm nguyên tố chiếm phần lớn khối lượng cơ thể; tỷ lệ phần trăm là gần đúng.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-069",
+          "sourceNo": 69,
+          "sourceRow": 71,
+          "q": "Chất nào không có tính khử:",
+          "options": [
+            "Saccarose",
+            "Lactose",
+            "Maltose",
+            "Galactose",
+            "Manose"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Saccarose liên kết cả hai carbon anomer nên không còn nhóm hemiacetal/hemiketal tự do để thể hiện tính khử.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-070",
+          "sourceNo": 70,
+          "sourceRow": 72,
+          "q": "Tinh bột có các tính chất sau:",
+          "options": [
+            "Tan trong nước lạnh, cho với Iod màu xanh tím, không có tính khử.",
+            "Không tan trong nước lạnh, cho với Iod màu xanh tím, có tính khử.",
+            "Không tan trong nước lạnh, cho với Iod màu đỏ nâu, không có tính khử.",
+            "Tan trong nước nóng tạo dung dịch keo, cho với Iod màu đỏ nâu.",
+            "Tan trong nước nóng tạo dung dịch keo, không có tính khử."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Tinh bột tạo hồ keo khi đun với nước và thường được xem là không có tính khử trong các phép thử định tính thông thường. Màu với iod là xanh tím, không đỏ nâu.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-071",
+          "sourceNo": 71,
+          "sourceRow": 73,
+          "q": "Một  đường đơn có 5C, trong công thức có nhóm ceton thì được gọi tên là:",
+          "options": [
+            "AldohexosE.",
+            "Cetopentose.",
+            "CetohexosE.",
+            "AldopentosE.",
+            "CetoheptosE."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "“Pento-” chỉ 5 carbon; “ceto-” chỉ nhóm ceton, nên gọi là cetopentose.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-072",
+          "sourceNo": 72,
+          "sourceRow": 74,
+          "q": "Glucose là:",
+          "options": [
+            "AldohexosE.",
+            "CetohexosE.",
+            "CetoheptosE.",
+            "CetopentosE.",
+            "Aldopentose"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glucose có 6 carbon và nhóm aldehyd ở dạng mạch hở, nên là aldohexose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-073",
+          "sourceNo": 73,
+          "sourceRow": 75,
+          "q": "Fructose là:",
+          "options": [
+            "AldohexosE.",
+            "CetohexosE.",
+            "CetoheptosE.",
+            "CetopentosE.",
+            "Aldopentose"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Fructose có 6 carbon và nhóm ceton ở dạng mạch hở, nên là cetohexose.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-074",
+          "sourceNo": 74,
+          "sourceRow": 76,
+          "q": "Chất nào sau đây thuộc loại polysacarid tạp:",
+          "options": [
+            "Glycogen",
+            "Celulose",
+            "Amylopectin",
+            "Dextrin",
+            "Heparin"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Heparin là glycosaminoglycan chứa nhiều loại đơn vị đường; các lựa chọn khác đều có nguồn gốc các đơn vị glucose.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-075",
+          "sourceNo": 75,
+          "sourceRow": 77,
+          "q": "Lipid có cấu tạo chủ yếu là:",
+          "options": [
+            "Acid béo",
+            "Alcol",
+            "Este của acid béo và alcol",
+            "Liên kết glucosid",
+            "Liên kết peptid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Este của acid béo với alcol là cấu tạo điển hình của nhiều lipid trong phân loại cổ điển. Không phải mọi lipid đều là este, ví dụ cholesterol tự do.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-076",
+          "sourceNo": 76,
+          "sourceRow": 78,
+          "q": "Trong lipid có thể hòa tan các vitamin sau:",
+          "options": [
+            "Vitamin C , Vítamin A",
+            "Vitamin B1, B2",
+            "Vitamin PP, B6, B12",
+            "Vitamin A , D, E, K",
+            "Vitamin B9"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "A, D, E và K là bốn vitamin tan trong dầu.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-077",
+          "sourceNo": 77,
+          "sourceRow": 79,
+          "q": "Lipid thuần có cấu tạo:",
+          "options": [
+            "Chủ yếu là acid béo",
+            "Este của acid béo và alcol",
+            "Acid béo , alcol , acid phosphoric",
+            "Glycerol , acid béo , cholin",
+            "Acid béo , alcol , protein"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Lipid thuần theo phân loại cổ điển là este của acid béo và alcol, không có nhóm bổ sung như phosphat hoặc đường.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-078",
+          "sourceNo": 78,
+          "sourceRow": 80,
+          "q": "Trong công thức cấu tạo của lipid có acid béo, alcol và một số thành phần khác được phân vào loại:",
+          "options": [
+            "Lipid thuần",
+            "Phospholipid",
+            "Lipid tạp",
+            "Steroid",
+            "Lipoprotein"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Lipid tạp có thêm các thành phần như phosphat hoặc glucid bên cạnh khung lipid.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-079",
+          "sourceNo": 79,
+          "sourceRow": 81,
+          "q": "Chất nào là lipid tạp:",
+          "options": [
+            "Triglycerid",
+            "Diglycerid",
+            "Cerid",
+            "Sterid",
+            "Glycolipid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glycolipid có phần đường nên thuộc lipid tạp; glycerid, cerid và sterid thuộc lipid thuần theo phân loại của đề.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-080",
+          "sourceNo": 80,
+          "sourceRow": 82,
+          "q": "Lipase thuỷ phân Triglycerid không tạo thành sản phẩm nào sau đây:",
+          "options": [
+            "Monoglycerid",
+            "Diglicderid",
+            "Acid béo.",
+            "Glycerol",
+            "Sterid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Thủy phân triglycerid không tạo sterid (este của sterol). Các glycerid trung gian, acid béo và glycerol có thể xuất hiện tùy mức thủy phân.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-081",
+          "sourceNo": 81,
+          "sourceRow": 83,
+          "q": "trong quá trình thoái hóa hem, sản phẩm màu xanh được tạo ra trước bilirubin là gì",
+          "options": [
+            "Bilirubin .",
+            "Biliverdin .",
+            "Urobilin .",
+            "Stercobilin .",
+            "Urobilinogen"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Heme oxygenase tạo biliverdin màu xanh; biliverdin reductase tiếp tục tạo bilirubin màu vàng.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-082",
+          "sourceNo": 82,
+          "sourceRow": 84,
+          "q": "Điều nào sau đây không đúng với HbA:",
+          "options": [
+            "Gồm 4 chuỗi polynucleotid",
+            "Mỗi chuỗi α chứa 141 acid amin",
+            "Mỗi chuỗi β chứa 146 acid amin",
+            "Có ký hiệu α2β2",
+            "Có ở người trưởng thành"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "HbA gồm bốn chuỗi polypeptid, không phải polynucleotid; cấu trúc chính là α2β2.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-083",
+          "sourceNo": 83,
+          "sourceRow": 85,
+          "q": "Nitơ của các acid amin được thải ra trong nước tiểu dưới dạng:",
+          "options": [
+            "Acid uric",
+            "Ure",
+            "NH3",
+            "Glutamin",
+            "Creatinin"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Phần lớn nitơ từ thoái hóa acid amin được chuyển thành urê ở gan rồi thải qua nước tiểu.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-084",
+          "sourceNo": 84,
+          "sourceRow": 86,
+          "q": "Bilirubin tự do:",
+          "options": [
+            "Tan trong nước",
+            "Không tan trong nước, độc đối với cơ thể",
+            "Là sản phẩm thoái hóa của muối mật",
+            "Còn gọi là bilirubin trực tiếp",
+            "Xuất hiện trong nước tiểu khi nồng độ tăng cao trong máu"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Bilirubin chưa liên hợp ít tan trong nước, vận chuyển gắn albumin và có khả năng gây độc khi tích lũy ở dạng không gắn.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-085",
+          "sourceNo": 85,
+          "sourceRow": 87,
+          "q": "Bilirubin liên hợp gồm bilirubin tự do liên kết với :",
+          "options": [
+            "Albumin .",
+            "Acid gluconic .",
+            "Globin .",
+            "Globulin .",
+            "Acid glucuronic ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Bilirubin được liên hợp với acid glucuronic (glucuronat), không phải acid gluconic.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-086",
+          "sourceNo": 86,
+          "sourceRow": 88,
+          "q": "Trong các chất sau đây, chất nào tác dụng với Iod cho màu xanh:",
+          "options": [
+            "Tinh bột",
+            "Celulose",
+            "Glycogen",
+            "Glucose"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Iod tạo phức màu xanh với cấu trúc xoắn amylose trong tinh bột.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-087",
+          "sourceNo": 87,
+          "sourceRow": 89,
+          "q": "Các nhóm chất nào sau đây có cấu tạo mạch thẳng không phân  nhánh:",
+          "options": [
+            "Celulose, Glycogen.",
+            "Amylopectin, CellulosE.",
+            "Amylose, CellulosE.",
+            "Amylose, amylopectin"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Amylose và cellulose chủ yếu có mạch thẳng; amylopectin và glycogen có nhánh.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-088",
+          "sourceNo": 88,
+          "sourceRow": 90,
+          "q": "Các nhóm chất nào sau đây có cấu tạo mạch phân  nhánh:",
+          "options": [
+            "Celulose, Glycogen.",
+            "Amylopectin, Glycogen.",
+            "Amylose, CellulosE.",
+            "Amylose, amylopectin"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Amylopectin và glycogen có mạch α-1,4 với các điểm nhánh α-1,6.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-089",
+          "sourceNo": 89,
+          "sourceRow": 91,
+          "q": "Các chất nào sau đây thuộc nhóm Polysaccarid thuần:",
+          "options": [
+            "Glycogen, Amylose, Amylopectin",
+            "Saccarose, Heparin, Glycogen.",
+            "Cellulose, Amylose, acid hyaluroniC.",
+            "Fructose, Amylopectin, Heparin"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glycogen, amylose và amylopectin đều được tạo từ một loại monosaccarid là glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-090",
+          "sourceNo": 90,
+          "sourceRow": 92,
+          "q": "Cellulose có các tính chất sau:",
+          "options": [
+            "Tan trong nước, tác dụng với Iod cho màu đỏ nâu.",
+            "Tan trong nước, cho với Iod màu xanh tím.",
+            "Không tan trong nước, bị thủy phân bởi α-AmylasE.",
+            "Không tan trong nước, không phản ứng với IoD."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Cellulose không tan trong nước và không tạo màu với iod như tinh bột; α-amylase không cắt liên kết β-1,4 của cellulose.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-091",
+          "sourceNo": 91,
+          "sourceRow": 93,
+          "q": "Sản phẩm thủy phân cuối cùng của glucid trước khi được hấp thụ là:",
+          "options": [
+            "Polysaccarid",
+            "TrisaccariD.",
+            "OligosaccariD.",
+            "Monosaccarid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Các glucid tiêu hóa được phải chuyển thành monosaccarid trước khi hấp thu qua niêm mạc ruột.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-092",
+          "sourceNo": 92,
+          "sourceRow": 94,
+          "q": "Cấu tạo amylopectin (của tinh bột) và glycogen giống nhau ở chỗ:",
+          "options": [
+            "Cấu tạo mạch nhánh",
+            "Cấu tạo mạch thẳng",
+            "Cùng số lượng nhánh",
+            "Cùng độ dài nhánh"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Cả hai đều phân nhánh, nhưng glycogen phân nhánh dày hơn; số lượng và độ dài nhánh không giống nhau.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-093",
+          "sourceNo": 93,
+          "sourceRow": 95,
+          "q": "Hai thành phần của tinh bột đều chứa các đơn vị cấu tạo",
+          "options": [
+            "Galactose",
+            "Fructose",
+            "Pentose",
+            "Glucose"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Amylose và amylopectin đều gồm các đơn vị α-D-glucose.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-094",
+          "sourceNo": 94,
+          "sourceRow": 96,
+          "q": "Các enzym thủy phân tinh bột:",
+          "options": [
+            "α-amylase, maltase và isomaltase",
+            "α-amylase, maltase và sacarasE.",
+            "Maltase , isomaltase và lactase",
+            "Sacarase, lactase và maltasE."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "α-Amylase cắt mạch α-1,4; maltase và isomaltase ở bờ bàn chải tiếp tục tiêu hóa sản phẩm, gồm liên kết tại nhánh.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-095",
+          "sourceNo": 95,
+          "sourceRow": 97,
+          "q": "Enzym tiêu hóa tinh bột ở miệng:",
+          "options": [
+            "α-Amylase",
+            "Maltase",
+            "Isomaltase",
+            "Sacarase"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Amylase nước bọt bắt đầu tiêu hóa tinh bột ở miệng.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-096",
+          "sourceNo": 96,
+          "sourceRow": 98,
+          "q": "Trong các chất sau, chất nào có thể hấp thu trực tiếp",
+          "options": [
+            "Monosacarid",
+            "Disacarid",
+            "Tinh bột",
+            "Glycogen"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Monosaccarid có thể được hấp thu mà không cần thủy phân thành đường nhỏ hơn.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-097",
+          "sourceNo": 97,
+          "sourceRow": 99,
+          "q": "Hormon nào sau đây làm hạ đường huyết",
+          "options": [
+            "Adrenalin",
+            "Glucagon",
+            "Glucocorticoid",
+            "Insulin"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Insulin tăng sử dụng và dự trữ glucose, đồng thời giảm sản xuất glucose ở gan, qua đó hạ đường huyết.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-098",
+          "sourceNo": 98,
+          "sourceRow": 100,
+          "q": "Thủy phân Maltose thu được:",
+          "options": [
+            "Glucose",
+            "Fructose",
+            "Galactose",
+            "Manose"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Maltose gồm hai gốc glucose nên thủy phân tạo glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-099",
+          "sourceNo": 99,
+          "sourceRow": 101,
+          "q": "Lipid là nhóm hợp chất",
+          "options": [
+            "Tự nhiên, đồng nhất về mặt cấu tạo",
+            "Tan trong nước",
+            "Tan trong dung môi hữu cơ",
+            "Không tan trong dung môi không phân cực"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Lipid thường ít tan trong nước và tan tốt trong dung môi hữu cơ thích hợp; nhiều lipid màng có tính lưỡng cực.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-100",
+          "sourceNo": 100,
+          "sourceRow": 102,
+          "q": "Những chất sau đây là lipid thuần:",
+          "options": [
+            "Phosphatid, glycolipiD.",
+            "Triglycerid, sphingolipiD.",
+            "Phosphatid, sphingolipid",
+            "Glycerid, cerid , sterid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glycerid, cerid (sáp) và sterid là lipid thuần theo phân loại cổ điển.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-101",
+          "sourceNo": 101,
+          "sourceRow": 103,
+          "q": "Glycerid thuộc thành phần nào:",
+          "options": [
+            "Lipid tạp",
+            "Lipid thuần",
+            "Glucid",
+            "Cerid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glycerid là este của glycerol và acid béo, thuộc lipid thuần.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-102",
+          "sourceNo": 102,
+          "sourceRow": 104,
+          "q": "Lipid có những chức năng sau, ngoại trừ:",
+          "options": [
+            "Dự trữ năng lượng",
+            "Vận chuyển và bảo vệ",
+            "Chứa thông tin di truyền",
+            "Tham gia cấu trúc màng"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Thông tin di truyền được lưu chủ yếu trong acid nucleic, không phải chức năng của lipid.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-103",
+          "sourceNo": 103,
+          "sourceRow": 105,
+          "q": "Lipid dễ tan trong:",
+          "options": [
+            "Dung môi phân cực",
+            "Vitamin PP, C, K",
+            "Dung môi không phân cực",
+            "Vitamin A,D,C,E, K"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Nhiều lipid hòa tan tốt trong dung môi không phân cực do phần hydrocarbon kỵ nước.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-104",
+          "sourceNo": 104,
+          "sourceRow": 106,
+          "q": "Lipid dự trữ chủ yếu dưới dạng:",
+          "options": [
+            "Triglycerid",
+            "Diglycerid",
+            "Monoglycerid",
+            "Glycerol"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Triacylglycerol/triglycerid là dạng dự trữ lipid chủ yếu ở mô mỡ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-105",
+          "sourceNo": 105,
+          "sourceRow": 107,
+          "q": "Globin trong HbA gồm:",
+          "options": [
+            "2 chuổi a, 2 chuổi g .",
+            "2 chuổi b, 2 chuổi g .",
+            "2 chuổi d, 2 chuổi g .",
+            "2 chuổi a, 2 chuổi b ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Globin của hemoglobin A chủ yếu gồm hai chuỗi α và hai chuỗi β.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-106",
+          "sourceNo": 106,
+          "sourceRow": 108,
+          "q": "Oxyhemoglobin được hình thành do",
+          "options": [
+            "Gắn O2 vào nhân imidazol bởi liên kết phối trí .",
+            "O xy hóa hem bằng O2 .",
+            "Gắn O2 vào Fe2+ bằng liên kết phối trí .",
+            "Gắn O2 vào nhân pyrol ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "O2 gắn thuận nghịch vào Fe2+ của hem bằng liên kết phối trí; không phải chuyển sắt thành Fe3+ như methemoglobin.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-107",
+          "sourceNo": 107,
+          "sourceRow": 109,
+          "q": "Fe3+  hiện diện trong:",
+          "options": [
+            "Hb",
+            "MetHb",
+            "HbO­2",
+            "HbCO2"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Methemoglobin chứa sắt ở trạng thái Fe3+, không gắn oxy bình thường như Hb chứa Fe2+.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-108",
+          "sourceNo": 108,
+          "sourceRow": 110,
+          "q": "CO có ái lực với Hb gấp bao nhiêu lần O2?",
+          "options": [
+            "210",
+            "150",
+            "100",
+            "20"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Ái lực của CO với hemoglobin thường được nêu khoảng 200–250 lần oxy; 210 là lựa chọn phù hợp nhất.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-109",
+          "sourceNo": 109,
+          "sourceRow": 111,
+          "q": "Hồng cầu người chứa khoảng  bao nhiêu % là Hb?",
+          "options": [
+            "32",
+            "12",
+            "42",
+            "22"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Nồng độ Hb trong khối hồng cầu khoảng 32–36 g/dL; đáp án 32% là cách biểu diễn gần đúng trong đề, không phải tỷ lệ Hb trên tổng protein.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-110",
+          "sourceNo": 110,
+          "sourceRow": 112,
+          "q": "Liên kết giữa Fe2+ của Hem với N của nhân Imidazol Histidin là liên kết",
+          "options": [
+            "Phối trí",
+            "Ion",
+            "Cộng hóa trị",
+            "Disunfua"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Fe2+ tạo liên kết phối trí với nitơ của histidin gần trong globin.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-111",
+          "sourceNo": 111,
+          "sourceRow": 113,
+          "q": "HbA gồm 4 chuỗi polypeptid (α2β2), mỗi chuỗi β có:",
+          "options": [
+            "141 acid amin",
+            "146 acid amin",
+            "148 acid amin",
+            "142 acid amin"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Mỗi chuỗi β của HbA có 146 acid amin; chuỗi α có 141.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-112",
+          "sourceNo": 112,
+          "sourceRow": 114,
+          "q": "Những acid amin cần thiết",
+          "options": [
+            "Không thể tổng hợp trong cơ thể mà phải được cung cấp bởi thức ăn.",
+            "Tổng hợp được ở thận nhưng không tổng hợp được ở các mô kháC.",
+            "Là những acid amin cần thiết khi có thai",
+            "Là những acid amin cần thiết cho cơ thể khi ở giai đoạn đang phát triển"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid amin thiết yếu phải được cung cấp qua thức ăn vì cơ thể không tổng hợp đủ để đáp ứng nhu cầu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-113",
+          "sourceNo": 113,
+          "sourceRow": 115,
+          "q": "Bilirubin tự do có tính chất :",
+          "options": [
+            "Tan trong nước, cho phản ứng diazo chậm .",
+            "Tan trong nước, cho phản ứng diazo nhanh .",
+            "Không tan trong nước, cho phản ứng diazo chậm .",
+            "Tan trong metanol, không cho phản ứng diazo .",
+            "Tan trong ête, không cho phản ứng diazo ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Bilirubin chưa liên hợp không tan trong nước và phản ứng diazo gián tiếp cần chất gia tốc, thường được mô tả là phản ứng chậm.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-114",
+          "sourceNo": 114,
+          "sourceRow": 116,
+          "q": "Trong máu bilirubin tự do được vận chuyển dưới dạng kết hợp với:",
+          "options": [
+            "Albumin",
+            "Acid gluconic .",
+            "Globin .",
+            "Globulin .",
+            "Acid glucuronic"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Albumin vận chuyển bilirubin chưa liên hợp trong huyết tương tới gan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-115",
+          "sourceNo": 115,
+          "sourceRow": 117,
+          "q": "Enzym thủy phân protein",
+          "options": [
+            "Lipase",
+            "Peptidase",
+            "Isomerase",
+            "Amylase",
+            "Glycerol kinase"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Peptidase thủy phân liên kết peptid; lipase tác động lên lipid và amylase lên glucid.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-116",
+          "sourceNo": 116,
+          "sourceRow": 118,
+          "q": "Trong cơ thể 2 enzym vận chuyển nhóm amin có hoạt tính cao như AST (GOT), ALT (GPT) có nhiều trong:",
+          "options": [
+            "Gan",
+            "Thận",
+            "Máu",
+            "Thận và cơ",
+            "Gan và cơ"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "AST có nhiều ở gan và cơ; ALT tập trung tương đối nhiều ở gan. Trong các lựa chọn, gan và cơ bao quát nhất.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-117",
+          "sourceNo": 117,
+          "sourceRow": 119,
+          "q": "Yếu tố nào sau đây có thể làm protein kết tủa:",
+          "options": [
+            "Lớp áo nước",
+            "Sự tích điện cùng dấu",
+            "pH > pHi",
+            "pH< pHi",
+            "pH = pHi"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Tại pH bằng pI, điện tích tổng và lực đẩy tĩnh điện giảm nên protein thường ít tan hơn và dễ kết tủa.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-118",
+          "sourceNo": 118,
+          "sourceRow": 120,
+          "q": "Sắc tố nào tạo màu vàng nâu đặc trưng cho phân",
+          "options": [
+            "Bilirubin",
+            "Biliverdin",
+            "Stercobilin .",
+            "Urobilin .",
+            "Mesobilirubin ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Stercobilin tạo màu vàng nâu đặc trưng của phân.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-119",
+          "sourceNo": 119,
+          "sourceRow": 121,
+          "q": "Glutamin tới gan được:",
+          "options": [
+            "Phân hủy ra NH3 và tổng hợp thành urê",
+            "Kết hợp với urê tạo chất không độc",
+            "Phân hủy thành urê",
+            "Chuyển vào đường tiêu hóa theo mật"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glutaminase giải phóng NH3 từ glutamin; nitơ có thể được đưa vào tổng hợp urê tại gan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-120",
+          "sourceNo": 120,
+          "sourceRow": 122,
+          "q": "Glutamin tới thận:",
+          "options": [
+            "Phân hủy thành NH3, đào thải qua nước tiểu dưới dạng NH4+.",
+            "Phân hủy thành NH3, tổng hợp thành urê và đào thải ra ngoài qua nước tiểu",
+            "Phân hủy thành urê",
+            "Phân hủy thành Carbamyl phosphat."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Thận giải phóng NH3 từ glutamin, giữ H+ dưới dạng NH4+ và bài tiết qua nước tiểu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-122",
+          "sourceNo": 122,
+          "sourceRow": 124,
+          "q": "Ứ nước ở ngoài tế bào có thể do:",
+          "options": [
+            "Nước ở ngoại bào nhược trương.",
+            "Thận tăng thải Na+",
+            "Giảm tiết Aldosteron",
+            "Áp suất thẩm thấu ở ngoại bào giảm",
+            "Thận giảm thải Na+"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Giảm thải Na+ làm giữ natri và nước ở khoang ngoại bào, góp phần gây ứ dịch.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-123",
+          "sourceNo": 123,
+          "sourceRow": 125,
+          "q": "Tỷ lệ % nước trong cơ thể thay đổi theo tuổi, giới và thể tạng, cụ thể là:",
+          "options": [
+            "Trong máu toàn phần lượng nước chiếm tỷ lệ thấp",
+            "Trong mô mỡ, răng, xương nhiều nước hơn ở tim, gan",
+            "Ở thận, não lượng nước chiếm tỷ lệ thấp hơn ở mô mỡ",
+            "Ở răng, xương nước chiếm tỷ lệ thấp hơn ở tim, gan, não, thận"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Răng và xương có tỷ lệ khoáng cao nên tỷ lệ nước thấp hơn các mô mềm như tim, gan, não và thận.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-124",
+          "sourceNo": 124,
+          "sourceRow": 126,
+          "q": "Khi định lượng các chất điện giải trong huyết thanh không nên xét nghiệm mẫu huyết thanh vỡ hồng cầu, bởi vì:",
+          "options": [
+            "Hồng cầu chứa nhiều K+, bị vỡ sẽ gây tăng K+ trong huyết thanh",
+            "Màng hồng cầu nhiều lipid và chất điện giải",
+            "Huyết tương chứa nhiều Na+, Cl-",
+            "Màng hồng cầu nhiều K+"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Kali nội bào cao; tan máu giải phóng K+ làm tăng kali đo được giả tạo.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-125",
+          "sourceNo": 125,
+          "sourceRow": 127,
+          "q": "Liên quan chức năng tạo mật của gan:",
+          "options": [
+            "Sắc tố mật giúp cho lipid thức ăn được nhũ tương hoá",
+            "Muối mật là do sắc tố mật kết hợp với glycin và taurin",
+            "Sắc tố mật chính là Bilirubin tự do",
+            "Acid mật là dẫn xuất của acid cholanic"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid mật là các dẫn xuất hydroxyl hóa của khung acid cholanic. Muối mật, không phải sắc tố mật, nhũ tương hóa lipid.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-126",
+          "sourceNo": 126,
+          "sourceRow": 128,
+          "q": "Chất nào sau là muối mật :",
+          "options": [
+            "Glycin.",
+            "Taurin.",
+            "Taurocholic",
+            "Cholesterol.",
+            "Acid choliC."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Taurocholic là lựa chọn gần nhất, chỉ acid mật liên hợp với taurin. Nói chính xác, muối mật là muối của acid taurocholic như natri taurocholat; tên phương án dùng chưa chặt chẽ.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-127",
+          "sourceNo": 127,
+          "sourceRow": 129,
+          "q": "Tác dụng trực tiếp của muối mật đối với lipid thức ăn là gì",
+          "options": [
+            "Nhũ tương hoá lipid",
+            "Tiêu hoá lipid",
+            "Thuỷ phân lipid",
+            "Thuỷ phân protid",
+            "Thuỷ phân glucid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Muối mật trực tiếp nhũ tương hóa và hỗ trợ micelle; enzym lipase mới trực tiếp thủy phân liên kết este.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-128",
+          "sourceNo": 128,
+          "sourceRow": 130,
+          "q": "Gan đóng vai trò quan trọng trong việc điều hoá đường máu nhờ các quá trình, ngoại trừ:",
+          "options": [
+            "Tân tạo glycogen",
+            "Tân tạo glucose",
+            "Thoái hoá, tổng hợp glycogen tại gan",
+            "Dự trữ glycogen tại gan",
+            "Tổng hợp acid mật, muối mật."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Tổng hợp acid mật và muối mật không phải cơ chế trực tiếp điều hòa đường huyết như tổng hợp, phân giải glycogen và tân tạo glucose.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-129",
+          "sourceNo": 129,
+          "sourceRow": 131,
+          "q": "Giá trị pH nước tiểu trung bình là bao nhiêu",
+          "options": [
+            "Hơi acid, khoảng 4,7 - 8",
+            "Có tính kiềm mạnh",
+            "Không phụ thuộc chế độ ăn",
+            "Không phụ thuộc vào tình trạng bệnh lý"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "A phù hợp nhất vì nước tiểu thường hơi acid. Tuy nhiên 4,7–8 là khoảng dao động, không phải “giá trị trung bình”; trung bình thường khoảng 6.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-130",
+          "sourceNo": 130,
+          "sourceRow": 132,
+          "q": "Nước tiểu ban đầu có:",
+          "options": [
+            "Các chất có trọng lượng phân tử > 70.000",
+            "Thành phần các chất gần giống thành phần của huyết tương",
+            "Thành phần các chất gần giống thành phần của huyết tương ngoại trừ có nhiều protein",
+            "Thành phần các chất rất khác biệt so với thành phần của huyết tương"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Dịch lọc có thành phần chất tan nhỏ gần huyết tương nhưng hầu như không có tế bào và rất ít protein. Phương án B cần được hiểu với giới hạn này.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-131",
+          "sourceNo": 131,
+          "sourceRow": 133,
+          "q": "Nước được tái hấp thu ở thận:",
+          "options": [
+            "10 %",
+            "20 %",
+            "50 %",
+            "99%"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Khoảng 99% nước trong dịch lọc được tái hấp thu, chỉ một phần nhỏ trở thành nước tiểu cuối cùng.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-132",
+          "sourceNo": 132,
+          "sourceRow": 134,
+          "q": "Trong điều kiện bình thường muối mật được tạo thành và đào thải tại",
+          "options": [
+            "Gan và phổi",
+            "Gan và ruột",
+            "Ruột và thận",
+            "Gan và thận"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid/muối mật được tạo ở gan và đưa vào ruột qua mật; phần lớn tái hấp thu, một phần nhỏ mất theo phân.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-133",
+          "sourceNo": 133,
+          "sourceRow": 135,
+          "q": "Trong vàng da sinh lý ở trẻ sơ sinh, trong máu",
+          "options": [
+            "Tăng Biliverdin",
+            "Tăng Bilirubin tự do",
+            "Tăng Urobilin",
+            "Tăng Bilirubin liên hợp",
+            "Tăng Hem"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Vàng da sinh lý sơ sinh chủ yếu tăng bilirubin chưa liên hợp do tăng tải bilirubin và khả năng liên hợp chưa trưởng thành.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-134",
+          "sourceNo": 134,
+          "sourceRow": 136,
+          "q": "Phân cứt cò (phân trắng như vôi) gặp trong",
+          "options": [
+            "Vàng da trước gan",
+            "Vàng da tại gan",
+            "Vàng da sau gan",
+            "Vàng da trước gan và sau gan",
+            "Vàng da tại gan và sau gan"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Tắc mật sau gan làm ít sắc tố mật tới ruột, gây phân bạc màu hoặc trắng; đây là lựa chọn điển hình nhất.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-135",
+          "sourceNo": 135,
+          "sourceRow": 137,
+          "q": "Sắc tố nào tạo màu vàng của nước tiểu",
+          "options": [
+            "Urobilinogen",
+            "Bilirubin liên hợp",
+            "Biliverdin",
+            "Urobilin",
+            "Stercobilin"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Urobilin góp phần tạo màu vàng nước tiểu; urobilinogen chưa oxy hóa không màu.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-136",
+          "sourceNo": 136,
+          "sourceRow": 138,
+          "q": "Tỷ lệ % nước thay đổi theo tuổi và thể tạng cụ thể là",
+          "options": [
+            "Trong máu toàn phần lượng nước chiếm tỷ lệ thấp nhất",
+            "Trong xương, răng nhiều hơn tim, gan",
+            "Ở răng, xương nước chiếm tỷ lệ thấp hơn ở tim, gan, não, thận",
+            "Ở thận, não lượng nước chiếm tỷ lệ thấp hơn ở mô mỡ",
+            "Ở thận, tim, gan nước chiếm tỷ lệ cao hơn huyết tương, máu toàn phần."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Răng và xương có tỷ lệ nước thấp hơn các mô mềm được liệt kê.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-137",
+          "sourceNo": 137,
+          "sourceRow": 139,
+          "q": "Muối có vai trò",
+          "options": [
+            "Duy trì áp lực thẩm thấu",
+            "Ổn định pH máu",
+            "Dẫn truyền xung động thần kinh trong cơ thể",
+            "Xúc tác cho các Enzym hoạt động",
+            "Tất cả các ý trên đều đúng"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Điện giải góp phần tạo áp lực thẩm thấu, cân bằng acid–base, dẫn truyền thần kinh và hoạt động enzym.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-138",
+          "sourceNo": 138,
+          "sourceRow": 140,
+          "q": "Oxidoreductase là những Enzym xúc tác cho phản ứng",
+          "options": [
+            "Oxy hóa khử",
+            "Phân cắt",
+            "Trao đổi nhóm",
+            "Thủy phân",
+            "Đồng phân"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Oxidoreductase xúc tác phản ứng oxy hóa–khử, tức vận chuyển electron hoặc hydro.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-139",
+          "sourceNo": 139,
+          "sourceRow": 141,
+          "q": "Trong viêm gan siêu vi cấp",
+          "options": [
+            "GOT, GPT tăng, GOT tăng chủ yếu hơn GPT",
+            "GOT, GPT tăng, GPT tăng chủ yếu hơn GOT",
+            "GOP, GPT tăng như nhau",
+            "Amylase máu tăng",
+            "Không thay đổi hoạt độ Enzym LDH"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Trong viêm gan virus cấp, AST và ALT đều có thể tăng mạnh, thường ALT/GPT tăng trội hơn AST/GOT.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-140",
+          "sourceNo": 140,
+          "sourceRow": 142,
+          "q": "Gan có chức năng sau",
+          "options": [
+            "Chức năng khử độc",
+            "Chức năng bài tiết mật",
+            "Chức năng chuyển hóa Glucid, Lipid, Protid",
+            "Chức năng điều hòa",
+            "Tất cả các câu trên đều đúng"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Gan tham gia chuyển hóa, khử độc, tạo mật và nhiều cơ chế điều hòa nội môi.",
+          "answer": "E"
+        },
+        {
+          "id": "hs-141",
+          "sourceNo": 141,
+          "sourceRow": 143,
+          "q": "Glucose niệu gặp trong",
+          "options": [
+            "Đái tháo đường",
+            "Đái tháo nhạt",
+            "Ngưỡng tái hấp thu thận cao",
+            "Viêm tụy cấp Amylase tăng cao"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Tăng glucose máu trong đái tháo đường có thể vượt khả năng tái hấp thu của thận và gây glucose niệu. Glucose niệu không chỉ có một nguyên nhân.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-142",
+          "sourceNo": 142,
+          "sourceRow": 144,
+          "q": "Hai thận ở người trưởng thành nặng khoảng",
+          "options": [
+            "150 gam",
+            "200 gam",
+            "300 gam",
+            "600 gam"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Mỗi thận khoảng 150 g, tổng hai thận khoảng 300 g ở người trưởng thành.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-143",
+          "sourceNo": 143,
+          "sourceRow": 145,
+          "q": "Sử dụng oxy của thận chiếm",
+          "options": [
+            "5% của toàn cơ thể",
+            "10% của toàn cơ thể",
+            "20% của toàn cơ thể",
+            "25% của toàn cơ thể"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Đáp án B (10%) theo đáp án bổ sung do người cung cấp bộ đề gửi, nhất quán với khoảng 8–10% ở câu 55. Đây là con số quy ước của bộ đáp án, không phải hằng số sinh lý áp dụng mọi tài liệu; một số nguồn nêu khoảng 7%.",
+          "answer": "B",
+          "answerOrigin": "user-provided"
+        },
+        {
+          "id": "hs-144",
+          "sourceNo": 144,
+          "sourceRow": 146,
+          "q": "Chất được lọc qua cầu thận và được tái hấp thu hoàn toàn:",
+          "options": [
+            "Na và Cl",
+            "Acid Uric và Creatinin",
+            "Glucose",
+            "Ure"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glucose được tái hấp thu gần như hoàn toàn khi đường huyết và chức năng ống thận bình thường.",
+          "answer": "C"
+        }
+      ]
+    },
+    {
+      "name": "Phần 3 – Đúng/sai về chuyển hóa (câu 145–178)",
+      "questions": [
+        {
+          "id": "hs-145",
+          "sourceNo": 145,
+          "sourceRow": 147,
+          "q": "Một sinh viên cho rằng các nguyên tố vi lượng và siêu vi lượng có thể bỏ qua trong đánh giá sinh học vì khối lượng của chúng trong cơ thể rất nhỏ. Nhận định này đúng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Nguyên tố vi lượng có lượng nhỏ nhưng có thể là thành phần thiết yếu của enzym, hormon và protein chức năng.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-146",
+          "sourceNo": 146,
+          "sourceRow": 148,
+          "q": "Theo ví dụ của giáo trình, tăng CK-MB có thể liên quan sự hủy hoại tế bào tim trong nhồi máu cơ tim; vì vậy kết quả này là một dữ kiện hóa sinh có giá trị lâm sàng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "CK-MB có thể phản ánh tổn thương cơ tim, nhưng phải diễn giải cùng bối cảnh; hiện nay troponin tim là dấu ấn ưu tiên trong đánh giá nhồi máu cơ tim.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-147",
+          "sourceNo": 147,
+          "sourceRow": 149,
+          "q": "Trong buổi ôn tập, sinh viên nói: “Monosaccarid là đơn vị cấu tạo của glucid và không thể thủy phân thành đơn vị nhỏ hơn trong điều kiện nhẹ”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Monosaccarid là đường đơn, không thể thủy phân thành glucid đơn giản hơn bằng thủy phân nhẹ thông thường.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-148",
+          "sourceNo": 148,
+          "sourceRow": 150,
+          "q": "Một sinh viên phát biểu: “Lipid vừa có vai trò tạo năng, vừa tham gia cấu tạo màng và giúp hòa tan các vitamin tan trong dầu”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Lipid cung cấp và dự trữ năng lượng, tham gia màng tế bào và hỗ trợ hấp thu vitamin tan trong dầu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-149",
+          "sourceNo": 149,
+          "sourceRow": 151,
+          "q": "Một mẫu dầu để lâu xuất hiện mùi khét. Giải thích hiện tượng này bằng sự oxy hóa các liên kết đôi của acid béo không no phù hợp hơn so với gọi đó là “xà phòng hóa”.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Oxy hóa lipid không no tạo các sản phẩm gây mùi ôi; xà phòng hóa là thủy phân este trong môi trường kiềm.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-150",
+          "sourceNo": 150,
+          "sourceRow": 152,
+          "q": "Cholesterol tập trung ở thực phẩm nguồn động vật",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Cholesterol trong thực phẩm tập trung ở nguồn động vật; thực vật chủ yếu chứa phytosterol.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-151",
+          "sourceNo": 151,
+          "sourceRow": 153,
+          "q": "Lipid tạp trong giáo trình được mô tả chủ yếu có vai trò chuyển hóa trung gian và cấu trúc, không phải dạng dự trữ chính như triglycerid.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Phospholipid và glycolipid có vai trò màng và chức năng chuyển hóa; triglycerid mới là kho dự trữ năng lượng chính.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-152",
+          "sourceNo": 152,
+          "sourceRow": 154,
+          "q": "Giáo trình liên hệ lớp sáp của vi khuẩn lao với tính kháng cồn; vì vậy xem sáp chỉ có vai trò dự trữ năng lượng là không đầy đủ.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Thành giàu lipid, đặc biệt acid mycolic, góp phần tạo tính kháng acid–cồn của vi khuẩn lao; vai trò không chỉ là dự trữ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-153",
+          "sourceNo": 153,
+          "sourceRow": 155,
+          "q": "Một sinh viên nói: “Acid amin là đơn vị cấu tạo của protein; các acid amin trong peptid liên kết với nhau bằng liên kết –CO–NH–”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Acid amin liên kết qua nhóm carboxyl và amin tạo liên kết peptid –CO–NH–.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-154",
+          "sourceNo": 154,
+          "sourceRow": 156,
+          "q": "Hemoglobin được xếp vào chromoprotein và có vai trò vận chuyển oxy; vì vậy nó minh họa cả cấu tạo protein tạp lẫn chức năng sinh học của protid.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Hb gồm globin và nhóm ngoại hem có màu, thuộc chromoprotein và tham gia vận chuyển oxy.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-155",
+          "sourceNo": 155,
+          "sourceRow": 157,
+          "q": "Do có khối lượng phân tử lớn, protein khuếch tán chậm và theo mô tả giáo trình không qua được màng động, thực vật; vì vậy nói mọi protein tự do khuếch tán nhanh qua màng là không phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Protein lớn không tự do khuếch tán nhanh qua lớp lipid của màng. Một số protein vẫn qua màng bằng cơ chế vận chuyển chuyên biệt.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-156",
+          "sourceNo": 156,
+          "sourceRow": 158,
+          "q": "Trong thảo luận, một sinh viên cho rằng dị hóa là quá trình tổng hợp các đại phân tử đặc hiệu và cần được cung cấp năng lượng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Dị hóa là phân giải chất, thường giải phóng năng lượng; tổng hợp đại phân tử cần năng lượng là đồng hóa.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-157",
+          "sourceNo": 157,
+          "sourceRow": 159,
+          "q": "Một người có glucose máu không giảm nhưng bị ngộ độc CO. Nhận định: vẫn có thể xảy ra rối loạn hô hấp tế bào vì thiếu oxy hữu hiệu không nhất thiết do thiếu cơ chất glucose.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "CO làm giảm vận chuyển và sử dụng oxy hữu hiệu; glucose máu bình thường không bảo đảm hô hấp tế bào bình thường.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-158",
+          "sourceNo": 158,
+          "sourceRow": 160,
+          "q": "Một nhóm cho rằng trong điều kiện sinh lý, vận chuyển điện tử qua chuỗi hô hấp vẫn diễn ra bình thường dù không có phosphoryl hóa ADP thành ATP.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Trong ty thể ghép cặp, thiếu ADP/phosphoryl hóa làm chậm mạnh chuỗi hô hấp do tăng gradient proton. Có ngoại lệ khi tháo ghép, nên không thể khẳng định luôn diễn ra bình thường.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-159",
+          "sourceNo": 159,
+          "sourceRow": 161,
+          "q": "Một sinh viên cho rằng enzym làm xuất hiện một phản ứng hoàn toàn mới và làm thay đổi hằng số cân bằng của phản ứng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Enzym hạ năng lượng hoạt hóa và tăng tốc độ đạt cân bằng, không đổi hằng số cân bằng hay tạo một phản ứng nhiệt động học mới.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-160",
+          "sourceNo": 160,
+          "sourceRow": 162,
+          "q": "Mẫu huyết thanh dùng đo enzym bị để ở nhiệt độ phòng nhiều giờ và phản ứng lại thực hiện ở nhiệt độ khác hướng dẫn. Nhận định: kết quả có thể sai lệch do hoạt tính enzym phụ thuộc nhiệt độ và điều kiện bảo quản.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Nhiệt độ và bảo quản ảnh hưởng độ bền, hoạt tính enzym; cần tuân thủ điều kiện quy định của xét nghiệm.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-161",
+          "sourceNo": 161,
+          "sourceRow": 163,
+          "q": "Khi khảo sát pepsin, thay đổi môi trường từ vùng pH tối ưu sang pH rất khác có thể làm giảm hoạt tính vì pH ảnh hưởng cấu trúc và trạng thái ion hóa của enzym.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "pH làm thay đổi trạng thái ion hóa và cấu hình enzym/cơ chất, ảnh hưởng hoạt tính pepsin.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-162",
+          "sourceNo": 162,
+          "sourceRow": 164,
+          "q": "Một sinh viên cho rằng hormon steroid chủ yếu gắn thụ thể ở màng tế bào và phát huy tác dụng thông qua cAMP giống phần lớn hormon peptid.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Hormon steroid chủ yếu gắn thụ thể nội bào và điều hòa phiên mã; cơ chế cAMP ở màng không phải cơ chế chính của nhóm này.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-163",
+          "sourceNo": 163,
+          "sourceRow": 165,
+          "q": "Hormon tuyến giáp có thể tác động qua thụ thể nội bào và ảnh hưởng biểu hiện gen, đồng thời làm tăng chuyển hóa cơ bản và sử dụng oxy.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "T3/T4 tác động qua thụ thể nhân, điều hòa biểu hiện gen và thường tăng chuyển hóa cơ bản.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-164",
+          "sourceNo": 164,
+          "sourceRow": 166,
+          "q": "Chu trình Krebs được xem là vị trí “bản lề” vì vừa là nơi oxy hóa cuối cùng của nhiều chất, vừa cung cấp năng lượng và chất trung gian cho các quá trình khác.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Krebs vừa oxy hóa acetyl-CoA tạo coenzym khử vừa cung cấp chất trung gian cho các con đường tổng hợp.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-165",
+          "sourceNo": 165,
+          "sourceRow": 167,
+          "q": "Sau bữa ăn hỗn hợp, sản phẩm chuyển hóa glucid, lipid và protid có thể hội tụ qua các chất trung gian chung rồi đi vào chu trình Krebs để tiếp tục thoái hóa.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Carbon của glucid, lipid và acid amin có thể hội tụ tại acetyl-CoA hoặc các chất trung gian của Krebs.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-166",
+          "sourceNo": 166,
+          "sourceRow": 168,
+          "q": "Khi nhịn đói 48 giờ, glycogen gan giảm và ly giải mỡ tăng. Nhận định: điều này cho thấy chuyển hóa glucid, lipid và protid hoạt động hoàn toàn độc lập với nhau.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Nhịn đói thể hiện sự điều hòa phối hợp: giảm insulin, tăng huy động mỡ và tân tạo glucose; các con đường không độc lập.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-167",
+          "sourceNo": 167,
+          "sourceRow": 169,
+          "q": "Vì các chất có thể chuyển hóa qua lại, cơ thể có thể tổng hợp đầy đủ mọi acid amin từ glucid và lipid nên không cần acid amin thiết yếu từ thức ăn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Cơ thể không tổng hợp đủ các acid amin thiết yếu dù có các điểm liên hệ chuyển hóa.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-168",
+          "sourceNo": 168,
+          "sourceRow": 170,
+          "q": "Để thăm dò chức năng gan bằng xét nghiệm hóa sinh, chỉ cần một xét nghiệm đơn lẻ là có thể đánh giá đầy đủ mọi mặt chuyển hóa của gan.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Gan có nhiều chức năng; một xét nghiệm đơn lẻ không đánh giá đầy đủ tất cả chức năng và tổn thương.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-169",
+          "sourceNo": 169,
+          "sourceRow": 171,
+          "q": "Trong giờ thảo luận, một sinh viên nói: “Tiêu hóa glucid là quá trình thủy phân oligosaccarid và polysaccarid thành monosaccarid nhờ enzym tiêu hóa.”",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Đây là hướng chính của tiêu hóa glucid tiêu hóa được: cắt oligo/polysaccarid thành đường đơn.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-170",
+          "sourceNo": 170,
+          "sourceRow": 172,
+          "q": "Một người uống sữa thường đầy bụng, đau quặn và tiêu chảy nhưng ăn cơm không có triệu chứng. Nhận định: có thể nghĩ đến rối loạn tiêu hóa lactose ở ruột non; biểu hiện này không tự đồng nghĩa với đái tháo đường.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Triệu chứng sau sữa gợi ý khả năng kém tiêu hóa lactose, thường liên quan lactase; cần đánh giá thêm, không đồng nghĩa đái tháo đường.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-171",
+          "sourceNo": 171,
+          "sourceRow": 173,
+          "q": "Một sinh viên giải thích rằng glucose và galactose có thể được hấp thu qua niêm mạc ruột non theo cơ chế vận chuyển tích cực, còn fructose có thể hấp thu theo cơ chế khuếch tán.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Glucose và galactose qua SGLT1 theo vận chuyển tích cực thứ phát phụ thuộc Na+; fructose qua GLUT5 bằng khuếch tán được hỗ trợ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-172",
+          "sourceNo": 172,
+          "sourceRow": 174,
+          "q": "Một người vừa ăn tinh bột nhưng thức ăn đã xuống dạ dày có pH rất acid. Sinh viên nhận định hoạt tính amylase tiếp tục mạnh như ở miệng. Nhận định này là đúng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Môi trường rất acid ức chế amylase nước bọt; hoạt động không duy trì mạnh như ở miệng.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-173",
+          "sourceNo": 173,
+          "sourceRow": 175,
+          "q": "Hai tế bào cùng đường phân yếm khí; tế bào A bắt đầu từ glucose, tế bào B bắt đầu từ một gốc glucosyl của glycogen. Theo cách tính trong giáo trình, B thu được nhiều hơn A 1 ATP.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai",
+            "bai-tap"
+          ],
+          "level": "Mức 3",
+          "explain": "Gốc glucosyl được phosphorolysis từ glycogen đi vào đường phân dưới dạng G6P, tiết kiệm 1 ATP so với glucose tự do: thu ròng 3 thay vì 2 ATP. Không áp dụng cho glucose tự do giải phóng ở điểm nhánh.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-174",
+          "sourceNo": 174,
+          "sourceRow": 176,
+          "q": "Một sinh viên cho rằng sau nhịn ăn qua đêm, gan chỉ có thể duy trì glucose máu nhờ lượng glucid còn lại trong ống tiêu hóa. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Gan còn phân giải glycogen và tân tạo glucose sau nhịn ăn, không chỉ dựa vào glucid trong ruột.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-175",
+          "sourceNo": 175,
+          "sourceRow": 177,
+          "q": "Sau bữa ăn, glucose máu tăng. Một sinh viên đề xuất gan tăng tổng hợp glycogen để góp phần đưa glucose máu về ổn định. Nhận định này phù hợp với bài học.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Insulin sau ăn thúc đẩy tổng hợp glycogen ở gan và cơ, góp phần dự trữ glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-176",
+          "sourceNo": 176,
+          "sourceRow": 178,
+          "q": "Người bệnh thiếu insulin có glucose máu tăng nhưng tế bào vẫn “đói” năng lượng; cơ thể tăng thoái hóa lipid và có thể tạo nhiều thể ceton. Chuỗi giải thích này phù hợp với giáo trình.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Thiếu insulin làm giảm sử dụng glucose ở mô nhạy insulin, tăng ly giải mỡ và tạo ceton tại gan; không có nghĩa mọi tế bào đều thiếu glucose như nhau.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-177",
+          "sourceNo": 177,
+          "sourceRow": 179,
+          "q": "Một nhóm cho rằng mọi bệnh dự trữ glycogen trong bài đều do tăng tiết insulin kéo dài. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Bệnh dự trữ glycogen chủ yếu liên quan khiếm khuyết enzym tổng hợp hoặc phân giải glycogen, không phải tất cả do tăng insulin.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-178",
+          "sourceNo": 178,
+          "sourceRow": 180,
+          "q": "Theo giáo trình, pH nước tiểu bình thường có thể dao động khoảng 4,7-8 và giá trị trung bình khoảng 6.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Khoảng pH nêu trong đề là khoảng tham khảo thường gặp, với giá trị trung bình gần 6; thực tế thay đổi theo mẫu và phương pháp.",
+          "answer": "A"
+        }
+      ]
+    },
+    {
+      "name": "Phần 4 – Đúng/sai về lipid, protid và xét nghiệm (câu 179–219)",
+      "questions": [
+        {
+          "id": "hs-179",
+          "sourceNo": 179,
+          "sourceRow": 181,
+          "q": "Người khỏe mạnh ăn nhiều rau, không có triệu chứng, pH nước tiểu 7,8. Kết quả này có thể được giải thích bởi chế độ ăn theo nội dung bài.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Chế độ ăn nhiều thực vật có thể làm nước tiểu kiềm hơn. Một giá trị pH riêng lẻ không đủ kết luận bệnh.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-180",
+          "sourceNo": 180,
+          "sourceRow": 182,
+          "q": "Mẫu có pH giảm kèm acid uric hoặc urat vô định hình là phù hợp với nhóm tình trạng pH acid được mô tả trong giáo trình.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Acid uric và urat vô định hình thường kết tinh thuận lợi trong nước tiểu acid.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-181",
+          "sourceNo": 181,
+          "sourceRow": 183,
+          "q": "Người bệnh tắc mật có giảm hấp thu lipid. Giải thích rằng thiếu sự nhũ tương hóa lipid của dịch mật có thể góp phần gây rối loạn tiêu hóa lipid là phù hợp với bài học.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Giảm muối mật tới ruột làm giảm nhũ tương hóa và micelle, ảnh hưởng tiêu hóa, hấp thu lipid.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-182",
+          "sourceNo": 182,
+          "sourceRow": 184,
+          "q": "Trong β-oxy hóa acid béo bão hòa số carbon chẵn, sau mỗi vòng chuỗi ngắn đi 2 carbon",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Mỗi vòng β-oxy hóa tách một đơn vị 2C dạng acetyl-CoA; vòng cuối của mạch chẵn tạo hai acetyl-CoA.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-183",
+          "sourceNo": 183,
+          "sourceRow": 185,
+          "q": "Acetyl-CoA tạo từ β-oxy hóa có thể đi vào chu trình Krebs hoặc tham gia tạo thể ceton tại ty thể gan.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Acetyl-CoA từ β-oxy hóa có thể được oxy hóa qua Krebs hoặc dùng tạo ceton tại gan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-184",
+          "sourceNo": 184,
+          "sourceRow": 186,
+          "q": "Sau nhịn đói kéo dài, tăng huy động acid béo có thể làm tăng tạo acetyl-CoA và hướng một phần acetyl-CoA sang tạo thể ceton.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Khi đói kéo dài, huy động mỡ và β-oxy hóa tăng; gan chuyển một phần acetyl-CoA thành thể ceton.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-185",
+          "sourceNo": 185,
+          "sourceRow": 187,
+          "q": "Acid béo bão hòa số carbon lẻ kết thúc hoàn toàn chỉ bằng các phân tử acetyl-CoA giống acid béo số carbon chẵn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Acid béo số carbon lẻ còn tạo propionyl-CoA 3C ở đoạn cuối, sau đó có thể chuyển thành succinyl-CoA.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-186",
+          "sourceNo": 186,
+          "sourceRow": 188,
+          "q": "Nếu tăng β-oxy hóa acid béo làm tăng acetyl-CoA, hoàn toàn không có liên quan nào đến sự tạo thể ceton.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Acetyl-CoA từ β-oxy hóa là nguồn carbon quan trọng cho tổng hợp thể ceton.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-187",
+          "sourceNo": 187,
+          "sourceRow": 189,
+          "q": "Theo giáo trình, cetonic niệu ở người bình thường được nhận định là phản ứng âm tính.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Xét nghiệm ceton niệu thông thường ở người khỏe mạnh ăn uống bình thường thường âm tính; vẫn có lượng ceton rất nhỏ dưới ngưỡng phát hiện.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-188",
+          "sourceNo": 188,
+          "sourceRow": 190,
+          "q": "Một sinh viên cho rằng tổng hợp acid béo có thể xảy ra ở nhiều vị trí nhưng bào tương là nơi đóng vai trò chủ yếu. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Tổng hợp acid béo de novo chủ yếu ở bào tương; kéo dài và biến đổi acid béo còn có thể xảy ra ở bào quan khác.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-189",
+          "sourceNo": 189,
+          "sourceRow": 191,
+          "q": "Trong sơ đồ tổng hợp acid béo, ACP được mô tả là protein mang nhóm acyl. Nhận định này phù hợp với bài học.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "ACP là acyl carrier protein, mang các nhóm acyl trong phức hợp tổng hợp acid béo.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-190",
+          "sourceNo": 190,
+          "sourceRow": 192,
+          "q": "Một sinh viên đặt tổng hợp acid béo ở bào tương và β-oxy hóa ở ty thể. Cách phân biệt vị trí này phù hợp với nội dung giáo trình.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Đây là phân biệt vị trí chủ yếu. Ngoài ty thể, peroxisome cũng thực hiện β-oxy hóa một số acid béo, đặc biệt chuỗi rất dài.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-191",
+          "sourceNo": 191,
+          "sourceRow": 193,
+          "q": "Sau ăn, nếu insulin tăng, việc dự đoán tăng tổng hợp lipid và giảm thoái hóa lipid là phù hợp với bài học.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Insulin thúc đẩy dự trữ và tổng hợp lipid, đồng thời ức chế ly giải mỡ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-192",
+          "sourceNo": 192,
+          "sourceRow": 194,
+          "q": "Trong nhịn đói, nếu glucagon tăng thì dự đoán tăng huy động lipid là phù hợp với bài học.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Trong mô hình chuyển hóa khi đói, tỷ lệ glucagon/insulin tăng gắn với huy động mỡ. Ở người, giảm insulin và catecholamin rất quan trọng; tác dụng trực tiếp của glucagon lên mô mỡ có giới hạn.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-193",
+          "sourceNo": 193,
+          "sourceRow": 195,
+          "q": "Một sinh viên cho rằng insulin làm tăng cả tổng hợp lipid và phân hủy lipid. Nhận định này đúng theo giáo trình.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Insulin tăng tổng hợp lipid nhưng thường ức chế, không đồng thời tăng ly giải mỡ.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-194",
+          "sourceNo": 194,
+          "sourceRow": 196,
+          "q": "Theo cách trình bày của giáo trình, LDL liên quan phát triển mảng xơ vữa còn HDL có vai trò ngăn chặn mảng xơ vữa.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Đây là mô tả nhập môn về LDL và vận chuyển cholesterol ngược của HDL. HDL cao không tự bảo đảm bảo vệ và không thể suy ra tăng HDL bằng mọi cách sẽ giảm nguy cơ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-195",
+          "sourceNo": 195,
+          "sourceRow": 197,
+          "q": "Theo giáo trình, chảy máu đường tiết niệu, viêm cầu thận hoặc viêm thận có thể liên quan đái ra máu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Tổn thương cầu thận hoặc chảy máu đường tiết niệu có thể gây hồng cầu niệu; cần xét nghiệm để phân biệt nguyên nhân.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-196",
+          "sourceNo": 196,
+          "sourceRow": 198,
+          "q": "Người bệnh cắt một phần dạ dày có thể tiêu hóa protein kém hơn; giải thích bằng giảm vai trò của acid và pepsin là phù hợp với tình huống trong giáo trình.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Giảm acid và pepsin có thể ảnh hưởng giai đoạn tiêu hóa protein ở dạ dày, dù enzym tụy–ruột có khả năng bù đáng kể.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-197",
+          "sourceNo": 197,
+          "sourceRow": 199,
+          "q": "Protein thức ăn thường được hấp thu nguyên vẹn với số lượng lớn qua niêm mạc ruột, nên không cần tiêu hóa thành các thành phần nhỏ hơn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Protein thường phải được tiêu hóa thành acid amin và peptid nhỏ trước khi hấp thu; hấp thu nguyên vẹn lượng lớn không phải đường chính.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-198",
+          "sourceNo": 198,
+          "sourceRow": 200,
+          "q": "Sơ đồ “Protein thức ăn → peptid ngắn hơn → acid amin → hấp thu qua ruột” phản ánh đúng hướng chính của tiêu hóa–hấp thu protid trong bài.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Sơ đồ đúng về hướng chính. Di- và tripeptid cũng có thể được hấp thu rồi thủy phân trong tế bào ruột.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-199",
+          "sourceNo": 199,
+          "sourceRow": 201,
+          "q": "Nếu pepsin ở dạ dày hoạt động bình thường thì các enzym tụy–ruột không còn vai trò trong tiêu hóa protid.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Pepsin chỉ bắt đầu tiêu hóa protein; protease tụy và peptidase ruột tiếp tục giữ vai trò quan trọng.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-200",
+          "sourceNo": 200,
+          "sourceRow": 202,
+          "q": "Khử amin là quá trình nitơ rời khỏi phân tử acid amin dưới dạng NH3, đồng thời có thể tạo acid α-cetonic.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Khử amin loại nhóm nitơ, tạo NH3/NH4+; khử amin oxy hóa thường để lại acid α-cetonic tương ứng.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-201",
+          "sourceNo": 201,
+          "sourceRow": 203,
+          "q": "Trong tổn thương tế bào như viêm gan virus, hoạt độ GOT/GPT trong máu có thể tăng do enzym được giải phóng từ tế bào bị hoại tử.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Tổn thương màng hoặc hoại tử tế bào giải phóng các aminotransferase vào máu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-202",
+          "sourceNo": 202,
+          "sourceRow": 204,
+          "q": "Sau khử amin, phần nitơ và phần acid α-cetonic có số phận chuyển hóa khác nhau; do đó không thể coi mọi acid amin đều chỉ chuyển thành glucose.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Nitơ được xử lý riêng; khung carbon có thể cho đường, cho ceton hoặc cả hai tùy acid amin.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-203",
+          "sourceNo": 203,
+          "sourceRow": 205,
+          "q": "Glutamin có thể được vận chuyển đến gan và thận; tại đó NH3 được giải phóng trở lại, rồi được xử lý theo hướng tạo urê ở gan hoặc thải dưới dạng muối amoni ở thận.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Glutamin mang nitơ tương đối an toàn; gan có thể chuyển nitơ thành urê, thận thải NH4+ để hỗ trợ cân bằng acid–base.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-204",
+          "sourceNo": 204,
+          "sourceRow": 206,
+          "q": "Theo giáo trình, lượng protein niệu bình thường rất thấp nên phương pháp thông thường có thể không phát hiện được.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Protein niệu sinh lý rất thấp và có thể dưới ngưỡng của phương pháp định tính thông thường; âm tính không có nghĩa tuyệt đối không có protein.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-205",
+          "sourceNo": 205,
+          "sourceRow": 207,
+          "q": "Người bệnh sốt cao có protein niệu vết một lần không nên được kết luận ngay là hội chứng thận hư chỉ dựa vào kết quả định tính đó.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Sốt có thể gây protein niệu thoáng qua. Chẩn đoán hội chứng thận hư cần lượng protein và các dữ kiện phù hợp khác.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-206",
+          "sourceNo": 206,
+          "sourceRow": 208,
+          "q": "Theo giáo trình, sốt cao và nhiễm khuẩn có thể gặp protein niệu không do thận.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Trong phân loại giảng dạy, sốt và nhiễm khuẩn có thể gây protein niệu chức năng/thoáng qua không do bệnh thận cấu trúc. Tuy nhiên nhiễm khuẩn cũng có thể gây tổn thương thận, nên không quy mọi trường hợp là “không do thận”.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-207",
+          "sourceNo": 207,
+          "sourceRow": 209,
+          "q": "Ở giai đoạn mở đầu, Met-ARNt nằm ở vị trí P và vị trí A còn trống để tiếp nhận aminoacyl-ARNt tiếp theo.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "tRNA khởi đầu mang methionin chiếm vị trí P; A tiếp nhận aminoacyl-tRNA tiếp theo. Ở vi khuẩn, acid amin khởi đầu thường là formylmethionin.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-208",
+          "sourceNo": 208,
+          "sourceRow": 210,
+          "q": "Trong mỗi chu kỳ kéo dài, acid amin mới được gắn vào chuỗi nhưng ribosom không cần di chuyển trên ARNm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Sau tạo liên kết peptid, ribosom cần dịch chuyển trên mRNA để tiếp tục đọc codon kế tiếp.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-209",
+          "sourceNo": 209,
+          "sourceRow": 211,
+          "q": "Hemoglobin được tổng hợp ở cơ quan tạo máu/hồng cầu non và gồm hai phần chính là hem và globin.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Hb được tổng hợp trong các tế bào dòng hồng cầu còn khả năng tổng hợp protein; hồng cầu trưởng thành không còn ribosom.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-210",
+          "sourceNo": 210,
+          "sourceRow": 212,
+          "q": "Bilirubin tạo từ thoái hóa hem không tan trong nước và được vận chuyển trong máu kết hợp với albumin để tới gan.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Bilirubin chưa liên hợp ít tan trong nước nên được vận chuyển gắn albumin tới gan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-211",
+          "sourceNo": 211,
+          "sourceRow": 213,
+          "q": "Tại gan, bilirubin được liên hợp với acid glucuronat trước khi được bài tiết theo đường mật.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Gan dùng UDP-glucuronosyltransferase để liên hợp bilirubin với glucuronat, làm tăng độ tan và thuận lợi bài tiết vào mật.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-212",
+          "sourceNo": 212,
+          "sourceRow": 214,
+          "q": "Trong vàng da tại gan, giáo trình mô tả cả bilirubin tự do và bilirubin liên hợp đều có thể tăng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Tổn thương tế bào gan có thể ảnh hưởng cả tiếp nhận/liên hợp và bài tiết, gây tăng hỗn hợp bilirubin.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-213",
+          "sourceNo": 213,
+          "sourceRow": 215,
+          "q": "Trong vàng da sau gan do tắc đường mật, bilirubin liên hợp trong máu tăng, urobilin/stercobilin giảm và nước tiểu có thể vàng đậm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 3",
+          "explain": "Tắc mật làm tăng bilirubin liên hợp trong máu và nước tiểu, đồng thời giảm sắc tố tới ruột; mức giảm urobilin/stercobilin tùy mức độ tắc.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-214",
+          "sourceNo": 214,
+          "sourceRow": 216,
+          "q": "Huyết thanh không có fibrinogen, còn huyết tương có fibrinogen và có chất chống đông.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Huyết thanh thu sau đông máu không còn fibrinogen chức năng; mẫu huyết tương xét nghiệm được lấy với chất chống đông để giữ các yếu tố đông máu. Huyết tương trong cơ thể không phải được “thêm” chất chống đông.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-215",
+          "sourceNo": 215,
+          "sourceRow": 217,
+          "q": "Sau khi cho máu vào ống có chống đông, lắc mạnh nhiều lần là cách tốt để tránh đông và không gây sai số.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Lắc mạnh dễ gây tan máu và sai lệch xét nghiệm; cần đảo ống nhẹ theo hướng dẫn của loại ống.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-216",
+          "sourceNo": 216,
+          "sourceRow": 218,
+          "q": "Khi vận chuyển máu cần nhẹ nhàng và đậy nút để giảm vỡ hồng cầu và bốc hơi.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Đậy kín và vận chuyển nhẹ giúp hạn chế bay hơi, rò rỉ và tổn thương tế bào máu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-217",
+          "sourceNo": 217,
+          "sourceRow": 219,
+          "q": "Dịch não tủy sau lấy nên được phân tích sớm để tránh biến đổi như phân hủy đường theo giáo trình.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Tế bào và vi sinh vật có thể tiếp tục tiêu thụ glucose sau lấy mẫu; dịch não tủy cần được xử lý sớm theo quy trình xét nghiệm.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-218",
+          "sourceNo": 218,
+          "sourceRow": 220,
+          "q": "Giáo trình nêu mẫu sữa có thể bảo quản ở 0–4°C trong 24 giờ.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 2",
+          "explain": "Đáp án A theo đáp án bổ sung do người cung cấp bộ đề gửi. Mốc 0–4°C trong 24 giờ cần được hiểu theo quy trình xét nghiệm cụ thể của giáo trình; chưa có giáo trình để xác nhận. Không suy rộng thành thời hạn bảo quản chung cho mọi loại mẫu sữa hoặc mọi mục đích phân tích.",
+          "answer": "A",
+          "answerOrigin": "user-provided"
+        },
+        {
+          "id": "hs-219",
+          "sourceNo": 219,
+          "sourceRow": 221,
+          "q": "Trong kỹ thuật của giáo trình, huyết sắc tố có hoạt tính giống peroxydase, giúp giải phóng oxy từ H2O2 để oxy hóa thuốc thử tạo màu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "level": "Mức 1",
+          "explain": "Hemoglobin có hoạt tính giả peroxidase, xúc tác phản ứng oxy hóa chất chỉ thị với H2O2. Cách nói “giải phóng oxy” là mô tả giản lược của phản ứng màu.",
+          "answer": "A"
+        }
+      ]
+    },
+    {
+      "name": "Phần 5 – Vận dụng hóa sinh và hormon (câu 220–262)",
+      "questions": [
+        {
+          "id": "hs-220",
+          "sourceNo": 220,
+          "sourceRow": 222,
+          "q": "Trong một bài tập, ba khẩu phần bổ sung riêng 1 g glucid, 1 g protein hoặc 1 g lipid. Theo số liệu của giáo trình, chất nào cung cấp năng lượng cao nhất?",
+          "options": [
+            "Lipid, khoảng 9,3 kcal cho mỗi gam.",
+            "Protein, khoảng 9,3 kcal cho mỗi gam.",
+            "Glucid, khoảng 9,3 kcal cho mỗi gam.",
+            "Cả ba, đều khoảng 4,1 kcal cho mỗi gam."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Lipid cho năng lượng trên mỗi gam lớn nhất. Đề dùng quy ước 9,3 kcal/g; bảng dinh dưỡng thường dùng gần đúng 9 kcal/g, so với khoảng 4 của glucid và protein.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-221",
+          "sourceNo": 221,
+          "sourceRow": 223,
+          "q": "Một mẫu xét nghiệm cho thấy hoạt độ một enzym tăng. Cách suy luận nào phù hợp nhất với vai trò của hóa sinh được trình bày trong bài?",
+          "options": [
+            "Xem đây là dấu hiệu hóa sinh cần phối hợp bối cảnh bệnh để diễn giải.",
+            "Xem đây là bằng chứng đủ để xác định bệnh mà không cần dữ kiện khác.",
+            "Bỏ qua vì enzym không thuộc các thành phần hóa học của cơ thể sống.",
+            "Chỉ dùng kết quả để mô tả cấu trúc phân tử, không liên quan lâm sàng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Hoạt độ enzym là một dữ kiện, cần đặt trong bối cảnh lâm sàng, nguồn mô và điều kiện xét nghiệm.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-222",
+          "sourceNo": 222,
+          "sourceRow": 224,
+          "q": "Một đề tài chỉ mô tả cấu tạo và thành phần hóa học của cơ thể ở mức phân tử, nguyên tử. Theo bài học, đề tài này thuộc phần nào?",
+          "options": [
+            "Hóa sinh tĩnh.",
+            "Hóa sinh động.",
+            "Hóa sinh lâm sàng.",
+            "Sinh lý bệnh lâm sàng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Hóa sinh tĩnh nghiên cứu thành phần và cấu tạo; hóa sinh động nghiên cứu các quá trình chuyển hóa.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-223",
+          "sourceNo": 223,
+          "sourceRow": 225,
+          "q": "Nhóm sinh viên cần phân loại ba chất: glucose, lactose và tinh bột. Phương án nào đúng?",
+          "options": [
+            "Glucose: monosaccarid; lactose: oligosaccarid; tinh bột: polysaccarid.",
+            "Glucose: oligosaccarid; lactose: monosaccarid; tinh bột: polysaccarid.",
+            "Glucose: polysaccarid; lactose: oligosaccarid; tinh bột: monosaccarid.",
+            "Glucose: monosaccarid; lactose: polysaccarid; tinh bột: oligosaccarid."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glucose là đường đơn, lactose là đường đôi (được xếp cùng nhóm oligosaccarid trong nhiều giáo trình), tinh bột là polysaccarid.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-224",
+          "sourceNo": 224,
+          "sourceRow": 226,
+          "q": "Một sinh viên nói: “Cellulose không bị tiêu hóa nên hoàn toàn vô ích với người”. Đánh giá nào đúng nhất theo giáo trình?",
+          "options": [
+            "Nhận định chưa đúng; cellulose hỗ trợ nhu động ruột và thải chất cặn bã.",
+            "Nhận định đúng; cellulose không có bất kỳ vai trò nào trong đường tiêu hóa.",
+            "Nhận định đúng; cellulose được hấp thu nguyên vẹn và dự trữ ở gan.",
+            "Nhận định chưa đúng; cellulose là nguồn glucose trực tiếp lớn nhất ở người."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Cellulose là chất xơ, giúp tạo khối phân và hỗ trợ hoạt động đường ruột dù người không tiêu hóa bằng cellulase.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-225",
+          "sourceNo": 225,
+          "sourceRow": 227,
+          "q": "Nếu làm bảng so sánh “tinh bột – glycogen – cellulose”, nhóm tiêu chí nào hữu ích nhất?",
+          "options": [
+            "Nguồn gốc, kiểu liên kết, mức phân nhánh, phản ứng iod, vai trò sinh học.",
+            "Màu bao bì, tên thương mại, giá bán, nơi sản xuất, hạn sử dụng.",
+            "Khối lượng người dùng, tuổi, giới, chiều cao, nhóm máu của người bệnh.",
+            "Độ tan của protein, pI, phản ứng Biuret, cấu trúc bậc IV, điện di."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 5",
+          "explain": "Các tiêu chí cấu trúc, phản ứng iod và vai trò sinh học phân biệt trực tiếp ba polysaccarid.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-226",
+          "sourceNo": 226,
+          "sourceRow": 228,
+          "q": "Trong tình huống cần giải thích vì sao heparin có ý nghĩa trong y học, phát biểu nào phù hợp nhất với giáo trình?",
+          "options": [
+            "Heparin có khả năng ức chế đông máu và được dùng trong trường hợp huyết khối.",
+            "Heparin là glucid dự trữ chính ở gan và cơ, cung cấp glucose khi đói.",
+            "Heparin là polysaccarid thực vật không tiêu hóa, giúp tăng nhu động ruột.",
+            "Heparin là disaccarid trong sữa, gồm galactose và glucose."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Heparin tăng tác dụng của antithrombin và chống đông; không phải glucid dự trữ hay đường sữa.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-227",
+          "sourceNo": 227,
+          "sourceRow": 229,
+          "q": "Dầu thực vật thường lỏng hơn mỡ động vật ở nhiệt độ phòng. Đặc điểm nào trong bài học liên quan trực tiếp nhất?",
+          "options": [
+            "Dầu thường chứa nhiều acid béo chưa bão hòa hơn.",
+            "Dầu luôn chứa nhiều acid béo bão hòa hơn mỡ.",
+            "Mỡ động vật không chứa glycerid nên thường ở thể đặc.",
+            "Dầu thực vật chỉ gồm cholesterol nên thường ở thể lỏng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Nối đôi cis làm chuỗi khó đóng gói chặt, thường giảm nhiệt độ nóng chảy của dầu giàu acid béo không no.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-228",
+          "sourceNo": 228,
+          "sourceRow": 230,
+          "q": "Sau xử lý công nghiệp, một loại dầu trở nên đặc hơn. Thay đổi nào phù hợp nhất với kiến thức bài học?",
+          "options": [
+            "Một phần nối đôi được hydrogen hóa, làm tăng mức bão hòa.",
+            "Triglycerid bị thủy phân hoàn toàn thành glucose và glycerol.",
+            "Cholesterol bị biến thành protein nên nhiệt độ nóng chảy tăng.",
+            "Acid béo bão hòa được tạo thêm nhiều nối đôi nên dầu đặc lại."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Hydrogen hóa làm giảm số nối đôi và thường tăng độ rắn/nhiệt độ nóng chảy của dầu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-229",
+          "sourceNo": 229,
+          "sourceRow": 231,
+          "q": "Trong một thí nghiệm, triglycerid được đun với KOH và tạo glycerol cùng muối kali của acid béo. Phản ứng này được gọi là gì?",
+          "options": [
+            "Xà phòng hóa.",
+            "Biến tính protein.",
+            "Tạo glucosid.",
+            "Phản ứng Biuret."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Kiềm thủy phân các liên kết este của triglycerid, tạo glycerol và muối kali của acid béo.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-230",
+          "sourceNo": 230,
+          "sourceRow": 232,
+          "q": "Một mẫu mô mỡ chứa dạng lipid dự trữ chủ yếu. Chất nào phù hợp nhất với mô tả trong bài?",
+          "options": [
+            "Triglycerid.",
+            "Phosphatidylserin.",
+            "Sphingosin.",
+            "Cholesterol tự do."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Triglycerid được tích trữ trong giọt lipid của tế bào mỡ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-231",
+          "sourceNo": 231,
+          "sourceRow": 233,
+          "q": "Người bệnh có triglycerid tăng nói “chất béo chỉ có hại”, nhân viên định khuyên loại bỏ hoàn toàn lipid khỏi khẩu phần. Đánh giá nào phù hợp nhất?",
+          "options": [
+            "Không nên tuyệt đối hóa; lipid vẫn có vai trò năng lượng, cấu trúc, bảo vệ và hòa tan vitamin.",
+            "Nên loại bỏ hoàn toàn vì lipid không có chức năng sinh học có lợi trong cơ thể.",
+            "Nên tăng tối đa lipid vì mọi loại lipid đều có tác dụng bảo vệ tương tự nhau.",
+            "Chỉ cần tránh glucid vì triglycerid không liên quan bất kỳ dạng lipid nào."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Lipid có nhiều chức năng thiết yếu; điều chỉnh khẩu phần cần xét loại, lượng và bối cảnh, không loại bỏ hoàn toàn.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-232",
+          "sourceNo": 232,
+          "sourceRow": 234,
+          "q": "Một sinh viên cần chọn phospholipid được giáo trình nhắc đến có vai trò quan trọng trong đông máu. Đó là chất nào?",
+          "options": [
+            "Phosphatidylethanolamin (cephalin).",
+            "Phosphatidylcholin (lecithin).",
+            "Triglycerid trung tính dự trữ ở mô mỡ.",
+            "Cholesterid dự trữ dưới dạng este hóa."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Trong cách gọi cổ điển, cephalin liên quan hoạt tính phospholipid đông máu. Phosphatidylserin cũng rất quan trọng trên bề mặt tiểu cầu, nhưng không có trong các lựa chọn.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-233",
+          "sourceNo": 233,
+          "sourceRow": 235,
+          "q": "Một chuỗi peptid gồm bốn acid amin được kiểm tra bằng phản ứng Biuret. Dự đoán nào phù hợp nhất?",
+          "options": [
+            "Có thể cho phản ứng Biuret dương tính do có nhiều liên kết peptid.",
+            "Luôn âm tính vì chỉ protein trên 6.000 Da mới phản ứng với Biuret.",
+            "Chỉ dương tính khi có liên kết glucosid giữa các acid amin.",
+            "Chỉ dương tính nếu peptid chứa cholesterol làm nhóm ngoại."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Tetrapeptid có ba liên kết peptid; phản ứng Biuret cần ít nhất hai liên kết peptid trong cấu trúc thích hợp.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-234",
+          "sourceNo": 234,
+          "sourceRow": 236,
+          "q": "Một protein được đặt trong môi trường có pH thấp hơn pI của nó. Theo bài học, protein sẽ có xu hướng nào?",
+          "options": [
+            "Mang điện dương và di chuyển về cực âm.",
+            "Mang điện âm và di chuyển về cực dương.",
+            "Không mang điện và đứng yên trong mọi trường hợp.",
+            "Bị thủy phân nên không còn khả năng di chuyển điện."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Khi pH < pI, protein có điện tích tổng dương nên dịch chuyển về cực âm trong điện di.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-235",
+          "sourceNo": 235,
+          "sourceRow": 237,
+          "q": "Một sơ đồ ghi “acid amin → peptid → protein” rồi kết luận “sốt cao sẽ làm mọi protein phân hủy vĩnh viễn thành acid amin”. Đánh giá nào đúng nhất?",
+          "options": [
+            "Sơ đồ thiếu cấu trúc không gian và nhầm biến tính với thủy phân hoàn toàn.",
+            "Sơ đồ hoàn toàn đúng vì nhiệt luôn cắt mọi liên kết peptid thành acid amin.",
+            "Sơ đồ chỉ sai vì acid amin không tham gia cấu tạo peptid và protein.",
+            "Sơ đồ đúng nếu protein có cấu trúc bậc IV, sai với protein bậc I."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Biến tính làm thay đổi cấu trúc không gian, không đồng nghĩa cắt toàn bộ liên kết peptid thành acid amin.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-236",
+          "sourceNo": 236,
+          "sourceRow": 238,
+          "q": "Nếu thiết kế sơ đồ một trang để sửa bản nháp trên, cấu trúc nào hợp lý nhất?",
+          "options": [
+            "Acid amin → liên kết peptid → chuỗi polypeptid → cấu trúc I–IV → chức năng.",
+            "Acid amin → acid béo → triglycerid → cholesterol → màng tế bào.",
+            "Glucose → glycogen → cellulose → protein → acid amin.",
+            "Protein → monosaccarid → glucid → phospholipid → ADN."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 5",
+          "explain": "Sơ đồ thể hiện đúng tiến trình từ đơn phân, liên kết, chuỗi đến cấu trúc và chức năng. Không phải protein nào cũng có cấu trúc bậc IV.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-237",
+          "sourceNo": 237,
+          "sourceRow": 239,
+          "q": "Cặp nào gồm hai protein tạp được nêu trong giáo trình?",
+          "options": [
+            "Lipoprotein và nucleoprotein.",
+            "Albumin và globulin.",
+            "Histon và protamin.",
+            "Albumin và protamin."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Lipoprotein và nucleoprotein có thành phần không phải protein, nên thuộc protein tạp theo phân loại này.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-238",
+          "sourceNo": 238,
+          "sourceRow": 240,
+          "q": "Nhóm muốn tách protein bằng điện di nhưng không kiểm soát pH môi trường. Nhận xét nào phù hợp nhất?",
+          "options": [
+            "Thiết kế chưa tốt vì điện tích và hướng di chuyển phụ thuộc quan hệ giữa pH và pI.",
+            "Thiết kế vẫn đầy đủ vì pH không ảnh hưởng điện tích của protein.",
+            "Chỉ cần kiểm soát nhiệt độ vì protein luôn mang điện âm ở mọi pH.",
+            "Chỉ cần thêm iod vì màu iod quyết định tốc độ điện di của protein."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Điện tích tổng phụ thuộc pH so với pI, ảnh hưởng hướng và tốc độ điện di.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-239",
+          "sourceNo": 239,
+          "sourceRow": 241,
+          "q": "Một sinh viên cần giải thích ngắn gọn vai trò của ATP trong chuyển hóa năng lượng. Phương án nào phù hợp nhất với bài học?",
+          "options": [
+            "ATP là dạng tích trữ và cung cấp năng lượng cho hoạt động tế bào.",
+            "ATP chỉ là sản phẩm thải sau quá trình dị hóa của các chất.",
+            "ATP chỉ xuất hiện trong phản ứng tổng hợp, không bị thủy phân.",
+            "ATP thay thế hoàn toàn vai trò của oxy trong chuỗi hô hấp."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "ATP liên kết các quá trình tạo năng lượng với những quá trình cần năng lượng của tế bào.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-240",
+          "sourceNo": 240,
+          "sourceRow": 242,
+          "q": "Trong chu trình Krebs, nhóm sinh viên muốn xác định bước tạo trực tiếp liên kết phosphat giàu năng lượng dưới dạng GTP. Bước nào phù hợp?",
+          "options": [
+            "Succinyl CoA chuyển thành succinat và tạo GTP.",
+            "Citrat chuyển thành isocitrat và tạo NADH.",
+            "Fumarat kết hợp nước để tạo thành malat.",
+            "Malat chuyển thành oxaloacetat và tạo FADH2."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Succinyl-CoA synthetase tạo GTP (hoặc ATP tùy isoenzym) khi chuyển succinyl-CoA thành succinat, một phosphoryl hóa mức cơ chất.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-241",
+          "sourceNo": 241,
+          "sourceRow": 243,
+          "q": "Một người thiếu sắt kéo dài. Theo nội dung bài học, ảnh hưởng nào liên quan trực tiếp nhất đến hô hấp tế bào?",
+          "options": [
+            "Giảm chức năng hệ cytochrom vì sắt là thành phần của cytochrom.",
+            "Tăng tốc chu trình Krebs vì sắt làm hoạt hóa citrat synthetase.",
+            "Tăng tạo ATP vì sắt thay thế vai trò của coenzym NAD.",
+            "Giảm tạo CO2 vì sắt là cơ chất của phản ứng khử carboxyl."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Cytochrom chứa hem có sắt tham gia chuyển electron; thiếu sắt có thể ảnh hưởng hô hấp tế bào, ngoài tác động lên vận chuyển oxy.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-242",
+          "sourceNo": 242,
+          "sourceRow": 244,
+          "q": "Một phản ứng chuyển nhóm amin từ cơ chất này sang cơ chất khác được xúc tác bởi transaminase. Enzym này thuộc nhóm nào?",
+          "options": [
+            "Transferase - enzym xúc tác phản ứng vận chuyển nhóm hóa học.",
+            "Hydrolase - enzym cắt liên kết bằng sự tham gia của nước.",
+            "Isomerase - enzym chuyển đổi giữa các dạng đồng phân.",
+            "Ligase - enzym nối hai phân tử nhờ năng lượng của ATP."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Transaminase chuyển nhóm amin nên thuộc transferase.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-243",
+          "sourceNo": 243,
+          "sourceRow": 245,
+          "q": "Một xét nghiệm hoạt tính enzym cho kết quả lệch so với mẫu kiểm soát do thao tác ở nhiệt độ không đúng. Hành động phù hợp nhất là gì?",
+          "options": [
+            "Chuẩn hóa lại nhiệt độ theo hướng dẫn rồi lặp phản ứng cùng điều kiện kiểm soát.",
+            "Tăng lượng cơ chất bất kỳ để bù sai số rồi giữ nguyên kết quả đã đo được.",
+            "Đổi sang pH khác để phản ứng nhanh hơn mà không cần kiểm tra điều kiện ban đầu.",
+            "Báo kết quả ngay vì nhiệt độ chỉ ảnh hưởng tốc độ, không ảnh hưởng kết quả enzym."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Phải chuẩn hóa điều kiện nhiệt độ và kiểm soát chất lượng trước khi đánh giá lại kết quả hoạt tính enzym.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-244",
+          "sourceNo": 244,
+          "sourceRow": 246,
+          "q": "Một phòng thực hành muốn làm giảm hoạt tính pepsin để minh họa ảnh hưởng pH. Thay đổi nào phù hợp nhất với nội dung bài?",
+          "options": [
+            "Đưa pH ra xa khoảng tối ưu 1,2-2,5 trong khi giữ các yếu tố khác ổn định.",
+            "Giữ pH 1,2-2,5 rồi tăng đồng thời nhiệt độ, cơ chất và nồng độ enzym.",
+            "Giữ mọi điều kiện nhưng thay pepsin bằng urease rồi so trực tiếp cùng phản ứng.",
+            "Chỉ đổi tên mẫu thử mà không thay điều kiện hóa lý của phản ứng enzym."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Thay một yếu tố là pH ra xa vùng tối ưu, giữ các yếu tố khác ổn định, giúp quan sát riêng tác động của pH.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-245",
+          "sourceNo": 245,
+          "sourceRow": 247,
+          "q": "Trong một phản ứng có cùng lượng cơ chất, nhóm tăng nồng độ enzym lên còn các yếu tố khác giữ nguyên. Dự đoán nào phù hợp nhất?",
+          "options": [
+            "Tốc độ phản ứng có xu hướng tăng khi nồng độ enzym tăng.",
+            "Tốc độ phản ứng chắc chắn giảm vì enzym nhiều sẽ cản trở cơ chất.",
+            "Tốc độ phản ứng không đổi vì chỉ nồng độ cơ chất mới có ảnh hưởng.",
+            "Phản ứng đổi sang cơ chế khác vì enzym mất tính đặc hiệu khi tăng nồng độ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Khi cơ chất và điều kiện còn cho phép, tăng nồng độ enzym làm tăng tốc độ ban đầu; không bảo đảm tăng mãi khi cơ chất cạn.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-246",
+          "sourceNo": 246,
+          "sourceRow": 248,
+          "q": "Một chất nhỏ gắn vào vị trí không phải trung tâm hoạt động nhưng làm giảm ái lực enzym với cơ chất. Cơ chế phù hợp nhất là gì?",
+          "options": [
+            "Chất gắn trung tâm dị lập thể âm, làm đổi cấu hình và giảm hoạt tính enzym.",
+            "Chất trở thành cơ chất mới, chiếm trung tâm hoạt động và làm tăng phản ứng chính.",
+            "Chất biến apoenzym thành coenzym, từ đó làm enzym mất hoàn toàn tính đặc hiệu.",
+            "Chất chuyển enzym thành tiền enzym bằng cách tạo thêm một liên kết phosphat giàu năng lượng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Gắn tại vị trí điều hòa khác trung tâm hoạt động có thể đổi cấu hình và làm giảm ái lực/hoạt tính enzym.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-247",
+          "sourceNo": 247,
+          "sourceRow": 249,
+          "q": "Người bệnh đau ngực có CK toàn phần tăng. Sinh viên kết luận: “enzym máu tăng nghĩa là cơ thể đang sản xuất quá nhiều enzym”. Đánh giá nào tốt nhất?",
+          "options": [
+            "Kết luận chưa đủ; cần xét bối cảnh tổn thương mô và giá trị của enzym/isoenzym phù hợp.",
+            "Kết luận luôn đúng vì mọi enzym trong máu chỉ tăng do tăng tổng hợp ở gan.",
+            "Kết luận đúng nếu mẫu không tan máu vì isoenzym không liên quan mô tổn thương.",
+            "Kết luận sai chỉ vì CK không phải enzym mà là một hormon protein của cơ thể."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Enzym máu có thể tăng do tổn thương tế bào giải phóng enzym, không chỉ do tăng tổng hợp; CK toàn phần không đặc hiệu cho tim.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-248",
+          "sourceNo": 248,
+          "sourceRow": 250,
+          "q": "Nhóm sinh viên muốn chứng minh ảnh hưởng của pH nhưng đồng thời thay pH, nhiệt độ và lượng cơ chất ở mỗi ống. Cách đánh giá nào phù hợp?",
+          "options": [
+            "Thiết kế chưa tốt vì nhiều biến thay đổi cùng lúc, khó xác định riêng tác động của pH.",
+            "Thiết kế rất tốt vì càng thay nhiều biến thì càng chứng minh được nguyên nhân chính xác.",
+            "Thiết kế chỉ sai ở chỗ chưa thay nồng độ enzym; các biến khác có thể đổi đồng thời.",
+            "Thiết kế không cần mẫu đối chứng vì hoạt tính enzym luôn giống nhau ở mọi điều kiện."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Thay nhiều yếu tố đồng thời gây nhiễu, không tách được tác động riêng của pH.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-249",
+          "sourceNo": 249,
+          "sourceRow": 251,
+          "q": "Theo cấu tạo hóa học, cách phân nhóm hormon nào phù hợp nhất với bài học?",
+          "options": [
+            "Peptid/protein; amin; steroid; eicosanoid.",
+            "Glucid; lipid; protid; acid nucleic.",
+            "Oxidase; transferase; hydrolase; isomerase.",
+            "Cation; anion; muối rắn; nước tự do."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Đây là cách phân loại theo bản chất hóa học của hormon và các chất truyền tin liên quan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-250",
+          "sourceNo": 250,
+          "sourceRow": 252,
+          "q": "Một phụ nữ ở những ngày đầu thai kỳ làm xét nghiệm hormon có nguồn gốc rau thai. Hormon nào phù hợp nhất với nội dung bài?",
+          "options": [
+            "HCG - glycoprotein do rau thai tạo ra trong thai kỳ.",
+            "TSH - hormon của tuyến yên trước kích thích tuyến giáp.",
+            "ACTH - polypeptid kích thích vỏ thượng thận bài tiết hormon.",
+            "ADH - hormon thùy sau tuyến yên làm tăng tái hấp thu nước."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "hCG là glycoprotein do tế bào nuôi của nhau thai sản xuất, có thể được phát hiện sớm trong thai kỳ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-251",
+          "sourceNo": 251,
+          "sourceRow": 253,
+          "q": "Người bệnh đái nhiều, nước tiểu có tỷ trọng thấp do thiếu một hormon chống lợi niệu. Hormon được nhắc đến trong bài là gì?",
+          "options": [
+            "Vasopressin (ADH) - tăng tái hấp thu nước ở ống thận.",
+            "Oxytocin - gây co tử cung và hỗ trợ tiết sữa.",
+            "Prolactin - tác dụng chủ yếu lên tuyến vú tạo sữa.",
+            "Calcitonin - làm hạ calci và phosphat trong máu."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "ADH/vasopressin làm tăng tính thấm nước ở ống góp, tăng tái hấp thu nước và giảm lượng nước tiểu.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-252",
+          "sourceNo": 252,
+          "sourceRow": 254,
+          "q": "Sau bữa ăn nhiều glucid, glucose máu tăng. Đáp ứng hormon nào hợp lý nhất theo bài?",
+          "options": [
+            "Insulin tăng tác dụng hạ glucose; glucagon không cùng tăng để hạ glucose.",
+            "Insulin và glucagon đều tăng như nhau để cùng thúc đẩy phân hủy glycogen.",
+            "Glucagon tăng mạnh để hạ glucose bằng cách tăng tân tạo và phân hủy glycogen.",
+            "Insulin giảm để huy động mỡ, còn glucagon giảm để tăng tổng hợp glycogen ở gan."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Sau ăn glucid, insulin tăng giúp sử dụng/dự trữ glucose; glucagon không phải hormon hạ glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-253",
+          "sourceNo": 253,
+          "sourceRow": 255,
+          "q": "Hai hormon cùng tham gia điều hòa Ca2+ máu nhưng có tác dụng ngược nhau. Cặp mô tả nào đúng nhất?",
+          "options": [
+            "PTH làm tăng Ca2+ máu; calcitonin làm hạ Ca2+ và phosphat máu.",
+            "PTH làm hạ Ca2+ máu; calcitonin làm tăng tái hấp thu Ca2+ ở thận.",
+            "PTH và calcitonin đều chỉ tác động lên glucose, không liên quan xương và thận.",
+            "PTH và calcitonin đều làm tăng giải phóng Ca2+ từ xương vào máu như nhau."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "PTH tăng calci máu; calcitonin có tác dụng làm giảm calci, dù vai trò điều hòa thường nhật ở người trưởng thành tương đối hạn chế.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-254",
+          "sourceNo": 254,
+          "sourceRow": 256,
+          "q": "Một chỉ số hormon tuyến giáp ngoài khoảng tham chiếu. Nhân viên mới muốn nói ngay người bệnh “chắc chắn mắc bệnh tuyến giáp”. Cách xử lý nào phù hợp nhất?",
+          "options": [
+            "Xác minh thuốc, thời điểm lấy mẫu, hormon liên quan rồi giải thích trong phạm vi nghề nghiệp.",
+            "Kết luận bệnh ngay vì một chỉ số ngoài khoảng tham chiếu luôn đủ để chẩn đoán chắc chắn.",
+            "Bỏ qua kết quả vì hormon tuyến giáp không liên quan chuyển hóa và không có ý nghĩa xét nghiệm.",
+            "Chỉ hỏi chế độ ăn rồi tự hướng dẫn dùng hormon thay thế mà không cần đối chiếu thông tin khác."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Cần xem các xét nghiệm liên quan, thuốc, tình trạng lấy mẫu và bối cảnh trước khi kết luận bệnh tuyến giáp.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-255",
+          "sourceNo": 255,
+          "sourceRow": 257,
+          "q": "Một acid amin cho đường như alanin được huy động trong chuyển hóa. Theo sơ đồ của bài, hướng liên hệ nào phù hợp nhất?",
+          "options": [
+            "Alanin liên hệ với pyruvat rồi có thể đi theo hướng tạo glucid.",
+            "Alanin chuyển thẳng thành cholesterol mà không qua chất trung gian nào.",
+            "Alanin chỉ chuyển thành acid béo và không liên quan chuyển hóa glucid.",
+            "Alanin luôn đi thẳng vào ure rồi tạo ATP trong chu trình Krebs."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Alanin trao đổi amin tạo pyruvat; pyruvat có thể tham gia tân tạo glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-256",
+          "sourceNo": 256,
+          "sourceRow": 258,
+          "q": "Sau ăn nhiều glucid, cơ thể có thể chuyển một phần carbon của glucid sang lipid. Sơ đồ nào phù hợp nhất với bài?",
+          "options": [
+            "Glucid → acetyl CoA → acid béo → lipid.",
+            "Glucid → ure → acid béo → lipid.",
+            "Glucid → bilirubin → cholesterol → protein.",
+            "Glucid → creatinin → acid amin → lipid."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Carbon từ glucid có thể đi qua pyruvat và acetyl-CoA để tổng hợp acid béo rồi triglycerid.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-257",
+          "sourceNo": 257,
+          "sourceRow": 259,
+          "q": "Nhóm sinh viên cần chọn đúng bộ “chất ngã ba đường” để ghi trên bản đồ chuyển hóa. Bộ nào phù hợp nhất?",
+          "options": [
+            "Pyruvat, acetyl CoA, oxaloacetat, α-cetoglutarat.",
+            "Ure, acid uric, creatinin, bilirubin.",
+            "Insulin, glucagon, cortisol, aldosteron.",
+            "Pepsin, trypsin, lipase, amylase."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Pyruvat, acetyl-CoA, oxaloacetat và α-cetoglutarat là những điểm nối quan trọng giữa các con đường chuyển hóa.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-258",
+          "sourceNo": 258,
+          "sourceRow": 260,
+          "q": "Một người nhịn đói 48 giờ: glycogen gan giảm, ly giải mỡ tăng và cơ thể hạn chế dùng protein ở giai đoạn thích nghi. Nhận định nào phù hợp nhất?",
+          "options": [
+            "Các con đường thay đổi phối hợp theo trạng thái dinh dưỡng và chia sẻ chất trung gian/năng lượng.",
+            "Ba chuyển hóa độc lập tuyệt đối nên biến đổi của lipid không liên quan glucid hay protid.",
+            "Chỉ chuyển hóa protid quyết định năng lượng; glucid và lipid không còn vai trò sau 24 giờ.",
+            "Nhịn đói làm dừng hoàn toàn chu trình Krebs nên không còn điểm hội tụ của các chất trung gian."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Các con đường phối hợp theo trạng thái dinh dưỡng và hormon. Thích nghi tiết kiệm protein tăng dần khi nhịn đói kéo dài, không phải mọi mô ngừng dùng protein sau đúng 48 giờ.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-259",
+          "sourceNo": 259,
+          "sourceRow": 261,
+          "q": "Bản đồ chuyển hóa của một nhóm liệt kê rất nhiều phản ứng nhưng không thể hiện điểm hội tụ và trạng thái sau ăn, nhịn đói, vận động. Vấn đề chính là gì?",
+          "options": [
+            "Thiếu các nút trung tâm và yếu tố điều hòa nên khó dùng để ra quyết định trong tình huống.",
+            "Có quá ít công thức hóa học nên không thể dùng dù đã thể hiện đầy đủ các điểm hội tụ.",
+            "Thiếu tên tất cả vitamin nên chắc chắn sai dù mục tiêu chỉ là liên quan ba chuyển hóa.",
+            "Dùng quá nhiều mũi tên nên phải xóa toàn bộ chu trình Krebs khỏi bản đồ để đơn giản hóa."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Bản đồ cần thể hiện các điểm hội tụ và điều hòa theo trạng thái để giải thích sự thay đổi chuyển hóa.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-260",
+          "sourceNo": 260,
+          "sourceRow": 262,
+          "q": "Khi đánh giá chức năng gan, một sinh viên đề nghị chỉ làm một xét nghiệm hóa sinh rồi kết luận đầy đủ về chuyển hóa. Cách đánh giá nào phù hợp?",
+          "options": [
+            "Không phù hợp; cần phối hợp nhiều xét nghiệm để đánh giá đầy đủ chức năng gan.",
+            "Phù hợp vì mọi quá trình chuyển hóa ở gan đều phản ánh hoàn toàn qua một chỉ số duy nhất.",
+            "Phù hợp nếu xét nghiệm đó liên quan glucid, vì lipid và protid không liên quan đến gan.",
+            "Không phù hợp chỉ vì xét nghiệm gan không liên quan chuyển hóa nên không cần làm xét nghiệm nào."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Cần phối hợp các chỉ số về tổn thương, tổng hợp và bài tiết tùy câu hỏi lâm sàng; một chỉ số không đại diện mọi chức năng gan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-261",
+          "sourceNo": 261,
+          "sourceRow": 263,
+          "q": "Một nhóm nói: “Vì có các ngã ba chuyển hóa, ba chất có thể thay thế hoàn toàn cho nhau trong mọi hoàn cảnh”. Phản biện nào tốt nhất?",
+          "options": [
+            "Không đúng hoàn toàn; sự chuyển đổi có giới hạn và vẫn cần acid amin thiết yếu từ thức ăn.",
+            "Hoàn toàn đúng vì mọi acid amin đều được tạo trực tiếp từ acetyl CoA mà không cần nguồn ngoài.",
+            "Hoàn toàn đúng vì mọi lipid đều chuyển thành glucose với hiệu suất như nhau trong mọi mô.",
+            "Chỉ sai ở trạng thái sau ăn; khi nhịn đói thì ba chất thay thế hoàn toàn không có giới hạn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Chuyển đổi có giới hạn: vẫn cần acid amin và acid béo thiết yếu; acetyl-CoA từ acid béo chẵn không tạo glucose ròng ở người.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-262",
+          "sourceNo": 262,
+          "sourceRow": 264,
+          "q": "Để dùng bản đồ chuyển hóa khi xử lý một ca mô phỏng, nhóm nên bổ sung bộ thông tin nào ngoài các chất trung gian?",
+          "options": [
+            "Trạng thái sau ăn/nhịn đói/vận động, hormon chủ đạo và đầu ra xét nghiệm có thể thay đổi.",
+            "Chỉ thêm nhiều công thức cấu tạo chi tiết của mọi chất để tăng số lượng thông tin trên trang.",
+            "Chỉ thêm tên người bệnh và số giường, không cần liên hệ trạng thái chuyển hóa hay xét nghiệm.",
+            "Chỉ thêm danh sách thuốc kháng sinh vì thuốc luôn là yếu tố duy nhất điều khiển ba chuyển hóa."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 5",
+          "explain": "Trạng thái dinh dưỡng/vận động và hormon giúp dự đoán hướng chuyển hóa cũng như biến đổi xét nghiệm.",
+          "answer": "A"
+        }
+      ]
+    },
+    {
+      "name": "Phần 6 – Vận dụng chuyển hóa glucid, lipid (câu 263–300)",
+      "questions": [
+        {
+          "id": "hs-263",
+          "sourceNo": 263,
+          "sourceRow": 265,
+          "q": "Sau tiêu hóa glucid, sản phẩm nào được giáo trình nêu là sản phẩm cuối cùng chủ yếu và được hấp thu ở ruột non?",
+          "options": [
+            "Glucose, ngoài ra có galactose và fructose.",
+            "Glycogen, ngoài ra có tinh bột và cellulose.",
+            "Lactat, ngoài ra có pyruvat và acetyl CoA.",
+            "Cholesterol, ngoài ra có glycerol và acid béo."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glucose, galactose và fructose là các monosaccarid chính hấp thu sau tiêu hóa glucid.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-264",
+          "sourceNo": 264,
+          "sourceRow": 266,
+          "q": "Tế bào cần nhiều NADPH và ribose-5-phosphat để tổng hợp chất. Con đường nào trong bài học đáp ứng trực tiếp nhu cầu này?",
+          "options": [
+            "Con đường đường phân yếm khí tạo chủ yếu lactat.",
+            "Chu trình pentose phosphat tạo NADPH và pentose.",
+            "Thoái hóa glycogen chỉ tạo glucose tự do ở cơ.",
+            "Chu trình Cori chỉ tạo acetyl CoA trong cơ xương."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Con đường pentose phosphat cung cấp NADPH và ribose-5-phosphat, không phải sản phẩm chính của đường phân.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-265",
+          "sourceNo": 265,
+          "sourceRow": 267,
+          "q": "Theo cách tính năng lượng trong giáo trình, nếu đường phân yếm khí bắt đầu từ một gốc glucosyl của glycogen thì số ATP thu được là bao nhiêu?",
+          "options": [
+            "1 ATP vì mất cả hai bước phosphoryl hóa.",
+            "2 ATP giống hoàn toàn khi bắt đầu từ glucose.",
+            "3 ATP vì không mất ATP ở bước tạo G6P.",
+            "4 ATP vì mọi ATP tạo ra đều được giữ lại."
+          ],
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "level": "Mức 2",
+          "explain": "Từ gốc glucosyl phosphorolysis của glycogen, bỏ qua ATP ở hexokinase: tạo 4, tiêu 1, thu ròng 3 ATP đến lactat. Gốc tại điểm nhánh được giải phóng dưới dạng glucose là ngoại lệ.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-266",
+          "sourceNo": 266,
+          "sourceRow": 268,
+          "q": "Một nhóm hỏi vì sao ở dạ dày sự tiêu hóa glucid hầu như không tiếp tục. Giải thích nào sát giáo trình nhất?",
+          "options": [
+            "Dạ dày không có nước nên enzym không thể thủy phân glucid.",
+            "pH dịch vị 1,2-2,5 ức chế hoạt động của amylase.",
+            "Glucid được hấp thu hết ở miệng trước khi tới dạ dày.",
+            "Dịch vị biến mọi monosaccarid thành glycogen dự trữ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Dịch vị acid mạnh làm mất hoạt tính amylase nước bọt; phần tinh bột trong khối thức ăn có thể còn được tiêu hóa ngắn trước khi acid thấm đều.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-267",
+          "sourceNo": 267,
+          "sourceRow": 269,
+          "q": "Một người có thiếu oxy mô và lactat máu tăng. Sinh viên A nói pyruvat luôn vào Krebs; sinh viên B nói pyruvat có thể thành lactat khi thiếu oxy. Đánh giá nào đúng nhất?",
+          "options": [
+            "Sinh viên A đúng vì pyruvat chỉ có một số phận duy nhất.",
+            "Sinh viên B đúng vì số phận pyruvat phụ thuộc điều kiện oxy.",
+            "Cả hai đúng vì lactat và acetyl CoA là cùng một chất.",
+            "Cả hai sai vì pyruvat chỉ chuyển thành glycogen tại cơ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Thiếu oxy có thể tăng chuyển pyruvat thành lactat để tái sinh NAD+ cho đường phân; lactat cũng có thể được tạo khi vẫn có oxy.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-268",
+          "sourceNo": 268,
+          "sourceRow": 270,
+          "q": "Người bệnh khát nhiều, tiểu nhiều, glucose máu tăng và glucose niệu dương tính. Một sinh viên kết luận ngay “thận bị hỏng nên lọt đường”. Cách đánh giá nào phù hợp nhất với bài học?",
+          "options": [
+            "Chấp nhận vì glucose niệu luôn chỉ do tổn thương thận.",
+            "Chưa phù hợp; cần liên hệ tăng glucose máu và rối loạn insulin.",
+            "Chấp nhận nếu người bệnh đồng thời có nước tiểu buổi sáng.",
+            "Chưa phù hợp chỉ vì glucose niệu không liên quan chuyển hóa glucid."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Glucose máu cao có thể vượt ngưỡng tái hấp thu gây glucose niệu dù thận không có tổn thương nguyên phát.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-269",
+          "sourceNo": 269,
+          "sourceRow": 271,
+          "q": "Một sinh viên chỉ dùng đường phân để giải thích nhu cầu NADPH và ribose-5-phosphat của tế bào. Đánh giá nào hợp lý nhất?",
+          "options": [
+            "Đủ vì đường phân là con đường duy nhất của G6P trong tế bào.",
+            "Thiếu vì cần đưa thêm con đường pentose phosphat vào phân tích.",
+            "Đủ nếu tế bào có oxy vì pentose chỉ hoạt động khi yếm khí.",
+            "Thiếu vì phải thay đường phân bằng thoái hóa glycogen hoàn toàn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Phải bổ sung pentose phosphat để giải thích nhu cầu NADPH và ribose-5-phosphat.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-270",
+          "sourceNo": 270,
+          "sourceRow": 272,
+          "q": "Nhóm cần thiết kế sơ đồ ngắn để giải thích tiêu hóa - hấp thu glucid. Sơ đồ nào phù hợp nhất?",
+          "options": [
+            "Polysaccarid → monosaccarid → hấp thu ruột non → tĩnh mạch cửa → gan.",
+            "Polysaccarid → lipid → hấp thu dạ dày → bạch huyết → thận.",
+            "Monosaccarid → polysaccarid → hấp thu đại tràng → gan → mật.",
+            "Glucose → protein → hấp thu dạ dày → tĩnh mạch chủ → gan."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 5",
+          "explain": "Glucid tiêu hóa được chuyển thành đường đơn, hấp thu ở ruột non và theo tuần hoàn cửa tới gan.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-271",
+          "sourceNo": 271,
+          "sourceRow": 273,
+          "q": "Một người uống sữa thường đầy bụng và tiêu chảy nhưng ăn cơm bình thường. Từ nội dung bài, vị trí rối loạn hợp lý nhất để nghĩ đến trước là:",
+          "options": [
+            "Khâu thủy phân lactose ở ruột non.",
+            "Khâu tạo glycogen ở tế bào gan.",
+            "Khâu tạo lactat ở cơ đang hoạt động.",
+            "Khâu oxy hóa acetyl CoA ở ty thể."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Thiếu hoặc giảm lactase ở ruột non làm lactose không được thủy phân đầy đủ, gây triệu chứng sau uống sữa.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-272",
+          "sourceNo": 272,
+          "sourceRow": 274,
+          "q": "Người bệnh có glucose niệu dương tính. Sinh viên kết luận ngay “chắc chắn đái tháo đường” chỉ từ kết quả này. Đánh giá phù hợp nhất là:",
+          "options": [
+            "Chưa đủ căn cứ; cần liên hệ glucose máu và bối cảnh chuyển hóa.",
+            "Hoàn toàn đủ căn cứ vì glucose niệu luôn đặc hiệu cho đái tháo đường.",
+            "Không cần xem thêm dữ liệu vì nước tiểu phản ánh trực tiếp glucose máu.",
+            "Chỉ cần lặp lại Benedict một lần là đủ xác định mọi nguyên nhân."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Glucose niệu cũng gặp do giảm tái hấp thu tại thận hoặc thuốc; cần glucose máu và bối cảnh để xác định nguyên nhân.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-273",
+          "sourceNo": 273,
+          "sourceRow": 275,
+          "q": "Nhóm cần thiết kế sơ đồ tối giản để giải thích số phận pyruvat. Sơ đồ nào phù hợp nhất?",
+          "options": [
+            "Glucose → pyruvat → lactat khi thiếu O2; acetyl CoA → Krebs khi đủ O2.",
+            "Glucose → pyruvat → glycogen khi thiếu O2; lactat → Krebs khi đủ O2.",
+            "Glucose → ribose → lactat khi đủ O2; pyruvat → cellulose khi thiếu O2.",
+            "Glucose → acetyl CoA ở ruột; pyruvat → protein ở dạ dày khi thiếu O2."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 5",
+          "explain": "Đây là sơ đồ giản lược phù hợp nhất: pyruvat liên hệ với lactat và acetyl-CoA; thực tế pyruvat còn nhiều số phận khác.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-274",
+          "sourceNo": 274,
+          "sourceRow": 276,
+          "q": "Một người vừa ăn bữa nhiều glucid, glucose máu tăng. Hormon nào trong bài học có vai trò trực tiếp làm giảm glucose máu?",
+          "options": [
+            "Insulin của tuyến tụy",
+            "Glucagon của tuyến tụy",
+            "Adrenalin của tủy thượng thận",
+            "STH của tuyến yên"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Insulin của tế bào β tụy làm giảm glucose máu thông qua sử dụng, dự trữ và giảm sản xuất glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-275",
+          "sourceNo": 275,
+          "sourceRow": 277,
+          "q": "Một trẻ sau uống sữa có biểu hiện không dung nạp, xét nghiệm gợi ý galactose máu bẩm sinh. Theo giáo trình, rối loạn này liên quan trực tiếp nhất đến thiếu enzym nào?",
+          "options": [
+            "Galactose uridyl transferase",
+            "Glycogen phosphorylase",
+            "Glucose-6-phosphatase",
+            "Lactat dehydrogenase"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Galactosemia cổ điển do thiếu galactose-1-phosphat uridyltransferase (GALT); khác với thiếu lactase gây không dung nạp lactose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-276",
+          "sourceNo": 276,
+          "sourceRow": 278,
+          "q": "Một người nghi thiếu vitamin B1 có tăng acid pyruvic trong máu. Giải thích nào sát nội dung bài nhất?",
+          "options": [
+            "Thiếu coenzym cho khử carboxyl oxy hóa pyruvat",
+            "Tăng tổng hợp glycogen ở gan sau bữa ăn",
+            "Tăng chuyển galactose thành glucose ở gan",
+            "Tăng tái hấp thu glucose tại ống thận"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Vitamin B1 tạo thiamin pyrophosphat, coenzym của phức hợp pyruvat dehydrogenase; thiếu B1 cản trở oxy hóa pyruvat.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-277",
+          "sourceNo": 277,
+          "sourceRow": 279,
+          "q": "Một người có các cơn hạ đường huyết xa bữa ăn; hồ sơ mô phỏng gợi ý u tế bào beta đảo Langerhans. Cơ chế phù hợp nhất là gì?",
+          "options": [
+            "Tăng tiết insulin làm hạ glucose máu",
+            "Giảm insulin làm tăng glucose máu",
+            "Tăng glucagon làm hạ glucose máu",
+            "Giảm adrenalin làm tăng glucose máu"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "U tế bào β có thể tăng tiết insulin không thích hợp, gây hạ glucose máu, nhất là xa bữa ăn.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-278",
+          "sourceNo": 278,
+          "sourceRow": 280,
+          "q": "Người bệnh có tăng glucose máu, glucose niệu và ceton niệu. Một sinh viên kết luận duy nhất “thận bị hỏng nên lọt đường”. Đánh giá nào hợp lý nhất theo bài?",
+          "options": [
+            "Cần xem xét thiếu insulin và rối loạn chuyển hóa glucid-lipid",
+            "Chỉ cần quy toàn bộ thay đổi cho chức năng thận",
+            "Có thể loại trừ rối loạn nội tiết nếu có ceton niệu",
+            "Glucose niệu luôn chứng minh glucose máu đang thấp"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Bộ dấu hiệu cần xem xét thiếu insulin, tăng đường huyết và tăng tạo ceton; không thể quy tất cả cho thận.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-279",
+          "sourceNo": 279,
+          "sourceRow": 281,
+          "q": "Khi giải thích một trường hợp đường máu bất thường, cách tiếp cận nào bám sát bài học nhất?",
+          "options": [
+            "Đánh giá phối hợp gan, TKTW và các hormon điều hòa",
+            "Chỉ xem một hormon duy nhất rồi kết luận ngay",
+            "Chỉ dựa vào lượng glucid ăn trong bữa gần nhất",
+            "Chỉ dựa vào triệu chứng mà bỏ qua cơ chế chuyển hóa"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Điều hòa glucose là kết quả phối hợp của gan, hệ thần kinh và các hormon, cùng nhiều yếu tố khác.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-280",
+          "sourceNo": 280,
+          "sourceRow": 282,
+          "q": "Để lập bảng so sánh ba rối loạn trong bài, cấu trúc cột nào giúp phản ánh đúng tư duy nghề nghiệp nhất?",
+          "options": [
+            "Rối loạn - cơ chế - hậu quả chuyển hóa - dấu hiệu/xét nghiệm liên quan",
+            "Tên bệnh - màu yêu thích - nghề nghiệp - nơi cư trú của người bệnh",
+            "Tên bệnh - số trang sách - tên người học - thời gian làm bài",
+            "Rối loạn - tên thuốc bất kỳ - liều thuốc - giá bán trên thị trường"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 5",
+          "explain": "Cơ chế, hậu quả chuyển hóa và xét nghiệm giúp so sánh rối loạn có ý nghĩa học tập và nghề nghiệp.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-281",
+          "sourceNo": 281,
+          "sourceRow": 283,
+          "q": "Một người có pH nước tiểu thấp. Thông tin nào cần được xem cùng kết quả để tránh suy diễn quá mức?",
+          "options": [
+            "Chế độ ăn, mức mệt nhọc và các dấu hiệu liên quan",
+            "Chỉ màu sắc quần áo của người bệnh trong ngày",
+            "Chỉ thời gian sinh viên bắt đầu buổi thực hành",
+            "Chỉ số trang của giáo trình đang được sử dụng"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "pH nước tiểu chịu ảnh hưởng chế độ ăn, chuyển hóa và tình trạng bệnh; không diễn giải một giá trị tách rời bối cảnh.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-282",
+          "sourceNo": 282,
+          "sourceRow": 284,
+          "q": "Sau tiêu hóa, nhóm chất nào được mô tả có thể đi theo tĩnh mạch cửa tới gan?",
+          "options": [
+            "Triglycerid mới tổng hợp và cholesterol este",
+            "Glycerol và acid béo chuỗi ngắn dưới 10C",
+            "Phospholipid và apolipoprotein của chylomicron",
+            "Acid béo chuỗi dài và diglycerid chưa tái tổng hợp"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 1",
+          "explain": "Glycerol và acid béo chuỗi ngắn có thể vào tuần hoàn cửa; lipid chuỗi dài thường qua chylomicron và bạch huyết.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-283",
+          "sourceNo": 283,
+          "sourceRow": 285,
+          "q": "Người bệnh có rối loạn nhũ tương hóa lipid. Hậu quả nào phù hợp nhất với nội dung bài học?",
+          "options": [
+            "Giảm hiệu quả thủy phân và hấp thu lipid ở ruột",
+            "Tăng trực tiếp tổng hợp glycogen tại tế bào gan",
+            "Tăng ngay vận chuyển glucose qua niêm mạc ruột",
+            "Giảm trực tiếp thoái hóa acid amin tại tế bào"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Nhũ tương hóa kém làm giảm bề mặt tiếp xúc với lipase và giảm hiệu quả tiêu hóa, hấp thu lipid.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-284",
+          "sourceNo": 284,
+          "sourceRow": 286,
+          "q": "Sau bữa ăn nhiều lipid, tế bào niêm mạc ruột tái tổng hợp triglycerid. Cấu trúc vận chuyển nào phù hợp nhất được hình thành?",
+          "options": [
+            "Glycogen chứa triglycerid và acid béo chuỗi ngắn",
+            "Albumin chứa triglycerid và cholesterol este",
+            "Chylomicron chứa lipid cùng apolipoprotein",
+            "Acyl-CoA chứa cholesterol và phospholipid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Tế bào ruột đóng gói triglycerid tái tổng hợp và các lipid khác với apolipoprotein thành chylomicron.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-285",
+          "sourceNo": 285,
+          "sourceRow": 287,
+          "q": "Một mẫu mô mỡ được hỏi về khả năng sử dụng glycerol tự do. Chi tiết nào trong bài học cần được nhớ để giải thích?",
+          "options": [
+            "Mô mỡ có nhiều glycerolkinase nhất trong cơ thể",
+            "Mô mỡ chỉ sử dụng glycerol khi có chylomicron",
+            "Glycerol chỉ được chuyển hóa trực tiếp thành acetyl-CoA",
+            "Mô mỡ không có enzym glycerolkinase"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "D là đáp án theo mô hình giáo trình: mô mỡ có hoạt tính glycerol kinase rất thấp nên chủ yếu lấy glycerol-3-phosphat từ đường phân. “Không có” là giản lược, không phải hoàn toàn bằng 0 trong mọi điều kiện.",
+          "answer": "D"
+        },
+        {
+          "id": "hs-286",
+          "sourceNo": 286,
+          "sourceRow": 288,
+          "q": "Một nhóm xếp bốn bước β-oxy hóa theo thứ tự: khử hydro lần 1 → kết hợp nước → khử hydro lần 2 → phân cắt. Nhận định nào đúng nhất?",
+          "options": [
+            "Trình tự này phù hợp với giáo trình",
+            "Phải đưa bước phân cắt lên trước khử hydro",
+            "Phải bỏ bước kết hợp nước khỏi chu trình",
+            "Phải đổi hai bước khử hydro thành thủy phân"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Bốn bước β-oxy hóa là oxy hóa lần 1, hydrat hóa, oxy hóa lần 2 và thiolysis/phân cắt.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-287",
+          "sourceNo": 287,
+          "sourceRow": 289,
+          "q": "Acid palmitic 16C được β-oxy hóa hoàn toàn. Kết quả về số vòng và số acetyl-CoA phù hợp nhất là gì?",
+          "options": [
+            "6 vòng và tạo 7 acetyl-CoA",
+            "7 vòng và tạo 7 acetyl-CoA",
+            "7 vòng và tạo 8 acetyl-CoA",
+            "8 vòng và tạo 8 acetyl-CoA"
+          ],
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "level": "Mức 3",
+          "explain": "Với acid béo no chẵn nC: số acetyl-CoA = n/2, số vòng = n/2 − 1. Palmitat 16C cho 8 acetyl-CoA sau 7 vòng.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-288",
+          "sourceNo": 288,
+          "sourceRow": 290,
+          "q": "Trong thoái hóa acid béo số carbon lẻ, propionyl-CoA cuối cùng được chuyển thành chất trung gian nào của Krebs?",
+          "options": [
+            "Citrat",
+            "Succinyl-CoA",
+            "Fumarat",
+            "Oxaloacetat"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Propionyl-CoA chuyển qua methylmalonyl-CoA thành succinyl-CoA; quá trình cần biotin và vitamin B12 ở các bước tương ứng.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-289",
+          "sourceNo": 289,
+          "sourceRow": 291,
+          "q": "Triglycerid ở mô mỡ được thủy phân. Hai nhóm sản phẩm chính được nêu trong bài là gì?",
+          "options": [
+            "Glucose và acid amin",
+            "Cholesterol và phosphat",
+            "Glycerol và acid béo",
+            "Lactat và acetyl-CoA"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Ly giải hoàn toàn triglycerid tạo glycerol và các acid béo.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-290",
+          "sourceNo": 290,
+          "sourceRow": 292,
+          "q": "Glycerol sau hoạt hóa có thể đi vào chuyển hóa glucid qua chất trung gian nào?",
+          "options": [
+            "Dihydroxyaceton phosphat",
+            "Cholesterol este",
+            "Acetoacetyl-CoA",
+            "Methylmalonyl-CoA"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Glycerol chuyển thành glycerol-3-phosphat rồi dihydroxyaceton phosphat, nối vào đường phân/tân tạo glucose.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-291",
+          "sourceNo": 291,
+          "sourceRow": 293,
+          "q": "Một sơ đồ ghi: “Acid béo → β-oxy hóa ở bào tương → glucose trực tiếp”. Sai sót cốt lõi nào cần sửa trước?",
+          "options": [
+            "Acid béo phải chuyển thành glycerol trước khi oxy hóa",
+            "β-oxy hóa chỉ xảy ra ở ruột sau bữa ăn",
+            "β-oxy hóa ở ty thể và tạo acetyl-CoA từng vòng",
+            "β-oxy hóa không cần hoạt hóa acid béo trước"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "β-Oxy hóa chủ yếu ở ty thể và tạo acetyl-CoA; không phải biến acid béo trực tiếp thành glucose ở bào tương. Peroxisome cũng oxy hóa một số acid béo.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-292",
+          "sourceNo": 292,
+          "sourceRow": 294,
+          "q": "Người nhịn đói kéo dài có ceton niệu dương tính. Chuỗi giải thích nào phù hợp nhất với bài học?",
+          "options": [
+            "Nhịn đói → tăng tổng hợp glycogen → giảm acid béo → ceton niệu",
+            "Nhịn đói → huy động mỡ → β-oxy hóa → acetyl-CoA → thể ceton",
+            "Nhịn đói → giảm lipase → tăng chylomicron → thể ceton",
+            "Nhịn đói → tăng lactose → tăng glycerol → thể ceton"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Nhịn đói thúc đẩy huy động mỡ; β-oxy hóa cung cấp acetyl-CoA cho gan tạo thể ceton.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-293",
+          "sourceNo": 293,
+          "sourceRow": 295,
+          "q": "Bản đồ tối giản nào thích hợp nhất để sinh viên giải thích nguồn gốc thể ceton?",
+          "options": [
+            "Triglycerid → glucose → lactose → thể ceton",
+            "Acid béo → ure → citrat → thể ceton",
+            "Triglycerid → acid béo → acetyl-CoA → thể ceton",
+            "Cholesterol → glycerol → glycogen → thể ceton"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 5",
+          "explain": "Triglycerid giải phóng acid béo, β-oxy hóa tạo acetyl-CoA, sau đó có thể tạo thể ceton tại gan.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-294",
+          "sourceNo": 294,
+          "sourceRow": 296,
+          "q": "Nhiệm vụ nào gắn tốt nhất chuyển hóa lipid với xét nghiệm ceton niệu?",
+          "options": [
+            "Liệt kê tên các acid béo mà không cần giải thích",
+            "Giải thích nhịn đói từ huy động mỡ đến ceton niệu",
+            "Chép lại công thức hóa học của mọi lipid trong bài",
+            "So sánh màu giấy pH với bảng màu nước tiểu"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 5",
+          "explain": "Giải thích chuỗi từ nhịn đói, huy động mỡ đến ceton niệu liên hệ trực tiếp cơ chế với kết quả xét nghiệm.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-295",
+          "sourceNo": 295,
+          "sourceRow": 297,
+          "q": "Ca nhịn đói kéo dài có ceton niệu dương. Chuỗi liên hệ nào hợp lý nhất?",
+          "options": [
+            "Huy động lipid → β-oxy hóa → acetyl-CoA → thể ceton → nước tiểu",
+            "Tổng hợp glycogen → chylomicron → ure → thể ceton → nước tiểu",
+            "Tiêu hóa protein → lactose → acetyl-CoA → bilirubin → nước tiểu",
+            "Hấp thu glucose → HDL → glycerol → thể ceton → nước tiểu"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Chuỗi từ huy động lipid đến tạo ceton tại gan và bài tiết qua nước tiểu phù hợp cơ chế nhịn đói.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-296",
+          "sourceNo": 296,
+          "sourceRow": 298,
+          "q": "Người bệnh hỏi: “Ceton dương có nghĩa chắc chắn tôi bị đái tháo đường không?” Câu trả lời nào phù hợp nhất với bài học?",
+          "options": [
+            "Có, ceton dương luôn đồng nghĩa đái tháo đường",
+            "Không thể kết luận duy nhất; cần xem bối cảnh và xét nghiệm liên quan",
+            "Không, ceton dương chỉ do nhịn ăn kéo dài",
+            "Có, vì mọi thể ceton đều chỉ hình thành khi tăng glucose"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Ceton niệu có thể xuất hiện khi nhịn đói, thiếu insulin hoặc hoàn cảnh khác; không tự xác định đái tháo đường.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-297",
+          "sourceNo": 297,
+          "sourceRow": 299,
+          "q": "Một vòng kéo dài chuỗi acid béo sau ngưng tụ cần trình tự nào phù hợp nhất?",
+          "options": [
+            "Khử nước → ngưng tụ → khử lần 1 → oxy hóa",
+            "Khử lần 2 → thủy phân → ngưng tụ → carboxyl hóa",
+            "Khử lần 1 → khử nước → khử lần 2 → kéo dài chuỗi",
+            "Oxy hóa → hydrat hóa → oxy hóa → phân cắt"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Sau ngưng tụ trong tổng hợp acid béo là khử, khử nước rồi khử tiếp; mỗi chu kỳ kéo dài thêm 2 carbon.",
+          "answer": "C"
+        },
+        {
+          "id": "hs-298",
+          "sourceNo": 298,
+          "sourceRow": 300,
+          "q": "Acetyl-CoA được tạo trong ty thể nhưng tổng hợp acid béo chủ yếu ở bào tương. Cách giải thích nào phù hợp nhất với giáo trình?",
+          "options": [
+            "Acetyl-CoA được chuyển gián tiếp qua hệ tricarboxylat",
+            "Acetyl-CoA tự khuếch tán trực tiếp qua mọi màng",
+            "Acetyl-CoA phải chuyển thành ure rồi mới ra bào tương",
+            "Acetyl-CoA chỉ được tạo ở bào tương nên không cần vận chuyển"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 2",
+          "explain": "Acetyl-CoA không tự vượt màng trong ty thể; nhóm acetyl được chuyển gián tiếp qua citrat rồi tái tạo acetyl-CoA ở bào tương.",
+          "answer": "A"
+        },
+        {
+          "id": "hs-299",
+          "sourceNo": 299,
+          "sourceRow": 301,
+          "q": "Sơ đồ của một nhóm ghi: “Acetyl-CoA → malonyl-CoA → ngưng tụ → oxy hóa → phân cắt”. Điểm cần sửa rõ nhất là gì?",
+          "options": [
+            "Bỏ hoàn toàn malonyl-CoA khỏi sơ đồ",
+            "Thay oxy hóa–phân cắt bằng các bước khử và khử nước",
+            "Đưa toàn bộ quá trình từ bào tương sang lòng ruột",
+            "Thay ACP bằng hemoglobin làm chất mang"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 3",
+          "explain": "Tổng hợp acid béo dùng các bước khử và khử nước; oxy hóa và phân cắt là đặc trưng của quá trình thoái hóa.",
+          "answer": "B"
+        },
+        {
+          "id": "hs-300",
+          "sourceNo": 300,
+          "sourceRow": 302,
+          "q": "Trong bản đồ trạng thái sau ăn, phương án nào hợp lý nhất theo bài học?",
+          "options": [
+            "Insulin tăng → ly giải mỡ tăng mạnh → acid béo máu tăng",
+            "Insulin tăng → ngừng hoàn toàn tổng hợp triglycerid",
+            "Insulin giảm → tăng tổng hợp lipid tại mô mỡ",
+            "Insulin tăng → giảm thoái hóa và tăng tổng hợp lipid"
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "level": "Mức 4",
+          "explain": "Sau ăn, insulin tăng thường thúc đẩy tổng hợp/dự trữ lipid và ức chế ly giải mỡ.",
+          "answer": "D"
+        }
+      ]
+    }
+  ],
+  "reviewQuestions": [
+    {
+      "id": "hs-121",
+      "sourceNo": 121,
+      "sourceRow": 123,
+      "q": "Sự phân bố nước ở các mô trong cơ thể từ thấp đến cao như sau:",
+      "options": [
+        "Xương, răng, phổi",
+        "Máu toàn phần, tim , răng.",
+        "Xương, huyết tương, cơ tim.",
+        "Máu toàn phần, thận, mỡ.",
+        "Thận, mỡ , gan."
+      ],
+      "tags": [
+        "ly-thuyet"
+      ],
+      "level": "Mức 1",
+      "explain": "Xem giáo trình. Chưa thấy phương án phù hợp nên câu này không tính điểm. Thứ tự điển hình là răng < xương < mô mềm như phổi; phương án A đảo răng và xương. Các phương án B–E cũng không thể hiện thứ tự tăng dần đúng."
+    }
+  ]
+}
