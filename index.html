@@ -90,8 +90,9 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 const KEY="hoa-dai-cuong-quiz-v1",DKEY="hoa-dai-cuong-data-v1",L="ABCDEF";
 const AUTHOR={name:"Nguyễn Trung Hiếu"};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-function subjectNotes(d){
+function subjectNotes(d,includeDetails=false){
   let h=d.source&&d.source.note?`<p class="source-note">${esc(d.source.note)}</p>`:"";
+  if(!includeDetails)return h;
   const review=Array.isArray(d.reviewQuestions)?d.reviewQuestions:[];
   if(review.length)h+=`<details class="card review-list"><summary>${review.length} câu cần đối chiếu · không tính điểm</summary><p class="source-note">Các câu này được giữ lại để tra cứu, không xuất hiện trong bài chấm điểm.</p>`+review.map(q=>`<article class="review-question"><b>Câu ${esc(q.sourceNo)}.</b><p>${esc(q.q)}</p><ol type="A">${(q.options||[]).map(o=>`<li>${esc(o)}</li>`).join("")}</ol><div class="exp">${esc(q.explain)}</div></article>`).join("")+`</details>`;
   const refs=(Array.isArray(d.references)?d.references:[]).filter(r=>r&&/^https?:\/\//i.test(r.url));
@@ -378,6 +379,8 @@ function settings(msg){
   screen="set";
   const c=cfg(),g=id=>document.getElementById(id);
   let h=`<div class="row"><button id="sBack">← Quay lại</button></div><h1>Cài đặt</h1>`;
+  const subjectInfo=subjectNotes(SUBJ[cur].d,true);
+  if(subjectInfo)h+=`<h2>Tài liệu · ${esc(SUBJ[cur].title)}</h2>`+subjectInfo;
   if(msg)h+=`<div class="card">${esc(msg)}</div>`;
   h+=`<h2>Âm thanh và hiệu ứng</h2><div class="card"><label class="chk"><input type="checkbox" id="snd" ${c.sound?"checked":""}><span>Bật âm thanh (chọn đáp án, nộp bài, điểm số, kỷ lục)</span></label>
   <label class="chk"><input type="checkbox" id="fx" ${c.fx?"checked":""}><span>Hiệu ứng động (quay số, pháo giấy, thông báo tiến độ)</span></label>

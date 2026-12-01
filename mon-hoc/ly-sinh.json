@@ -1,0 +1,2733 @@
+{
+  "title": "Vật lý đại cương – Lý sinh",
+  "subject": "ly-sinh",
+  "source": {
+    "file": "Ngan_hang_cau_hoi_trac_nghiem_Ly_sinh_2026 tình huống ngắn.docx",
+    "institution": "Trường Cao đẳng Y tế Hà Tĩnh",
+    "documentQuestionCount": 435,
+    "questionCount": 150,
+    "status": "in-progress",
+    "note": "Đang cập nhật: 150/435 câu đã có lời giải. Câu hỏi, thứ tự phương án và đáp án giữ nguyên theo dấu * trong tài liệu nguồn. Phần giải thích được bổ sung để ôn tập; những chỗ diễn đạt giản lược được lưu ý trong lời giải."
+  },
+  "references": [
+    {
+      "title": "NIST – Đơn vị SI và tiền tố",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes"
+    },
+    {
+      "title": "Levick & Michel – Nguyên lý Starling cập nhật",
+      "url": "https://doi.org/10.1093/cvr/cvq062"
+    },
+    {
+      "title": "FDA – MRI: lợi ích và nguy cơ",
+      "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks"
+    },
+    {
+      "title": "FDA – Chụp cắt lớp vi tính CT",
+      "url": "https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/computed-tomography-ct"
+    },
+    {
+      "title": "CDC – Thời gian, khoảng cách và che chắn bức xạ",
+      "url": "https://www.cdc.gov/radiation-health/safety/"
+    },
+    {
+      "title": "AIUM – Tác dụng sinh học của siêu âm điều trị",
+      "url": "https://www.aium.org/resources/official-statements/view/statement-on-biological-effects-of-therapeutic-ultrasound"
+    }
+  ],
+  "chapters": [
+    {
+      "name": "BÀI 1. CÁC KHÁI NIỆM CƠ BẢN",
+      "questions": [
+        {
+          "id": "ls-001",
+          "sourceNo": 1,
+          "q": "Trong buổi thực hành đo lường, sinh viên đang kiểm tra cách ghi kết quả theo hệ SI. Nhóm học tập cần làm rõ khái niệm “Hệ SI”. Mô tả nào đúng nhất?",
+          "options": [
+            "Biểu thị hệ số nhân 10⁻⁶ của đơn vị.",
+            "Biểu thị hệ số nhân 10⁻³ của đơn vị.",
+            "Trao đổi năng lượng nhưng không trao đổi vật chất với môi trường.",
+            "Hệ đơn vị đo lường quốc tế dùng thống nhất trong khoa học."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "SI thống nhất cách biểu diễn đại lượng bằng các đơn vị cơ bản và đơn vị dẫn xuất, giúp so sánh và trao đổi kết quả đo giữa các nơi. Đây là một hệ đơn vị, không phải một tiền tố nhân hay một loại hệ nhiệt động."
+        },
+        {
+          "id": "ls-002",
+          "sourceNo": 2,
+          "q": "Khi quy đổi số liệu của một mẫu sinh học, nhóm học tập cần dùng đúng tiền tố và thứ nguyên. Một sinh viên gặp thuật ngữ “Tiền tố kilo”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Biểu thị hệ số nhân 10³ của đơn vị.",
+            "Biểu thị hệ số nhân 10⁻³ của đơn vị.",
+            "Đại lượng có độ lớn, phương và chiều.",
+            "Trao đổi năng lượng nhưng không trao đổi vật chất với môi trường."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tiền tố kilo, ký hiệu k, tương ứng hệ số 10³ = 1.000. Ví dụ 1 km = 1.000 m; không nhầm với mili là 10⁻³."
+        },
+        {
+          "id": "ls-003",
+          "sourceNo": 3,
+          "q": "Trong buổi thực hành đo lường, sinh viên đang kiểm tra cách ghi kết quả theo hệ SI. Giảng viên yêu cầu nhận diện “Tiền tố mili”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Trao đổi năng lượng nhưng không trao đổi vật chất với môi trường.",
+            "Đại lượng có độ lớn, phương và chiều.",
+            "Biểu thị hệ số nhân 10³ của đơn vị.",
+            "Biểu thị hệ số nhân 10⁻³ của đơn vị."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mili, ký hiệu m, nghĩa là một phần nghìn: 1 mg = 10⁻³ g = 0,001 g. Chú ý 1 mg cũng bằng 10⁻⁶ kg vì gam nhỏ hơn kilogam 1.000 lần."
+        },
+        {
+          "id": "ls-004",
+          "sourceNo": 4,
+          "q": "Khi quy đổi số liệu của một mẫu sinh học, nhóm học tập cần dùng đúng tiền tố và thứ nguyên. Nhóm học tập phân tích khái niệm “Tiền tố micro”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Biểu thị hệ số nhân 10⁻³ của đơn vị.",
+            "Đại lượng có độ lớn, phương và chiều.",
+            "Trao đổi năng lượng nhưng không trao đổi vật chất với môi trường.",
+            "Biểu thị hệ số nhân 10⁻⁶ của đơn vị."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Micro, ký hiệu µ, tương ứng 10⁻⁶, tức một phần triệu đơn vị. Ví dụ 1 µm = 10⁻⁶ m; micro nhỏ hơn mili 1.000 lần."
+        },
+        {
+          "id": "ls-005",
+          "sourceNo": 5,
+          "q": "Trong buổi thực hành đo lường, sinh viên đang kiểm tra cách ghi kết quả theo hệ SI. Nhóm học tập cần làm rõ khái niệm “Thứ nguyên”. Mô tả nào đúng nhất?",
+          "options": [
+            "Biểu thị hệ số nhân 10⁻⁶ của đơn vị.",
+            "Biểu diễn sự phụ thuộc của đại lượng vào các đại lượng cơ bản.",
+            "Trao đổi cả vật chất và năng lượng với môi trường.",
+            "Trao đổi năng lượng nhưng không trao đổi vật chất với môi trường."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thứ nguyên mô tả bản chất đại lượng qua các đại lượng cơ bản, ví dụ vận tốc có thứ nguyên L·T⁻¹. Đổi từ m/s sang km/h chỉ đổi đơn vị và trị số, không đổi thứ nguyên."
+        },
+        {
+          "id": "ls-006",
+          "sourceNo": 6,
+          "q": "Khi quy đổi số liệu của một mẫu sinh học, nhóm học tập cần dùng đúng tiền tố và thứ nguyên. Một sinh viên gặp thuật ngữ “Đại lượng véc tơ”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Biểu diễn sự phụ thuộc của đại lượng vào các đại lượng cơ bản.",
+            "Biểu thị hệ số nhân 10³ của đơn vị.",
+            "Hệ đơn vị đo lường quốc tế dùng thống nhất trong khoa học.",
+            "Đại lượng có độ lớn, phương và chiều."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Véc tơ cần độ lớn cùng phương, chiều để xác định đầy đủ, như lực hoặc vận tốc. Khối lượng và nhiệt độ là các ví dụ đại lượng vô hướng."
+        },
+        {
+          "id": "ls-007",
+          "sourceNo": 7,
+          "q": "Trong thảo luận về cơ thể như một hệ nhiệt động, sinh viên cần xác định đúng các khái niệm nền tảng. Giảng viên yêu cầu nhận diện “Hệ kín”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Biểu thị hệ số nhân 10³ của đơn vị.",
+            "Trao đổi năng lượng nhưng không trao đổi vật chất với môi trường.",
+            "Hệ đơn vị đo lường quốc tế dùng thống nhất trong khoa học.",
+            "Biểu thị hệ số nhân 10⁻³ của đơn vị."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hệ kín không trao đổi vật chất qua biên nhưng có thể nhận hoặc nhường năng lượng dưới dạng nhiệt và công. Hệ cô lập mới không trao đổi cả vật chất lẫn năng lượng."
+        },
+        {
+          "id": "ls-008",
+          "sourceNo": 8,
+          "q": "Khi giải một bài tập Lý sinh cơ bản, sinh viên phải đối chiếu đơn vị, đại lượng và loại hệ. Nhóm học tập phân tích khái niệm “Hệ mở”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Biểu thị hệ số nhân 10⁻⁶ của đơn vị.",
+            "Hệ đơn vị đo lường quốc tế dùng thống nhất trong khoa học.",
+            "Trao đổi cả vật chất và năng lượng với môi trường.",
+            "Đại lượng có độ lớn, phương và chiều."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cơ thể nhận thức ăn, nước và O₂, thải chất và nhiệt, đồng thời thực hiện công nên là hệ mở. Da tạo ranh giới cơ thể nhưng không biến cơ thể thành hệ cô lập."
+        },
+        {
+          "id": "ls-009",
+          "sourceNo": 9,
+          "q": "Trong buổi thực hành đo lường, sinh viên đang kiểm tra cách ghi kết quả theo hệ SI. 0,0025 kg được quy đổi đúng nhất thành:",
+          "options": [
+            "250 g.",
+            "2,5 g.",
+            "0,25 g.",
+            "25 g."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Dùng 1 kg = 1.000 g: 0,0025 × 1.000 = 2,5 g. Khi đổi sang đơn vị nhỏ hơn, trị số phải tăng tương ứng."
+        },
+        {
+          "id": "ls-010",
+          "sourceNo": 10,
+          "q": "Khi quy đổi số liệu của một mẫu sinh học, nhóm học tập cần dùng đúng tiền tố và thứ nguyên. Thứ nguyên của vận tốc là:",
+          "options": [
+            "m.s.",
+            "m/s",
+            "s/m",
+            "m/l."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Vận tốc bằng quãng đường chia thời gian, nên đơn vị SI là m/s và thứ nguyên là L·T⁻¹. Đề dùng từ “thứ nguyên” nhưng các phương án thực chất là đơn vị; giữ đáp án B của tài liệu và phân biệt hai khái niệm này."
+        },
+        {
+          "id": "ls-011",
+          "sourceNo": 11,
+          "q": "Trong thảo luận về cơ thể như một hệ nhiệt động, sinh viên cần xác định đúng các khái niệm nền tảng. Cơ thể sống được xem là hệ mở vì:",
+          "options": [
+            "Luôn trao đổi vật chất và năng lượng với môi trường.",
+            "Không trao đổi với môi trường.",
+            "Chỉ trao đổi nhiệt với môi trường.",
+            "Chỉ trao đổi vật chất mà không trao đổi năng lượng."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cơ thể nhận thức ăn, nước và O₂, thải chất và nhiệt, đồng thời thực hiện công nên là hệ mở. Da tạo ranh giới cơ thể nhưng không biến cơ thể thành hệ cô lập."
+        },
+        {
+          "id": "ls-012",
+          "sourceNo": 12,
+          "q": "Khi quy đổi số liệu của một mẫu sinh học, nhóm học tập cần dùng đúng tiền tố và thứ nguyên. Đại lượng nào sau đây là đại lượng cơ bản trong hệ SI?",
+          "options": [
+            "Thời gian.",
+            "Năng lượng.",
+            "Vận tốc.",
+            "Áp suất."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thời gian là một trong bảy đại lượng cơ bản của SI, có đơn vị giây (s). Các đại lượng như vận tốc, lực hoặc năng lượng được tạo từ tổ hợp đại lượng cơ bản."
+        },
+        {
+          "id": "ls-013",
+          "sourceNo": 13,
+          "q": "Trong buổi thực hành đo lường, sinh viên đang kiểm tra cách ghi kết quả theo hệ SI. Từ tình huống trên, có nhận định: “Một miligam bằng 10⁻³ gam”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai",
+            "bai-tap"
+          ],
+          "explain": "Mili, ký hiệu m, nghĩa là một phần nghìn: 1 mg = 10⁻³ g = 0,001 g. Chú ý 1 mg cũng bằng 10⁻⁶ kg vì gam nhỏ hơn kilogam 1.000 lần."
+        },
+        {
+          "id": "ls-014",
+          "sourceNo": 14,
+          "q": "Khi quy đổi số liệu của một mẫu sinh học, nhóm học tập cần dùng đúng tiền tố và thứ nguyên. Từ tình huống trên, có nhận định: “Thứ nguyên của một đại lượng phụ thuộc vào đơn vị cụ thể được lựa chọn”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Thứ nguyên mô tả bản chất đại lượng qua các đại lượng cơ bản, ví dụ vận tốc có thứ nguyên L·T⁻¹. Đổi từ m/s sang km/h chỉ đổi đơn vị và trị số, không đổi thứ nguyên."
+        },
+        {
+          "id": "ls-015",
+          "sourceNo": 15,
+          "q": "Trong thảo luận về cơ thể như một hệ nhiệt động, sinh viên cần xác định đúng các khái niệm nền tảng. Từ tình huống trên, có nhận định: “Cơ thể sống là hệ cô lập vì được da bao bọc”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Hệ đơn vị đo lường, tiền tố, thứ nguyên; hệ nhiệt động và nguyên lý thứ nhất",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Cơ thể nhận thức ăn, nước và O₂, thải chất và nhiệt, đồng thời thực hiện công nên là hệ mở. Da tạo ranh giới cơ thể nhưng không biến cơ thể thành hệ cô lập."
+        },
+        {
+          "id": "ls-016",
+          "sourceNo": 16,
+          "q": "Khi phân tích cân bằng năng lượng của cơ thể, nhóm học tập liên hệ các nguyên lý nhiệt động học với hệ sống. Một sinh viên gặp thuật ngữ “Nội năng”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Xác định chiều tự diễn biến của các quá trình vĩ mô.",
+            "Hệ mở đặc biệt có khả năng tự tái tạo và phát triển.",
+            "Năng lượng vi mô bên trong hệ do chuyển động và tương tác phân tử.",
+            "Đại lượng đặc trưng mức độ hỗn loạn và chiều diễn biến tự nhiên."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nội năng gồm năng lượng vi mô do chuyển động nhiệt và tương tác giữa các thành phần của hệ. Nó khác động năng chuyển động của toàn bộ hệ hay thế năng của toàn hệ trong ngoại trường."
+        },
+        {
+          "id": "ls-017",
+          "sourceNo": 17,
+          "q": "Một sinh viên đang giải thích vì sao cơ thể luôn trao đổi vật chất và năng lượng với môi trường. Giảng viên yêu cầu nhận diện “Nguyên lý thứ nhất”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Phần năng lượng của hệ có khả năng sinh công.",
+            "Đại lượng đặc trưng mức độ hỗn loạn và chiều diễn biến tự nhiên.",
+            "Biểu hiện định luật bảo toàn và chuyển hóa năng lượng.",
+            "Năng lượng vi mô bên trong hệ do chuyển động và tương tác phân tử."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Theo quy ước công A và nhiệt Q hệ nhận là dương, nguyên lý thứ nhất viết ΔU = Q + A. Nếu dùng W là công hệ thực hiện ra ngoài thì ΔU = Q − W; hai biểu thức chỉ khác quy ước dấu."
+        },
+        {
+          "id": "ls-018",
+          "sourceNo": 18,
+          "q": "Trong thảo luận về chiều tự diễn biến của các quá trình sinh học, sinh viên sử dụng khái niệm entropi. Nhóm học tập phân tích khái niệm “Entropi”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Hệ mở đặc biệt có khả năng tự tái tạo và phát triển.",
+            "Phần năng lượng của hệ có khả năng sinh công.",
+            "Đại lượng đặc trưng mức độ hỗn loạn và chiều diễn biến tự nhiên.",
+            "Xác định chiều tự diễn biến của các quá trình vĩ mô."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Entropi phản ánh số cách sắp xếp vi mô và sự phân tán năng lượng; “mức hỗn loạn” là cách diễn đạt nhập môn. Biến thiên entropi của cả hệ và môi trường giúp xác định chiều tự diễn biến."
+        },
+        {
+          "id": "ls-019",
+          "sourceNo": 19,
+          "q": "Khi so sánh trạng thái cân bằng và trạng thái dừng của cơ thể, nhóm cần chọn nhận định phù hợp. Nhóm học tập cần làm rõ khái niệm “Nguyên lý thứ hai”. Mô tả nào đúng nhất?",
+          "options": [
+            "Xác định chiều tự diễn biến của các quá trình vĩ mô.",
+            "Hệ mở đặc biệt có khả năng tự tái tạo và phát triển.",
+            "Năng lượng vi mô bên trong hệ do chuyển động và tương tác phân tử.",
+            "Phần năng lượng của hệ có khả năng sinh công."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nguyên lý thứ nhất bảo toàn năng lượng nhưng không tự quyết định quá trình diễn ra theo chiều nào. Nguyên lý thứ hai bổ sung điều kiện về chiều diễn biến và giới hạn chuyển nhiệt thành công."
+        },
+        {
+          "id": "ls-020",
+          "sourceNo": 20,
+          "q": "Khi phân tích cân bằng năng lượng của cơ thể, nhóm học tập liên hệ các nguyên lý nhiệt động học với hệ sống. Một sinh viên gặp thuật ngữ “Năng lượng tự do”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Đại lượng đặc trưng mức độ hỗn loạn và chiều diễn biến tự nhiên.",
+            "Xác định chiều tự diễn biến của các quá trình vĩ mô.",
+            "Phần năng lượng của hệ có khả năng sinh công.",
+            "Năng lượng vi mô bên trong hệ do chuyển động và tương tác phân tử."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong điều kiện thích hợp, độ giảm năng lượng tự do giới hạn công hữu ích hệ có thể cung cấp. Ví dụ ở nhiệt độ và áp suất không đổi, ΔG < 0 biểu thị chiều thuận lợi về nhiệt động học; không bảo đảm phản ứng xảy ra nhanh."
+        },
+        {
+          "id": "ls-021",
+          "sourceNo": 21,
+          "q": "Một sinh viên đang giải thích vì sao cơ thể luôn trao đổi vật chất và năng lượng với môi trường. Giảng viên yêu cầu nhận diện “Trạng thái cân bằng”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Trạng thái ổn định của hệ cô lập sau khi quá trình kết thúc.",
+            "Trạng thái thông số ổn định nhờ trao đổi liên tục với môi trường.",
+            "Biểu hiện định luật bảo toàn và chuyển hóa năng lượng.",
+            "Phần năng lượng của hệ có khả năng sinh công."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở cân bằng nhiệt động, không còn dòng trao đổi thuần do các chênh lệch nhiệt độ, áp suất hay thế hóa học bên trong. Đáp án nguồn mô tả trường hợp hệ cô lập đạt cân bằng; cân bằng không chỉ có ở hệ cô lập."
+        },
+        {
+          "id": "ls-022",
+          "sourceNo": 22,
+          "q": "Trong thảo luận về chiều tự diễn biến của các quá trình sinh học, sinh viên sử dụng khái niệm entropi. Nhóm học tập phân tích khái niệm “Trạng thái dừng”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Năng lượng vi mô bên trong hệ do chuyển động và tương tác phân tử.",
+            "Hệ mở đặc biệt có khả năng tự tái tạo và phát triển.",
+            "Xác định chiều tự diễn biến của các quá trình vĩ mô.",
+            "Trạng thái thông số ổn định nhờ trao đổi liên tục với môi trường."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở trạng thái dừng, các thông số vĩ mô có thể gần ổn định trong khi vật chất và năng lượng vẫn liên tục đi qua hệ. Cơ thể duy trì pH và thân nhiệt nhờ điều hòa và chuyển hóa, không phải vì mọi quá trình đã ngừng."
+        },
+        {
+          "id": "ls-023",
+          "sourceNo": 23,
+          "q": "Khi so sánh trạng thái cân bằng và trạng thái dừng của cơ thể, nhóm cần chọn nhận định phù hợp. Nhóm học tập cần làm rõ khái niệm “Hệ thống sống”. Mô tả nào đúng nhất?",
+          "options": [
+            "Xác định chiều tự diễn biến của các quá trình vĩ mô.",
+            "Hệ mở đặc biệt có khả năng tự tái tạo và phát triển.",
+            "Trạng thái ổn định của hệ cô lập sau khi quá trình kết thúc.",
+            "Trạng thái thông số ổn định nhờ trao đổi liên tục với môi trường."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hệ sống vừa trao đổi với môi trường vừa có tổ chức, chuyển hóa, điều hòa và khả năng duy trì/tái tạo cấu trúc. Sự ổn định của hệ sống thường là ổn định động, khác cân bằng của một hệ cô lập."
+        },
+        {
+          "id": "ls-024",
+          "sourceNo": 24,
+          "q": "Khi phân tích cân bằng năng lượng của cơ thể, nhóm học tập liên hệ các nguyên lý nhiệt động học với hệ sống. Theo nguyên lý thứ nhất nhiệt động học, độ biến thiên nội năng của hệ bằng:",
+          "options": [
+            "Chỉ bằng nhiệt lượng hệ nhận.",
+            "Chỉ bằng công hệ nhận.",
+            "Hiệu giữa nhiệt lượng và công hệ nhận.",
+            "Tổng công và nhiệt lượng hệ nhận được."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Theo quy ước công A và nhiệt Q hệ nhận là dương, nguyên lý thứ nhất viết ΔU = Q + A. Nếu dùng W là công hệ thực hiện ra ngoài thì ΔU = Q − W; hai biểu thức chỉ khác quy ước dấu."
+        },
+        {
+          "id": "ls-025",
+          "sourceNo": 25,
+          "q": "Một sinh viên đang giải thích vì sao cơ thể luôn trao đổi vật chất và năng lượng với môi trường. Trong hệ cô lập, điều nào đúng nhất?",
+          "options": [
+            "Năng lượng tự do luôn tăng.",
+            "Entropi luôn giảm.",
+            "Nội năng được bảo toàn nếu không có trao đổi công và nhiệt.",
+            "Hệ luôn sinh công ra môi trường."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hệ cô lập không nhận hoặc nhường nhiệt, công hay vật chất. Theo bảo toàn năng lượng, tổng năng lượng giữ nguyên; trong mô hình không đổi động năng và thế năng vĩ mô của đề, ΔU = 0."
+        },
+        {
+          "id": "ls-026",
+          "sourceNo": 26,
+          "q": "Trong thảo luận về chiều tự diễn biến của các quá trình sinh học, sinh viên sử dụng khái niệm entropi. Một cốc nước nóng tự nguội trong phòng chủ yếu minh họa:",
+          "options": [
+            "Sự vi phạm bảo toàn năng lượng.",
+            "Sự giảm entropi toàn hệ.",
+            "Khả năng nhiệt tự truyền từ lạnh sang nóng.",
+            "Chiều diễn biến theo nguyên lý thứ hai nhiệt động học."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nhiệt tự truyền từ nước nóng sang môi trường lạnh hơn tới khi chênh lệch nhiệt độ giảm. Chiều ngược lại không tự xảy ra nếu không có tác động ngoài, minh họa nguyên lý thứ hai."
+        },
+        {
+          "id": "ls-027",
+          "sourceNo": 27,
+          "q": "Khi so sánh trạng thái cân bằng và trạng thái dừng của cơ thể, nhóm cần chọn nhận định phù hợp. Cơ thể duy trì thân nhiệt và pH gần ổn định nhờ:",
+          "options": [
+            "Không có chuyển hóa bên trong.",
+            "Trạng thái dừng có trao đổi vật chất, năng lượng.",
+            "Entropi bên trong luôn bằng không.",
+            "Trạng thái cân bằng của hệ cô lập."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở trạng thái dừng, các thông số vĩ mô có thể gần ổn định trong khi vật chất và năng lượng vẫn liên tục đi qua hệ. Cơ thể duy trì pH và thân nhiệt nhờ điều hòa và chuyển hóa, không phải vì mọi quá trình đã ngừng."
+        },
+        {
+          "id": "ls-028",
+          "sourceNo": 28,
+          "q": "Khi phân tích cân bằng năng lượng của cơ thể, nhóm học tập liên hệ các nguyên lý nhiệt động học với hệ sống. Từ tình huống trên, có nhận định: “Nguyên lý thứ nhất cho biết cả lượng năng lượng và chiều tự diễn biến của quá trình”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Nguyên lý thứ nhất bảo toàn năng lượng nhưng không tự quyết định quá trình diễn ra theo chiều nào. Nguyên lý thứ hai bổ sung điều kiện về chiều diễn biến và giới hạn chuyển nhiệt thành công."
+        },
+        {
+          "id": "ls-029",
+          "sourceNo": 29,
+          "q": "Một sinh viên đang giải thích vì sao cơ thể luôn trao đổi vật chất và năng lượng với môi trường. Từ tình huống trên, có nhận định: “Ở trạng thái dừng, cơ thể vẫn liên tục trao đổi vật chất và năng lượng với môi trường”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Ở trạng thái dừng, các thông số vĩ mô có thể gần ổn định trong khi vật chất và năng lượng vẫn liên tục đi qua hệ. Cơ thể duy trì pH và thân nhiệt nhờ điều hòa và chuyển hóa, không phải vì mọi quá trình đã ngừng."
+        },
+        {
+          "id": "ls-030",
+          "sourceNo": 30,
+          "q": "Trong thảo luận về chiều tự diễn biến của các quá trình sinh học, sinh viên sử dụng khái niệm entropi. Từ tình huống trên, có nhận định: “Entropi của hệ cô lập có xu hướng tăng trong quá trình tự diễn biến”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguyên lý thứ nhất, nguyên lý thứ hai nhiệt động học và hệ thống sống",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Trong hệ cô lập, ΔS ≥ 0: tăng đối với quá trình không thuận nghịch và bằng 0 trong giới hạn thuận nghịch. Entropi riêng của cơ thể có thể không tăng vì cơ thể là hệ mở và thải entropi ra môi trường."
+        }
+      ]
+    },
+    {
+      "name": "BÀI 2. VẬN CHUYỂN VẬT CHẤT TRONG CƠ THỂ SINH VẬT",
+      "questions": [
+        {
+          "id": "ls-031",
+          "sourceNo": 31,
+          "q": "Khi phân tích sự trao đổi chất giữa các khoang dịch của cơ thể, sinh viên xem xét chuyển động của phân tử và ion. Một sinh viên gặp thuật ngữ “Phân tử sinh học”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Thành phần cấu trúc, dự trữ năng lượng và mang thông tin của cơ thể.",
+            "Tiểu phần mang điện tham gia cân bằng điện và điện thế sinh vật.",
+            "Chuyển động hỗn loạn của các phân tử do nhiệt.",
+            "Môi trường vận chuyển chất và diễn ra phản ứng hóa sinh."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Protein, lipid, glucid và acid nucleic đảm nhiệm các vai trò khác nhau như cấu trúc, xúc tác, dự trữ và thông tin di truyền. Không phải mỗi phân tử sinh học đều đồng thời làm tất cả các chức năng này."
+        },
+        {
+          "id": "ls-032",
+          "sourceNo": 32,
+          "q": "Một nhóm học tập đang giải thích sự khuếch tán của khí và chất tan trong cơ thể. Giảng viên yêu cầu nhận diện “Ion”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Môi trường vận chuyển chất và diễn ra phản ứng hóa sinh.",
+            "Mức chênh lệch nồng độ tạo động lực cho khuếch tán.",
+            "Tiểu phần mang điện tham gia cân bằng điện và điện thế sinh vật.",
+            "Trạng thái không còn dòng khuếch tán thuần do nồng độ đã san bằng."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ion mang điện do mất hoặc nhận electron. Sự phân bố Na⁺, K⁺, Cl⁻ và tính thấm chọn lọc của màng góp phần tạo điện thế; chuyển động ion cũng tạo dòng điện trong dịch sinh học."
+        },
+        {
+          "id": "ls-033",
+          "sourceNo": 33,
+          "q": "Trong tình huống trao đổi O₂ giữa phế nang và máu, sinh viên cần vận dụng khái niệm gradien. Nhóm học tập phân tích khái niệm “Dung môi”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Tiểu phần mang điện tham gia cân bằng điện và điện thế sinh vật.",
+            "Chất hòa tan hoặc phân tán các chất khác trong dung dịch.",
+            "Mức chênh lệch nồng độ tạo động lực cho khuếch tán.",
+            "Sự vận chuyển chất tan từ nơi nồng độ cao đến nơi thấp."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dung môi là môi trường hòa tan chất tan; trong phần lớn dịch cơ thể, dung môi chủ yếu là nước. Dung môi khác chất tan và không nhất thiết là thành phần tạo điện tích."
+        },
+        {
+          "id": "ls-034",
+          "sourceNo": 34,
+          "q": "Khi xem xét một dung dịch sinh học, sinh viên cần nhận diện vai trò của dung môi, chất tan và ion. Nhóm học tập cần làm rõ khái niệm “Dung dịch sinh học”. Mô tả nào đúng nhất?",
+          "options": [
+            "Mức chênh lệch nồng độ tạo động lực cho khuếch tán.",
+            "Tiểu phần mang điện tham gia cân bằng điện và điện thế sinh vật.",
+            "Môi trường vận chuyển chất và diễn ra phản ứng hóa sinh.",
+            "Thành phần cấu trúc, dự trữ năng lượng và mang thông tin của cơ thể."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dịch sinh học giúp vận chuyển chất, duy trì môi trường phản ứng và hỗ trợ trao đổi qua màng. Chức năng chọn lọc trao đổi thuộc đặc tính màng và chất vận chuyển, không phải dung dịch “ngăn hoàn toàn” trao đổi chất."
+        },
+        {
+          "id": "ls-035",
+          "sourceNo": 35,
+          "q": "Khi phân tích sự trao đổi chất giữa các khoang dịch của cơ thể, sinh viên xem xét chuyển động của phân tử và ion. Một sinh viên gặp thuật ngữ “Khuếch tán”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Sự vận chuyển chất tan từ nơi nồng độ cao đến nơi thấp.",
+            "Mức chênh lệch nồng độ tạo động lực cho khuếch tán.",
+            "Chất hòa tan hoặc phân tán các chất khác trong dung dịch.",
+            "Tiểu phần mang điện tham gia cân bằng điện và điện thế sinh vật."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chuyển động ngẫu nhiên của phân tử tạo dòng khuếch tán thuần từ vùng nồng độ cao đến thấp trong mô hình chất tan trung hòa. Định luật Fick viết J = −D·dc/dx; dấu trừ thể hiện hướng ngược gradien nồng độ. Với ion còn phải xét điện trường."
+        },
+        {
+          "id": "ls-036",
+          "sourceNo": 36,
+          "q": "Một nhóm học tập đang giải thích sự khuếch tán của khí và chất tan trong cơ thể. Giảng viên yêu cầu nhận diện “Gradien nồng độ”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Sự vận chuyển chất tan từ nơi nồng độ cao đến nơi thấp.",
+            "Thành phần cấu trúc, dự trữ năng lượng và mang thông tin của cơ thể.",
+            "Trạng thái không còn dòng khuếch tán thuần do nồng độ đã san bằng.",
+            "Mức chênh lệch nồng độ tạo động lực cho khuếch tán."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chuyển động ngẫu nhiên của phân tử tạo dòng khuếch tán thuần từ vùng nồng độ cao đến thấp trong mô hình chất tan trung hòa. Định luật Fick viết J = −D·dc/dx; dấu trừ thể hiện hướng ngược gradien nồng độ. Với ion còn phải xét điện trường."
+        },
+        {
+          "id": "ls-037",
+          "sourceNo": 37,
+          "q": "Trong tình huống trao đổi O₂ giữa phế nang và máu, sinh viên cần vận dụng khái niệm gradien. Nhóm học tập phân tích khái niệm “Chuyển động nhiệt”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Chuyển động hỗn loạn của các phân tử do nhiệt.",
+            "Trạng thái không còn dòng khuếch tán thuần do nồng độ đã san bằng.",
+            "Sự vận chuyển chất tan từ nơi nồng độ cao đến nơi thấp.",
+            "Chất hòa tan hoặc phân tán các chất khác trong dung dịch."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các phân tử chuyển động nhiệt liên tục và hỗn loạn; nhiệt độ phản ánh mức năng lượng chuyển động nhiệt. Chuyển động vi mô này vẫn tồn tại khi hệ không có dòng vận chuyển thuần."
+        },
+        {
+          "id": "ls-038",
+          "sourceNo": 38,
+          "q": "Khi xem xét một dung dịch sinh học, sinh viên cần nhận diện vai trò của dung môi, chất tan và ion. Nhóm học tập cần làm rõ khái niệm “Cân bằng khuếch tán”. Mô tả nào đúng nhất?",
+          "options": [
+            "Thành phần cấu trúc, dự trữ năng lượng và mang thông tin của cơ thể.",
+            "Chuyển động hỗn loạn của các phân tử do nhiệt.",
+            "Trạng thái không còn dòng khuếch tán thuần do nồng độ đã san bằng.",
+            "Chất hòa tan hoặc phân tán các chất khác trong dung dịch."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cân bằng khuếch tán không có nghĩa phân tử đứng yên. Chúng vẫn di chuyển hai chiều, nhưng lượng đi qua mỗi chiều cân bằng nên dòng thuần bằng 0 trong mô hình đang xét."
+        },
+        {
+          "id": "ls-039",
+          "sourceNo": 39,
+          "q": "Khi phân tích sự trao đổi chất giữa các khoang dịch của cơ thể, sinh viên xem xét chuyển động của phân tử và ion. O₂ đi từ phế nang vào máu chủ yếu theo cơ chế:",
+          "options": [
+            "Khuếch tán theo gradien áp suất riêng phần.",
+            "Thực bào.",
+            "Ẩm bào.",
+            "Vận chuyển chủ động dùng ATP."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khí khuếch tán theo chênh lệch áp suất riêng phần. PO₂ của phế nang cao hơn máu tĩnh mạch đến phổi nên O₂ đi vào máu mà không cần một bơm sử dụng ATP trực tiếp."
+        },
+        {
+          "id": "ls-040",
+          "sourceNo": 40,
+          "q": "Một nhóm học tập đang giải thích sự khuếch tán của khí và chất tan trong cơ thể. Động lực trực tiếp của khuếch tán chất tan là:",
+          "options": [
+            "Lực co cơ.",
+            "Áp suất thủy tĩnh bên ngoài.",
+            "Sự chênh lệch nồng độ.",
+            "Sự phân hủy ATP bắt buộc."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chuyển động ngẫu nhiên của phân tử tạo dòng khuếch tán thuần từ vùng nồng độ cao đến thấp trong mô hình chất tan trung hòa. Định luật Fick viết J = −D·dc/dx; dấu trừ thể hiện hướng ngược gradien nồng độ. Với ion còn phải xét điện trường."
+        },
+        {
+          "id": "ls-041",
+          "sourceNo": 41,
+          "q": "Trong tình huống trao đổi O₂ giữa phế nang và máu, sinh viên cần vận dụng khái niệm gradien. Khi gradien nồng độ bằng không, kết quả phù hợp nhất là:",
+          "options": [
+            "Áp suất thẩm thấu tăng vô hạn.",
+            "Không còn dòng khuếch tán thuần.",
+            "Chất tan chuyển động chủ động.",
+            "Mọi phân tử ngừng chuyển động."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cân bằng khuếch tán không có nghĩa phân tử đứng yên. Chúng vẫn di chuyển hai chiều, nhưng lượng đi qua mỗi chiều cân bằng nên dòng thuần bằng 0 trong mô hình đang xét."
+        },
+        {
+          "id": "ls-042",
+          "sourceNo": 42,
+          "q": "Khi xem xét một dung dịch sinh học, sinh viên cần nhận diện vai trò của dung môi, chất tan và ion. Vai trò nào sau đây KHÔNG phải vai trò điển hình của dung dịch trong cơ thể?",
+          "options": [
+            "Làm môi trường phản ứng hóa sinh.",
+            "Vận chuyển vật chất.",
+            "Góp phần điều hòa thân nhiệt.",
+            "Ngăn hoàn toàn sự trao đổi chất qua màng."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dịch sinh học giúp vận chuyển chất, duy trì môi trường phản ứng và hỗ trợ trao đổi qua màng. Chức năng chọn lọc trao đổi thuộc đặc tính màng và chất vận chuyển, không phải dung dịch “ngăn hoàn toàn” trao đổi chất."
+        },
+        {
+          "id": "ls-043",
+          "sourceNo": 43,
+          "q": "Khi phân tích sự trao đổi chất giữa các khoang dịch của cơ thể, sinh viên xem xét chuyển động của phân tử và ion. Từ tình huống trên, có nhận định: “Khuếch tán thuần diễn ra từ nơi nồng độ thấp đến nơi nồng độ cao”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Chuyển động ngẫu nhiên của phân tử tạo dòng khuếch tán thuần từ vùng nồng độ cao đến thấp trong mô hình chất tan trung hòa. Định luật Fick viết J = −D·dc/dx; dấu trừ thể hiện hướng ngược gradien nồng độ. Với ion còn phải xét điện trường."
+        },
+        {
+          "id": "ls-044",
+          "sourceNo": 44,
+          "q": "Một nhóm học tập đang giải thích sự khuếch tán của khí và chất tan trong cơ thể. Từ tình huống trên, có nhận định: “Các ion Na⁺, K⁺ và Cl⁻ có vai trò trong hình thành điện thế sinh vật”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Ion mang điện do mất hoặc nhận electron. Sự phân bố Na⁺, K⁺, Cl⁻ và tính thấm chọn lọc của màng góp phần tạo điện thế; chuyển động ion cũng tạo dòng điện trong dịch sinh học."
+        },
+        {
+          "id": "ls-045",
+          "sourceNo": 45,
+          "q": "Trong tình huống trao đổi O₂ giữa phế nang và máu, sinh viên cần vận dụng khái niệm gradien. Từ tình huống trên, có nhận định: “Khi đạt cân bằng khuếch tán, các phân tử vẫn tiếp tục chuyển động nhiệt hỗn loạn”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Phân tử, ion, dung dịch và hiện tượng khuếch tán",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Cân bằng khuếch tán không có nghĩa phân tử đứng yên. Chúng vẫn di chuyển hai chiều, nhưng lượng đi qua mỗi chiều cân bằng nên dòng thuần bằng 0 trong mô hình đang xét."
+        },
+        {
+          "id": "ls-046",
+          "sourceNo": 46,
+          "q": "Một điều dưỡng chuẩn bị dung dịch truyền và cần dự đoán ảnh hưởng của môi trường thẩm thấu lên tế bào máu. Giảng viên yêu cầu nhận diện “Màng bán thấm”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Áp suất cần để ngăn dòng dung môi do thẩm thấu.",
+            "Màng cho dung môi qua nhưng hạn chế một số chất tan.",
+            "Dung dịch có áp suất thẩm thấu cao hơn dịch nội bào.",
+            "Sự chuyển dung môi qua màng bán thấm về phía dung dịch đậm đặc hơn."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Màng bán thấm cho dung môi đi qua dễ hơn một số chất tan. Sự hạn chế chất tan này tạo điều kiện để chênh lệch thế hóa học của nước gây thẩm thấu."
+        },
+        {
+          "id": "ls-047",
+          "sourceNo": 47,
+          "q": "Trong thí nghiệm với màng bán thấm, sinh viên theo dõi sự dịch chuyển của nước giữa hai dung dịch. Nhóm học tập phân tích khái niệm “Thẩm thấu”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Màng cho dung môi qua nhưng hạn chế một số chất tan.",
+            "Sự chuyển dung môi qua màng bán thấm về phía dung dịch đậm đặc hơn.",
+            "Dung dịch có áp suất thẩm thấu thấp hơn dịch nội bào.",
+            "Áp suất cần để ngăn dòng dung môi do thẩm thấu."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thẩm thấu là dòng nước thuần qua màng về phía có nồng độ chất tan không thấm qua màng cao hơn, khi chưa có chênh lệch áp suất đủ bù. Đây là vận chuyển dung môi, khác khuếch tán chất tan."
+        },
+        {
+          "id": "ls-048",
+          "sourceNo": 48,
+          "q": "Khi so sánh dung dịch đẳng trương, nhược trương và ưu trương, nhóm học tập cần dự đoán thay đổi thể tích tế bào. Nhóm học tập cần làm rõ khái niệm “Áp suất thẩm thấu”. Mô tả nào đúng nhất?",
+          "options": [
+            "Áp suất cần để ngăn dòng dung môi do thẩm thấu.",
+            "Dung dịch có áp suất thẩm thấu gần bằng dịch nội bào.",
+            "Hậu quả tế bào mất nước khi đặt trong môi trường ưu trương.",
+            "Hậu quả tế bào nhận nước khi đặt trong môi trường nhược trương."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Áp suất thẩm thấu là áp suất cần đặt để ngăn dòng thẩm thấu thuần. Với dung dịch loãng lý tưởng, π ≈ iCRT nên phụ thuộc số tiểu phân và nhiệt độ, không chỉ khối lượng chất tan."
+        },
+        {
+          "id": "ls-049",
+          "sourceNo": 49,
+          "q": "Trong thực hành Lý sinh, sinh viên đang giải thích ý nghĩa của áp suất thẩm thấu đối với tế bào. Một sinh viên gặp thuật ngữ “Dung dịch đẳng trương”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Dung dịch có áp suất thẩm thấu gần bằng dịch nội bào.",
+            "Dung dịch có áp suất thẩm thấu thấp hơn dịch nội bào.",
+            "Áp suất cần để ngăn dòng dung môi do thẩm thấu.",
+            "Hậu quả tế bào nhận nước khi đặt trong môi trường nhược trương."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dung dịch đẳng trương không gây thay đổi thể tích tế bào đáng kể vì áp suất thẩm thấu hiệu dụng hai phía tương đương. Cần phân biệt đẳng trương với chỉ bằng tổng nồng độ thẩm thấu, vì chất tan có thể xuyên màng."
+        },
+        {
+          "id": "ls-050",
+          "sourceNo": 50,
+          "q": "Một điều dưỡng chuẩn bị dung dịch truyền và cần dự đoán ảnh hưởng của môi trường thẩm thấu lên tế bào máu. Giảng viên yêu cầu nhận diện “Dung dịch nhược trương”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Dung dịch có áp suất thẩm thấu gần bằng dịch nội bào.",
+            "Dung dịch có áp suất thẩm thấu thấp hơn dịch nội bào.",
+            "Áp suất cần để ngăn dòng dung môi do thẩm thấu.",
+            "Dung dịch có áp suất thẩm thấu cao hơn dịch nội bào."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Môi trường nhược trương có nồng độ chất tan hiệu dụng thấp hơn trong tế bào. Nước đi vào làm tế bào trương; hồng cầu có thể vỡ nếu chênh lệch đủ lớn."
+        },
+        {
+          "id": "ls-051",
+          "sourceNo": 51,
+          "q": "Trong thí nghiệm với màng bán thấm, sinh viên theo dõi sự dịch chuyển của nước giữa hai dung dịch. Nhóm học tập phân tích khái niệm “Dung dịch ưu trương”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Dung dịch có áp suất thẩm thấu gần bằng dịch nội bào.",
+            "Áp suất cần để ngăn dòng dung môi do thẩm thấu.",
+            "Dung dịch có áp suất thẩm thấu cao hơn dịch nội bào.",
+            "Hậu quả tế bào nhận nước khi đặt trong môi trường nhược trương."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong môi trường ưu trương, nước đi ra khỏi tế bào về phía có nồng độ chất tan hiệu dụng cao hơn. Vì vậy tế bào co lại, không trương lên."
+        },
+        {
+          "id": "ls-052",
+          "sourceNo": 52,
+          "q": "Khi so sánh dung dịch đẳng trương, nhược trương và ưu trương, nhóm học tập cần dự đoán thay đổi thể tích tế bào. Nhóm học tập cần làm rõ khái niệm “Co tế bào”. Mô tả nào đúng nhất?",
+          "options": [
+            "Dung dịch có áp suất thẩm thấu cao hơn dịch nội bào.",
+            "Dung dịch có áp suất thẩm thấu thấp hơn dịch nội bào.",
+            "Hậu quả tế bào mất nước khi đặt trong môi trường ưu trương.",
+            "Áp suất cần để ngăn dòng dung môi do thẩm thấu."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong môi trường ưu trương, nước đi ra khỏi tế bào về phía có nồng độ chất tan hiệu dụng cao hơn. Vì vậy tế bào co lại, không trương lên."
+        },
+        {
+          "id": "ls-053",
+          "sourceNo": 53,
+          "q": "Trong thực hành Lý sinh, sinh viên đang giải thích ý nghĩa của áp suất thẩm thấu đối với tế bào. Một sinh viên gặp thuật ngữ “Trương tế bào”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Áp suất cần để ngăn dòng dung môi do thẩm thấu.",
+            "Dung dịch có áp suất thẩm thấu gần bằng dịch nội bào.",
+            "Màng cho dung môi qua nhưng hạn chế một số chất tan.",
+            "Hậu quả tế bào nhận nước khi đặt trong môi trường nhược trương."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Môi trường nhược trương có nồng độ chất tan hiệu dụng thấp hơn trong tế bào. Nước đi vào làm tế bào trương; hồng cầu có thể vỡ nếu chênh lệch đủ lớn."
+        },
+        {
+          "id": "ls-054",
+          "sourceNo": 54,
+          "q": "Một điều dưỡng chuẩn bị dung dịch truyền và cần dự đoán ảnh hưởng của môi trường thẩm thấu lên tế bào máu. Tế bào máu đặt trong dung dịch nhược trương sẽ có xu hướng:",
+          "options": [
+            "Mất nước và co lại.",
+            "Nhận nước và trương lên.",
+            "Ngừng chuyển động phân tử.",
+            "Giữ nguyên thể tích trong mọi trường hợp."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Môi trường nhược trương có nồng độ chất tan hiệu dụng thấp hơn trong tế bào. Nước đi vào làm tế bào trương; hồng cầu có thể vỡ nếu chênh lệch đủ lớn."
+        },
+        {
+          "id": "ls-055",
+          "sourceNo": 55,
+          "q": "Trong thí nghiệm với màng bán thấm, sinh viên theo dõi sự dịch chuyển của nước giữa hai dung dịch. Tế bào đặt trong dung dịch ưu trương sẽ:",
+          "options": [
+            "Mất nước ra môi trường và co lại.",
+            "Không có trao đổi nước.",
+            "Tăng tổng lượng chất tan nội bào do thực bào.",
+            "Nhận nước và vỡ ngay."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong môi trường ưu trương, nước đi ra khỏi tế bào về phía có nồng độ chất tan hiệu dụng cao hơn. Vì vậy tế bào co lại, không trương lên."
+        },
+        {
+          "id": "ls-056",
+          "sourceNo": 56,
+          "q": "Khi so sánh dung dịch đẳng trương, nhược trương và ưu trương, nhóm học tập cần dự đoán thay đổi thể tích tế bào. Ý nghĩa quan trọng của dung dịch truyền đẳng trương là:",
+          "options": [
+            "Làm hồng cầu luôn co nhỏ.",
+            "Ngăn hoàn toàn trao đổi nước.",
+            "Hạn chế biến đổi thể tích tế bào máu.",
+            "Làm hồng cầu luôn trương to."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dung dịch đẳng trương không gây thay đổi thể tích tế bào đáng kể vì áp suất thẩm thấu hiệu dụng hai phía tương đương. Cần phân biệt đẳng trương với chỉ bằng tổng nồng độ thẩm thấu, vì chất tan có thể xuyên màng."
+        },
+        {
+          "id": "ls-057",
+          "sourceNo": 57,
+          "q": "Trong thực hành Lý sinh, sinh viên đang giải thích ý nghĩa của áp suất thẩm thấu đối với tế bào. Trong thẩm thấu, thành phần dịch chuyển chủ yếu qua màng bán thấm là:",
+          "options": [
+            "Dung môi.",
+            "Chất tan có kích thước lớn.",
+            "Protein màng.",
+            "Tế bào máu."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thẩm thấu là dòng nước thuần qua màng về phía có nồng độ chất tan không thấm qua màng cao hơn, khi chưa có chênh lệch áp suất đủ bù. Đây là vận chuyển dung môi, khác khuếch tán chất tan."
+        },
+        {
+          "id": "ls-058",
+          "sourceNo": 58,
+          "q": "Một điều dưỡng chuẩn bị dung dịch truyền và cần dự đoán ảnh hưởng của môi trường thẩm thấu lên tế bào máu. Từ tình huống trên, có nhận định: “Nước thẩm thấu về phía dung dịch có nồng độ chất tan cao hơn”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Thẩm thấu là dòng nước thuần qua màng về phía có nồng độ chất tan không thấm qua màng cao hơn, khi chưa có chênh lệch áp suất đủ bù. Đây là vận chuyển dung môi, khác khuếch tán chất tan."
+        },
+        {
+          "id": "ls-059",
+          "sourceNo": 59,
+          "q": "Trong thí nghiệm với màng bán thấm, sinh viên theo dõi sự dịch chuyển của nước giữa hai dung dịch. Từ tình huống trên, có nhận định: “Dung dịch ưu trương làm tế bào nhận nước và trương lên”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Trong môi trường ưu trương, nước đi ra khỏi tế bào về phía có nồng độ chất tan hiệu dụng cao hơn. Vì vậy tế bào co lại, không trương lên."
+        },
+        {
+          "id": "ls-060",
+          "sourceNo": 60,
+          "q": "Khi so sánh dung dịch đẳng trương, nhược trương và ưu trương, nhóm học tập cần dự đoán thay đổi thể tích tế bào. Từ tình huống trên, có nhận định: “Áp suất thẩm thấu liên quan đến số lượng tiểu phân chất tan trong dung dịch”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Thẩm thấu, áp suất thẩm thấu và ứng dụng",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Áp suất thẩm thấu là áp suất cần đặt để ngăn dòng thẩm thấu thuần. Với dung dịch loãng lý tưởng, π ≈ iCRT nên phụ thuộc số tiểu phân và nhiệt độ, không chỉ khối lượng chất tan."
+        },
+        {
+          "id": "ls-061",
+          "sourceNo": 61,
+          "q": "Một người bệnh giảm protein huyết tương xuất hiện phù, nhóm học tập phân tích các lực chi phối trao đổi dịch qua mao mạch. Nhóm học tập phân tích khái niệm “Lọc”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Lọc qua màng có lỗ nhỏ giữ lại đại phân tử và tế bào.",
+            "Lực đẩy dịch từ nơi áp suất cao sang nơi áp suất thấp.",
+            "Vận chuyển dung dịch qua màng dưới tác dụng chênh lệch áp suất.",
+            "Vùng thường có xu hướng tái hấp thu dịch về lòng mạch."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Lọc là dòng dung môi cùng các chất có thể qua màng dưới tác dụng chênh lệch áp suất. Khác với khuếch tán thuần túy, lực thúc đẩy ở đây chủ yếu là chênh lệch áp suất cơ học."
+        },
+        {
+          "id": "ls-062",
+          "sourceNo": 62,
+          "q": "Trong mô hình màng cho nước và phân tử nhỏ đi qua nhưng giữ lại protein, sinh viên cần phân biệt lọc và siêu lọc. Nhóm học tập cần làm rõ khái niệm “Siêu lọc”. Mô tả nào đúng nhất?",
+          "options": [
+            "Tình trạng tích tụ dịch quá mức trong khoảng gian bào.",
+            "Vận chuyển dung dịch qua màng dưới tác dụng chênh lệch áp suất.",
+            "Lọc qua màng có lỗ nhỏ giữ lại đại phân tử và tế bào.",
+            "Vùng thường có xu hướng lọc dịch ra gian bào."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Màng siêu lọc cho nước và các chất đủ nhỏ đi qua nhưng giữ lại nhiều đại phân tử, tùy kích thước lỗ và điện tích. Do đó không thể suy rằng mọi chất hòa tan đều lọt qua màng như nhau."
+        },
+        {
+          "id": "ls-063",
+          "sourceNo": 63,
+          "q": "Khi phân tích trao đổi dịch ở đầu động mạch và đầu tĩnh mạch mao mạch, sinh viên xem xét áp suất thủy tĩnh và áp suất keo. Một sinh viên gặp thuật ngữ “Áp suất thủy tĩnh”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Vận chuyển dung dịch qua màng dưới tác dụng chênh lệch áp suất.",
+            "Lực đẩy dịch từ nơi áp suất cao sang nơi áp suất thấp.",
+            "Vùng thường có xu hướng lọc dịch ra gian bào.",
+            "Tình trạng tích tụ dịch quá mức trong khoảng gian bào."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chênh lệch áp suất thủy tĩnh đẩy dịch qua thành mạch từ phía áp suất cao hơn. Áp suất là lực trên một đơn vị diện tích; phương án nguồn diễn đạt giản lược bằng từ “lực đẩy”."
+        },
+        {
+          "id": "ls-064",
+          "sourceNo": 64,
+          "q": "Trong thảo luận về phù, nhóm học tập cần liên hệ protein huyết tương với phân bố nước giữa lòng mạch và gian bào. Giảng viên yêu cầu nhận diện “Áp suất keo”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Vùng thường có xu hướng tái hấp thu dịch về lòng mạch.",
+            "Lực đẩy dịch từ nơi áp suất cao sang nơi áp suất thấp.",
+            "Thành phần quan trọng tạo áp suất thẩm thấu keo của máu.",
+            "Lực thẩm thấu do protein kéo nước về khoang chứa protein."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Protein khó qua thành mạch, đặc biệt albumin, tạo thành phần áp suất thẩm thấu keo giúp giữ nước trong lòng mạch. Đây là một thành phần của cân bằng dịch, không phải lực duy nhất."
+        },
+        {
+          "id": "ls-065",
+          "sourceNo": 65,
+          "q": "Một người bệnh giảm protein huyết tương xuất hiện phù, nhóm học tập phân tích các lực chi phối trao đổi dịch qua mao mạch. Nhóm học tập phân tích khái niệm “Đầu động mạch mao mạch”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Thành phần quan trọng tạo áp suất thẩm thấu keo của máu.",
+            "Lực đẩy dịch từ nơi áp suất cao sang nơi áp suất thấp.",
+            "Vận chuyển dung dịch qua màng dưới tác dụng chênh lệch áp suất.",
+            "Vùng thường có xu hướng lọc dịch ra gian bào."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Theo mô hình Starling nhập môn, áp suất thủy tĩnh mao mạch ở phía động mạch tương đối cao nên thúc đẩy lọc ra mô. Mức lọc thực tế còn phụ thuộc áp suất mô, tính thấm, glycocalyx và dẫn lưu bạch huyết."
+        },
+        {
+          "id": "ls-066",
+          "sourceNo": 66,
+          "q": "Trong mô hình màng cho nước và phân tử nhỏ đi qua nhưng giữ lại protein, sinh viên cần phân biệt lọc và siêu lọc. Nhóm học tập cần làm rõ khái niệm “Đầu tĩnh mạch mao mạch”. Mô tả nào đúng nhất?",
+          "options": [
+            "Lực đẩy dịch từ nơi áp suất cao sang nơi áp suất thấp.",
+            "Lọc qua màng có lỗ nhỏ giữ lại đại phân tử và tế bào.",
+            "Lực thẩm thấu do protein kéo nước về khoang chứa protein.",
+            "Vùng thường có xu hướng tái hấp thu dịch về lòng mạch."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Giữ đáp án D theo mô hình Starling cổ điển của đề: áp suất thủy tĩnh giảm về phía tĩnh mạch nên xu hướng hút dịch tương đối tăng. Mô hình cập nhật cho thấy nhiều mao mạch không tái hấp thu bền vững ở trạng thái ổn định; bạch huyết đưa phần lớn dịch lọc trở về tuần hoàn."
+        },
+        {
+          "id": "ls-067",
+          "sourceNo": 67,
+          "q": "Khi phân tích trao đổi dịch ở đầu động mạch và đầu tĩnh mạch mao mạch, sinh viên xem xét áp suất thủy tĩnh và áp suất keo. Một sinh viên gặp thuật ngữ “Phù”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Lực thẩm thấu do protein kéo nước về khoang chứa protein.",
+            "Vùng thường có xu hướng tái hấp thu dịch về lòng mạch.",
+            "Vùng thường có xu hướng lọc dịch ra gian bào.",
+            "Tình trạng tích tụ dịch quá mức trong khoảng gian bào."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phù là tích tụ dịch quá mức ở khoảng kẽ. Nó có thể do tăng lọc, giảm áp suất keo, tăng tính thấm hoặc giảm dẫn lưu bạch huyết, chứ không có một nguyên nhân duy nhất."
+        },
+        {
+          "id": "ls-068",
+          "sourceNo": 68,
+          "q": "Trong thảo luận về phù, nhóm học tập cần liên hệ protein huyết tương với phân bố nước giữa lòng mạch và gian bào. Giảng viên yêu cầu nhận diện “Protein huyết tương”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Vùng thường có xu hướng lọc dịch ra gian bào.",
+            "Lọc qua màng có lỗ nhỏ giữ lại đại phân tử và tế bào.",
+            "Thành phần quan trọng tạo áp suất thẩm thấu keo của máu.",
+            "Vận chuyển dung dịch qua màng dưới tác dụng chênh lệch áp suất."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Protein khó qua thành mạch, đặc biệt albumin, tạo thành phần áp suất thẩm thấu keo giúp giữ nước trong lòng mạch. Đây là một thành phần của cân bằng dịch, không phải lực duy nhất."
+        },
+        {
+          "id": "ls-069",
+          "sourceNo": 69,
+          "q": "Một người bệnh giảm protein huyết tương xuất hiện phù, nhóm học tập phân tích các lực chi phối trao đổi dịch qua mao mạch. Giảm protein huyết tương dễ gây phù vì:",
+          "options": [
+            "Làm giảm nước ở gian bào.",
+            "Làm mao mạch kín hoàn toàn.",
+            "Tăng áp suất keo huyết tương.",
+            "Giảm lực kéo nước trở lại lòng mạch."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Giảm albumin làm giảm khả năng giữ nước do áp suất keo huyết tương, thuận lợi cho dịch tích tụ ở mô. Phù thực tế còn phụ thuộc tính thấm thành mạch, giữ muối nước và khả năng dẫn lưu bạch huyết."
+        },
+        {
+          "id": "ls-070",
+          "sourceNo": 70,
+          "q": "Trong mô hình màng cho nước và phân tử nhỏ đi qua nhưng giữ lại protein, sinh viên cần phân biệt lọc và siêu lọc. Ở đầu động mạch của mao mạch, lực thường ưu thế là:",
+          "options": [
+            "Áp suất keo kéo dịch vào mạch.",
+            "Áp suất thủy tĩnh đẩy dịch ra ngoài.",
+            "Lực co của hồng cầu.",
+            "Lực điện của protein."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Theo mô hình Starling nhập môn, áp suất thủy tĩnh mao mạch ở phía động mạch tương đối cao nên thúc đẩy lọc ra mô. Mức lọc thực tế còn phụ thuộc áp suất mô, tính thấm, glycocalyx và dẫn lưu bạch huyết."
+        },
+        {
+          "id": "ls-071",
+          "sourceNo": 71,
+          "q": "Khi phân tích trao đổi dịch ở đầu động mạch và đầu tĩnh mạch mao mạch, sinh viên xem xét áp suất thủy tĩnh và áp suất keo. Siêu lọc khác lọc thông thường chủ yếu ở:",
+          "options": [
+            "Chỉ xảy ra trong khí.",
+            "Luôn cần ATP.",
+            "Không phụ thuộc áp suất.",
+            "Màng chọn lọc giữ lại các phân tử lớn."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Màng siêu lọc cho nước và các chất đủ nhỏ đi qua nhưng giữ lại nhiều đại phân tử, tùy kích thước lỗ và điện tích. Do đó không thể suy rằng mọi chất hòa tan đều lọt qua màng như nhau."
+        },
+        {
+          "id": "ls-072",
+          "sourceNo": 72,
+          "q": "Trong thảo luận về phù, nhóm học tập cần liên hệ protein huyết tương với phân bố nước giữa lòng mạch và gian bào. Một màng cho nước và ion nhỏ qua nhưng giữ lại protein minh họa:",
+          "options": [
+            "Vận chuyển chủ động.",
+            "Siêu lọc.",
+            "Thực bào.",
+            "Khuếch tán khí."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Màng siêu lọc cho nước và các chất đủ nhỏ đi qua nhưng giữ lại nhiều đại phân tử, tùy kích thước lỗ và điện tích. Do đó không thể suy rằng mọi chất hòa tan đều lọt qua màng như nhau."
+        },
+        {
+          "id": "ls-073",
+          "sourceNo": 73,
+          "q": "Một người bệnh giảm protein huyết tương xuất hiện phù, nhóm học tập phân tích các lực chi phối trao đổi dịch qua mao mạch. Từ tình huống trên, có nhận định: “Áp suất keo huyết tương chủ yếu do protein huyết tương tạo nên”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Protein khó qua thành mạch, đặc biệt albumin, tạo thành phần áp suất thẩm thấu keo giúp giữ nước trong lòng mạch. Đây là một thành phần của cân bằng dịch, không phải lực duy nhất."
+        },
+        {
+          "id": "ls-074",
+          "sourceNo": 74,
+          "q": "Trong mô hình màng cho nước và phân tử nhỏ đi qua nhưng giữ lại protein, sinh viên cần phân biệt lọc và siêu lọc. Từ tình huống trên, có nhận định: “Ở đầu tĩnh mạch mao mạch, áp suất thủy tĩnh luôn lớn hơn áp suất keo”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Từ “luôn” làm nhận định sai: không thể mặc định áp suất thủy tĩnh trội hơn áp suất keo ở mọi tình huống. Trao đổi dịch phụ thuộc tổng các chênh lệch áp suất hai phía và đặc tính hàng rào mao mạch."
+        },
+        {
+          "id": "ls-075",
+          "sourceNo": 75,
+          "q": "Khi phân tích trao đổi dịch ở đầu động mạch và đầu tĩnh mạch mao mạch, sinh viên xem xét áp suất thủy tĩnh và áp suất keo. Từ tình huống trên, có nhận định: “Phù có thể xuất hiện khi tái hấp thu dịch về lòng mạch bị giảm”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Lọc, siêu lọc và trao đổi qua thành mao mạch",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Theo mô hình trao đổi dịch của đề, giảm thu hồi dịch có thể góp phần gây phù. Theo cách hiểu hiện nay, cần tính cả vai trò chủ yếu của hệ bạch huyết và khả năng tăng lọc, không chỉ tái hấp thu ở đầu tĩnh mạch."
+        },
+        {
+          "id": "ls-076",
+          "sourceNo": 76,
+          "q": "Khi một ion đi ngược gradien nồng độ và quá trình giảm khi thiếu ATP, sinh viên phân tích cơ chế vận chuyển qua màng. Nhóm học tập cần làm rõ khái niệm “Vận chuyển thụ động”. Mô tả nào đúng nhất?",
+          "options": [
+            "Tế bào thu nhận dịch và các chất hòa tan bằng túi màng.",
+            "Protein màng tạo đường đi chọn lọc cho ion.",
+            "Túi nội bào hòa màng để giải phóng chất ra ngoài tế bào.",
+            "Vận chuyển theo gradien điện hóa, không dùng ATP trực tiếp."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vận chuyển thụ động diễn ra theo gradien điện hóa, không trực tiếp dùng ATP cho bước chuyển chất. Khuếch tán qua kênh hoặc chất mang vẫn có thể là thụ động dù có protein tham gia."
+        },
+        {
+          "id": "ls-077",
+          "sourceNo": 77,
+          "q": "Trong mô hình màng tế bào có ion không khuếch tán được, nhóm học tập xem xét cân bằng Donnan. Một sinh viên gặp thuật ngữ “Vận chuyển chủ động”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Protein màng tạo đường đi chọn lọc cho ion.",
+            "Phân bố ion qua màng khi một loại ion không khuếch tán được.",
+            "Vận chuyển ngược gradien và cần năng lượng chuyển hóa.",
+            "Tế bào bao lấy hạt lớn hoặc vi sinh vật."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vận chuyển chủ động dùng năng lượng để chuyển chất ngược gradien điện hóa. Năng lượng có thể đến trực tiếp từ ATP hoặc gián tiếp từ gradien của chất khác; vì vậy thiếu ATP có thể làm quá trình giảm."
+        },
+        {
+          "id": "ls-078",
+          "sourceNo": 78,
+          "q": "Một bạch cầu đang bao lấy vi khuẩn, sinh viên liên hệ hiện tượng này với các hình thức vận chuyển bằng túi màng. Giảng viên yêu cầu nhận diện “Kênh ion”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Túi nội bào hòa màng để giải phóng chất ra ngoài tế bào.",
+            "Phân bố ion qua màng khi một loại ion không khuếch tán được.",
+            "Protein màng dùng năng lượng để vận chuyển ion ngược gradien.",
+            "Protein màng tạo đường đi chọn lọc cho ion."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kênh ion tạo đường dẫn chọn lọc qua màng; khi mở, ion thường đi theo gradien điện hóa. Kênh khác bơm ở chỗ không tự dùng năng lượng để đẩy ion ngược gradien."
+        },
+        {
+          "id": "ls-079",
+          "sourceNo": 79,
+          "q": "Khi tế bào thu nhận dịch hoặc giải phóng chất ra ngoài, nhóm cần nhận diện cơ chế vận chuyển phù hợp. Nhóm học tập phân tích khái niệm “Bơm ion”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Vận chuyển ngược gradien và cần năng lượng chuyển hóa.",
+            "Protein màng dùng năng lượng để vận chuyển ion ngược gradien.",
+            "Vận chuyển theo gradien điện hóa, không dùng ATP trực tiếp.",
+            "Túi nội bào hòa màng để giải phóng chất ra ngoài tế bào."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vận chuyển chủ động dùng năng lượng để chuyển chất ngược gradien điện hóa. Năng lượng có thể đến trực tiếp từ ATP hoặc gián tiếp từ gradien của chất khác; vì vậy thiếu ATP có thể làm quá trình giảm."
+        },
+        {
+          "id": "ls-080",
+          "sourceNo": 80,
+          "q": "Khi một ion đi ngược gradien nồng độ và quá trình giảm khi thiếu ATP, sinh viên phân tích cơ chế vận chuyển qua màng. Nhóm học tập cần làm rõ khái niệm “Cân bằng Donnan”. Mô tả nào đúng nhất?",
+          "options": [
+            "Phân bố ion qua màng khi một loại ion không khuếch tán được.",
+            "Protein màng tạo đường đi chọn lọc cho ion.",
+            "Tế bào bao lấy hạt lớn hoặc vi sinh vật.",
+            "Vận chuyển ngược gradien và cần năng lượng chuyển hóa."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi có ion không thấm qua màng, các ion có thể thấm phân bố lại để đồng thời thỏa mãn cân bằng điện hóa và trung hòa điện của mỗi khoang. Vì thế nồng độ ion hai bên có thể khác nhau ở cân bằng Donnan."
+        },
+        {
+          "id": "ls-081",
+          "sourceNo": 81,
+          "q": "Trong mô hình màng tế bào có ion không khuếch tán được, nhóm học tập xem xét cân bằng Donnan. Một sinh viên gặp thuật ngữ “Thực bào”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Protein màng dùng năng lượng để vận chuyển ion ngược gradien.",
+            "Tế bào bao lấy hạt lớn hoặc vi sinh vật.",
+            "Protein màng tạo đường đi chọn lọc cho ion.",
+            "Vận chuyển ngược gradien và cần năng lượng chuyển hóa."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thực bào dùng màng tế bào bao lấy hạt lớn hoặc vi sinh vật thành túi rồi xử lý nội bào. Bạch cầu nuốt vi khuẩn là ví dụ điển hình, khác ẩm bào thu nhận dịch."
+        },
+        {
+          "id": "ls-082",
+          "sourceNo": 82,
+          "q": "Một bạch cầu đang bao lấy vi khuẩn, sinh viên liên hệ hiện tượng này với các hình thức vận chuyển bằng túi màng. Giảng viên yêu cầu nhận diện “Ẩm bào”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Protein màng tạo đường đi chọn lọc cho ion.",
+            "Tế bào thu nhận dịch và các chất hòa tan bằng túi màng.",
+            "Vận chuyển ngược gradien và cần năng lượng chuyển hóa.",
+            "Túi nội bào hòa màng để giải phóng chất ra ngoài tế bào."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ẩm bào thu nhận một lượng dịch ngoại bào cùng chất hòa tan bằng túi màng. Thu nhận hạt lớn như vi khuẩn thuộc thực bào, nên không thể đồng nhất hai cơ chế."
+        },
+        {
+          "id": "ls-083",
+          "sourceNo": 83,
+          "q": "Khi tế bào thu nhận dịch hoặc giải phóng chất ra ngoài, nhóm cần nhận diện cơ chế vận chuyển phù hợp. Nhóm học tập phân tích khái niệm “Bài xuất”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Túi nội bào hòa màng để giải phóng chất ra ngoài tế bào.",
+            "Protein màng dùng năng lượng để vận chuyển ion ngược gradien.",
+            "Tế bào thu nhận dịch và các chất hòa tan bằng túi màng.",
+            "Vận chuyển theo gradien điện hóa, không dùng ATP trực tiếp."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong xuất bào, túi chứa sản phẩm di chuyển tới và hòa với màng sinh chất, giải phóng chất ra ngoài. Cơ chế này phổ biến ở tế bào tuyến và đầu tận cùng thần kinh."
+        },
+        {
+          "id": "ls-084",
+          "sourceNo": 84,
+          "q": "Khi một ion đi ngược gradien nồng độ và quá trình giảm khi thiếu ATP, sinh viên phân tích cơ chế vận chuyển qua màng. Ion đi từ nơi nồng độ thấp đến nơi nồng độ cao và giảm khi thiếu ATP là:",
+          "options": [
+            "Vận chuyển chủ động.",
+            "Lọc.",
+            "Thẩm thấu.",
+            "Khuếch tán đơn thuần."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vận chuyển chủ động dùng năng lượng để chuyển chất ngược gradien điện hóa. Năng lượng có thể đến trực tiếp từ ATP hoặc gián tiếp từ gradien của chất khác; vì vậy thiếu ATP có thể làm quá trình giảm."
+        },
+        {
+          "id": "ls-085",
+          "sourceNo": 85,
+          "q": "Trong mô hình màng tế bào có ion không khuếch tán được, nhóm học tập xem xét cân bằng Donnan. Điều kiện đặc trưng để hình thành cân bằng Donnan là:",
+          "options": [
+            "Không có ion trong dung dịch.",
+            "Màng cho mọi chất qua tự do.",
+            "Hai phía màng không có nước.",
+            "Có ion mang điện không đi qua màng."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi có ion không thấm qua màng, các ion có thể thấm phân bố lại để đồng thời thỏa mãn cân bằng điện hóa và trung hòa điện của mỗi khoang. Vì thế nồng độ ion hai bên có thể khác nhau ở cân bằng Donnan."
+        },
+        {
+          "id": "ls-086",
+          "sourceNo": 86,
+          "q": "Một bạch cầu đang bao lấy vi khuẩn, sinh viên liên hệ hiện tượng này với các hình thức vận chuyển bằng túi màng. Bạch cầu bao lấy vi khuẩn là ví dụ của:",
+          "options": [
+            "Thực bào.",
+            "Siêu lọc.",
+            "Thẩm thấu.",
+            "Ẩm bào."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thực bào dùng màng tế bào bao lấy hạt lớn hoặc vi sinh vật thành túi rồi xử lý nội bào. Bạch cầu nuốt vi khuẩn là ví dụ điển hình, khác ẩm bào thu nhận dịch."
+        },
+        {
+          "id": "ls-087",
+          "sourceNo": 87,
+          "q": "Khi tế bào thu nhận dịch hoặc giải phóng chất ra ngoài, nhóm cần nhận diện cơ chế vận chuyển phù hợp. Tế bào tuyến giải phóng chất tiết bằng túi hòa với màng là:",
+          "options": [
+            "Bài xuất.",
+            "Khuếch tán đơn thuần.",
+            "Thực bào.",
+            "Thẩm thấu."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong xuất bào, túi chứa sản phẩm di chuyển tới và hòa với màng sinh chất, giải phóng chất ra ngoài. Cơ chế này phổ biến ở tế bào tuyến và đầu tận cùng thần kinh."
+        },
+        {
+          "id": "ls-088",
+          "sourceNo": 88,
+          "q": "Khi một ion đi ngược gradien nồng độ và quá trình giảm khi thiếu ATP, sinh viên phân tích cơ chế vận chuyển qua màng. Từ tình huống trên, có nhận định: “Vận chuyển chủ động có thể đưa chất ngược chiều gradien nồng độ”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Vận chuyển chủ động dùng năng lượng để chuyển chất ngược gradien điện hóa. Năng lượng có thể đến trực tiếp từ ATP hoặc gián tiếp từ gradien của chất khác; vì vậy thiếu ATP có thể làm quá trình giảm."
+        },
+        {
+          "id": "ls-089",
+          "sourceNo": 89,
+          "q": "Trong mô hình màng tế bào có ion không khuếch tán được, nhóm học tập xem xét cân bằng Donnan. Từ tình huống trên, có nhận định: “Ẩm bào là hình thức tế bào nuốt các hạt lớn như vi khuẩn”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Ẩm bào thu nhận một lượng dịch ngoại bào cùng chất hòa tan bằng túi màng. Thu nhận hạt lớn như vi khuẩn thuộc thực bào, nên không thể đồng nhất hai cơ chế."
+        },
+        {
+          "id": "ls-090",
+          "sourceNo": 90,
+          "q": "Một bạch cầu đang bao lấy vi khuẩn, sinh viên liên hệ hiện tượng này với các hình thức vận chuyển bằng túi màng. Từ tình huống trên, có nhận định: “Cân bằng Donnan có thể làm nồng độ ion hai phía màng không bằng nhau”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển qua màng tế bào, cân bằng Donnan, thực bào và ẩm bào",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Khi có ion không thấm qua màng, các ion có thể thấm phân bố lại để đồng thời thỏa mãn cân bằng điện hóa và trung hòa điện của mỗi khoang. Vì thế nồng độ ion hai bên có thể khác nhau ở cân bằng Donnan."
+        }
+      ]
+    },
+    {
+      "name": "BÀI 3. LÝ SINH TUẦN HOÀN VÀ HÔ HẤP",
+      "questions": [
+        {
+          "id": "ls-091",
+          "sourceNo": 91,
+          "q": "Khi phân tích dòng máu trong hệ mạch, sinh viên liên hệ chức năng tim và cấu trúc mạch với các quy luật dòng chảy. Giảng viên yêu cầu nhận diện “Tim”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Bơm tạo chênh lệch áp suất để duy trì dòng máu.",
+            "Biểu thị bảo toàn lưu lượng trong dòng chảy ổn định.",
+            "Giúp duy trì dòng máu trong thời kỳ tim giãn.",
+            "Mạch đưa máu về tim và có hệ van hỗ trợ."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tim cung cấp năng lượng cơ học để tạo chênh lệch áp suất giữa các đoạn tuần hoàn. Chính chênh lệch áp suất, không phải áp suất tuyệt đối đơn lẻ, thúc đẩy dòng máu."
+        },
+        {
+          "id": "ls-092",
+          "sourceNo": 92,
+          "q": "Một nhóm học tập đang giải thích vì sao tốc độ máu khác nhau giữa động mạch, mao mạch và tĩnh mạch. Nhóm học tập phân tích khái niệm “Van tim”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Mạch dẫn máu từ tim đi và chịu áp suất tương đối cao.",
+            "Biểu thị bảo toàn lưu lượng trong dòng chảy ổn định.",
+            "Cấu trúc giúp dòng máu đi chủ yếu theo một chiều.",
+            "Mô tả lưu lượng chất lỏng qua ống phụ thuộc mạnh bán kính."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Van mở và đóng thụ động theo chênh lệch áp suất hai phía, hạn chế máu quay ngược. Van không thay tim tạo lực bơm nhưng giúp hoạt động bơm có hiệu quả theo một chiều."
+        },
+        {
+          "id": "ls-093",
+          "sourceNo": 93,
+          "q": "Trong tình huống thay đổi bán kính mạch, sinh viên vận dụng quy luật Poiseuille để dự đoán sức cản và lưu lượng. Nhóm học tập cần làm rõ khái niệm “Động mạch”. Mô tả nào đúng nhất?",
+          "options": [
+            "Mô tả lưu lượng chất lỏng qua ống phụ thuộc mạnh bán kính.",
+            "Mạch có thành mỏng, thuận lợi cho trao đổi chất.",
+            "Bơm tạo chênh lệch áp suất để duy trì dòng máu.",
+            "Mạch dẫn máu từ tim đi và chịu áp suất tương đối cao."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Động mạch được định nghĩa theo hướng đưa máu rời tim, không theo hàm lượng O₂. Thành đàn hồi và cơ giúp chịu áp lực; động mạch phổi là ví dụ động mạch mang máu ít O₂."
+        },
+        {
+          "id": "ls-094",
+          "sourceNo": 94,
+          "q": "Khi quan sát hoạt động van tim và tính đàn hồi động mạch, sinh viên cần nhận diện ý nghĩa đối với dòng máu. Một sinh viên gặp thuật ngữ “Tĩnh mạch”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Mô tả lưu lượng chất lỏng qua ống phụ thuộc mạnh bán kính.",
+            "Mạch đưa máu về tim và có hệ van hỗ trợ.",
+            "Mạch có thành mỏng, thuận lợi cho trao đổi chất.",
+            "Giúp duy trì dòng máu trong thời kỳ tim giãn."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tĩnh mạch đưa máu về tim và thường có áp suất thấp. Nhiều tĩnh mạch chi có van hỗ trợ hồi lưu cùng bơm cơ; không phải mọi tĩnh mạch đều có van."
+        },
+        {
+          "id": "ls-095",
+          "sourceNo": 95,
+          "q": "Khi phân tích dòng máu trong hệ mạch, sinh viên liên hệ chức năng tim và cấu trúc mạch với các quy luật dòng chảy. Giảng viên yêu cầu nhận diện “Mao mạch”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Biểu thị bảo toàn lưu lượng trong dòng chảy ổn định.",
+            "Cấu trúc giúp dòng máu đi chủ yếu theo một chiều.",
+            "Giúp duy trì dòng máu trong thời kỳ tim giãn.",
+            "Mạch có thành mỏng, thuận lợi cho trao đổi chất."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thành mao mạch rất mỏng làm giảm quãng đường khuếch tán giữa máu và mô. Tổng diện tích mạng mao mạch lớn, thuận lợi trao đổi khí, nước và các chất."
+        },
+        {
+          "id": "ls-096",
+          "sourceNo": 96,
+          "q": "Một nhóm học tập đang giải thích vì sao tốc độ máu khác nhau giữa động mạch, mao mạch và tĩnh mạch. Nhóm học tập phân tích khái niệm “Định luật Poiseuille”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Biểu thị bảo toàn lưu lượng trong dòng chảy ổn định.",
+            "Mạch dẫn máu từ tim đi và chịu áp suất tương đối cao.",
+            "Mạch đưa máu về tim và có hệ van hỗ trợ.",
+            "Mô tả lưu lượng chất lỏng qua ống phụ thuộc mạnh bán kính."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Với dòng tầng trong ống trụ lý tưởng, Q = πΔP·r⁴/(8ηl), còn R = 8ηl/(πr⁴). Giảm bán kính một nửa làm sức cản tăng 16 lần nếu các yếu tố khác giữ nguyên; mạch thật chỉ gần đúng mô hình này."
+        },
+        {
+          "id": "ls-097",
+          "sourceNo": 97,
+          "q": "Trong tình huống thay đổi bán kính mạch, sinh viên vận dụng quy luật Poiseuille để dự đoán sức cản và lưu lượng. Nhóm học tập cần làm rõ khái niệm “Phương trình liên tục”. Mô tả nào đúng nhất?",
+          "options": [
+            "Bơm tạo chênh lệch áp suất để duy trì dòng máu.",
+            "Mạch dẫn máu từ tim đi và chịu áp suất tương đối cao.",
+            "Mạch có thành mỏng, thuận lợi cho trao đổi chất.",
+            "Biểu thị bảo toàn lưu lượng trong dòng chảy ổn định."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dòng ổn định của chất lỏng gần như không nén được thỏa Q = vS. Mạng mao mạch có tổng tiết diện rất lớn nên vận tốc trung bình nhỏ, dù mỗi mao mạch riêng lẻ rất hẹp."
+        },
+        {
+          "id": "ls-098",
+          "sourceNo": 98,
+          "q": "Khi quan sát hoạt động van tim và tính đàn hồi động mạch, sinh viên cần nhận diện ý nghĩa đối với dòng máu. Một sinh viên gặp thuật ngữ “Tính đàn hồi động mạch”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Mạch có thành mỏng, thuận lợi cho trao đổi chất.",
+            "Giúp duy trì dòng máu trong thời kỳ tim giãn.",
+            "Mô tả lưu lượng chất lỏng qua ống phụ thuộc mạnh bán kính.",
+            "Mạch dẫn máu từ tim đi và chịu áp suất tương đối cao."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Động mạch đàn hồi giãn ra khi tim tống máu rồi co hồi khi tim giãn, giải phóng năng lượng đã tích trữ. Cơ chế này làm dòng máu ít gián đoạn hơn giữa các nhịp tim."
+        },
+        {
+          "id": "ls-099",
+          "sourceNo": 99,
+          "q": "Khi phân tích dòng máu trong hệ mạch, sinh viên liên hệ chức năng tim và cấu trúc mạch với các quy luật dòng chảy. Theo Poiseuille, khi bán kính mạch giảm thì sức cản dòng máu:",
+          "options": [
+            "Không đổi.",
+            "Bằng không.",
+            "Giảm rất mạnh.",
+            "Tăng rất mạnh."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Với dòng tầng trong ống trụ lý tưởng, Q = πΔP·r⁴/(8ηl), còn R = 8ηl/(πr⁴). Giảm bán kính một nửa làm sức cản tăng 16 lần nếu các yếu tố khác giữ nguyên; mạch thật chỉ gần đúng mô hình này."
+        },
+        {
+          "id": "ls-100",
+          "sourceNo": 100,
+          "q": "Một nhóm học tập đang giải thích vì sao tốc độ máu khác nhau giữa động mạch, mao mạch và tĩnh mạch. Tốc độ máu thấp ở mao mạch chủ yếu do:",
+          "options": [
+            "Áp suất ở mao mạch lớn nhất.",
+            "Mao mạch không có máu.",
+            "Độ nhớt máu bằng không.",
+            "Tổng tiết diện mao mạch rất lớn."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dòng ổn định của chất lỏng gần như không nén được thỏa Q = vS. Mạng mao mạch có tổng tiết diện rất lớn nên vận tốc trung bình nhỏ, dù mỗi mao mạch riêng lẻ rất hẹp."
+        },
+        {
+          "id": "ls-101",
+          "sourceNo": 101,
+          "q": "Trong tình huống thay đổi bán kính mạch, sinh viên vận dụng quy luật Poiseuille để dự đoán sức cản và lưu lượng. Vai trò quan trọng nhất của van tim là:",
+          "options": [
+            "Trao đổi khí.",
+            "Hạn chế dòng máu chảy ngược.",
+            "Tạo tế bào máu.",
+            "Làm giảm độ nhớt máu."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Van mở và đóng thụ động theo chênh lệch áp suất hai phía, hạn chế máu quay ngược. Van không thay tim tạo lực bơm nhưng giúp hoạt động bơm có hiệu quả theo một chiều."
+        },
+        {
+          "id": "ls-102",
+          "sourceNo": 102,
+          "q": "Khi quan sát hoạt động van tim và tính đàn hồi động mạch, sinh viên cần nhận diện ý nghĩa đối với dòng máu. Thành mao mạch mỏng có ý nghĩa:",
+          "options": [
+            "Làm tăng áp suất tối đa.",
+            "Thay thế chức năng tim.",
+            "Ngăn hoàn toàn khuếch tán.",
+            "Tạo điều kiện trao đổi chất giữa máu và mô."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thành mao mạch rất mỏng làm giảm quãng đường khuếch tán giữa máu và mô. Tổng diện tích mạng mao mạch lớn, thuận lợi trao đổi khí, nước và các chất."
+        },
+        {
+          "id": "ls-103",
+          "sourceNo": 103,
+          "q": "Khi phân tích dòng máu trong hệ mạch, sinh viên liên hệ chức năng tim và cấu trúc mạch với các quy luật dòng chảy. Từ tình huống trên, có nhận định: “Lưu lượng qua mạch phụ thuộc mạnh vào lũy thừa bậc bốn của bán kính”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai",
+            "bai-tap"
+          ],
+          "explain": "Với dòng tầng trong ống trụ lý tưởng, Q = πΔP·r⁴/(8ηl), còn R = 8ηl/(πr⁴). Giảm bán kính một nửa làm sức cản tăng 16 lần nếu các yếu tố khác giữ nguyên; mạch thật chỉ gần đúng mô hình này."
+        },
+        {
+          "id": "ls-104",
+          "sourceNo": 104,
+          "q": "Một nhóm học tập đang giải thích vì sao tốc độ máu khác nhau giữa động mạch, mao mạch và tĩnh mạch. Từ tình huống trên, có nhận định: “Tổng tiết diện hệ mao mạch nhỏ hơn tiết diện động mạch chủ”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Dòng ổn định của chất lỏng gần như không nén được thỏa Q = vS. Mạng mao mạch có tổng tiết diện rất lớn nên vận tốc trung bình nhỏ, dù mỗi mao mạch riêng lẻ rất hẹp."
+        },
+        {
+          "id": "ls-105",
+          "sourceNo": 105,
+          "q": "Trong tình huống thay đổi bán kính mạch, sinh viên vận dụng quy luật Poiseuille để dự đoán sức cản và lưu lượng. Từ tình huống trên, có nhận định: “Tính đàn hồi của động mạch giúp dòng máu tương đối liên tục”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Tính chất vật lý của tim, mạch máu và dòng máu",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Động mạch đàn hồi giãn ra khi tim tống máu rồi co hồi khi tim giãn, giải phóng năng lượng đã tích trữ. Cơ chế này làm dòng máu ít gián đoạn hơn giữa các nhịp tim."
+        },
+        {
+          "id": "ls-106",
+          "sourceNo": 106,
+          "q": "Một người bệnh mất nước có hematocrit tăng, nhóm học tập phân tích ảnh hưởng của độ nhớt lên tuần hoàn. Nhóm học tập phân tích khái niệm “Huyết áp”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Áp lực của máu tác dụng lên thành mạch.",
+            "Vị trí điều chỉnh sức cản ngoại vi quan trọng.",
+            "Tỷ lệ thể tích tế bào máu trong toàn bộ máu.",
+            "Tăng bán kính mạch và thường làm giảm sức cản."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Huyết áp là áp lực máu lên thành mạch, thường được biểu diễn bằng mmHg trong lâm sàng. Huyết áp thay đổi theo vị trí và theo chu kỳ tim."
+        },
+        {
+          "id": "ls-107",
+          "sourceNo": 107,
+          "q": "Khi một người đứng dậy đột ngột và thấy choáng, sinh viên xem xét tác động của trọng trường lên phân bố máu. Nhóm học tập cần làm rõ khái niệm “Sức cản mạch”. Mô tả nào đúng nhất?",
+          "options": [
+            "Yếu tố cản trở dòng máu do hình học mạch và độ nhớt.",
+            "Yếu tố tạo chênh lệch áp suất theo độ cao trong cơ thể.",
+            "Tỷ lệ thể tích tế bào máu trong toàn bộ máu.",
+            "Giảm bán kính mạch và thường làm tăng sức cản."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Theo mô hình Poiseuille, R tăng theo độ nhớt η và chiều dài l, giảm theo r⁴. Vì vậy máu nhớt hơn cản trở dòng chảy mạnh hơn khi hình học mạch không đổi."
+        },
+        {
+          "id": "ls-108",
+          "sourceNo": 108,
+          "q": "Trong tình huống co mạch hoặc giãn mạch, sinh viên cần dự đoán thay đổi sức cản và lưu lượng. Một sinh viên gặp thuật ngữ “Độ nhớt máu”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Mức ma sát nội tại giữa các lớp máu khi chảy.",
+            "Tỷ lệ thể tích tế bào máu trong toàn bộ máu.",
+            "Vị trí điều chỉnh sức cản ngoại vi quan trọng.",
+            "Yếu tố tạo chênh lệch áp suất theo độ cao trong cơ thể."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Độ nhớt biểu thị ma sát nội giữa các lớp chất lỏng chuyển động tương đối. Máu là chất lỏng phi Newton, nên độ nhớt biểu kiến còn phụ thuộc tốc độ cắt và thành phần tế bào."
+        },
+        {
+          "id": "ls-109",
+          "sourceNo": 109,
+          "q": "Khi đánh giá huyết áp và sức cản ngoại vi, nhóm học tập tập trung vào vai trò của tiểu động mạch. Giảng viên yêu cầu nhận diện “Hematocrit”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Tăng bán kính mạch và thường làm giảm sức cản.",
+            "Yếu tố cản trở dòng máu do hình học mạch và độ nhớt.",
+            "Vị trí điều chỉnh sức cản ngoại vi quan trọng.",
+            "Tỷ lệ thể tích tế bào máu trong toàn bộ máu."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hematocrit chính xác là tỷ lệ thể tích hồng cầu trên thể tích máu toàn phần, thường biểu diễn bằng %. Phương án D của đề dùng “tế bào máu” hơi rộng; hồng cầu chiếm áp đảo thể tích tế bào nên đây là đáp án gần nhất."
+        },
+        {
+          "id": "ls-110",
+          "sourceNo": 110,
+          "q": "Một người bệnh mất nước có hematocrit tăng, nhóm học tập phân tích ảnh hưởng của độ nhớt lên tuần hoàn. Nhóm học tập phân tích khái niệm “Tiểu động mạch”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Tăng bán kính mạch và thường làm giảm sức cản.",
+            "Áp lực của máu tác dụng lên thành mạch.",
+            "Giảm bán kính mạch và thường làm tăng sức cản.",
+            "Vị trí điều chỉnh sức cản ngoại vi quan trọng."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tiểu động mạch có cơ trơn điều chỉnh mạnh đường kính và sức cản, nên là nơi giảm áp đáng kể và phân phối lưu lượng tới các cơ quan. Đây là mạch sức cản quan trọng của tuần hoàn hệ thống."
+        },
+        {
+          "id": "ls-111",
+          "sourceNo": 111,
+          "q": "Khi một người đứng dậy đột ngột và thấy choáng, sinh viên xem xét tác động của trọng trường lên phân bố máu. Nhóm học tập cần làm rõ khái niệm “Trọng trường”. Mô tả nào đúng nhất?",
+          "options": [
+            "Tỷ lệ thể tích tế bào máu trong toàn bộ máu.",
+            "Mức ma sát nội tại giữa các lớp máu khi chảy.",
+            "Vị trí điều chỉnh sức cản ngoại vi quan trọng.",
+            "Yếu tố tạo chênh lệch áp suất theo độ cao trong cơ thể."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chênh lệch độ cao tạo chênh lệch áp suất thủy tĩnh ΔP = ρgΔh. Vì vậy tư thế cơ thể ảnh hưởng áp suất tại chân, tim và đầu; cần xét cùng phản xạ điều hòa tuần hoàn."
+        },
+        {
+          "id": "ls-112",
+          "sourceNo": 112,
+          "q": "Trong tình huống co mạch hoặc giãn mạch, sinh viên cần dự đoán thay đổi sức cản và lưu lượng. Một sinh viên gặp thuật ngữ “Giãn mạch”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Mức ma sát nội tại giữa các lớp máu khi chảy.",
+            "Yếu tố cản trở dòng máu do hình học mạch và độ nhớt.",
+            "Vị trí điều chỉnh sức cản ngoại vi quan trọng.",
+            "Tăng bán kính mạch và thường làm giảm sức cản."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Giãn mạch làm tăng bán kính, giảm sức cản. Với chênh lệch áp suất không đổi, Q = ΔP/R tăng; không thể khẳng định lưu lượng tăng nếu mọi yếu tố khác cũng thay đổi tùy ý."
+        },
+        {
+          "id": "ls-113",
+          "sourceNo": 113,
+          "q": "Khi đánh giá huyết áp và sức cản ngoại vi, nhóm học tập tập trung vào vai trò của tiểu động mạch. Giảng viên yêu cầu nhận diện “Co mạch”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Giảm bán kính mạch và thường làm tăng sức cản.",
+            "Yếu tố tạo chênh lệch áp suất theo độ cao trong cơ thể.",
+            "Tỷ lệ thể tích tế bào máu trong toàn bộ máu.",
+            "Tăng bán kính mạch và thường làm giảm sức cản."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Co cơ trơn thành mạch làm giảm đường kính lòng mạch và thường tăng sức cản. Co mạch không có nghĩa bán kính tăng; đó là giãn mạch."
+        },
+        {
+          "id": "ls-114",
+          "sourceNo": 114,
+          "q": "Một người bệnh mất nước có hematocrit tăng, nhóm học tập phân tích ảnh hưởng của độ nhớt lên tuần hoàn. Mất nước làm hematocrit tăng thường dẫn đến:",
+          "options": [
+            "Độ nhớt máu giảm về không.",
+            "Độ nhớt máu tăng.",
+            "Không ảnh hưởng tuần hoàn.",
+            "Sức cản giảm mạnh."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mất nước làm giảm thể tích huyết tương, có thể gây cô đặc máu và tăng hematocrit. Tỷ lệ hồng cầu cao hơn thường làm tăng độ nhớt; diễn biến thực tế còn tùy nguyên nhân và mức mất dịch."
+        },
+        {
+          "id": "ls-115",
+          "sourceNo": 115,
+          "q": "Khi một người đứng dậy đột ngột và thấy choáng, sinh viên xem xét tác động của trọng trường lên phân bố máu. Vị trí giảm áp suất lớn nhất trong hệ mạch thường là:",
+          "options": [
+            "Tiểu động mạch.",
+            "Buồng tim.",
+            "Tĩnh mạch chủ.",
+            "Mao mạch phổi."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tiểu động mạch có cơ trơn điều chỉnh mạnh đường kính và sức cản, nên là nơi giảm áp đáng kể và phân phối lưu lượng tới các cơ quan. Đây là mạch sức cản quan trọng của tuần hoàn hệ thống."
+        },
+        {
+          "id": "ls-116",
+          "sourceNo": 116,
+          "q": "Trong tình huống co mạch hoặc giãn mạch, sinh viên cần dự đoán thay đổi sức cản và lưu lượng. Khi mạch giãn, nếu các yếu tố khác không đổi, lưu lượng có xu hướng:",
+          "options": [
+            "Bằng không.",
+            "Giảm.",
+            "Tăng.",
+            "Đổi chiều."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Giãn mạch làm tăng bán kính, giảm sức cản. Với chênh lệch áp suất không đổi, Q = ΔP/R tăng; không thể khẳng định lưu lượng tăng nếu mọi yếu tố khác cũng thay đổi tùy ý."
+        },
+        {
+          "id": "ls-117",
+          "sourceNo": 117,
+          "q": "Khi đánh giá huyết áp và sức cản ngoại vi, nhóm học tập tập trung vào vai trò của tiểu động mạch. Đứng dậy đột ngột có thể gây choáng do:",
+          "options": [
+            "Trọng trường làm máu tạm thời dồn xuống chi dưới.",
+            "Áp suất khí quyển bằng không.",
+            "Tim ngừng co vĩnh viễn.",
+            "Máu mất hoàn toàn độ nhớt."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi đứng dậy, trọng lực làm máu dồn xuống phần thấp, tạm giảm hồi lưu tĩnh mạch và cung lượng tim. Nếu đáp ứng điều hòa không đủ nhanh, tưới máu não giảm có thể gây choáng."
+        },
+        {
+          "id": "ls-118",
+          "sourceNo": 118,
+          "q": "Một người bệnh mất nước có hematocrit tăng, nhóm học tập phân tích ảnh hưởng của độ nhớt lên tuần hoàn. Từ tình huống trên, có nhận định: “Độ nhớt máu tăng làm sức cản dòng chảy tăng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Theo mô hình Poiseuille, R tăng theo độ nhớt η và chiều dài l, giảm theo r⁴. Vì vậy máu nhớt hơn cản trở dòng chảy mạnh hơn khi hình học mạch không đổi."
+        },
+        {
+          "id": "ls-119",
+          "sourceNo": 119,
+          "q": "Khi một người đứng dậy đột ngột và thấy choáng, sinh viên xem xét tác động của trọng trường lên phân bố máu. Từ tình huống trên, có nhận định: “Co mạch làm bán kính mạch tăng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Co cơ trơn thành mạch làm giảm đường kính lòng mạch và thường tăng sức cản. Co mạch không có nghĩa bán kính tăng; đó là giãn mạch."
+        },
+        {
+          "id": "ls-120",
+          "sourceNo": 120,
+          "q": "Trong tình huống co mạch hoặc giãn mạch, sinh viên cần dự đoán thay đổi sức cản và lưu lượng. Từ tình huống trên, có nhận định: “Trọng trường có thể ảnh hưởng phân bố áp suất máu trong cơ thể”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Áp suất, tốc độ, độ nhớt của máu và các yếu tố ảnh hưởng tuần hoàn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Chênh lệch độ cao tạo chênh lệch áp suất thủy tĩnh ΔP = ρgΔh. Vì vậy tư thế cơ thể ảnh hưởng áp suất tại chân, tim và đầu; cần xét cùng phản xạ điều hòa tuần hoàn."
+        },
+        {
+          "id": "ls-121",
+          "sourceNo": 121,
+          "q": "Khi quan sát một nhịp hít vào bình thường, sinh viên phân tích sự thay đổi thể tích lồng ngực và áp suất phế nang. Nhóm học tập cần làm rõ khái niệm “Cơ hoành”. Mô tả nào đúng nhất?",
+          "options": [
+            "Sự đưa không khí vào và ra khỏi phổi.",
+            "Quá trình chủ yếu thụ động nhờ tính đàn hồi phổi.",
+            "Cơ hô hấp chính làm thay đổi thể tích lồng ngực.",
+            "Ở nhiệt độ không đổi, áp suất khí tỉ lệ nghịch thể tích."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cơ hoành co và hạ xuống khi hít vào, tăng kích thước lồng ngực. Đây là cơ hít vào chính khi nghỉ; các cơ khác tham gia tùy mức gắng sức."
+        },
+        {
+          "id": "ls-122",
+          "sourceNo": 122,
+          "q": "Một người bị tràn khí màng phổi có nguy cơ xẹp phổi, nhóm học tập xem xét vai trò của áp suất khoang màng phổi. Một sinh viên gặp thuật ngữ “Hít vào”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Khoang áp suất âm giúp phổi áp sát thành ngực.",
+            "Cơ hô hấp chính làm thay đổi thể tích lồng ngực.",
+            "Quá trình thể tích lồng ngực tăng và áp suất phế nang giảm.",
+            "Đơn vị trao đổi khí có thành mỏng và diện tích lớn."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi lồng ngực và phổi nở, áp suất phế nang tạm giảm dưới khí quyển nên khí đi vào. Cuối thì hít vào khi dòng khí dừng, áp suất phế nang lại gần bằng khí quyển."
+        },
+        {
+          "id": "ls-123",
+          "sourceNo": 123,
+          "q": "Trong thảo luận về cơ học hô hấp, sinh viên liên hệ cơ hoành, tính đàn hồi phổi và định luật Boyle. Giảng viên yêu cầu nhận diện “Thở ra bình thường”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Chất làm giảm sức căng bề mặt phế nang.",
+            "Đơn vị trao đổi khí có thành mỏng và diện tích lớn.",
+            "Quá trình chủ yếu thụ động nhờ tính đàn hồi phổi.",
+            "Ở nhiệt độ không đổi, áp suất khí tỉ lệ nghịch thể tích."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thở ra lúc nghỉ chủ yếu do các cơ hít vào giãn và hệ phổi–lồng ngực co hồi đàn hồi. Thở ra gắng sức khác ở chỗ có sự tham gia tích cực của cơ bụng và cơ liên sườn trong."
+        },
+        {
+          "id": "ls-124",
+          "sourceNo": 124,
+          "q": "Khi giải thích ổn định của phế nang, sinh viên cần xem xét tác dụng của surfactant. Nhóm học tập phân tích khái niệm “Khoang màng phổi”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Cơ hô hấp chính làm thay đổi thể tích lồng ngực.",
+            "Ở nhiệt độ không đổi, áp suất khí tỉ lệ nghịch thể tích.",
+            "Khoang áp suất âm giúp phổi áp sát thành ngực.",
+            "Sự đưa không khí vào và ra khỏi phổi."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở người tự thở bình thường, áp suất màng phổi thấp hơn khí quyển, tạo chênh áp xuyên phổi giữ phổi nở. Không khí vào khoang màng phổi có thể làm mất chênh áp này và gây xẹp phổi; không áp dụng dấu áp suất này cho mọi tình huống thông khí nhân tạo."
+        },
+        {
+          "id": "ls-125",
+          "sourceNo": 125,
+          "q": "Khi quan sát một nhịp hít vào bình thường, sinh viên phân tích sự thay đổi thể tích lồng ngực và áp suất phế nang. Nhóm học tập cần làm rõ khái niệm “Phế nang”. Mô tả nào đúng nhất?",
+          "options": [
+            "Ở nhiệt độ không đổi, áp suất khí tỉ lệ nghịch thể tích.",
+            "Quá trình chủ yếu thụ động nhờ tính đàn hồi phổi.",
+            "Đơn vị trao đổi khí có thành mỏng và diện tích lớn.",
+            "Chất làm giảm sức căng bề mặt phế nang."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nhiều phế nang tạo diện tích trao đổi lớn; hàng rào khí–máu mỏng giúp giảm quãng đường khuếch tán. Cả diện tích và độ dày đều ảnh hưởng hiệu quả trao đổi khí."
+        },
+        {
+          "id": "ls-126",
+          "sourceNo": 126,
+          "q": "Một người bị tràn khí màng phổi có nguy cơ xẹp phổi, nhóm học tập xem xét vai trò của áp suất khoang màng phổi. Một sinh viên gặp thuật ngữ “Surfactant”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Khoang áp suất âm giúp phổi áp sát thành ngực.",
+            "Quá trình thể tích lồng ngực tăng và áp suất phế nang giảm.",
+            "Quá trình chủ yếu thụ động nhờ tính đàn hồi phổi.",
+            "Chất làm giảm sức căng bề mặt phế nang."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Surfactant làm giảm sức căng ở mặt phân cách khí–dịch, giảm công cần để làm nở phổi và giúp ổn định phế nang. Nó đặc biệt quan trọng trong hạn chế xu hướng xẹp ở phế nang nhỏ."
+        },
+        {
+          "id": "ls-127",
+          "sourceNo": 127,
+          "q": "Trong thảo luận về cơ học hô hấp, sinh viên liên hệ cơ hoành, tính đàn hồi phổi và định luật Boyle. Giảng viên yêu cầu nhận diện “Định luật Boyle”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Khoang áp suất âm giúp phổi áp sát thành ngực.",
+            "Ở nhiệt độ không đổi, áp suất khí tỉ lệ nghịch thể tích.",
+            "Cơ hô hấp chính làm thay đổi thể tích lồng ngực.",
+            "Quá trình thể tích lồng ngực tăng và áp suất phế nang giảm."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Với một lượng khí cố định ở nhiệt độ không đổi, PV = hằng số. Tăng thể tích làm áp suất giảm; áp dụng vào hô hấp cần nhớ phổi còn trao đổi khí với môi trường."
+        },
+        {
+          "id": "ls-128",
+          "sourceNo": 128,
+          "q": "Khi giải thích ổn định của phế nang, sinh viên cần xem xét tác dụng của surfactant. Nhóm học tập phân tích khái niệm “Thông khí phổi”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Cơ hô hấp chính làm thay đổi thể tích lồng ngực.",
+            "Sự đưa không khí vào và ra khỏi phổi.",
+            "Quá trình chủ yếu thụ động nhờ tính đàn hồi phổi.",
+            "Quá trình thể tích lồng ngực tăng và áp suất phế nang giảm."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thông khí là chuyển động khối của không khí vào và ra phổi. Nó khác khuếch tán O₂/CO₂ qua màng hô hấp và khác hô hấp tế bào."
+        },
+        {
+          "id": "ls-129",
+          "sourceNo": 129,
+          "q": "Khi quan sát một nhịp hít vào bình thường, sinh viên phân tích sự thay đổi thể tích lồng ngực và áp suất phế nang. Khi hít vào bình thường, áp suất trong phế nang:",
+          "options": [
+            "Không thay đổi.",
+            "Luôn bằng không tuyệt đối.",
+            "Tăng cao hơn áp suất khí quyển.",
+            "Giảm thấp hơn áp suất khí quyển."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi lồng ngực và phổi nở, áp suất phế nang tạm giảm dưới khí quyển nên khí đi vào. Cuối thì hít vào khi dòng khí dừng, áp suất phế nang lại gần bằng khí quyển."
+        },
+        {
+          "id": "ls-130",
+          "sourceNo": 130,
+          "q": "Một người bị tràn khí màng phổi có nguy cơ xẹp phổi, nhóm học tập xem xét vai trò của áp suất khoang màng phổi. Không khí lọt vào khoang màng phổi có thể làm phổi xẹp vì:",
+          "options": [
+            "Surfactant tăng vô hạn.",
+            "Mất chênh lệch áp suất giữ phổi nở.",
+            "Áp suất phế nang luôn âm vô hạn.",
+            "Cơ hoành co liên tục."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở người tự thở bình thường, áp suất màng phổi thấp hơn khí quyển, tạo chênh áp xuyên phổi giữ phổi nở. Không khí vào khoang màng phổi có thể làm mất chênh áp này và gây xẹp phổi; không áp dụng dấu áp suất này cho mọi tình huống thông khí nhân tạo."
+        },
+        {
+          "id": "ls-131",
+          "sourceNo": 131,
+          "q": "Trong thảo luận về cơ học hô hấp, sinh viên liên hệ cơ hoành, tính đàn hồi phổi và định luật Boyle. Surfactant có tác dụng chính là:",
+          "options": [
+            "Giảm sức căng bề mặt và hạn chế xẹp phế nang.",
+            "Làm tăng áp suất thẩm thấu huyết tương.",
+            "Tạo hemoglobin.",
+            "Tăng độ nhớt máu."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Surfactant làm giảm sức căng ở mặt phân cách khí–dịch, giảm công cần để làm nở phổi và giúp ổn định phế nang. Nó đặc biệt quan trọng trong hạn chế xu hướng xẹp ở phế nang nhỏ."
+        },
+        {
+          "id": "ls-132",
+          "sourceNo": 132,
+          "q": "Khi giải thích ổn định của phế nang, sinh viên cần xem xét tác dụng của surfactant. Thở ra bình thường chủ yếu do:",
+          "options": [
+            "Co mạnh cơ hô hấp phụ.",
+            "Tăng áp suất thẩm thấu.",
+            "Bơm ion màng phế nang.",
+            "Tính đàn hồi của phổi và lồng ngực."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thở ra lúc nghỉ chủ yếu do các cơ hít vào giãn và hệ phổi–lồng ngực co hồi đàn hồi. Thở ra gắng sức khác ở chỗ có sự tham gia tích cực của cơ bụng và cơ liên sườn trong."
+        },
+        {
+          "id": "ls-133",
+          "sourceNo": 133,
+          "q": "Khi quan sát một nhịp hít vào bình thường, sinh viên phân tích sự thay đổi thể tích lồng ngực và áp suất phế nang. Từ tình huống trên, có nhận định: “Khi thể tích phổi tăng, áp suất khí trong phổi có xu hướng giảm”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Khi lồng ngực và phổi nở, áp suất phế nang tạm giảm dưới khí quyển nên khí đi vào. Cuối thì hít vào khi dòng khí dừng, áp suất phế nang lại gần bằng khí quyển."
+        },
+        {
+          "id": "ls-134",
+          "sourceNo": 134,
+          "q": "Một người bị tràn khí màng phổi có nguy cơ xẹp phổi, nhóm học tập xem xét vai trò của áp suất khoang màng phổi. Từ tình huống trên, có nhận định: “Khoang màng phổi bình thường có áp suất dương cao hơn khí quyển”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Ở người tự thở bình thường, áp suất màng phổi thấp hơn khí quyển, tạo chênh áp xuyên phổi giữ phổi nở. Không khí vào khoang màng phổi có thể làm mất chênh áp này và gây xẹp phổi; không áp dụng dấu áp suất này cho mọi tình huống thông khí nhân tạo."
+        },
+        {
+          "id": "ls-135",
+          "sourceNo": 135,
+          "q": "Trong thảo luận về cơ học hô hấp, sinh viên liên hệ cơ hoành, tính đàn hồi phổi và định luật Boyle. Từ tình huống trên, có nhận định: “Phế nang có diện tích trao đổi lớn và thành mỏng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cấu tạo hệ hô hấp và cơ học hô hấp",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Nhiều phế nang tạo diện tích trao đổi lớn; hàng rào khí–máu mỏng giúp giảm quãng đường khuếch tán. Cả diện tích và độ dày đều ảnh hưởng hiệu quả trao đổi khí."
+        },
+        {
+          "id": "ls-136",
+          "sourceNo": 136,
+          "q": "Ở phế nang, O₂ khuếch tán vào máu theo chênh lệch áp suất riêng phần, nhóm học tập phân tích cơ chế vận chuyển khí. Một sinh viên gặp thuật ngữ “Áp suất riêng phần”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Phần oxy nhỏ hòa tan trực tiếp trong huyết tương.",
+            "Protein hồng cầu vận chuyển phần lớn oxy trong máu.",
+            "Phần áp suất do một khí thành phần tạo ra trong hỗn hợp.",
+            "Môi trường có áp suất khí quyển và áp suất riêng phần oxy thấp."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong hỗn hợp khí lý tưởng, áp suất riêng phần bằng tỷ phần mol của khí nhân áp suất toàn phần. Chênh lệch áp suất riêng phần của từng khí quyết định hướng khuếch tán của khí đó."
+        },
+        {
+          "id": "ls-137",
+          "sourceNo": 137,
+          "q": "Một người lên vùng cao có biểu hiện tăng thông khí, sinh viên xem xét các yếu tố ảnh hưởng trao đổi khí. Giảng viên yêu cầu nhận diện “Khuếch tán khí”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Dòng khí theo gradien áp suất riêng phần.",
+            "Phần áp suất do một khí thành phần tạo ra trong hỗn hợp.",
+            "Phản ứng tăng lượng khí trao đổi qua phổi mỗi phút.",
+            "Hàng rào mỏng giữa khí phế nang và máu mao mạch."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khí khuếch tán theo chênh lệch áp suất riêng phần. PO₂ của phế nang cao hơn máu tĩnh mạch đến phổi nên O₂ đi vào máu mà không cần một bơm sử dụng ATP trực tiếp."
+        },
+        {
+          "id": "ls-138",
+          "sourceNo": 138,
+          "q": "Trong trường hợp thiếu máu, nhóm cần giải thích vai trò của hemoglobin đối với vận chuyển oxy. Nhóm học tập phân tích khái niệm “Hemoglobin”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Protein hồng cầu vận chuyển phần lớn oxy trong máu.",
+            "Dòng khí theo gradien áp suất riêng phần.",
+            "Phản ứng tăng lượng khí trao đổi qua phổi mỗi phút.",
+            "Khí được vận chuyển ở dạng hòa tan, bicarbonat và gắn protein."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phần lớn O₂ được vận chuyển gắn thuận nghịch với hemoglobin. Thiếu hemoglobin làm giảm hàm lượng O₂ máu ngay cả khi áp suất O₂ hòa tan và độ bão hòa có thể còn bình thường."
+        },
+        {
+          "id": "ls-139",
+          "sourceNo": 139,
+          "q": "Khi màng hô hấp dày lên, sinh viên dự đoán ảnh hưởng đến khuếch tán O₂ và CO₂. Nhóm học tập cần làm rõ khái niệm “Oxy hòa tan”. Mô tả nào đúng nhất?",
+          "options": [
+            "Protein hồng cầu vận chuyển phần lớn oxy trong máu.",
+            "Phần oxy nhỏ hòa tan trực tiếp trong huyết tương.",
+            "Phần áp suất do một khí thành phần tạo ra trong hỗn hợp.",
+            "Hàng rào mỏng giữa khí phế nang và máu mao mạch."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "O₂ hòa tan trực tiếp chỉ chiếm phần nhỏ tổng O₂ máu, nhưng phần hòa tan quyết định PO₂ và tạo động lực khuếch tán. Không nên đồng nhất PO₂ với tổng lượng O₂ chuyên chở."
+        },
+        {
+          "id": "ls-140",
+          "sourceNo": 140,
+          "q": "Ở phế nang, O₂ khuếch tán vào máu theo chênh lệch áp suất riêng phần, nhóm học tập phân tích cơ chế vận chuyển khí. Một sinh viên gặp thuật ngữ “CO₂”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Khí được vận chuyển ở dạng hòa tan, bicarbonat và gắn protein.",
+            "Hàng rào mỏng giữa khí phế nang và máu mao mạch.",
+            "Dòng khí theo gradien áp suất riêng phần.",
+            "Phần oxy nhỏ hòa tan trực tiếp trong huyết tương."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "CO₂ được mang dưới ba dạng: hòa tan, bicarbonat và gắn với protein như hemoglobin; bicarbonat là dạng chủ yếu. Vì vậy nói CO₂ chỉ hòa tan trong huyết tương là thiếu."
+        },
+        {
+          "id": "ls-141",
+          "sourceNo": 141,
+          "q": "Một người lên vùng cao có biểu hiện tăng thông khí, sinh viên xem xét các yếu tố ảnh hưởng trao đổi khí. Giảng viên yêu cầu nhận diện “Màng hô hấp”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Protein hồng cầu vận chuyển phần lớn oxy trong máu.",
+            "Phần áp suất do một khí thành phần tạo ra trong hỗn hợp.",
+            "Môi trường có áp suất khí quyển và áp suất riêng phần oxy thấp.",
+            "Hàng rào mỏng giữa khí phế nang và máu mao mạch."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Màng hô hấp gồm các lớp ngăn khí phế nang với máu mao mạch. Theo định luật Fick, tăng độ dày làm giảm tốc độ khuếch tán nếu diện tích và chênh áp giữ nguyên."
+        },
+        {
+          "id": "ls-142",
+          "sourceNo": 142,
+          "q": "Trong trường hợp thiếu máu, nhóm cần giải thích vai trò của hemoglobin đối với vận chuyển oxy. Nhóm học tập phân tích khái niệm “Vùng cao”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Môi trường có áp suất khí quyển và áp suất riêng phần oxy thấp.",
+            "Hàng rào mỏng giữa khí phế nang và máu mao mạch.",
+            "Dòng khí theo gradien áp suất riêng phần.",
+            "Protein hồng cầu vận chuyển phần lớn oxy trong máu."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở vùng cao, tỷ lệ O₂ trong không khí vẫn gần 21% nhưng áp suất khí quyển giảm, nên PO₂ hít vào giảm. Giảm oxy kích thích đáp ứng tăng thông khí, không phải do tỷ lệ O₂ nhất thiết giảm."
+        },
+        {
+          "id": "ls-143",
+          "sourceNo": 143,
+          "q": "Khi màng hô hấp dày lên, sinh viên dự đoán ảnh hưởng đến khuếch tán O₂ và CO₂. Nhóm học tập cần làm rõ khái niệm “Tăng thông khí”. Mô tả nào đúng nhất?",
+          "options": [
+            "Hàng rào mỏng giữa khí phế nang và máu mao mạch.",
+            "Phần áp suất do một khí thành phần tạo ra trong hỗn hợp.",
+            "Protein hồng cầu vận chuyển phần lớn oxy trong máu.",
+            "Phản ứng tăng lượng khí trao đổi qua phổi mỗi phút."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Đáp án D mô tả tăng lượng khí thông khí mỗi phút theo cách dùng của đề. Trong lâm sàng, “hyperventilation” chính xác hơn là thông khí phế nang vượt nhu cầu thải CO₂, thường làm PaCO₂ giảm; không phải mọi tăng thông khí phút đều là tình trạng này."
+        },
+        {
+          "id": "ls-144",
+          "sourceNo": 144,
+          "q": "Ở phế nang, O₂ khuếch tán vào máu theo chênh lệch áp suất riêng phần, nhóm học tập phân tích cơ chế vận chuyển khí. O₂ khuếch tán từ phế nang vào máu vì:",
+          "options": [
+            "Áp suất riêng phần O₂ trong máu cao hơn.",
+            "Áp suất riêng phần O₂ ở phế nang cao hơn.",
+            "O₂ luôn vận chuyển chủ động.",
+            "O₂ được thực bào."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khí khuếch tán theo chênh lệch áp suất riêng phần. PO₂ của phế nang cao hơn máu tĩnh mạch đến phổi nên O₂ đi vào máu mà không cần một bơm sử dụng ATP trực tiếp."
+        },
+        {
+          "id": "ls-145",
+          "sourceNo": 145,
+          "q": "Một người lên vùng cao có biểu hiện tăng thông khí, sinh viên xem xét các yếu tố ảnh hưởng trao đổi khí. Thiếu máu làm giảm vận chuyển oxy chủ yếu do:",
+          "options": [
+            "Tăng diện tích phế nang.",
+            "Giảm CO₂ trong không khí.",
+            "Tăng áp suất khí quyển.",
+            "Giảm lượng hemoglobin."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phần lớn O₂ được vận chuyển gắn thuận nghịch với hemoglobin. Thiếu hemoglobin làm giảm hàm lượng O₂ máu ngay cả khi áp suất O₂ hòa tan và độ bão hòa có thể còn bình thường."
+        },
+        {
+          "id": "ls-146",
+          "sourceNo": 146,
+          "q": "Trong trường hợp thiếu máu, nhóm cần giải thích vai trò của hemoglobin đối với vận chuyển oxy. Ở vùng cao, cơ thể tăng thông khí vì:",
+          "options": [
+            "Áp suất riêng phần oxy hít vào giảm.",
+            "Hemoglobin biến mất hoàn toàn.",
+            "Áp suất riêng phần oxy tăng quá cao.",
+            "Màng hô hấp dày lên tức thời."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở vùng cao, tỷ lệ O₂ trong không khí vẫn gần 21% nhưng áp suất khí quyển giảm, nên PO₂ hít vào giảm. Giảm oxy kích thích đáp ứng tăng thông khí, không phải do tỷ lệ O₂ nhất thiết giảm."
+        },
+        {
+          "id": "ls-147",
+          "sourceNo": 147,
+          "q": "Khi màng hô hấp dày lên, sinh viên dự đoán ảnh hưởng đến khuếch tán O₂ và CO₂. Yếu tố làm giảm khuếch tán khí qua phổi là:",
+          "options": [
+            "Phế nang được thông khí tốt.",
+            "Gradien áp suất riêng phần tăng.",
+            "Màng hô hấp dày lên.",
+            "Diện tích trao đổi tăng."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Màng hô hấp gồm các lớp ngăn khí phế nang với máu mao mạch. Theo định luật Fick, tăng độ dày làm giảm tốc độ khuếch tán nếu diện tích và chênh áp giữ nguyên."
+        },
+        {
+          "id": "ls-148",
+          "sourceNo": 148,
+          "q": "Ở phế nang, O₂ khuếch tán vào máu theo chênh lệch áp suất riêng phần, nhóm học tập phân tích cơ chế vận chuyển khí. Từ tình huống trên, có nhận định: “Phần lớn oxy trong máu được vận chuyển gắn với hemoglobin”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Phần lớn O₂ được vận chuyển gắn thuận nghịch với hemoglobin. Thiếu hemoglobin làm giảm hàm lượng O₂ máu ngay cả khi áp suất O₂ hòa tan và độ bão hòa có thể còn bình thường."
+        },
+        {
+          "id": "ls-149",
+          "sourceNo": 149,
+          "q": "Một người lên vùng cao có biểu hiện tăng thông khí, sinh viên xem xét các yếu tố ảnh hưởng trao đổi khí. Từ tình huống trên, có nhận định: “CO₂ chỉ được vận chuyển dưới dạng khí hòa tan trong huyết tương”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "CO₂ được mang dưới ba dạng: hòa tan, bicarbonat và gắn với protein như hemoglobin; bicarbonat là dạng chủ yếu. Vì vậy nói CO₂ chỉ hòa tan trong huyết tương là thiếu."
+        },
+        {
+          "id": "ls-150",
+          "sourceNo": 150,
+          "q": "Trong trường hợp thiếu máu, nhóm cần giải thích vai trò của hemoglobin đối với vận chuyển oxy. Từ tình huống trên, có nhận định: “Khuếch tán khí tăng khi gradien áp suất riêng phần tăng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Vận chuyển khí và các yếu tố ảnh hưởng trao đổi khí",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Trong cùng điều kiện màng và diện tích, tốc độ khuếch tán khí tỷ lệ với chênh lệch áp suất riêng phần. Gradien lớn hơn làm dòng khí thuần mạnh hơn."
+        }
+      ]
+    }
+  ]
+}
