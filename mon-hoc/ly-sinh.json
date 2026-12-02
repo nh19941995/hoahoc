@@ -5,9 +5,9 @@
     "file": "Ngan_hang_cau_hoi_trac_nghiem_Ly_sinh_2026 tình huống ngắn.docx",
     "institution": "Trường Cao đẳng Y tế Hà Tĩnh",
     "documentQuestionCount": 435,
-    "questionCount": 150,
+    "questionCount": 250,
     "status": "in-progress",
-    "note": "Đang cập nhật: 150/435 câu đã có lời giải. Câu hỏi, thứ tự phương án và đáp án giữ nguyên theo dấu * trong tài liệu nguồn. Phần giải thích được bổ sung để ôn tập; những chỗ diễn đạt giản lược được lưu ý trong lời giải."
+    "note": "Đang cập nhật: 250/435 câu đã có lời giải. Câu hỏi, thứ tự phương án và đáp án giữ nguyên theo dấu * trong tài liệu nguồn. Phần giải thích được bổ sung để ôn tập; những chỗ diễn đạt giản lược được lưu ý trong lời giải."
   },
   "references": [
     {
@@ -2726,6 +2726,1805 @@
             "dung-sai"
           ],
           "explain": "Trong cùng điều kiện màng và diện tích, tốc độ khuếch tán khí tỷ lệ với chênh lệch áp suất riêng phần. Gradien lớn hơn làm dòng khí thuần mạnh hơn."
+        }
+      ]
+    },
+    {
+      "name": "BÀI 4. ỨNG DỤNG CỦA SÓNG ÂM VÀ SIÊU ÂM TRONG Y HỌC",
+      "questions": [
+        {
+          "id": "ls-151",
+          "sourceNo": 151,
+          "q": "Trong buổi thực hành nghe tim phổi, sinh viên phân tích cách âm thanh truyền từ cơ thể đến tai người khám. Nhóm học tập phân tích khái niệm “Sóng âm”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Bộ phận chuyển dao động cơ thành tín hiệu thần kinh.",
+            "Hiện tượng âm đổi hướng khi gặp mặt phân cách.",
+            "Sóng cơ truyền trong môi trường đàn hồi và gây cảm giác nghe.",
+            "Cấu trúc rung theo sóng âm và truyền dao động vào tai giữa."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Âm là sóng cơ cần môi trường vật chất để truyền dao động, nên không truyền trong chân không. Chỉ phần âm trong khoảng nghe mới gây cảm giác nghe; mô tả của câu 151 dùng “sóng âm” theo nghĩa âm nghe được."
+        },
+        {
+          "id": "ls-152",
+          "sourceNo": 152,
+          "q": "Một người nghe âm có tần số khác nhau, nhóm học tập liên hệ tần số với cảm giác về độ cao của âm. Nhóm học tập cần làm rõ khái niệm “Tần số”. Mô tả nào đúng nhất?",
+          "options": [
+            "Bộ phận chuyển dao động cơ thành tín hiệu thần kinh.",
+            "Sự thay đổi tần số thu khi nguồn và máy thu chuyển động tương đối.",
+            "Sóng cơ truyền trong môi trường đàn hồi và gây cảm giác nghe.",
+            "Số dao động trong một giây, quyết định độ cao của âm."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tần số là số chu kỳ mỗi giây, đơn vị hertz (Hz), liên quan chủ yếu tới độ cao âm. Biên độ liên quan độ mạnh, nên tăng biên độ không đồng nghĩa âm cao hơn."
+        },
+        {
+          "id": "ls-153",
+          "sourceNo": 153,
+          "q": "Khi nguồn âm và máy thu chuyển động tương đối, sinh viên xem xét sự thay đổi tần số theo hiệu ứng Doppler. Một sinh viên gặp thuật ngữ “Biên độ”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Dụng cụ dẫn truyền âm thanh cơ thể đến tai người khám.",
+            "Đại lượng liên quan độ mạnh và cường độ của âm.",
+            "Hiện tượng âm đổi hướng khi gặp mặt phân cách.",
+            "Sóng cơ truyền trong môi trường đàn hồi và gây cảm giác nghe."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Biên độ biểu thị mức dao động cực đại của đại lượng sóng. Trong cùng môi trường, cường độ âm tỷ lệ với bình phương biên độ áp suất; cảm giác to còn phụ thuộc tần số và thính giác."
+        },
+        {
+          "id": "ls-154",
+          "sourceNo": 154,
+          "q": "Trong thảo luận về cơ chế nghe, sinh viên theo dõi đường truyền dao động từ màng nhĩ đến ốc tai. Giảng viên yêu cầu nhận diện “Phản xạ âm”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Hiện tượng âm đổi hướng khi gặp mặt phân cách.",
+            "Đại lượng liên quan độ mạnh và cường độ của âm.",
+            "Dụng cụ dẫn truyền âm thanh cơ thể đến tai người khám.",
+            "Sóng cơ truyền trong môi trường đàn hồi và gây cảm giác nghe."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Một phần năng lượng âm quay lại khi gặp mặt phân cách có tính chất truyền âm khác nhau. Đây là phản xạ; không đồng nhất với khúc xạ là đổi hướng khi sóng đi sang môi trường khác."
+        },
+        {
+          "id": "ls-155",
+          "sourceNo": 155,
+          "q": "Trong buổi thực hành nghe tim phổi, sinh viên phân tích cách âm thanh truyền từ cơ thể đến tai người khám. Nhóm học tập phân tích khái niệm “Hiệu ứng Doppler”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Dụng cụ dẫn truyền âm thanh cơ thể đến tai người khám.",
+            "Cấu trúc rung theo sóng âm và truyền dao động vào tai giữa.",
+            "Sóng cơ truyền trong môi trường đàn hồi và gây cảm giác nghe.",
+            "Sự thay đổi tần số thu khi nguồn và máy thu chuyển động tương đối."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chuyển động tương đối làm tần số thu khác tần số phát. Trong Doppler siêu âm phản xạ, độ dịch tần gần đúng Δf = 2f₀v·cosθ/c, nên phải xét góc giữa chùm âm và dòng máu khi suy ra vận tốc."
+        },
+        {
+          "id": "ls-156",
+          "sourceNo": 156,
+          "q": "Một người nghe âm có tần số khác nhau, nhóm học tập liên hệ tần số với cảm giác về độ cao của âm. Nhóm học tập cần làm rõ khái niệm “Màng nhĩ”. Mô tả nào đúng nhất?",
+          "options": [
+            "Bộ phận chuyển dao động cơ thành tín hiệu thần kinh.",
+            "Đại lượng liên quan độ mạnh và cường độ của âm.",
+            "Cấu trúc rung theo sóng âm và truyền dao động vào tai giữa.",
+            "Sóng cơ truyền trong môi trường đàn hồi và gây cảm giác nghe."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Sóng làm rung màng nhĩ, dao động được truyền qua xương búa–đe–bàn đạp tới cửa sổ bầu dục và dịch ốc tai. Vì thế màng nhĩ, xương con rồi ốc tai là thứ tự phù hợp trong các lựa chọn."
+        },
+        {
+          "id": "ls-157",
+          "sourceNo": 157,
+          "q": "Khi nguồn âm và máy thu chuyển động tương đối, sinh viên xem xét sự thay đổi tần số theo hiệu ứng Doppler. Một sinh viên gặp thuật ngữ “Ốc tai”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Cấu trúc rung theo sóng âm và truyền dao động vào tai giữa.",
+            "Sự thay đổi tần số thu khi nguồn và máy thu chuyển động tương đối.",
+            "Đại lượng liên quan độ mạnh và cường độ của âm.",
+            "Bộ phận chuyển dao động cơ thành tín hiệu thần kinh."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dao động dịch và màng nền ốc tai làm lệch các bó lông của tế bào lông, biến tín hiệu cơ thành tín hiệu điện. Tín hiệu sau đó được truyền qua thần kinh thính giác."
+        },
+        {
+          "id": "ls-158",
+          "sourceNo": 158,
+          "q": "Trong thảo luận về cơ chế nghe, sinh viên theo dõi đường truyền dao động từ màng nhĩ đến ốc tai. Giảng viên yêu cầu nhận diện “Ống nghe”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Đại lượng liên quan độ mạnh và cường độ của âm.",
+            "Bộ phận chuyển dao động cơ thành tín hiệu thần kinh.",
+            "Dụng cụ dẫn truyền âm thanh cơ thể đến tai người khám.",
+            "Sóng cơ truyền trong môi trường đàn hồi và gây cảm giác nghe."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ống nghe thu và truyền âm cơ thể tới tai người khám, giúp nhận ra các đặc điểm âm tim, phổi. Ống nghe thông thường không trực tiếp tạo hình ảnh hoặc đo vận tốc dòng máu như Doppler."
+        },
+        {
+          "id": "ls-159",
+          "sourceNo": 159,
+          "q": "Trong buổi thực hành nghe tim phổi, sinh viên phân tích cách âm thanh truyền từ cơ thể đến tai người khám. Độ cao của âm phụ thuộc chủ yếu vào:",
+          "options": [
+            "Tần số.",
+            "Năng lượng toàn phần của cơ thể.",
+            "Áp suất thẩm thấu.",
+            "Biên độ."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tần số là số chu kỳ mỗi giây, đơn vị hertz (Hz), liên quan chủ yếu tới độ cao âm. Biên độ liên quan độ mạnh, nên tăng biên độ không đồng nghĩa âm cao hơn."
+        },
+        {
+          "id": "ls-160",
+          "sourceNo": 160,
+          "q": "Một người nghe âm có tần số khác nhau, nhóm học tập liên hệ tần số với cảm giác về độ cao của âm. Hiệu ứng Doppler được ứng dụng để:",
+          "options": [
+            "Đo điện thế nghỉ.",
+            "Đánh giá chuyển động và tốc độ dòng máu.",
+            "Tạo tia X.",
+            "Đo nồng độ protein huyết tương."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chuyển động tương đối làm tần số thu khác tần số phát. Trong Doppler siêu âm phản xạ, độ dịch tần gần đúng Δf = 2f₀v·cosθ/c, nên phải xét góc giữa chùm âm và dòng máu khi suy ra vận tốc."
+        },
+        {
+          "id": "ls-161",
+          "sourceNo": 161,
+          "q": "Khi nguồn âm và máy thu chuyển động tương đối, sinh viên xem xét sự thay đổi tần số theo hiệu ứng Doppler. Trình tự truyền âm phù hợp trong tai là:",
+          "options": [
+            "Phế nang → màng nhĩ → ốc tai.",
+            "Màng nhĩ → xương con → ốc tai.",
+            "Ốc tai → màng nhĩ → xương con.",
+            "Dây thần kinh → màng nhĩ → loa tai."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Sóng làm rung màng nhĩ, dao động được truyền qua xương búa–đe–bàn đạp tới cửa sổ bầu dục và dịch ốc tai. Vì thế màng nhĩ, xương con rồi ốc tai là thứ tự phù hợp trong các lựa chọn."
+        },
+        {
+          "id": "ls-162",
+          "sourceNo": 162,
+          "q": "Trong thảo luận về cơ chế nghe, sinh viên theo dõi đường truyền dao động từ màng nhĩ đến ốc tai. Gõ chẩn đoán dựa chủ yếu vào:",
+          "options": [
+            "Cộng hưởng từ hạt nhân.",
+            "Điện thế hoạt động cơ.",
+            "Sự khác nhau của âm phản hồi từ các mô, khoang.",
+            "Phát tia phóng xạ."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Gõ làm các mô và khoang dao động; âm nghe được thay đổi theo lượng khí, dịch và tính chất mô. Vì vậy vùng chứa khí, vùng đặc và vùng có dịch thường cho âm khác nhau."
+        },
+        {
+          "id": "ls-163",
+          "sourceNo": 163,
+          "q": "Trong buổi thực hành nghe tim phổi, sinh viên phân tích cách âm thanh truyền từ cơ thể đến tai người khám. Từ tình huống trên, có nhận định: “Sóng âm không truyền được trong chân không”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Âm là sóng cơ cần môi trường vật chất để truyền dao động, nên không truyền trong chân không. Chỉ phần âm trong khoảng nghe mới gây cảm giác nghe; mô tả của câu 151 dùng “sóng âm” theo nghĩa âm nghe được."
+        },
+        {
+          "id": "ls-164",
+          "sourceNo": 164,
+          "q": "Một người nghe âm có tần số khác nhau, nhóm học tập liên hệ tần số với cảm giác về độ cao của âm. Từ tình huống trên, có nhận định: “Biên độ dao động quyết định trực tiếp độ cao của âm”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Tần số là số chu kỳ mỗi giây, đơn vị hertz (Hz), liên quan chủ yếu tới độ cao âm. Biên độ liên quan độ mạnh, nên tăng biên độ không đồng nghĩa âm cao hơn."
+        },
+        {
+          "id": "ls-165",
+          "sourceNo": 165,
+          "q": "Khi nguồn âm và máy thu chuyển động tương đối, sinh viên xem xét sự thay đổi tần số theo hiệu ứng Doppler. Từ tình huống trên, có nhận định: “Ốc tai có vai trò chuyển dao động cơ thành tín hiệu thần kinh”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Âm thanh, cơ chế nghe và chẩn đoán bằng âm",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Dao động dịch và màng nền ốc tai làm lệch các bó lông của tế bào lông, biến tín hiệu cơ thành tín hiệu điện. Tín hiệu sau đó được truyền qua thần kinh thính giác."
+        },
+        {
+          "id": "ls-166",
+          "sourceNo": 166,
+          "q": "Trong phòng siêu âm, sinh viên quan sát đầu dò phát và nhận sóng để tạo thông tin chẩn đoán. Nhóm học tập cần làm rõ khái niệm “Siêu âm”. Mô tả nào đúng nhất?",
+          "options": [
+            "Sóng âm có tần số cao hơn giới hạn nghe của người.",
+            "Dùng phản xạ sóng để tạo thông tin hình ảnh mô.",
+            "Hiện tượng tinh thể biến điện năng thành dao động cơ và ngược lại.",
+            "Tín hiệu siêu âm phản xạ trở về đầu dò."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Siêu âm có tần số trên giới hạn nghe của người, thường lấy mốc 20 kHz. Siêu âm chẩn đoán thường dùng tần số ở mức MHz, cao hơn rất nhiều âm nghe thông thường."
+        },
+        {
+          "id": "ls-167",
+          "sourceNo": 167,
+          "q": "Khi đánh giá dòng máu bằng Doppler siêu âm, nhóm học tập cần liên hệ tần số phản xạ với chuyển động của máu. Một sinh viên gặp thuật ngữ “Hiệu ứng áp điện”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Bộ phận vừa phát vừa thu sóng siêu âm.",
+            "Tín hiệu siêu âm phản xạ trở về đầu dò.",
+            "Hiện tượng tinh thể biến điện năng thành dao động cơ và ngược lại.",
+            "Dùng phản xạ sóng để tạo thông tin hình ảnh mô."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vật liệu áp điện biến điện áp thành biến dạng cơ để phát âm và biến dao động cơ thu về thành tín hiệu điện. Nhờ hai chiều chuyển đổi, các phần tử đầu dò có thể phát rồi thu echo."
+        },
+        {
+          "id": "ls-168",
+          "sourceNo": 168,
+          "q": "Một kỹ thuật viên bôi gel giữa đầu dò và da, sinh viên giải thích vai trò của việc giảm lớp không khí cản truyền âm. Giảng viên yêu cầu nhận diện “Đầu dò siêu âm”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Đặc trưng cản trở truyền âm của môi trường.",
+            "Bộ phận vừa phát vừa thu sóng siêu âm.",
+            "Chất loại bỏ lớp không khí giữa đầu dò và da.",
+            "Dùng phản xạ sóng để tạo thông tin hình ảnh mô."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vật liệu áp điện biến điện áp thành biến dạng cơ để phát âm và biến dao động cơ thu về thành tín hiệu điện. Nhờ hai chiều chuyển đổi, các phần tử đầu dò có thể phát rồi thu echo."
+        },
+        {
+          "id": "ls-169",
+          "sourceNo": 169,
+          "q": "Trong tình huống siêu âm chẩn đoán và điều trị, sinh viên cần phân biệt mục đích và cơ chế ứng dụng. Nhóm học tập phân tích khái niệm “Âm trở”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Dùng tác dụng cơ và nhiệt của siêu âm lên mô.",
+            "Tín hiệu siêu âm phản xạ trở về đầu dò.",
+            "Hiện tượng tinh thể biến điện năng thành dao động cơ và ngược lại.",
+            "Đặc trưng cản trở truyền âm của môi trường."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trở kháng âm đặc trưng Z = ρc phụ thuộc mật độ và tốc độ âm trong môi trường. Chênh lệch Z giữa hai mô ảnh hưởng mức phản xạ, nên “âm trở” không chỉ là độ hấp thụ hay tiêu hao âm."
+        },
+        {
+          "id": "ls-170",
+          "sourceNo": 170,
+          "q": "Trong phòng siêu âm, sinh viên quan sát đầu dò phát và nhận sóng để tạo thông tin chẩn đoán. Nhóm học tập cần làm rõ khái niệm “Echo”. Mô tả nào đúng nhất?",
+          "options": [
+            "Sóng âm có tần số cao hơn giới hạn nghe của người.",
+            "Tín hiệu siêu âm phản xạ trở về đầu dò.",
+            "Bộ phận vừa phát vừa thu sóng siêu âm.",
+            "Chất loại bỏ lớp không khí giữa đầu dò và da."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Echo là phần sóng phản xạ trở về đầu dò. Máy dùng thời gian đi–về để ước tính độ sâu d = ct/2 và biên độ echo để biểu diễn độ sáng, kết hợp nhiều đường quét tạo ảnh."
+        },
+        {
+          "id": "ls-171",
+          "sourceNo": 171,
+          "q": "Khi đánh giá dòng máu bằng Doppler siêu âm, nhóm học tập cần liên hệ tần số phản xạ với chuyển động của máu. Một sinh viên gặp thuật ngữ “Gel siêu âm”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Hiện tượng tinh thể biến điện năng thành dao động cơ và ngược lại.",
+            "Dùng tác dụng cơ và nhiệt của siêu âm lên mô.",
+            "Chất loại bỏ lớp không khí giữa đầu dò và da.",
+            "Tín hiệu siêu âm phản xạ trở về đầu dò."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Không khí có trở kháng âm rất khác mô mềm, làm phần lớn sóng bị phản xạ tại tiếp xúc. Gel thay lớp khí bằng môi trường ghép âm tốt hơn, giúp năng lượng truyền vào và ra cơ thể."
+        },
+        {
+          "id": "ls-172",
+          "sourceNo": 172,
+          "q": "Một kỹ thuật viên bôi gel giữa đầu dò và da, sinh viên giải thích vai trò của việc giảm lớp không khí cản truyền âm. Giảng viên yêu cầu nhận diện “Siêu âm chẩn đoán”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Sóng âm có tần số cao hơn giới hạn nghe của người.",
+            "Dùng phản xạ sóng để tạo thông tin hình ảnh mô.",
+            "Bộ phận vừa phát vừa thu sóng siêu âm.",
+            "Tín hiệu siêu âm phản xạ trở về đầu dò."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Echo là phần sóng phản xạ trở về đầu dò. Máy dùng thời gian đi–về để ước tính độ sâu d = ct/2 và biên độ echo để biểu diễn độ sáng, kết hợp nhiều đường quét tạo ảnh."
+        },
+        {
+          "id": "ls-173",
+          "sourceNo": 173,
+          "q": "Trong tình huống siêu âm chẩn đoán và điều trị, sinh viên cần phân biệt mục đích và cơ chế ứng dụng. Nhóm học tập phân tích khái niệm “Siêu âm điều trị”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Dùng tác dụng cơ và nhiệt của siêu âm lên mô.",
+            "Hiện tượng tinh thể biến điện năng thành dao động cơ và ngược lại.",
+            "Bộ phận vừa phát vừa thu sóng siêu âm.",
+            "Tín hiệu siêu âm phản xạ trở về đầu dò."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Siêu âm có thể làm nóng mô do hấp thụ năng lượng và gây tác động cơ học do dao động áp suất. Ứng dụng điều trị lựa chọn thông số cho mục tiêu cụ thể; không suy rằng mọi siêu âm chẩn đoán đều có cùng tác dụng điều trị."
+        },
+        {
+          "id": "ls-174",
+          "sourceNo": 174,
+          "q": "Trong phòng siêu âm, sinh viên quan sát đầu dò phát và nhận sóng để tạo thông tin chẩn đoán. Nguồn phát siêu âm y học thường dựa trên:",
+          "options": [
+            "Hiệu ứng áp điện.",
+            "Cảm ứng từ trong hemoglobin.",
+            "Phân rã phóng xạ.",
+            "Hiệu ứng quang điện ngoài."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vật liệu áp điện biến điện áp thành biến dạng cơ để phát âm và biến dao động cơ thu về thành tín hiệu điện. Nhờ hai chiều chuyển đổi, các phần tử đầu dò có thể phát rồi thu echo."
+        },
+        {
+          "id": "ls-175",
+          "sourceNo": 175,
+          "q": "Khi đánh giá dòng máu bằng Doppler siêu âm, nhóm học tập cần liên hệ tần số phản xạ với chuyển động của máu. Gel siêu âm được sử dụng nhằm:",
+          "options": [
+            "Làm giảm tần số nguồn về bằng không.",
+            "Tăng phản xạ ngay trên da.",
+            "Loại bỏ không khí và cải thiện truyền âm.",
+            "Phát tia X."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Không khí có trở kháng âm rất khác mô mềm, làm phần lớn sóng bị phản xạ tại tiếp xúc. Gel thay lớp khí bằng môi trường ghép âm tốt hơn, giúp năng lượng truyền vào và ra cơ thể."
+        },
+        {
+          "id": "ls-176",
+          "sourceNo": 176,
+          "q": "Một kỹ thuật viên bôi gel giữa đầu dò và da, sinh viên giải thích vai trò của việc giảm lớp không khí cản truyền âm. Ảnh siêu âm phản xạ hình thành dựa vào:",
+          "options": [
+            "Echo từ các mặt phân cách mô.",
+            "Sự hấp thụ hoàn toàn mọi sóng.",
+            "Phản ứng hóa học của chất cản quang.",
+            "Điện thế nghỉ của mô."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Echo là phần sóng phản xạ trở về đầu dò. Máy dùng thời gian đi–về để ước tính độ sâu d = ct/2 và biên độ echo để biểu diễn độ sáng, kết hợp nhiều đường quét tạo ảnh."
+        },
+        {
+          "id": "ls-177",
+          "sourceNo": 177,
+          "q": "Trong tình huống siêu âm chẩn đoán và điều trị, sinh viên cần phân biệt mục đích và cơ chế ứng dụng. Ứng dụng điều trị của siêu âm liên quan chủ yếu đến:",
+          "options": [
+            "Tác dụng cơ học và nhiệt tại mô.",
+            "Tạo từ trường tĩnh cực mạnh.",
+            "Ion hóa mạnh ADN.",
+            "Làm mất hoàn toàn áp suất thẩm thấu."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Siêu âm có thể làm nóng mô do hấp thụ năng lượng và gây tác động cơ học do dao động áp suất. Ứng dụng điều trị lựa chọn thông số cho mục tiêu cụ thể; không suy rằng mọi siêu âm chẩn đoán đều có cùng tác dụng điều trị."
+        },
+        {
+          "id": "ls-178",
+          "sourceNo": 178,
+          "q": "Trong phòng siêu âm, sinh viên quan sát đầu dò phát và nhận sóng để tạo thông tin chẩn đoán. Từ tình huống trên, có nhận định: “Không khí giữa đầu dò và da làm giảm truyền siêu âm vào cơ thể”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Không khí có trở kháng âm rất khác mô mềm, làm phần lớn sóng bị phản xạ tại tiếp xúc. Gel thay lớp khí bằng môi trường ghép âm tốt hơn, giúp năng lượng truyền vào và ra cơ thể."
+        },
+        {
+          "id": "ls-179",
+          "sourceNo": 179,
+          "q": "Khi đánh giá dòng máu bằng Doppler siêu âm, nhóm học tập cần liên hệ tần số phản xạ với chuyển động của máu. Từ tình huống trên, có nhận định: “Siêu âm chẩn đoán là bức xạ ion hóa”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Siêu âm là sóng cơ, không phải photon tia X hay gamma nên không thuộc bức xạ ion hóa. Nó vẫn có tác dụng cơ và nhiệt, vì vậy không đồng nghĩa có thể dùng không giới hạn."
+        },
+        {
+          "id": "ls-180",
+          "sourceNo": 180,
+          "q": "Một kỹ thuật viên bôi gel giữa đầu dò và da, sinh viên giải thích vai trò của việc giảm lớp không khí cản truyền âm. Từ tình huống trên, có nhận định: “Đầu dò áp điện có thể chuyển đổi qua lại giữa năng lượng điện và cơ”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Nguồn phát và ứng dụng siêu âm",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Vật liệu áp điện biến điện áp thành biến dạng cơ để phát âm và biến dao động cơ thu về thành tín hiệu điện. Nhờ hai chiều chuyển đổi, các phần tử đầu dò có thể phát rồi thu echo."
+        }
+      ]
+    },
+    {
+      "name": "BÀI 5. CÁC HIỆN TƯỢNG ĐIỆN TRÊN CƠ THỂ SỐNG",
+      "questions": [
+        {
+          "id": "ls-181",
+          "sourceNo": 181,
+          "q": "Khi ghi điện thế qua màng tế bào thần kinh, sinh viên so sánh trạng thái nghỉ với trạng thái hưng phấn. Nhóm học tập cần làm rõ khái niệm “Điện thế màng”. Mô tả nào đúng nhất?",
+          "options": [
+            "Protein dùng ATP duy trì gradien Na⁺ và K⁺ qua màng.",
+            "Kênh ion góp phần quan trọng vào pha tái cực.",
+            "Điện thế màng khi tế bào chưa bị kích thích.",
+            "Hiệu điện thế giữa hai phía màng tế bào."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Điện thế màng là hiệu điện thế giữa mặt trong và mặt ngoài tế bào, thường lấy ngoài làm mốc. Sự tách điện tích rất nhỏ gần màng đủ tạo điện thế dù dịch trong và ngoài nhìn chung gần trung hòa điện."
+        },
+        {
+          "id": "ls-182",
+          "sourceNo": 182,
+          "q": "Một kích thích yếu không gây đáp ứng nhưng kích thích đủ mạnh lại tạo điện thế hoạt động, nhóm học tập phân tích ngưỡng hưng phấn. Một sinh viên gặp thuật ngữ “Điện thế nghỉ”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Kênh ion góp phần quan trọng vào pha tái cực.",
+            "Biến đổi nhanh điện thế màng khi tế bào hưng phấn.",
+            "Điện thế màng khi tế bào chưa bị kích thích.",
+            "Kênh ion góp phần quan trọng vào pha khử cực."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Điện thế nghỉ do phân bố ion không đều và tính thấm chọn lọc, đặc biệt độ dẫn K⁺ ở nhiều tế bào. Bơm Na⁺/K⁺ duy trì các gradien lâu dài; “nghỉ” không có nghĩa tế bào hết hoạt động chuyển hóa."
+        },
+        {
+          "id": "ls-183",
+          "sourceNo": 183,
+          "q": "Trong thí nghiệm thay đổi tính thấm ion của màng, sinh viên cần giải thích sự khử cực và tái cực. Giảng viên yêu cầu nhận diện “Điện thế hoạt động”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Hiệu điện thế giữa hai phía màng tế bào.",
+            "Biến đổi nhanh điện thế màng khi tế bào hưng phấn.",
+            "Điện thế màng khi tế bào chưa bị kích thích.",
+            "Kênh ion góp phần quan trọng vào pha khử cực."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Điện thế hoạt động là biến đổi nhanh, có thể lan truyền của điện thế màng khi kích thích đạt ngưỡng. Nó khác điện thế nghỉ tương đối ổn định và khác đáp ứng tại chỗ có biên độ biến đổi theo kích thích."
+        },
+        {
+          "id": "ls-184",
+          "sourceNo": 184,
+          "q": "Khi phân tích điện thế sinh vật, nhóm học tập liên hệ phân bố ion với điện thế màng. Nhóm học tập phân tích khái niệm “Phân cực màng”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Protein dùng ATP duy trì gradien Na⁺ và K⁺ qua màng.",
+            "Điện thế màng khi tế bào chưa bị kích thích.",
+            "Hiệu điện thế giữa hai phía màng tế bào.",
+            "Trạng thái hai phía màng có sự chênh lệch điện tích."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Điện thế màng là hiệu điện thế giữa mặt trong và mặt ngoài tế bào, thường lấy ngoài làm mốc. Sự tách điện tích rất nhỏ gần màng đủ tạo điện thế dù dịch trong và ngoài nhìn chung gần trung hòa điện."
+        },
+        {
+          "id": "ls-185",
+          "sourceNo": 185,
+          "q": "Khi ghi điện thế qua màng tế bào thần kinh, sinh viên so sánh trạng thái nghỉ với trạng thái hưng phấn. Nhóm học tập cần làm rõ khái niệm “Kênh Na⁺”. Mô tả nào đúng nhất?",
+          "options": [
+            "Kênh ion góp phần quan trọng vào pha khử cực.",
+            "Điện thế màng khi tế bào chưa bị kích thích.",
+            "Kênh ion góp phần quan trọng vào pha tái cực.",
+            "Protein dùng ATP duy trì gradien Na⁺ và K⁺ qua màng."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở sợi thần kinh và nhiều tế bào cơ, mở kênh Na⁺ phụ thuộc điện thế làm Na⁺ vào nhanh, khiến điện thế bớt âm rồi có thể dương. Một số tế bào, như tế bào nút tim, sử dụng Ca²⁺ quan trọng cho pha lên nên không áp dụng cơ chế Na⁺ cho mọi tế bào."
+        },
+        {
+          "id": "ls-186",
+          "sourceNo": 186,
+          "q": "Một kích thích yếu không gây đáp ứng nhưng kích thích đủ mạnh lại tạo điện thế hoạt động, nhóm học tập phân tích ngưỡng hưng phấn. Một sinh viên gặp thuật ngữ “Kênh K⁺”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Khả năng màng cho một số ion đi qua dễ hơn ion khác.",
+            "Biến đổi nhanh điện thế màng khi tế bào hưng phấn.",
+            "Trạng thái hai phía màng có sự chênh lệch điện tích.",
+            "Kênh ion góp phần quan trọng vào pha tái cực."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong điện thế hoạt động điển hình của nơron, kênh Na⁺ bất hoạt và kênh K⁺ mở làm K⁺ ra ngoài, đưa điện thế về âm. Vì vậy tái cực không chủ yếu do Na⁺ tiếp tục đi vào."
+        },
+        {
+          "id": "ls-187",
+          "sourceNo": 187,
+          "q": "Trong thí nghiệm thay đổi tính thấm ion của màng, sinh viên cần giải thích sự khử cực và tái cực. Giảng viên yêu cầu nhận diện “Bơm Na⁺/K⁺”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Protein dùng ATP duy trì gradien Na⁺ và K⁺ qua màng.",
+            "Hiệu điện thế giữa hai phía màng tế bào.",
+            "Kênh ion góp phần quan trọng vào pha khử cực.",
+            "Khả năng màng cho một số ion đi qua dễ hơn ion khác."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mỗi chu kỳ, Na⁺/K⁺-ATPase thường chuyển 3 Na⁺ ra và 2 K⁺ vào nhờ ATP. Bơm duy trì chênh lệch ion, không phải cơ chế trực tiếp tạo pha tái cực nhanh của từng xung."
+        },
+        {
+          "id": "ls-188",
+          "sourceNo": 188,
+          "q": "Khi phân tích điện thế sinh vật, nhóm học tập liên hệ phân bố ion với điện thế màng. Nhóm học tập phân tích khái niệm “Tính thấm chọn lọc”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Kênh ion góp phần quan trọng vào pha khử cực.",
+            "Khả năng màng cho một số ion đi qua dễ hơn ion khác.",
+            "Protein dùng ATP duy trì gradien Na⁺ và K⁺ qua màng.",
+            "Kênh ion góp phần quan trọng vào pha tái cực."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các kênh và chất vận chuyển khác nhau cho phép từng ion qua với mức độ khác nhau. Tính thấm chọn lọc cùng gradien điện hóa quyết định dòng ion và góp phần tạo điện thế màng."
+        },
+        {
+          "id": "ls-189",
+          "sourceNo": 189,
+          "q": "Khi ghi điện thế qua màng tế bào thần kinh, sinh viên so sánh trạng thái nghỉ với trạng thái hưng phấn. Điện thế nghỉ hình thành chủ yếu do:",
+          "options": [
+            "Phân bố ion không đều và tính thấm chọn lọc của màng.",
+            "Màng không có protein.",
+            "Tế bào không sử dụng năng lượng.",
+            "Nồng độ ion hai phía hoàn toàn bằng nhau."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Điện thế nghỉ do phân bố ion không đều và tính thấm chọn lọc, đặc biệt độ dẫn K⁺ ở nhiều tế bào. Bơm Na⁺/K⁺ duy trì các gradien lâu dài; “nghỉ” không có nghĩa tế bào hết hoạt động chuyển hóa."
+        },
+        {
+          "id": "ls-190",
+          "sourceNo": 190,
+          "q": "Một kích thích yếu không gây đáp ứng nhưng kích thích đủ mạnh lại tạo điện thế hoạt động, nhóm học tập phân tích ngưỡng hưng phấn. Pha khử cực của điện thế hoạt động thường liên quan đến:",
+          "options": [
+            "Nước bị lọc khỏi mao mạch.",
+            "Protein đi ra khỏi tế bào.",
+            "Na⁺ đi nhanh vào tế bào.",
+            "K⁺ đi nhanh vào tế bào."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở sợi thần kinh và nhiều tế bào cơ, mở kênh Na⁺ phụ thuộc điện thế làm Na⁺ vào nhanh, khiến điện thế bớt âm rồi có thể dương. Một số tế bào, như tế bào nút tim, sử dụng Ca²⁺ quan trọng cho pha lên nên không áp dụng cơ chế Na⁺ cho mọi tế bào."
+        },
+        {
+          "id": "ls-191",
+          "sourceNo": 191,
+          "q": "Trong thí nghiệm thay đổi tính thấm ion của màng, sinh viên cần giải thích sự khử cực và tái cực. Bơm Na⁺/K⁺ có vai trò:",
+          "options": [
+            "Tạo sóng siêu âm.",
+            "Tạo tia X.",
+            "Duy trì gradien ion lâu dài qua màng.",
+            "Tổng hợp hemoglobin."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mỗi chu kỳ, Na⁺/K⁺-ATPase thường chuyển 3 Na⁺ ra và 2 K⁺ vào nhờ ATP. Bơm duy trì chênh lệch ion, không phải cơ chế trực tiếp tạo pha tái cực nhanh của từng xung."
+        },
+        {
+          "id": "ls-192",
+          "sourceNo": 192,
+          "q": "Khi phân tích điện thế sinh vật, nhóm học tập liên hệ phân bố ion với điện thế màng. Điểm khác biệt cơ bản của điện thế hoạt động so với điện thế nghỉ là:",
+          "options": [
+            "Chỉ có ở dung dịch không tế bào.",
+            "Luôn không thay đổi theo thời gian.",
+            "Là biến đổi nhanh khi tế bào bị kích thích đủ ngưỡng.",
+            "Không liên quan ion màng."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Điện thế hoạt động là biến đổi nhanh, có thể lan truyền của điện thế màng khi kích thích đạt ngưỡng. Nó khác điện thế nghỉ tương đối ổn định và khác đáp ứng tại chỗ có biên độ biến đổi theo kích thích."
+        },
+        {
+          "id": "ls-193",
+          "sourceNo": 193,
+          "q": "Khi ghi điện thế qua màng tế bào thần kinh, sinh viên so sánh trạng thái nghỉ với trạng thái hưng phấn. Từ tình huống trên, có nhận định: “Điện thế nghỉ phản ánh sự phân cực của màng tế bào”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Điện thế màng là hiệu điện thế giữa mặt trong và mặt ngoài tế bào, thường lấy ngoài làm mốc. Sự tách điện tích rất nhỏ gần màng đủ tạo điện thế dù dịch trong và ngoài nhìn chung gần trung hòa điện."
+        },
+        {
+          "id": "ls-194",
+          "sourceNo": 194,
+          "q": "Một kích thích yếu không gây đáp ứng nhưng kích thích đủ mạnh lại tạo điện thế hoạt động, nhóm học tập phân tích ngưỡng hưng phấn. Từ tình huống trên, có nhận định: “Pha tái cực chủ yếu do Na⁺ tiếp tục đi vào tế bào”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Trong điện thế hoạt động điển hình của nơron, kênh Na⁺ bất hoạt và kênh K⁺ mở làm K⁺ ra ngoài, đưa điện thế về âm. Vì vậy tái cực không chủ yếu do Na⁺ tiếp tục đi vào."
+        },
+        {
+          "id": "ls-195",
+          "sourceNo": 195,
+          "q": "Trong thí nghiệm thay đổi tính thấm ion của màng, sinh viên cần giải thích sự khử cực và tái cực. Từ tình huống trên, có nhận định: “Bơm Na⁺/K⁺ sử dụng năng lượng từ ATP”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Điện thế nghỉ, điện thế hoạt động và ngưỡng hưng phấn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Mỗi chu kỳ, Na⁺/K⁺-ATPase thường chuyển 3 Na⁺ ra và 2 K⁺ vào nhờ ATP. Bơm duy trì chênh lệch ion, không phải cơ chế trực tiếp tạo pha tái cực nhanh của từng xung."
+        },
+        {
+          "id": "ls-196",
+          "sourceNo": 196,
+          "q": "Khi một vùng sợi thần kinh phát sinh điện thế hoạt động, sinh viên theo dõi cách hưng phấn lan sang vùng kế cận. Một sinh viên gặp thuật ngữ “Hưng phấn”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Khoảng thời gian màng giảm hoặc mất khả năng đáp ứng kích thích mới.",
+            "Sợi thần kinh có lớp cách điện giúp dẫn truyền nhanh.",
+            "Khả năng mô sống đáp ứng kích thích bằng biến đổi chức năng.",
+            "Điện thế hoạt động xuất hiện đầy đủ khi đạt ngưỡng."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hưng phấn liên quan đáp ứng chức năng của mô trước kích thích; ở mô kích thích được, đáp ứng thường gắn với biến đổi điện thế màng. Cần phân biệt khả năng đáp ứng với chính tác nhân kích thích."
+        },
+        {
+          "id": "ls-197",
+          "sourceNo": 197,
+          "q": "Ở sợi thần kinh có myelin, nhóm học tập quan sát dẫn truyền nhảy cóc qua các eo Ranvier. Giảng viên yêu cầu nhận diện “Ngưỡng kích thích”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Điện thế hoạt động xuất hiện đầy đủ khi đạt ngưỡng.",
+            "Cường độ tối thiểu cần để gây điện thế hoạt động.",
+            "Sự tiếp nối khử cực dọc theo màng tế bào.",
+            "Khả năng mô sống đáp ứng kích thích bằng biến đổi chức năng."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ngưỡng là mức kích thích tối thiểu gây điện thế hoạt động trong điều kiện xác định. Giá trị này phụ thuộc thời gian kích thích, tình trạng màng và loại mô, không phải hằng số cho mọi trường hợp."
+        },
+        {
+          "id": "ls-198",
+          "sourceNo": 198,
+          "q": "Khi so sánh sợi có và không có bao myelin, sinh viên cần giải thích khác biệt về tốc độ dẫn truyền và tiêu hao năng lượng. Nhóm học tập phân tích khái niệm “Quy luật tất cả hoặc không”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Khả năng mô sống đáp ứng kích thích bằng biến đổi chức năng.",
+            "Điện thế hoạt động xuất hiện đầy đủ khi đạt ngưỡng.",
+            "Khoảng thời gian màng giảm hoặc mất khả năng đáp ứng kích thích mới.",
+            "Xung lan từ nút Ranvier này sang nút kế tiếp."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trên một sợi riêng lẻ ở điều kiện tương tự, khi đạt ngưỡng, điện thế hoạt động được tái sinh với biên độ gần cố định. Kích thích mạnh hơn có thể làm tăng tần số xung hoặc tuyển thêm sợi, không làm mỗi xung tăng biên độ tương ứng."
+        },
+        {
+          "id": "ls-199",
+          "sourceNo": 199,
+          "q": "Trong tình huống một đoạn màng vừa hưng phấn, sinh viên liên hệ thời kỳ trơ với tính một chiều của dẫn truyền. Nhóm học tập cần làm rõ khái niệm “Lan truyền xung”. Mô tả nào đúng nhất?",
+          "options": [
+            "Cường độ tối thiểu cần để gây điện thế hoạt động.",
+            "Khoảng thời gian màng giảm hoặc mất khả năng đáp ứng kích thích mới.",
+            "Sự tiếp nối khử cực dọc theo màng tế bào.",
+            "Xung lan từ nút Ranvier này sang nút kế tiếp."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dòng điện tại chỗ từ đoạn màng đã khử cực kích thích đoạn kế bên đạt ngưỡng, tạo điện thế hoạt động mới. Xung được tái tạo dọc sợi nên không chỉ là một dòng điện thụ động suy yếu dần."
+        },
+        {
+          "id": "ls-200",
+          "sourceNo": 200,
+          "q": "Khi một vùng sợi thần kinh phát sinh điện thế hoạt động, sinh viên theo dõi cách hưng phấn lan sang vùng kế cận. Một sinh viên gặp thuật ngữ “Sợi có myelin”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Sợi thần kinh có lớp cách điện giúp dẫn truyền nhanh.",
+            "Cường độ tối thiểu cần để gây điện thế hoạt động.",
+            "Xung lan từ nút Ranvier này sang nút kế tiếp.",
+            "Khả năng mô sống đáp ứng kích thích bằng biến đổi chức năng."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Myelin cách điện giữa các nút, làm dòng tại chỗ lan nhanh tới nút Ranvier tiếp theo, nơi điện thế hoạt động được tái tạo. Dẫn truyền nhảy cóc thường nhanh và tiết kiệm hơn so với sợi không myelin có kích thước tương đương."
+        },
+        {
+          "id": "ls-201",
+          "sourceNo": 201,
+          "q": "Ở sợi thần kinh có myelin, nhóm học tập quan sát dẫn truyền nhảy cóc qua các eo Ranvier. Giảng viên yêu cầu nhận diện “Nút Ranvier”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Đoạn màng không myelin nơi tái tạo điện thế hoạt động.",
+            "Sự tiếp nối khử cực dọc theo màng tế bào.",
+            "Điện thế hoạt động xuất hiện đầy đủ khi đạt ngưỡng.",
+            "Xung lan từ nút Ranvier này sang nút kế tiếp."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Myelin cách điện giữa các nút, làm dòng tại chỗ lan nhanh tới nút Ranvier tiếp theo, nơi điện thế hoạt động được tái tạo. Dẫn truyền nhảy cóc thường nhanh và tiết kiệm hơn so với sợi không myelin có kích thước tương đương."
+        },
+        {
+          "id": "ls-202",
+          "sourceNo": 202,
+          "q": "Khi so sánh sợi có và không có bao myelin, sinh viên cần giải thích khác biệt về tốc độ dẫn truyền và tiêu hao năng lượng. Nhóm học tập phân tích khái niệm “Dẫn truyền nhảy cóc”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Sự tiếp nối khử cực dọc theo màng tế bào.",
+            "Khả năng mô sống đáp ứng kích thích bằng biến đổi chức năng.",
+            "Khoảng thời gian màng giảm hoặc mất khả năng đáp ứng kích thích mới.",
+            "Xung lan từ nút Ranvier này sang nút kế tiếp."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Myelin cách điện giữa các nút, làm dòng tại chỗ lan nhanh tới nút Ranvier tiếp theo, nơi điện thế hoạt động được tái tạo. Dẫn truyền nhảy cóc thường nhanh và tiết kiệm hơn so với sợi không myelin có kích thước tương đương."
+        },
+        {
+          "id": "ls-203",
+          "sourceNo": 203,
+          "q": "Trong tình huống một đoạn màng vừa hưng phấn, sinh viên liên hệ thời kỳ trơ với tính một chiều của dẫn truyền. Nhóm học tập cần làm rõ khái niệm “Thời kỳ trơ”. Mô tả nào đúng nhất?",
+          "options": [
+            "Sợi thần kinh có lớp cách điện giúp dẫn truyền nhanh.",
+            "Khoảng thời gian màng giảm hoặc mất khả năng đáp ứng kích thích mới.",
+            "Đoạn màng không myelin nơi tái tạo điện thế hoạt động.",
+            "Cường độ tối thiểu cần để gây điện thế hoạt động."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong thời kỳ trơ tuyệt đối, màng chưa thể phát xung mới chủ yếu do kênh Na⁺ bất hoạt. Trong trơ tương đối, có thể tạo xung nhưng cần kích thích mạnh hơn, do một phần kênh chưa phục hồi và độ dẫn K⁺ còn cao."
+        },
+        {
+          "id": "ls-204",
+          "sourceNo": 204,
+          "q": "Khi một vùng sợi thần kinh phát sinh điện thế hoạt động, sinh viên theo dõi cách hưng phấn lan sang vùng kế cận. Kích thích dưới ngưỡng thường:",
+          "options": [
+            "Không gây điện thế hoạt động hoàn chỉnh.",
+            "Tạo tia phóng xạ.",
+            "Làm tế bào phân chia ngay.",
+            "Luôn gây điện thế hoạt động tối đa."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kích thích dưới ngưỡng có thể gây điện thế tại chỗ nhưng chưa kích hoạt đủ cơ chế tái sinh để tạo xung hoàn chỉnh. Nói “không có điện thế hoạt động” không có nghĩa hoàn toàn không có đáp ứng điện."
+        },
+        {
+          "id": "ls-205",
+          "sourceNo": 205,
+          "q": "Ở sợi thần kinh có myelin, nhóm học tập quan sát dẫn truyền nhảy cóc qua các eo Ranvier. Dẫn truyền nhảy cóc xảy ra ở:",
+          "options": [
+            "Sợi thần kinh có myelin.",
+            "Mao mạch.",
+            "Sợi cơ không màng.",
+            "Phế nang."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Myelin cách điện giữa các nút, làm dòng tại chỗ lan nhanh tới nút Ranvier tiếp theo, nơi điện thế hoạt động được tái tạo. Dẫn truyền nhảy cóc thường nhanh và tiết kiệm hơn so với sợi không myelin có kích thước tương đương."
+        },
+        {
+          "id": "ls-206",
+          "sourceNo": 206,
+          "q": "Khi so sánh sợi có và không có bao myelin, sinh viên cần giải thích khác biệt về tốc độ dẫn truyền và tiêu hao năng lượng. Vai trò của thời kỳ trơ là:",
+          "options": [
+            "Hạn chế xung quay ngược và tần số phát xung quá cao.",
+            "Làm giảm độ nhớt máu.",
+            "Tạo cân bằng Donnan.",
+            "Tăng khuếch tán oxy."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Đoạn màng vừa phát xung đang trơ nên khó bị kích thích lại ngay; điều này hạn chế xung lan ngược và giới hạn tần số phát xung. Nếu kích thích nhân tạo ở giữa một sợi đang nghỉ, xung vẫn có thể đi hai hướng ban đầu."
+        },
+        {
+          "id": "ls-207",
+          "sourceNo": 207,
+          "q": "Trong tình huống một đoạn màng vừa hưng phấn, sinh viên liên hệ thời kỳ trơ với tính một chiều của dẫn truyền. Theo quy luật tất cả hoặc không, khi kích thích vượt ngưỡng:",
+          "options": [
+            "Không xuất hiện điện thế hoạt động.",
+            "Màng mất hoàn toàn ion.",
+            "Biên độ điện thế hoạt động gần như không tăng theo cường độ kích thích.",
+            "Biên độ tăng vô hạn."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trên một sợi riêng lẻ ở điều kiện tương tự, khi đạt ngưỡng, điện thế hoạt động được tái sinh với biên độ gần cố định. Kích thích mạnh hơn có thể làm tăng tần số xung hoặc tuyển thêm sợi, không làm mỗi xung tăng biên độ tương ứng."
+        },
+        {
+          "id": "ls-208",
+          "sourceNo": 208,
+          "q": "Khi một vùng sợi thần kinh phát sinh điện thế hoạt động, sinh viên theo dõi cách hưng phấn lan sang vùng kế cận. Từ tình huống trên, có nhận định: “Ngưỡng kích thích là cường độ tối thiểu gây điện thế hoạt động”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Ngưỡng là mức kích thích tối thiểu gây điện thế hoạt động trong điều kiện xác định. Giá trị này phụ thuộc thời gian kích thích, tình trạng màng và loại mô, không phải hằng số cho mọi trường hợp."
+        },
+        {
+          "id": "ls-209",
+          "sourceNo": 209,
+          "q": "Ở sợi thần kinh có myelin, nhóm học tập quan sát dẫn truyền nhảy cóc qua các eo Ranvier. Từ tình huống trên, có nhận định: “Dẫn truyền nhảy cóc chậm hơn dẫn truyền liên tục trên sợi không myelin”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Myelin cách điện giữa các nút, làm dòng tại chỗ lan nhanh tới nút Ranvier tiếp theo, nơi điện thế hoạt động được tái tạo. Dẫn truyền nhảy cóc thường nhanh và tiết kiệm hơn so với sợi không myelin có kích thước tương đương."
+        },
+        {
+          "id": "ls-210",
+          "sourceNo": 210,
+          "q": "Khi so sánh sợi có và không có bao myelin, sinh viên cần giải thích khác biệt về tốc độ dẫn truyền và tiêu hao năng lượng. Từ tình huống trên, có nhận định: “Thời kỳ trơ góp phần làm xung thần kinh lan theo một chiều”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Lan truyền hưng phấn trong dây thần kinh",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Đoạn màng vừa phát xung đang trơ nên khó bị kích thích lại ngay; điều này hạn chế xung lan ngược và giới hạn tần số phát xung. Nếu kích thích nhân tạo ở giữa một sợi đang nghỉ, xung vẫn có thể đi hai hướng ban đầu."
+        },
+        {
+          "id": "ls-211",
+          "sourceNo": 211,
+          "q": "Ở một xinap hóa học, sinh viên quan sát cúc tận cùng, khe xinap và màng sau xinap. Giảng viên yêu cầu nhận diện “Xinap”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Xinap giữa nơron vận động và sợi cơ.",
+            "Vị trí tiếp xúc chức năng giữa tế bào thần kinh với tế bào khác.",
+            "Khoảng hẹp giữa màng trước và màng sau xinap.",
+            "Biến đổi điện thế màng ở tế bào sau xinap."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xinap là chỗ liên hệ chức năng giúp nơron truyền tín hiệu tới nơron, cơ hoặc tế bào tuyến. Xinap có thể là hóa học hoặc điện, không chỉ một kiểu cấu trúc duy nhất."
+        },
+        {
+          "id": "ls-212",
+          "sourceNo": 212,
+          "q": "Khi điện thế hoạt động đến tận cùng sợi trục, nhóm học tập phân tích vai trò của chất trung gian hóa học. Nhóm học tập phân tích khái niệm “Xinap hóa học”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Xinap giữa nơron vận động và sợi cơ.",
+            "Khoảng hẹp giữa màng trước và màng sau xinap.",
+            "Xinap truyền tin nhờ chất trung gian hóa học.",
+            "Protein nhận chất dẫn truyền và làm thay đổi tính thấm ion."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tại xinap hóa học, xung tới đầu tận cùng thúc đẩy giải phóng chất dẫn truyền, chất này khuếch tán qua khe và gắn thụ thể tế bào nhận. Như vậy tín hiệu điện được nối qua một bước truyền tin hóa học."
+        },
+        {
+          "id": "ls-213",
+          "sourceNo": 213,
+          "q": "Trong tình huống dẫn truyền thần kinh - cơ, sinh viên cần xác định các bước bàn giao hưng phấn qua xinap. Nhóm học tập cần làm rõ khái niệm “Chất dẫn truyền”. Mô tả nào đúng nhất?",
+          "options": [
+            "Phân tử được giải phóng để truyền tín hiệu qua khe xinap.",
+            "Biến đổi điện thế màng ở tế bào sau xinap.",
+            "Xinap giữa nơron vận động và sợi cơ.",
+            "Khoảng hẹp giữa màng trước và màng sau xinap."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tại xinap hóa học, xung tới đầu tận cùng thúc đẩy giải phóng chất dẫn truyền, chất này khuếch tán qua khe và gắn thụ thể tế bào nhận. Như vậy tín hiệu điện được nối qua một bước truyền tin hóa học."
+        },
+        {
+          "id": "ls-214",
+          "sourceNo": 214,
+          "q": "Khi một thuốc làm thay đổi giải phóng chất dẫn truyền, nhóm học tập dự đoán ảnh hưởng lên dẫn truyền xinap. Một sinh viên gặp thuật ngữ “Khe xinap”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Khoảng hẹp giữa màng trước và màng sau xinap.",
+            "Protein nhận chất dẫn truyền và làm thay đổi tính thấm ion.",
+            "Xinap truyền tin nhờ chất trung gian hóa học.",
+            "Xinap giữa nơron vận động và sợi cơ."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khe xinap là khoảng ngoại bào hẹp giữa hai màng. Chất dẫn truyền phải đi qua khoảng này để đến thụ thể, nên hai tế bào không cần hòa màng trực tiếp."
+        },
+        {
+          "id": "ls-215",
+          "sourceNo": 215,
+          "q": "Ở một xinap hóa học, sinh viên quan sát cúc tận cùng, khe xinap và màng sau xinap. Giảng viên yêu cầu nhận diện “Acetylcholine”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Phân tử được giải phóng để truyền tín hiệu qua khe xinap.",
+            "Khoảng hẹp giữa màng trước và màng sau xinap.",
+            "Xinap giữa nơron vận động và sợi cơ.",
+            "Chất dẫn truyền quan trọng tại bản vận động thần kinh - cơ."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bản vận động là xinap giữa nơron vận động và sợi cơ vân, sử dụng acetylcholine làm chất dẫn truyền. Nó không phải chỗ tiếp xúc giữa hai hồng cầu."
+        },
+        {
+          "id": "ls-216",
+          "sourceNo": 216,
+          "q": "Khi điện thế hoạt động đến tận cùng sợi trục, nhóm học tập phân tích vai trò của chất trung gian hóa học. Nhóm học tập phân tích khái niệm “Thụ thể màng sau”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Vị trí tiếp xúc chức năng giữa tế bào thần kinh với tế bào khác.",
+            "Protein nhận chất dẫn truyền và làm thay đổi tính thấm ion.",
+            "Xinap giữa nơron vận động và sợi cơ.",
+            "Chất dẫn truyền quan trọng tại bản vận động thần kinh - cơ."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thụ thể sau xinap nhận chất dẫn truyền rồi trực tiếp mở kênh ion hoặc tác động gián tiếp qua tín hiệu nội bào. Dòng ion thay đổi tạo đáp ứng điện; thụ thể không nhất thiết luôn gây hưng phấn."
+        },
+        {
+          "id": "ls-217",
+          "sourceNo": 217,
+          "q": "Trong tình huống dẫn truyền thần kinh - cơ, sinh viên cần xác định các bước bàn giao hưng phấn qua xinap. Nhóm học tập cần làm rõ khái niệm “Điện thế sau xinap”. Mô tả nào đúng nhất?",
+          "options": [
+            "Protein nhận chất dẫn truyền và làm thay đổi tính thấm ion.",
+            "Biến đổi điện thế màng ở tế bào sau xinap.",
+            "Xinap giữa nơron vận động và sợi cơ.",
+            "Xinap truyền tin nhờ chất trung gian hóa học."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Điện thế sau xinap là biến đổi tại chỗ của điện thế màng tế bào nhận, có thể hưng phấn hoặc ức chế. Các điện thế này có thể cộng hợp trước khi quyết định tế bào có phát xung hay không."
+        },
+        {
+          "id": "ls-218",
+          "sourceNo": 218,
+          "q": "Khi một thuốc làm thay đổi giải phóng chất dẫn truyền, nhóm học tập dự đoán ảnh hưởng lên dẫn truyền xinap. Một sinh viên gặp thuật ngữ “Bản vận động”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Xinap giữa nơron vận động và sợi cơ.",
+            "Khoảng hẹp giữa màng trước và màng sau xinap.",
+            "Biến đổi điện thế màng ở tế bào sau xinap.",
+            "Xinap truyền tin nhờ chất trung gian hóa học."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bản vận động là xinap giữa nơron vận động và sợi cơ vân, sử dụng acetylcholine làm chất dẫn truyền. Nó không phải chỗ tiếp xúc giữa hai hồng cầu."
+        },
+        {
+          "id": "ls-219",
+          "sourceNo": 219,
+          "q": "Ở một xinap hóa học, sinh viên quan sát cúc tận cùng, khe xinap và màng sau xinap. Tại xinap hóa học, tín hiệu truyền qua khe xinap nhờ:",
+          "options": [
+            "Chất dẫn truyền thần kinh.",
+            "Tia X.",
+            "Dòng máu.",
+            "Sóng siêu âm."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tại xinap hóa học, xung tới đầu tận cùng thúc đẩy giải phóng chất dẫn truyền, chất này khuếch tán qua khe và gắn thụ thể tế bào nhận. Như vậy tín hiệu điện được nối qua một bước truyền tin hóa học."
+        },
+        {
+          "id": "ls-220",
+          "sourceNo": 220,
+          "q": "Khi điện thế hoạt động đến tận cùng sợi trục, nhóm học tập phân tích vai trò của chất trung gian hóa học. Acetylcholine tại bản vận động có tác dụng:",
+          "options": [
+            "Giảm áp suất thẩm thấu.",
+            "Gắn thụ thể màng cơ và khởi phát khử cực.",
+            "Tạo hemoglobin.",
+            "Tạo bức xạ gamma."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Acetylcholine gắn thụ thể nicotinic ở bản vận động, mở kênh cation và tạo dòng khử cực thuần. Nếu điện thế bản vận động đạt ngưỡng, điện thế hoạt động cơ khởi phát và dẫn tới co cơ."
+        },
+        {
+          "id": "ls-221",
+          "sourceNo": 221,
+          "q": "Trong tình huống dẫn truyền thần kinh - cơ, sinh viên cần xác định các bước bàn giao hưng phấn qua xinap. Tính một chiều của xinap hóa học chủ yếu do:",
+          "options": [
+            "Chất dẫn truyền được giải phóng ở màng trước và thụ thể ở màng sau.",
+            "Tế bào sau luôn giải phóng chất dẫn truyền ngược.",
+            "Hai phía hoàn toàn giống nhau.",
+            "Không có khe xinap."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bộ máy chứa và giải phóng chất dẫn truyền tập trung ở phía trước, còn thụ thể tiếp nhận nằm phía sau. Sự bất đối xứng cấu trúc này giải thích chiều truyền chính của xinap hóa học."
+        },
+        {
+          "id": "ls-222",
+          "sourceNo": 222,
+          "q": "Khi một thuốc làm thay đổi giải phóng chất dẫn truyền, nhóm học tập dự đoán ảnh hưởng lên dẫn truyền xinap. Sau khi truyền tin, acetylcholine thường được:",
+          "options": [
+            "Tích lũy vô hạn trong khe.",
+            "Lọc qua cầu thận.",
+            "Chuyển thành tia X.",
+            "Phân hủy nhanh bởi enzym đặc hiệu."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Acetylcholinesterase thủy phân acetylcholine trong khe xinap thành acetat và cholin. Kết thúc tín hiệu nhanh giúp tránh kích thích kéo dài; cholin có thể được thu hồi để tổng hợp chất dẫn truyền mới."
+        },
+        {
+          "id": "ls-223",
+          "sourceNo": 223,
+          "q": "Ở một xinap hóa học, sinh viên quan sát cúc tận cùng, khe xinap và màng sau xinap. Từ tình huống trên, có nhận định: “Xinap hóa học sử dụng chất trung gian để truyền tín hiệu”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Tại xinap hóa học, xung tới đầu tận cùng thúc đẩy giải phóng chất dẫn truyền, chất này khuếch tán qua khe và gắn thụ thể tế bào nhận. Như vậy tín hiệu điện được nối qua một bước truyền tin hóa học."
+        },
+        {
+          "id": "ls-224",
+          "sourceNo": 224,
+          "q": "Khi điện thế hoạt động đến tận cùng sợi trục, nhóm học tập phân tích vai trò của chất trung gian hóa học. Từ tình huống trên, có nhận định: “Bản vận động là xinap giữa hai hồng cầu”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Bản vận động là xinap giữa nơron vận động và sợi cơ vân, sử dụng acetylcholine làm chất dẫn truyền. Nó không phải chỗ tiếp xúc giữa hai hồng cầu."
+        },
+        {
+          "id": "ls-225",
+          "sourceNo": 225,
+          "q": "Trong tình huống dẫn truyền thần kinh - cơ, sinh viên cần xác định các bước bàn giao hưng phấn qua xinap. Từ tình huống trên, có nhận định: “Thụ thể màng sau xinap có thể làm thay đổi tính thấm ion của màng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Dẫn truyền qua xinap",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Thụ thể sau xinap nhận chất dẫn truyền rồi trực tiếp mở kênh ion hoặc tác động gián tiếp qua tín hiệu nội bào. Dòng ion thay đổi tạo đáp ứng điện; thụ thể không nhất thiết luôn gây hưng phấn."
+        },
+        {
+          "id": "ls-226",
+          "sourceNo": 226,
+          "q": "Trong buổi thực hành điện trị liệu, sinh viên cần lựa chọn loại dòng điện phù hợp và tuân thủ an toàn. Nhóm học tập phân tích khái niệm “Dòng điện một chiều”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Yếu tố cản trở dòng điện, giảm rõ khi da ẩm.",
+            "Sử dụng xung điện gây đáp ứng thần kinh hoặc cơ.",
+            "Tổng hợp biện pháp giảm nguy cơ điện giật và tổn thương.",
+            "Dòng điện có chiều không đổi theo thời gian."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dòng một chiều có hướng không đổi; cường độ có thể cố định hoặc thay đổi nhưng không đảo dấu. Vì vậy “một chiều” không tự có nghĩa cường độ luôn hằng định."
+        },
+        {
+          "id": "ls-227",
+          "sourceNo": 227,
+          "q": "Một người tiếp xúc nguồn điện không an toàn, nhóm học tập phân tích các yếu tố quyết định mức độ tổn thương. Nhóm học tập cần làm rõ khái niệm “Dòng điện xoay chiều”. Mô tả nào đúng nhất?",
+          "options": [
+            "Sự chuyển điện năng thành nhiệt trong mô.",
+            "Tác dụng hóa học của dòng điện trong môi trường điện ly.",
+            "Sử dụng xung điện gây đáp ứng thần kinh hoặc cơ.",
+            "Dòng điện có chiều và cường độ biến đổi tuần hoàn."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dòng xoay chiều đổi chiều theo thời gian, thường tuần hoàn; dạng sin là ví dụ phổ biến. Tần số mô tả số chu kỳ mỗi giây, khác cường độ hiệu dụng của dòng."
+        },
+        {
+          "id": "ls-228",
+          "sourceNo": 228,
+          "q": "Khi sử dụng dòng điện trong điều trị, sinh viên cần phân biệt tác dụng của dòng một chiều và dòng xoay chiều. Một sinh viên gặp thuật ngữ “Điện phân”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Sự chuyển điện năng thành nhiệt trong mô.",
+            "Tác dụng hóa học của dòng điện trong môi trường điện ly.",
+            "Tổng hợp biện pháp giảm nguy cơ điện giật và tổn thương.",
+            "Yếu tố cản trở dòng điện, giảm rõ khi da ẩm."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong môi trường điện ly, dòng điện gắn với chuyển động ion và có thể gây phản ứng oxy hóa–khử tại điện cực. Đây là tác dụng hóa học, khác tạo nhiệt do điện trở hay kích thích màng."
+        },
+        {
+          "id": "ls-229",
+          "sourceNo": 229,
+          "q": "Trong tình huống thiết bị điện y tế bị rò điện, sinh viên xác định biện pháp phòng tránh tai nạn. Giảng viên yêu cầu nhận diện “Kích thích điện”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Sử dụng xung điện gây đáp ứng thần kinh hoặc cơ.",
+            "Tác dụng hóa học của dòng điện trong môi trường điện ly.",
+            "Dòng điện có chiều không đổi theo thời gian.",
+            "Sự chuyển điện năng thành nhiệt trong mô."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xung điện làm thay đổi điện thế màng và có thể kích thích thần kinh hoặc cơ nếu thông số phù hợp. Trong phục hồi chức năng, vị trí điện cực và thông số phải được kiểm soát theo chỉ định, không phải dùng dòng điện bất kỳ."
+        },
+        {
+          "id": "ls-230",
+          "sourceNo": 230,
+          "q": "Trong buổi thực hành điện trị liệu, sinh viên cần lựa chọn loại dòng điện phù hợp và tuân thủ an toàn. Nhóm học tập phân tích khái niệm “Tác dụng nhiệt”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Yếu tố cản trở dòng điện, giảm rõ khi da ẩm.",
+            "Sự chuyển điện năng thành nhiệt trong mô.",
+            "Dòng điện có chiều không đổi theo thời gian.",
+            "Biện pháp dẫn dòng rò an toàn xuống đất."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dòng điện qua mô có thể chuyển năng lượng thành nhiệt; trong mô hình điện trở thuần, Q = I²Rt. Mật độ dòng cao hoặc tiếp xúc điện cực không tốt có thể tạo vùng nóng cục bộ."
+        },
+        {
+          "id": "ls-231",
+          "sourceNo": 231,
+          "q": "Một người tiếp xúc nguồn điện không an toàn, nhóm học tập phân tích các yếu tố quyết định mức độ tổn thương. Nhóm học tập cần làm rõ khái niệm “Điện trở da”. Mô tả nào đúng nhất?",
+          "options": [
+            "Sự chuyển điện năng thành nhiệt trong mô.",
+            "Dòng điện có chiều và cường độ biến đổi tuần hoàn.",
+            "Sử dụng xung điện gây đáp ứng thần kinh hoặc cơ.",
+            "Yếu tố cản trở dòng điện, giảm rõ khi da ẩm."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ẩm làm giảm trở kháng của lớp da bảo vệ. Với cùng điện áp, điện trở thấp hơn thường cho dòng lớn hơn theo I = U/R, nên tăng nguy cơ tổn thương; đường đi và thời gian tiếp xúc cũng rất quan trọng."
+        },
+        {
+          "id": "ls-232",
+          "sourceNo": 232,
+          "q": "Khi sử dụng dòng điện trong điều trị, sinh viên cần phân biệt tác dụng của dòng một chiều và dòng xoay chiều. Một sinh viên gặp thuật ngữ “Nối đất bảo vệ”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Dòng điện có chiều và cường độ biến đổi tuần hoàn.",
+            "Tổng hợp biện pháp giảm nguy cơ điện giật và tổn thương.",
+            "Yếu tố cản trở dòng điện, giảm rõ khi da ẩm.",
+            "Biện pháp dẫn dòng rò an toàn xuống đất."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nối đất bảo vệ tạo đường dẫn trở kháng thấp cho dòng sự cố và giúp thiết bị bảo vệ ngắt nguồn. Nó giảm nguy cơ điện áp chạm nhưng không thay thế kiểm tra cách điện, bảo vệ dòng rò và quy trình sử dụng thiết bị y tế."
+        },
+        {
+          "id": "ls-233",
+          "sourceNo": 233,
+          "q": "Trong tình huống thiết bị điện y tế bị rò điện, sinh viên xác định biện pháp phòng tránh tai nạn. Giảng viên yêu cầu nhận diện “An toàn điện”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Tổng hợp biện pháp giảm nguy cơ điện giật và tổn thương.",
+            "Dòng điện có chiều và cường độ biến đổi tuần hoàn.",
+            "Dòng điện có chiều không đổi theo thời gian.",
+            "Biện pháp dẫn dòng rò an toàn xuống đất."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "An toàn điện kết hợp thiết kế cách điện, kiểm tra thiết bị, tiếp đất khi phù hợp, bảo vệ dòng rò và thao tác đúng. Một biện pháp đơn lẻ không loại bỏ mọi nguy cơ điện giật hoặc bỏng."
+        },
+        {
+          "id": "ls-234",
+          "sourceNo": 234,
+          "q": "Trong buổi thực hành điện trị liệu, sinh viên cần lựa chọn loại dòng điện phù hợp và tuân thủ an toàn. Da ẩm làm nguy cơ điện giật tăng vì:",
+          "options": [
+            "Điện trở da giảm.",
+            "Dòng điện không thể đi qua.",
+            "Điện trở da tăng vô hạn.",
+            "Tần số điện bằng không."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ẩm làm giảm trở kháng của lớp da bảo vệ. Với cùng điện áp, điện trở thấp hơn thường cho dòng lớn hơn theo I = U/R, nên tăng nguy cơ tổn thương; đường đi và thời gian tiếp xúc cũng rất quan trọng."
+        },
+        {
+          "id": "ls-235",
+          "sourceNo": 235,
+          "q": "Một người tiếp xúc nguồn điện không an toàn, nhóm học tập phân tích các yếu tố quyết định mức độ tổn thương. Nối đất bảo vệ có mục đích:",
+          "options": [
+            "Tăng dòng qua người.",
+            "Dẫn dòng rò xuống đất và giảm điện áp chạm.",
+            "Tạo siêu âm.",
+            "Ngắt mọi thiết bị vĩnh viễn."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nối đất bảo vệ tạo đường dẫn trở kháng thấp cho dòng sự cố và giúp thiết bị bảo vệ ngắt nguồn. Nó giảm nguy cơ điện áp chạm nhưng không thay thế kiểm tra cách điện, bảo vệ dòng rò và quy trình sử dụng thiết bị y tế."
+        },
+        {
+          "id": "ls-236",
+          "sourceNo": 236,
+          "q": "Khi sử dụng dòng điện trong điều trị, sinh viên cần phân biệt tác dụng của dòng một chiều và dòng xoay chiều. Kích thích điện trong phục hồi chức năng nhằm:",
+          "options": [
+            "Gây co cơ hoặc kích thích thần kinh có kiểm soát.",
+            "Tạo bức xạ ion hóa.",
+            "Làm tăng độ nhớt máu.",
+            "Ngăn mọi điện thế màng."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xung điện làm thay đổi điện thế màng và có thể kích thích thần kinh hoặc cơ nếu thông số phù hợp. Trong phục hồi chức năng, vị trí điện cực và thông số phải được kiểm soát theo chỉ định, không phải dùng dòng điện bất kỳ."
+        },
+        {
+          "id": "ls-237",
+          "sourceNo": 237,
+          "q": "Trong tình huống thiết bị điện y tế bị rò điện, sinh viên xác định biện pháp phòng tránh tai nạn. Biện pháp đúng khi phát hiện người bị điện giật là:",
+          "options": [
+            "Chạm ngay bằng tay ướt.",
+            "Giữ nạn nhân trong dòng điện.",
+            "Đổ nước vào thiết bị.",
+            "Ngắt nguồn điện trước khi tiếp xúc trực tiếp."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chạm trực tiếp người còn tiếp xúc nguồn có thể khiến người cứu trở thành đường dẫn điện. Ưu tiên cô lập/ngắt nguồn an toàn trước khi tiếp cận; với nguồn cao thế cần giữ khoảng cách và chờ lực lượng chuyên trách."
+        },
+        {
+          "id": "ls-238",
+          "sourceNo": 238,
+          "q": "Trong buổi thực hành điện trị liệu, sinh viên cần lựa chọn loại dòng điện phù hợp và tuân thủ an toàn. Từ tình huống trên, có nhận định: “Da ẩm thường làm điện trở cơ thể giảm”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Ẩm làm giảm trở kháng của lớp da bảo vệ. Với cùng điện áp, điện trở thấp hơn thường cho dòng lớn hơn theo I = U/R, nên tăng nguy cơ tổn thương; đường đi và thời gian tiếp xúc cũng rất quan trọng."
+        },
+        {
+          "id": "ls-239",
+          "sourceNo": 239,
+          "q": "Một người tiếp xúc nguồn điện không an toàn, nhóm học tập phân tích các yếu tố quyết định mức độ tổn thương. Từ tình huống trên, có nhận định: “Có thể dùng tay trần kéo nạn nhân khỏi nguồn điện đang hoạt động”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Chạm trực tiếp người còn tiếp xúc nguồn có thể khiến người cứu trở thành đường dẫn điện. Ưu tiên cô lập/ngắt nguồn an toàn trước khi tiếp cận; với nguồn cao thế cần giữ khoảng cách và chờ lực lượng chuyên trách."
+        },
+        {
+          "id": "ls-240",
+          "sourceNo": 240,
+          "q": "Khi sử dụng dòng điện trong điều trị, sinh viên cần phân biệt tác dụng của dòng một chiều và dòng xoay chiều. Từ tình huống trên, có nhận định: “Dòng điện có thể gây tác dụng kích thích, nhiệt và hóa học lên cơ thể”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tác dụng của dòng điện, ứng dụng điều trị và an toàn điện",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Dòng điện có thể làm thay đổi điện thế màng gây kích thích, sinh nhiệt trong mô và gây phản ứng hóa học ở vùng tiếp xúc. Mức tổn thương phụ thuộc dòng, thời gian, tần số và đường đi qua cơ thể."
+        }
+      ]
+    },
+    {
+      "name": "BÀI 6. QUANG SINH HỌC",
+      "questions": [
+        {
+          "id": "ls-241",
+          "sourceNo": 241,
+          "q": "Khi phân tích ánh sáng dùng trong y học, sinh viên so sánh mô tả theo thuyết sóng điện từ và thuyết lượng tử. Một sinh viên gặp thuật ngữ “Ánh sáng”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Sự phân bố bức xạ theo bước sóng hoặc tần số.",
+            "Dao động điện trường và từ trường lan truyền trong không gian.",
+            "Bức xạ điện từ có thể mô tả bằng tính chất sóng và hạt.",
+            "Đại lượng tỉ lệ thuận với tần số bức xạ."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ánh sáng thể hiện tính sóng trong giao thoa/nhiễu xạ và tính lượng tử trong trao đổi năng lượng. Hai mô tả bổ sung nhau; không thể dùng một tính chất để phủ nhận tính chất còn lại."
+        },
+        {
+          "id": "ls-242",
+          "sourceNo": 242,
+          "q": "Một chùm sáng truyền trong môi trường được đặc trưng bởi bước sóng và tần số, nhóm học tập cần liên hệ các đại lượng này. Giảng viên yêu cầu nhận diện “Sóng điện từ”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Dao động điện trường và từ trường lan truyền trong không gian.",
+            "Số dao động điện từ trong một giây.",
+            "Bức xạ điện từ có thể mô tả bằng tính chất sóng và hạt.",
+            "Lượng tử năng lượng của bức xạ điện từ."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Sóng điện từ gồm điện trường và từ trường biến thiên lan truyền, không cần môi trường vật chất. Đây là khác biệt cơ bản với sóng âm là sóng cơ."
+        },
+        {
+          "id": "ls-243",
+          "sourceNo": 243,
+          "q": "Trong thảo luận về photon, sinh viên xem xét mối liên hệ giữa năng lượng lượng tử và tần số ánh sáng. Nhóm học tập phân tích khái niệm “Photon”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Khoảng cách giữa hai điểm cùng pha liên tiếp của sóng.",
+            "Lượng tử năng lượng của bức xạ điện từ.",
+            "Sự phân bố bức xạ theo bước sóng hoặc tần số.",
+            "Dao động điện trường và từ trường lan truyền trong không gian."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Photon là lượng tử của trường điện từ, mang năng lượng E = hf. Hấp thụ hay phát bức xạ xảy ra theo các lượng tử; photon không phải hạt mang điện như electron."
+        },
+        {
+          "id": "ls-244",
+          "sourceNo": 244,
+          "q": "Khi giải thích các hiện tượng quang học, nhóm học tập cần nhận diện bản chất kép sóng - hạt của ánh sáng. Nhóm học tập cần làm rõ khái niệm “Tần số ánh sáng”. Mô tả nào đúng nhất?",
+          "options": [
+            "Lượng tử năng lượng của bức xạ điện từ.",
+            "Phần quang phổ điện từ mà mắt người cảm nhận được.",
+            "Đại lượng tỉ lệ thuận với tần số bức xạ.",
+            "Số dao động điện từ trong một giây."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tần số ánh sáng là số chu kỳ dao động điện từ mỗi giây. Trong chân không, nó liên hệ với bước sóng bằng f = c/λ và quyết định năng lượng của từng photon."
+        },
+        {
+          "id": "ls-245",
+          "sourceNo": 245,
+          "q": "Khi phân tích ánh sáng dùng trong y học, sinh viên so sánh mô tả theo thuyết sóng điện từ và thuyết lượng tử. Một sinh viên gặp thuật ngữ “Bước sóng”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Sự phân bố bức xạ theo bước sóng hoặc tần số.",
+            "Bức xạ điện từ có thể mô tả bằng tính chất sóng và hạt.",
+            "Lượng tử năng lượng của bức xạ điện từ.",
+            "Khoảng cách giữa hai điểm cùng pha liên tiếp của sóng."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bước sóng là khoảng cách giữa hai vị trí cùng pha liên tiếp, như hai đỉnh sóng. Trong chân không c = λf nên tần số tăng thì bước sóng giảm; khi đổi môi trường, tốc độ và bước sóng có thể đổi còn tần số giữ nguyên."
+        },
+        {
+          "id": "ls-246",
+          "sourceNo": 246,
+          "q": "Một chùm sáng truyền trong môi trường được đặc trưng bởi bước sóng và tần số, nhóm học tập cần liên hệ các đại lượng này. Giảng viên yêu cầu nhận diện “Năng lượng photon”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Phần quang phổ điện từ mà mắt người cảm nhận được.",
+            "Đại lượng tỉ lệ thuận với tần số bức xạ.",
+            "Khoảng cách giữa hai điểm cùng pha liên tiếp của sóng.",
+            "Số dao động điện từ trong một giây."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "E = hf = hc/λ: năng lượng mỗi photon tỷ lệ thuận tần số và nghịch bước sóng. Tăng tần số gấp đôi làm năng lượng photon gấp đôi, không làm giảm; cường độ chùm sáng còn tùy số photon."
+        },
+        {
+          "id": "ls-247",
+          "sourceNo": 247,
+          "q": "Trong thảo luận về photon, sinh viên xem xét mối liên hệ giữa năng lượng lượng tử và tần số ánh sáng. Nhóm học tập phân tích khái niệm “Quang phổ”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Sự phân bố bức xạ theo bước sóng hoặc tần số.",
+            "Lượng tử năng lượng của bức xạ điện từ.",
+            "Đại lượng tỉ lệ thuận với tần số bức xạ.",
+            "Phần quang phổ điện từ mà mắt người cảm nhận được."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Quang phổ mô tả thành phần bức xạ theo bước sóng hoặc tần số và mức tín hiệu tương ứng. Nhờ phổ có thể phân biệt bức xạ rộng dải với các vạch hay dải đặc trưng."
+        },
+        {
+          "id": "ls-248",
+          "sourceNo": 248,
+          "q": "Khi giải thích các hiện tượng quang học, nhóm học tập cần nhận diện bản chất kép sóng - hạt của ánh sáng. Nhóm học tập cần làm rõ khái niệm “Ánh sáng khả kiến”. Mô tả nào đúng nhất?",
+          "options": [
+            "Số dao động điện từ trong một giây.",
+            "Phần quang phổ điện từ mà mắt người cảm nhận được.",
+            "Đại lượng tỉ lệ thuận với tần số bức xạ.",
+            "Lượng tử năng lượng của bức xạ điện từ."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ánh sáng khả kiến là dải mắt người cảm nhận, thường gần 380–780 nm với giới hạn không tuyệt đối. Tử ngoại có bước sóng ngắn hơn và hồng ngoại dài hơn dải này."
+        },
+        {
+          "id": "ls-249",
+          "sourceNo": 249,
+          "q": "Khi phân tích ánh sáng dùng trong y học, sinh viên so sánh mô tả theo thuyết sóng điện từ và thuyết lượng tử. Theo thuyết lượng tử, ánh sáng được phát và hấp thụ thành:",
+          "options": [
+            "Các photon có năng lượng xác định.",
+            "Sóng âm.",
+            "Các ion Na⁺.",
+            "Dòng chất lỏng liên tục."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Photon là lượng tử của trường điện từ, mang năng lượng E = hf. Hấp thụ hay phát bức xạ xảy ra theo các lượng tử; photon không phải hạt mang điện như electron."
+        },
+        {
+          "id": "ls-250",
+          "sourceNo": 250,
+          "q": "Một chùm sáng truyền trong môi trường được đặc trưng bởi bước sóng và tần số, nhóm học tập cần liên hệ các đại lượng này. Khi tần số ánh sáng tăng, năng lượng photon:",
+          "options": [
+            "Không đổi.",
+            "Giảm.",
+            "Bằng không.",
+            "Tăng."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "E = hf = hc/λ: năng lượng mỗi photon tỷ lệ thuận tần số và nghịch bước sóng. Tăng tần số gấp đôi làm năng lượng photon gấp đôi, không làm giảm; cường độ chùm sáng còn tùy số photon."
         }
       ]
     }
