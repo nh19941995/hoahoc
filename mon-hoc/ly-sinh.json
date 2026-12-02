@@ -5,9 +5,9 @@
     "file": "Ngan_hang_cau_hoi_trac_nghiem_Ly_sinh_2026 tình huống ngắn.docx",
     "institution": "Trường Cao đẳng Y tế Hà Tĩnh",
     "documentQuestionCount": 435,
-    "questionCount": 350,
-    "status": "in-progress",
-    "note": "Đang cập nhật: 350/435 câu đã có lời giải. Câu hỏi, thứ tự phương án và đáp án giữ nguyên theo dấu * trong tài liệu nguồn. Phần giải thích được bổ sung để ôn tập; những chỗ diễn đạt giản lược được lưu ý trong lời giải."
+    "questionCount": 435,
+    "status": "complete",
+    "note": "Đủ 435 câu thuộc 9 bài. Câu hỏi, thứ tự phương án và đáp án giữ nguyên theo dấu * trong tài liệu nguồn. Phần giải thích được bổ sung để ôn tập; những chỗ diễn đạt giản lược được lưu ý trong lời giải."
   },
   "references": [
     {
@@ -33,6 +33,14 @@
     {
       "title": "AIUM – Tác dụng sinh học của siêu âm điều trị",
       "url": "https://www.aium.org/resources/official-statements/view/statement-on-biological-effects-of-therapeutic-ultrasound"
+    },
+    {
+      "title": "AAPM – Lưu ý về che chắn người bệnh trong chẩn đoán X-quang",
+      "url": "https://www.aapm.org/org/policies/documents/CARES_FAQs_Patient_Shielding.pdf"
+    },
+    {
+      "title": "Nikon MicroscopyU – Độ phóng đại hữu ích và giới hạn phân giải",
+      "url": "https://www.microscopyu.com/microscopy-basics/useful-magnification-range"
     }
   ],
   "chapters": [
@@ -6324,6 +6332,1528 @@
             "ly-thuyet"
           ],
           "explain": "Electron bị đổi hướng hoặc giảm tốc trong điện trường hạt nhân bia sẽ phát photon bức xạ hãm. Do mức năng lượng mất mỗi lần khác nhau, bức xạ hãm tạo phổ liên tục; tia X đặc trưng từ chuyển mức electron tạo các vạch riêng."
+        },
+        {
+          "id": "ls-351",
+          "sourceNo": 351,
+          "q": "Khi chụp một vùng cơ thể, nhóm học tập phân tích sự khác nhau về hấp thụ tia X giữa các mô. Nhóm học tập cần làm rõ khái niệm “Hấp thụ tia X”. Mô tả nào đúng nhất?",
+          "options": [
+            "Bức xạ điện từ ion hóa có bước sóng rất ngắn.",
+            "Điện cực đích nơi electron bị hãm và phát tia X.",
+            "Điện cực phát electron trong ống tia X.",
+            "Quá trình cường độ tia giảm khi đi qua vật chất."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Giữ đáp án D của đề, nhưng thuật ngữ chính xác cho sự giảm cường độ chùm tia khi qua vật chất là “suy giảm”, bao gồm hấp thụ và tán xạ ra khỏi chùm. Hấp thụ chỉ là một trong các cơ chế làm suy giảm, không đồng nghĩa hoàn toàn với suy giảm."
+        },
+        {
+          "id": "ls-352",
+          "sourceNo": 352,
+          "q": "Một kỹ thuật viên điều chỉnh thông số phát tia, sinh viên cần liên hệ nguồn phát và tính chất đâm xuyên của tia X. Một sinh viên gặp thuật ngữ “Ảnh X-quang”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Điện cực đích nơi electron bị hãm và phát tia X.",
+            "Ảnh tạo bởi sự suy giảm tia X khác nhau giữa các mô.",
+            "Điện cực phát electron trong ống tia X.",
+            "Quá trình cường độ tia giảm khi đi qua vật chất."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các mô làm suy giảm tia X khác nhau nên lượng photon tới các vị trí trên detector khác nhau. Máy biểu diễn sự khác biệt này thành mức xám; ảnh X-quang thường là hình chiếu chồng các cấu trúc theo đường đi của tia."
+        },
+        {
+          "id": "ls-353",
+          "sourceNo": 353,
+          "q": "Trong tình huống tạo ảnh X-quang, sinh viên giải thích vai trò của suy giảm bức xạ qua mô. Giảng viên yêu cầu nhận diện “Chất cản quang”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Bức xạ điện từ ion hóa có bước sóng rất ngắn.",
+            "Quá trình cường độ tia giảm khi đi qua vật chất.",
+            "Tia X phát ra khi electron bị giảm tốc gần hạt nhân.",
+            "Chất làm tăng tương phản nhờ hấp thụ tia X mạnh."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chất cản quang dương như chất chứa iod hoặc bari làm tăng suy giảm tia X tại vùng có chất đó, giúp phân biệt cấu trúc với xung quanh. Đây là thay đổi tương phản hình ảnh, không phải làm cơ quan tự phát tia X."
+        },
+        {
+          "id": "ls-354",
+          "sourceNo": 354,
+          "q": "Trong phòng X-quang, sinh viên quan sát ống phát tia X và quá trình electron năng lượng cao đập vào bia. Tia X trong ống phát được tạo khi:",
+          "options": [
+            "Proton đi qua màng bán thấm.",
+            "Electron năng lượng cao đập vào anot và bị hãm.",
+            "Sóng âm phản xạ từ mô.",
+            "Photon khả kiến kích thích ốc tai."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Electron được gia tốc từ catot tới anot; khi tương tác với bia, chúng tạo tia X do bức xạ hãm và các chuyển mức electron đặc trưng. Phần lớn năng lượng va chạm thành nhiệt nên ống cần tản nhiệt."
+        },
+        {
+          "id": "ls-355",
+          "sourceNo": 355,
+          "q": "Khi chụp một vùng cơ thể, nhóm học tập phân tích sự khác nhau về hấp thụ tia X giữa các mô. Xương hiện sáng trên phim X-quang chủ yếu vì:",
+          "options": [
+            "Hấp thụ tia X mạnh hơn mô mềm.",
+            "Có điện thế nghỉ lớn.",
+            "Phát siêu âm mạnh.",
+            "Không hấp thụ tia X."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xương có mật độ và thành phần nguyên tố làm suy giảm tia X mạnh hơn nhiều mô mềm, nên ít photon xuyên tới bộ thu. Theo quy ước hiển thị X-quang thông thường, vùng này sáng hơn; không phải xương phát thêm ánh sáng vào bộ thu."
+        },
+        {
+          "id": "ls-356",
+          "sourceNo": 356,
+          "q": "Một kỹ thuật viên điều chỉnh thông số phát tia, sinh viên cần liên hệ nguồn phát và tính chất đâm xuyên của tia X. Catot trong ống tia X có nhiệm vụ:",
+          "options": [
+            "Tạo chất cản quang.",
+            "Phát electron.",
+            "Ghi ảnh.",
+            "Hấp thụ toàn bộ tia X."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Catot nung nóng là nguồn phát electron ban đầu; điện trường gia tốc đưa chúng tới anot. Anot là bia tương tác sinh tia X, vì vậy nói anot phát chùm electron ban đầu là đảo vai trò hai điện cực."
+        },
+        {
+          "id": "ls-357",
+          "sourceNo": 357,
+          "q": "Trong tình huống tạo ảnh X-quang, sinh viên giải thích vai trò của suy giảm bức xạ qua mô. Chất cản quang được dùng để:",
+          "options": [
+            "Tăng khác biệt hấp thụ tia X giữa cấu trúc.",
+            "Giảm mọi tương phản ảnh.",
+            "Phát sóng âm.",
+            "Tạo từ trường."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chất cản quang dương như chất chứa iod hoặc bari làm tăng suy giảm tia X tại vùng có chất đó, giúp phân biệt cấu trúc với xung quanh. Đây là thay đổi tương phản hình ảnh, không phải làm cơ quan tự phát tia X."
+        },
+        {
+          "id": "ls-358",
+          "sourceNo": 358,
+          "q": "Trong phòng X-quang, sinh viên quan sát ống phát tia X và quá trình electron năng lượng cao đập vào bia. Từ tình huống trên, có nhận định: “Tia X là bức xạ điện từ ion hóa”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Photon tia X trong chẩn đoán có năng lượng đủ gây ion hóa khi tương tác với vật chất. Tia X là sóng điện từ, khác siêu âm là sóng cơ và khác dòng electron có khối lượng, điện tích."
+        },
+        {
+          "id": "ls-359",
+          "sourceNo": 359,
+          "q": "Khi chụp một vùng cơ thể, nhóm học tập phân tích sự khác nhau về hấp thụ tia X giữa các mô. Từ tình huống trên, có nhận định: “Trong ống tia X, anot là nguồn phát electron ban đầu”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Catot nung nóng là nguồn phát electron ban đầu; điện trường gia tốc đưa chúng tới anot. Anot là bia tương tác sinh tia X, vì vậy nói anot phát chùm electron ban đầu là đảo vai trò hai điện cực."
+        },
+        {
+          "id": "ls-360",
+          "sourceNo": 360,
+          "q": "Một kỹ thuật viên điều chỉnh thông số phát tia, sinh viên cần liên hệ nguồn phát và tính chất đâm xuyên của tia X. Từ tình huống trên, có nhận định: “Ảnh X-quang dựa trên sự suy giảm tia khác nhau giữa các mô”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Các mô làm suy giảm tia X khác nhau nên lượng photon tới các vị trí trên detector khác nhau. Máy biểu diễn sự khác biệt này thành mức xám; ảnh X-quang thường là hình chiếu chồng các cấu trúc theo đường đi của tia."
+        },
+        {
+          "id": "ls-361",
+          "sourceNo": 361,
+          "q": "Trong phòng chụp CT, sinh viên quan sát nguồn tia X quay quanh người bệnh và dữ liệu được máy tính tái tạo thành lát cắt. Nhóm học tập cần làm rõ khái niệm “CT”. Mô tả nào đúng nhất?",
+          "options": [
+            "Kỹ thuật dùng tia X và máy tính tái tạo ảnh lát cắt.",
+            "Biện pháp làm giảm tia X tới cơ quan cần bảo vệ.",
+            "Cách chọn dải giá trị CT để làm rõ mô quan tâm.",
+            "Quá trình tính toán dữ liệu chiếu để tạo ảnh lát cắt."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "CT thu nhiều phép chiếu tia X từ các góc và dùng thuật toán để tái tạo phân bố suy giảm trong lát cắt. Nhờ vậy CT giảm sự chồng hình so với ảnh X-quang chiếu thông thường, nhưng vẫn dùng bức xạ ion hóa."
+        },
+        {
+          "id": "ls-362",
+          "sourceNo": 362,
+          "q": "Khi so sánh CT với X-quang thường quy, nhóm học tập cần nhận diện ưu điểm của ảnh cắt lớp. Một sinh viên gặp thuật ngữ “Đầu dò CT”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Biện pháp làm giảm tia X tới cơ quan cần bảo vệ.",
+            "Bộ phận đo cường độ tia X sau khi qua cơ thể.",
+            "Nguyên tắc giữ liều bức xạ thấp nhất hợp lý có thể.",
+            "Thang số biểu diễn mức suy giảm tương đối trong CT."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Detector CT ghi tín hiệu tương ứng lượng tia X truyền qua cơ thể ở từng hướng chiếu. Nó cung cấp dữ liệu cho tái tạo ảnh, không phải nguồn phát tia X của hệ thống."
+        },
+        {
+          "id": "ls-363",
+          "sourceNo": 363,
+          "q": "Một người bệnh cần chụp CT nhiều lần, sinh viên xem xét nguyên tắc tối ưu liều bức xạ. Giảng viên yêu cầu nhận diện “Tái tạo ảnh”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Đại lượng mô tả mức làm yếu tia X của vật chất.",
+            "Quá trình tính toán dữ liệu chiếu để tạo ảnh lát cắt.",
+            "Thang số biểu diễn mức suy giảm tương đối trong CT.",
+            "Cách chọn dải giá trị CT để làm rõ mô quan tâm."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tái tạo ảnh dùng dữ liệu suy giảm ở nhiều góc để ước tính các giá trị tại từng phần tử ảnh. Đây là bước xử lý tính toán, khác việc chỉ chụp một hình chiếu hoặc phóng to ảnh có sẵn."
+        },
+        {
+          "id": "ls-364",
+          "sourceNo": 364,
+          "q": "Trong tình huống làm việc gần máy CT, sinh viên cần áp dụng các nguyên tắc an toàn tia X. Nhóm học tập phân tích khái niệm “Hệ số suy giảm”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Cách chọn dải giá trị CT để làm rõ mô quan tâm.",
+            "Thang số biểu diễn mức suy giảm tương đối trong CT.",
+            "Đại lượng mô tả mức làm yếu tia X của vật chất.",
+            "Nguyên tắc giữ liều bức xạ thấp nhất hợp lý có thể."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Với chùm đơn năng hẹp qua vật đồng nhất, I = I₀e⁻μx, trong đó μ là hệ số suy giảm tuyến tính và x là bề dày. μ phụ thuộc vật chất và năng lượng photon; chùm đa năng thực tế có thể gây hiện tượng cứng hóa chùm tia."
+        },
+        {
+          "id": "ls-365",
+          "sourceNo": 365,
+          "q": "Trong phòng chụp CT, sinh viên quan sát nguồn tia X quay quanh người bệnh và dữ liệu được máy tính tái tạo thành lát cắt. Nhóm học tập cần làm rõ khái niệm “Đơn vị Hounsfield”. Mô tả nào đúng nhất?",
+          "options": [
+            "Thang số biểu diễn mức suy giảm tương đối trong CT.",
+            "Bộ phận đo cường độ tia X sau khi qua cơ thể.",
+            "Quá trình tính toán dữ liệu chiếu để tạo ảnh lát cắt.",
+            "Cách chọn dải giá trị CT để làm rõ mô quan tâm."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Số CT theo Hounsfield chuẩn hóa hệ số suy giảm so với nước: HU ≈ 1.000(μmô − μnước)/μnước. Nước có giá trị gần 0 HU, không khí gần −1.000 HU; HU không phải đơn vị liều bức xạ."
+        },
+        {
+          "id": "ls-366",
+          "sourceNo": 366,
+          "q": "Khi so sánh CT với X-quang thường quy, nhóm học tập cần nhận diện ưu điểm của ảnh cắt lớp. Một sinh viên gặp thuật ngữ “Cửa sổ ảnh”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Kỹ thuật dùng tia X và máy tính tái tạo ảnh lát cắt.",
+            "Nguyên tắc giữ liều bức xạ thấp nhất hợp lý có thể.",
+            "Thang số biểu diễn mức suy giảm tương đối trong CT.",
+            "Cách chọn dải giá trị CT để làm rõ mô quan tâm."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cửa sổ ảnh chọn khoảng giá trị HU để ánh xạ sang mức xám. Độ rộng và mức cửa sổ giúp quan sát mô quan tâm rõ hơn, nhưng không làm thay đổi dữ liệu suy giảm gốc hay tăng độ phân giải không gian của lần chụp."
+        },
+        {
+          "id": "ls-367",
+          "sourceNo": 367,
+          "q": "Một người bệnh cần chụp CT nhiều lần, sinh viên xem xét nguyên tắc tối ưu liều bức xạ. Giảng viên yêu cầu nhận diện “ALARA”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Kỹ thuật dùng tia X và máy tính tái tạo ảnh lát cắt.",
+            "Quá trình tính toán dữ liệu chiếu để tạo ảnh lát cắt.",
+            "Nguyên tắc giữ liều bức xạ thấp nhất hợp lý có thể.",
+            "Biện pháp làm giảm tia X tới cơ quan cần bảo vệ."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "ALARA yêu cầu tối ưu liều ở mức thấp hợp lý trong khi vẫn đạt mục tiêu chẩn đoán. Giảm liều tới mức ảnh không còn dùng được hoặc tăng liều tùy ý đều không phù hợp nguyên tắc này."
+        },
+        {
+          "id": "ls-368",
+          "sourceNo": 368,
+          "q": "Trong tình huống làm việc gần máy CT, sinh viên cần áp dụng các nguyên tắc an toàn tia X. Nhóm học tập phân tích khái niệm “Che chắn chì”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Nguyên tắc giữ liều bức xạ thấp nhất hợp lý có thể.",
+            "Bộ phận đo cường độ tia X sau khi qua cơ thể.",
+            "Thang số biểu diễn mức suy giảm tương đối trong CT.",
+            "Biện pháp làm giảm tia X tới cơ quan cần bảo vệ."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chì có thể làm suy giảm tia X và hữu ích trong che chắn được thiết kế đúng. Tuy nhiên không suy ra phải che chì thường quy lên mọi người bệnh: tấm che có thể che khuất ảnh hoặc ảnh hưởng điều khiển phơi nhiễm; AAPM không khuyến cáo che tuyến sinh dục/thai thường quy trong chẩn đoán X-quang. Giữ đáp án nguồn về khả năng che chắn khi dùng phù hợp."
+        },
+        {
+          "id": "ls-369",
+          "sourceNo": 369,
+          "q": "Trong phòng chụp CT, sinh viên quan sát nguồn tia X quay quanh người bệnh và dữ liệu được máy tính tái tạo thành lát cắt. Khác biệt cơ bản của CT so với X-quang thường là:",
+          "options": [
+            "CT tái tạo ảnh lát cắt bằng máy tính.",
+            "CT không dùng tia X.",
+            "CT không có đầu dò.",
+            "CT chỉ dùng sóng âm."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "CT thu nhiều phép chiếu tia X từ các góc và dùng thuật toán để tái tạo phân bố suy giảm trong lát cắt. Nhờ vậy CT giảm sự chồng hình so với ảnh X-quang chiếu thông thường, nhưng vẫn dùng bức xạ ion hóa."
+        },
+        {
+          "id": "ls-370",
+          "sourceNo": 370,
+          "q": "Khi so sánh CT với X-quang thường quy, nhóm học tập cần nhận diện ưu điểm của ảnh cắt lớp. Đầu dò CT có nhiệm vụ:",
+          "options": [
+            "Đo tia X truyền qua cơ thể.",
+            "Tạo điện thế hoạt động.",
+            "Tổng hợp chất cản quang.",
+            "Phát electron từ catot."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Detector CT ghi tín hiệu tương ứng lượng tia X truyền qua cơ thể ở từng hướng chiếu. Nó cung cấp dữ liệu cho tái tạo ảnh, không phải nguồn phát tia X của hệ thống."
+        },
+        {
+          "id": "ls-371",
+          "sourceNo": 371,
+          "q": "Một người bệnh cần chụp CT nhiều lần, sinh viên xem xét nguyên tắc tối ưu liều bức xạ. Nguyên tắc ALARA yêu cầu:",
+          "options": [
+            "Dùng liều thấp nhất hợp lý nhưng vẫn đạt mục tiêu chẩn đoán.",
+            "Bỏ mọi che chắn.",
+            "Không cần chỉ định chụp.",
+            "Tăng liều tối đa để ảnh thật sáng."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "ALARA yêu cầu tối ưu liều ở mức thấp hợp lý trong khi vẫn đạt mục tiêu chẩn đoán. Giảm liều tới mức ảnh không còn dùng được hoặc tăng liều tùy ý đều không phù hợp nguyên tắc này."
+        },
+        {
+          "id": "ls-372",
+          "sourceNo": 372,
+          "q": "Trong tình huống làm việc gần máy CT, sinh viên cần áp dụng các nguyên tắc an toàn tia X. Đơn vị Hounsfield phản ánh:",
+          "options": [
+            "Tần số siêu âm.",
+            "Điện thế màng.",
+            "Mức suy giảm tia X tương đối của mô.",
+            "Nồng độ ion."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Số CT theo Hounsfield chuẩn hóa hệ số suy giảm so với nước: HU ≈ 1.000(μmô − μnước)/μnước. Nước có giá trị gần 0 HU, không khí gần −1.000 HU; HU không phải đơn vị liều bức xạ."
+        },
+        {
+          "id": "ls-373",
+          "sourceNo": 373,
+          "q": "Trong phòng chụp CT, sinh viên quan sát nguồn tia X quay quanh người bệnh và dữ liệu được máy tính tái tạo thành lát cắt. Từ tình huống trên, có nhận định: “CT sử dụng nhiều phép chiếu tia X để tái tạo ảnh lát cắt”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "CT thu nhiều phép chiếu tia X từ các góc và dùng thuật toán để tái tạo phân bố suy giảm trong lát cắt. Nhờ vậy CT giảm sự chồng hình so với ảnh X-quang chiếu thông thường, nhưng vẫn dùng bức xạ ion hóa."
+        },
+        {
+          "id": "ls-374",
+          "sourceNo": 374,
+          "q": "Khi so sánh CT với X-quang thường quy, nhóm học tập cần nhận diện ưu điểm của ảnh cắt lớp. Từ tình huống trên, có nhận định: “Nguyên tắc ALARA khuyến khích tăng liều càng cao càng tốt”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "ALARA yêu cầu tối ưu liều ở mức thấp hợp lý trong khi vẫn đạt mục tiêu chẩn đoán. Giảm liều tới mức ảnh không còn dùng được hoặc tăng liều tùy ý đều không phù hợp nguyên tắc này."
+        },
+        {
+          "id": "ls-375",
+          "sourceNo": 375,
+          "q": "Một người bệnh cần chụp CT nhiều lần, sinh viên xem xét nguyên tắc tối ưu liều bức xạ. Từ tình huống trên, có nhận định: “Che chắn phù hợp có thể giảm liều cho cơ quan nhạy cảm”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Chụp cắt lớp vi tính và an toàn bức xạ tia X",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Chì có thể làm suy giảm tia X và hữu ích trong che chắn được thiết kế đúng. Tuy nhiên không suy ra phải che chì thường quy lên mọi người bệnh: tấm che có thể che khuất ảnh hoặc ảnh hưởng điều khiển phơi nhiễm; AAPM không khuyến cáo che tuyến sinh dục/thai thường quy trong chẩn đoán X-quang. Giữ đáp án nguồn về khả năng che chắn khi dùng phù hợp."
+        }
+      ]
+    },
+    {
+      "name": "BÀI 9. MỘT SỐ PHƯƠNG PHÁP LÝ SINH DÙNG TRONG Y HỌC",
+      "questions": [
+        {
+          "id": "ls-376",
+          "sourceNo": 376,
+          "q": "Trong phòng xét nghiệm, sinh viên điều chỉnh kính hiển vi để quan sát một tiêu bản tế bào. Nhóm học tập cần làm rõ khái niệm “Kính hiển vi trường sáng”. Mô tả nào đúng nhất?",
+          "options": [
+            "Kính dùng ánh sáng khả kiến tạo ảnh mẫu trên nền sáng.",
+            "Thấu kính gần mắt, phóng đại ảnh do vật kính tạo.",
+            "Kính dùng chùm electron để đạt độ phân giải cao.",
+            "Thấu kính gần mẫu, tạo ảnh phóng đại ban đầu."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kính trường sáng thu ánh sáng truyền qua mẫu; vùng hấp thụ hoặc tán xạ mạnh thường tối hơn nền sáng. Nhuộm mẫu có thể tăng tương phản, còn mẫu trong suốt không nhuộm thường khó thấy chi tiết."
+        },
+        {
+          "id": "ls-377",
+          "sourceNo": 377,
+          "q": "Khi ảnh qua kính chưa rõ, nhóm học tập xem xét vai trò của vật kính, thị kính và hệ chiếu sáng. Một sinh viên gặp thuật ngữ “Vật kính”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Hệ thấu kính tập trung ánh sáng lên mẫu.",
+            "Thấu kính gần mẫu, tạo ảnh phóng đại ban đầu.",
+            "Thấu kính gần mắt, phóng đại ảnh do vật kính tạo.",
+            "Tỷ số kích thước ảnh quan sát so với vật."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vật kính nằm gần mẫu, thu ánh sáng và tạo ảnh phóng đại ban đầu hoặc chùm ảnh để thấu kính ống tạo ảnh trung gian tùy thiết kế. Chất lượng vật kính ảnh hưởng mạnh đến độ phân giải và chi tiết thu được."
+        },
+        {
+          "id": "ls-378",
+          "sourceNo": 378,
+          "q": "Trong tình huống cần quan sát cấu trúc rất nhỏ, sinh viên so sánh khả năng phân giải của các loại kính hiển vi. Giảng viên yêu cầu nhận diện “Thị kính”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Kính ghi ánh sáng phát quang từ mẫu được kích thích.",
+            "Hệ thấu kính tập trung ánh sáng lên mẫu.",
+            "Khả năng phân biệt hai điểm rất gần nhau.",
+            "Thấu kính gần mắt, phóng đại ảnh do vật kính tạo."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thị kính phóng đại ảnh trung gian do hệ vật kính tạo để mắt quan sát. Tăng độ phóng đại thị kính không thể khôi phục chi tiết mà vật kính chưa phân giải được."
+        },
+        {
+          "id": "ls-379",
+          "sourceNo": 379,
+          "q": "Khi sử dụng kính hiển vi trường sáng, sinh viên cần xác định đường đi của ánh sáng và chức năng các bộ phận. Nhóm học tập phân tích khái niệm “Tụ quang”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Kính dùng chùm electron để đạt độ phân giải cao.",
+            "Hệ thấu kính tập trung ánh sáng lên mẫu.",
+            "Tỷ số kích thước ảnh quan sát so với vật.",
+            "Kính ghi ánh sáng phát quang từ mẫu được kích thích."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tụ quang gom và định hướng ánh sáng chiếu vào mẫu. Điều chỉnh tụ quang và khẩu độ ảnh hưởng độ sáng, tương phản và khả năng phân giải của hệ, không thay thế vai trò tạo ảnh của vật kính."
+        },
+        {
+          "id": "ls-380",
+          "sourceNo": 380,
+          "q": "Trong phòng xét nghiệm, sinh viên điều chỉnh kính hiển vi để quan sát một tiêu bản tế bào. Nhóm học tập cần làm rõ khái niệm “Độ phóng đại”. Mô tả nào đúng nhất?",
+          "options": [
+            "Kính ghi ánh sáng phát quang từ mẫu được kích thích.",
+            "Tỷ số kích thước ảnh quan sát so với vật.",
+            "Khả năng phân biệt hai điểm rất gần nhau.",
+            "Hệ thấu kính tập trung ánh sáng lên mẫu."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Độ phóng đại biểu thị mức tăng kích thước biểu kiến của ảnh so với vật. Ảnh lớn hơn không bảo đảm có thêm thông tin: nếu không tăng độ phân giải, có thể chỉ là phóng đại rỗng."
+        },
+        {
+          "id": "ls-381",
+          "sourceNo": 381,
+          "q": "Khi ảnh qua kính chưa rõ, nhóm học tập xem xét vai trò của vật kính, thị kính và hệ chiếu sáng. Một sinh viên gặp thuật ngữ “Độ phân giải”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Hệ thấu kính tập trung ánh sáng lên mẫu.",
+            "Khả năng phân biệt hai điểm rất gần nhau.",
+            "Kính ghi ánh sáng phát quang từ mẫu được kích thích.",
+            "Kính dùng chùm electron để đạt độ phân giải cao."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Độ phân giải là khả năng nhận hai điểm gần nhau thành hai điểm riêng. Trong mô hình quang học thông thường, giới hạn d tỷ lệ với λ/NA; bước sóng ngắn và khẩu độ số lớn giúp phân giải tốt hơn. Khái niệm này khác độ phóng đại kích thước ảnh."
+        },
+        {
+          "id": "ls-382",
+          "sourceNo": 382,
+          "q": "Trong tình huống cần quan sát cấu trúc rất nhỏ, sinh viên so sánh khả năng phân giải của các loại kính hiển vi. Giảng viên yêu cầu nhận diện “Kính hiển vi huỳnh quang”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Kính dùng chùm electron để đạt độ phân giải cao.",
+            "Tỷ số kích thước ảnh quan sát so với vật.",
+            "Kính ghi ánh sáng phát quang từ mẫu được kích thích.",
+            "Thấu kính gần mẫu, tạo ảnh phóng đại ban đầu."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mẫu có chất phát huỳnh quang được kích thích bằng dải ánh sáng phù hợp rồi phát ánh sáng được detector hoặc mắt thu nhận. Các bộ lọc tách ánh sáng kích thích khỏi ánh sáng phát, giúp thấy cấu trúc được đánh dấu."
+        },
+        {
+          "id": "ls-383",
+          "sourceNo": 383,
+          "q": "Khi sử dụng kính hiển vi trường sáng, sinh viên cần xác định đường đi của ánh sáng và chức năng các bộ phận. Nhóm học tập phân tích khái niệm “Kính hiển vi điện tử”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Kính dùng chùm electron để đạt độ phân giải cao.",
+            "Thấu kính gần mẫu, tạo ảnh phóng đại ban đầu.",
+            "Kính dùng ánh sáng khả kiến tạo ảnh mẫu trên nền sáng.",
+            "Hệ thấu kính tập trung ánh sáng lên mẫu."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Electron gia tốc có bước sóng de Broglie ngắn hơn nhiều ánh sáng khả kiến, cho phép giới hạn phân giải nhỏ hơn. Độ phân giải thực còn phụ thuộc thấu kính điện từ, chuẩn bị mẫu và điều kiện thiết bị, không chỉ bước sóng."
+        },
+        {
+          "id": "ls-384",
+          "sourceNo": 384,
+          "q": "Trong phòng xét nghiệm, sinh viên điều chỉnh kính hiển vi để quan sát một tiêu bản tế bào. Bộ phận tạo ảnh phóng đại ban đầu trong kính hiển vi là:",
+          "options": [
+            "Bàn kính.",
+            "Nguồn điện lưới.",
+            "Thị kính.",
+            "Vật kính."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vật kính nằm gần mẫu, thu ánh sáng và tạo ảnh phóng đại ban đầu hoặc chùm ảnh để thấu kính ống tạo ảnh trung gian tùy thiết kế. Chất lượng vật kính ảnh hưởng mạnh đến độ phân giải và chi tiết thu được."
+        },
+        {
+          "id": "ls-385",
+          "sourceNo": 385,
+          "q": "Khi ảnh qua kính chưa rõ, nhóm học tập xem xét vai trò của vật kính, thị kính và hệ chiếu sáng. Độ phân giải biểu thị:",
+          "options": [
+            "Áp suất thẩm thấu.",
+            "Cường độ âm.",
+            "Khả năng phân biệt hai điểm gần nhau.",
+            "Chỉ số phóng đại danh nghĩa."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Độ phân giải là khả năng nhận hai điểm gần nhau thành hai điểm riêng. Trong mô hình quang học thông thường, giới hạn d tỷ lệ với λ/NA; bước sóng ngắn và khẩu độ số lớn giúp phân giải tốt hơn. Khái niệm này khác độ phóng đại kích thước ảnh."
+        },
+        {
+          "id": "ls-386",
+          "sourceNo": 386,
+          "q": "Trong tình huống cần quan sát cấu trúc rất nhỏ, sinh viên so sánh khả năng phân giải của các loại kính hiển vi. Kính hiển vi điện tử có độ phân giải cao vì:",
+          "options": [
+            "Không cần chân không.",
+            "Dùng sóng âm.",
+            "Dùng tia hồng ngoại bước sóng dài.",
+            "Dùng electron có bước sóng rất ngắn."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Electron gia tốc có bước sóng de Broglie ngắn hơn nhiều ánh sáng khả kiến, cho phép giới hạn phân giải nhỏ hơn. Độ phân giải thực còn phụ thuộc thấu kính điện từ, chuẩn bị mẫu và điều kiện thiết bị, không chỉ bước sóng."
+        },
+        {
+          "id": "ls-387",
+          "sourceNo": 387,
+          "q": "Khi sử dụng kính hiển vi trường sáng, sinh viên cần xác định đường đi của ánh sáng và chức năng các bộ phận. Tụ quang có chức năng:",
+          "options": [
+            "Tạo điện thế hoạt động.",
+            "Tập trung ánh sáng lên mẫu.",
+            "Phát tia X.",
+            "Giữ chất phóng xạ."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tụ quang gom và định hướng ánh sáng chiếu vào mẫu. Điều chỉnh tụ quang và khẩu độ ảnh hưởng độ sáng, tương phản và khả năng phân giải của hệ, không thay thế vai trò tạo ảnh của vật kính."
+        },
+        {
+          "id": "ls-388",
+          "sourceNo": 388,
+          "q": "Trong phòng xét nghiệm, sinh viên điều chỉnh kính hiển vi để quan sát một tiêu bản tế bào. Từ tình huống trên, có nhận định: “Độ phóng đại tổng thường bằng tích độ phóng đại vật kính và thị kính”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai",
+            "bai-tap"
+          ],
+          "explain": "Với kính hiển vi ghép quan sát thông thường, độ phóng đại tổng xấp xỉ tích vật kính và thị kính. Ví dụ vật kính 40× cùng thị kính 10× cho 400×; các hệ quang phụ có thể bổ sung hệ số riêng."
+        },
+        {
+          "id": "ls-389",
+          "sourceNo": 389,
+          "q": "Khi ảnh qua kính chưa rõ, nhóm học tập xem xét vai trò của vật kính, thị kính và hệ chiếu sáng. Từ tình huống trên, có nhận định: “Độ phân giải và độ phóng đại là hai khái niệm hoàn toàn đồng nhất”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Độ phân giải là khả năng nhận hai điểm gần nhau thành hai điểm riêng. Trong mô hình quang học thông thường, giới hạn d tỷ lệ với λ/NA; bước sóng ngắn và khẩu độ số lớn giúp phân giải tốt hơn. Khái niệm này khác độ phóng đại kích thước ảnh."
+        },
+        {
+          "id": "ls-390",
+          "sourceNo": 390,
+          "q": "Trong tình huống cần quan sát cấu trúc rất nhỏ, sinh viên so sánh khả năng phân giải của các loại kính hiển vi. Từ tình huống trên, có nhận định: “Kính hiển vi huỳnh quang ghi tín hiệu phát quang từ mẫu”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Kính hiển vi quang học và các loại kính hiển vi",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Mẫu có chất phát huỳnh quang được kích thích bằng dải ánh sáng phù hợp rồi phát ánh sáng được detector hoặc mắt thu nhận. Các bộ lọc tách ánh sáng kích thích khỏi ánh sáng phát, giúp thấy cấu trúc được đánh dấu."
+        },
+        {
+          "id": "ls-391",
+          "sourceNo": 391,
+          "q": "Trong phòng phân tích, sinh viên sử dụng máy quang phổ hấp thụ để định lượng một chất trong mẫu. Một sinh viên gặp thuật ngữ “Quang phổ hấp thụ”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Quan hệ giữa tín hiệu đo và nồng độ chất chuẩn.",
+            "Bộ phận chuyển tín hiệu ánh sáng thành tín hiệu điện.",
+            "Phương pháp phân tích dựa trên mức hấp thụ bức xạ của chất.",
+            "Xác định nồng độ từ độ hấp thụ và đường chuẩn."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phép đo hấp thụ so sánh cường độ trước và sau mẫu ở bước sóng xác định. Vị trí dải hấp thụ cung cấp thông tin về chất, còn độ hấp thụ trong điều kiện chuẩn hóa có thể dùng suy ra nồng độ."
+        },
+        {
+          "id": "ls-392",
+          "sourceNo": 392,
+          "q": "Khi mẫu hấp thụ ánh sáng ở bước sóng đặc trưng, nhóm học tập liên hệ tín hiệu với nồng độ chất phân tích. Giảng viên yêu cầu nhận diện “Nguồn sáng”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Bộ phận cung cấp bức xạ cho phép đo quang phổ.",
+            "Bộ phận chọn dải bước sóng hẹp.",
+            "Quan hệ giữa tín hiệu đo và nồng độ chất chuẩn.",
+            "Xác định nồng độ từ độ hấp thụ và đường chuẩn."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nguồn sáng phải cung cấp bức xạ ở vùng bước sóng cần đo với độ ổn định phù hợp. Nguồn thích hợp thay đổi theo kỹ thuật, như nguồn liên tục cho nhiều phép đo phân tử hoặc nguồn vạch đặc trưng trong AAS."
+        },
+        {
+          "id": "ls-393",
+          "sourceNo": 393,
+          "q": "Trong tình huống vận hành máy AAS, sinh viên cần nhận diện nguồn sáng, bộ nguyên tử hóa và bộ thu tín hiệu. Nhóm học tập phân tích khái niệm “Bộ đơn sắc”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Bộ phận cung cấp bức xạ cho phép đo quang phổ.",
+            "Phương pháp đo hấp thụ ánh sáng của nguyên tử tự do.",
+            "Phương pháp phân tích dựa trên mức hấp thụ bức xạ của chất.",
+            "Bộ phận chọn dải bước sóng hẹp."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bộ đơn sắc dùng các thành phần quang học để chọn một dải bước sóng hẹp từ nguồn. Nó giúp chọn vùng hấp thụ cần đo; việc biến tín hiệu quang thành điện là nhiệm vụ của detector."
+        },
+        {
+          "id": "ls-394",
+          "sourceNo": 394,
+          "q": "Khi đánh giá một phương pháp quang phổ, sinh viên xem xét cả ưu điểm, hạn chế và phạm vi ứng dụng. Nhóm học tập cần làm rõ khái niệm “Cuvet”. Mô tả nào đúng nhất?",
+          "options": [
+            "Bộ phận chọn dải bước sóng hẹp.",
+            "Phương pháp phân tích dựa trên mức hấp thụ bức xạ của chất.",
+            "Dụng cụ chứa mẫu có bề dày quang học xác định.",
+            "Bộ phận chuyển tín hiệu ánh sáng thành tín hiệu điện."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cuvet giữ mẫu và xác định chiều dài đường quang l trong công thức A = εlc. Vật liệu cuvet phải truyền được bước sóng đo; bề mặt bẩn, xước hoặc bọt khí có thể làm sai tín hiệu."
+        },
+        {
+          "id": "ls-395",
+          "sourceNo": 395,
+          "q": "Trong phòng phân tích, sinh viên sử dụng máy quang phổ hấp thụ để định lượng một chất trong mẫu. Một sinh viên gặp thuật ngữ “Detector”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Quan hệ giữa tín hiệu đo và nồng độ chất chuẩn.",
+            "Dụng cụ chứa mẫu có bề dày quang học xác định.",
+            "Phương pháp đo hấp thụ ánh sáng của nguyên tử tự do.",
+            "Bộ phận chuyển tín hiệu ánh sáng thành tín hiệu điện."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Detector đáp ứng với ánh sáng để tạo tín hiệu điện tương ứng cường độ, sau đó hệ điện tử xử lý. Bộ đơn sắc chỉ chọn bước sóng, không đảm nhiệm chức năng chuyển đổi quang–điện này."
+        },
+        {
+          "id": "ls-396",
+          "sourceNo": 396,
+          "q": "Khi mẫu hấp thụ ánh sáng ở bước sóng đặc trưng, nhóm học tập liên hệ tín hiệu với nồng độ chất phân tích. Giảng viên yêu cầu nhận diện “Đường chuẩn”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Quan hệ giữa tín hiệu đo và nồng độ chất chuẩn.",
+            "Dụng cụ chứa mẫu có bề dày quang học xác định.",
+            "Bộ phận cung cấp bức xạ cho phép đo quang phổ.",
+            "Phương pháp đo hấp thụ ánh sáng của nguyên tử tự do."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Đường chuẩn được xây dựng từ các mẫu có nồng độ biết trước và tín hiệu đo trong cùng điều kiện. Tín hiệu mẫu chưa biết được so với đường chuẩn trong khoảng hợp lệ; không nên tùy tiện ngoại suy xa miền đã kiểm chứng."
+        },
+        {
+          "id": "ls-397",
+          "sourceNo": 397,
+          "q": "Trong tình huống vận hành máy AAS, sinh viên cần nhận diện nguồn sáng, bộ nguyên tử hóa và bộ thu tín hiệu. Nhóm học tập phân tích khái niệm “AAS”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Phương pháp đo hấp thụ ánh sáng của nguyên tử tự do.",
+            "Bộ phận chọn dải bước sóng hẹp.",
+            "Phương pháp phân tích dựa trên mức hấp thụ bức xạ của chất.",
+            "Quan hệ giữa tín hiệu đo và nồng độ chất chuẩn."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "AAS đo hấp thụ bức xạ đặc trưng bởi nguyên tử tự do, chủ yếu ở trạng thái cơ bản trong pha khí. Mẫu phải được nguyên tử hóa, chẳng hạn bằng ngọn lửa hoặc lò graphite; khác hấp thụ của phân tử còn trong dung dịch."
+        },
+        {
+          "id": "ls-398",
+          "sourceNo": 398,
+          "q": "Khi đánh giá một phương pháp quang phổ, sinh viên xem xét cả ưu điểm, hạn chế và phạm vi ứng dụng. Nhóm học tập cần làm rõ khái niệm “Định lượng quang phổ”. Mô tả nào đúng nhất?",
+          "options": [
+            "Quan hệ giữa tín hiệu đo và nồng độ chất chuẩn.",
+            "Xác định nồng độ từ độ hấp thụ và đường chuẩn.",
+            "Dụng cụ chứa mẫu có bề dày quang học xác định.",
+            "Phương pháp phân tích dựa trên mức hấp thụ bức xạ của chất."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Đo độ hấp thụ mẫu sau hiệu chỉnh mẫu trắng rồi dùng quan hệ chuẩn để suy ra nồng độ. Cần giữ bước sóng, cuvet và điều kiện phản ứng tương ứng; nếu pha loãng mẫu phải tính lại hệ số pha loãng."
+        },
+        {
+          "id": "ls-399",
+          "sourceNo": 399,
+          "q": "Trong phòng phân tích, sinh viên sử dụng máy quang phổ hấp thụ để định lượng một chất trong mẫu. Bộ đơn sắc trong máy quang phổ có nhiệm vụ:",
+          "options": [
+            "Chọn bước sóng đo thích hợp.",
+            "Chuyển ánh sáng thành tín hiệu điện.",
+            "Chứa mẫu.",
+            "Phát sóng siêu âm."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bộ đơn sắc dùng các thành phần quang học để chọn một dải bước sóng hẹp từ nguồn. Nó giúp chọn vùng hấp thụ cần đo; việc biến tín hiệu quang thành điện là nhiệm vụ của detector."
+        },
+        {
+          "id": "ls-400",
+          "sourceNo": 400,
+          "q": "Khi mẫu hấp thụ ánh sáng ở bước sóng đặc trưng, nhóm học tập liên hệ tín hiệu với nồng độ chất phân tích. Detector có chức năng:",
+          "options": [
+            "Tạo nguyên tử tự do.",
+            "Biến tín hiệu quang thành tín hiệu điện.",
+            "Tăng áp suất mẫu.",
+            "Tạo tia alpha."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Detector đáp ứng với ánh sáng để tạo tín hiệu điện tương ứng cường độ, sau đó hệ điện tử xử lý. Bộ đơn sắc chỉ chọn bước sóng, không đảm nhiệm chức năng chuyển đổi quang–điện này."
+        },
+        {
+          "id": "ls-401",
+          "sourceNo": 401,
+          "q": "Trong tình huống vận hành máy AAS, sinh viên cần nhận diện nguồn sáng, bộ nguyên tử hóa và bộ thu tín hiệu. Đường chuẩn được dùng để:",
+          "options": [
+            "Suy ra nồng độ mẫu từ tín hiệu đo.",
+            "Đo tốc độ máu Doppler.",
+            "Đo trực tiếp huyết áp.",
+            "Tạo ảnh MRI."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Đường chuẩn được xây dựng từ các mẫu có nồng độ biết trước và tín hiệu đo trong cùng điều kiện. Tín hiệu mẫu chưa biết được so với đường chuẩn trong khoảng hợp lệ; không nên tùy tiện ngoại suy xa miền đã kiểm chứng."
+        },
+        {
+          "id": "ls-402",
+          "sourceNo": 402,
+          "q": "Khi đánh giá một phương pháp quang phổ, sinh viên xem xét cả ưu điểm, hạn chế và phạm vi ứng dụng. AAS chủ yếu đo sự hấp thụ của:",
+          "options": [
+            "Sóng âm.",
+            "Nguyên tử tự do ở trạng thái khí.",
+            "Phân tử nước trong màng.",
+            "Tế bào nguyên vẹn."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "AAS đo hấp thụ bức xạ đặc trưng bởi nguyên tử tự do, chủ yếu ở trạng thái cơ bản trong pha khí. Mẫu phải được nguyên tử hóa, chẳng hạn bằng ngọn lửa hoặc lò graphite; khác hấp thụ của phân tử còn trong dung dịch."
+        },
+        {
+          "id": "ls-403",
+          "sourceNo": 403,
+          "q": "Trong phòng phân tích, sinh viên sử dụng máy quang phổ hấp thụ để định lượng một chất trong mẫu. Từ tình huống trên, có nhận định: “Cuvet dùng chứa mẫu trong phép đo quang phổ”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Cuvet giữ mẫu và xác định chiều dài đường quang l trong công thức A = εlc. Vật liệu cuvet phải truyền được bước sóng đo; bề mặt bẩn, xước hoặc bọt khí có thể làm sai tín hiệu."
+        },
+        {
+          "id": "ls-404",
+          "sourceNo": 404,
+          "q": "Khi mẫu hấp thụ ánh sáng ở bước sóng đặc trưng, nhóm học tập liên hệ tín hiệu với nồng độ chất phân tích. Từ tình huống trên, có nhận định: “Bộ đơn sắc có nhiệm vụ chuyển ánh sáng thành dòng điện”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Detector đáp ứng với ánh sáng để tạo tín hiệu điện tương ứng cường độ, sau đó hệ điện tử xử lý. Bộ đơn sắc chỉ chọn bước sóng, không đảm nhiệm chức năng chuyển đổi quang–điện này."
+        },
+        {
+          "id": "ls-405",
+          "sourceNo": 405,
+          "q": "Trong tình huống vận hành máy AAS, sinh viên cần nhận diện nguồn sáng, bộ nguyên tử hóa và bộ thu tín hiệu. Từ tình huống trên, có nhận định: “Định lượng quang phổ có thể dựa trên đường chuẩn nồng độ - độ hấp thụ”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Phương pháp quang phổ hấp thụ và máy AAS",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Đo độ hấp thụ mẫu sau hiệu chỉnh mẫu trắng rồi dùng quan hệ chuẩn để suy ra nồng độ. Cần giữ bước sóng, cuvet và điều kiện phản ứng tương ứng; nếu pha loãng mẫu phải tính lại hệ số pha loãng."
+        },
+        {
+          "id": "ls-406",
+          "sourceNo": 406,
+          "q": "Trong phòng MRI, sinh viên ôn lại đặc tính spin và mômen từ của hạt nhân trong từ trường. Giảng viên yêu cầu nhận diện “Cộng hưởng từ hạt nhân”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Quá trình phục hồi từ hóa dọc theo từ trường chính.",
+            "Hiện tượng hạt nhân hấp thụ năng lượng RF trong từ trường phù hợp.",
+            "Tần số quay tiến động của mômen từ trong từ trường.",
+            "Xung điện từ làm lệch vectơ từ hóa khỏi trạng thái cân bằng."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hạt nhân có mômen từ đặt trong từ trường có các trạng thái năng lượng khác nhau. Bức xạ RF phù hợp tần số cộng hưởng có thể trao đổi năng lượng với hệ spin; đây không phải cộng hưởng cơ học hay hấp thụ tia X."
+        },
+        {
+          "id": "ls-407",
+          "sourceNo": 407,
+          "q": "Khi đặt cơ thể vào từ trường mạnh, nhóm học tập phân tích sự định hướng của proton và hiện tượng cộng hưởng. Nhóm học tập phân tích khái niệm “Spin hạt nhân”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Từ trường biến đổi theo vị trí để mã hóa không gian.",
+            "Mômen động lượng nội tại tạo mômen từ của hạt nhân.",
+            "Hiện tượng hạt nhân hấp thụ năng lượng RF trong từ trường phù hợp.",
+            "Quá trình mất đồng pha của từ hóa ngang."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Spin là mômen động lượng nội tại có bản chất lượng tử, không nên hình dung hoàn toàn như quả cầu cổ điển tự quay. Hạt nhân có mômen từ phù hợp, như proton, có thể tương tác với từ trường để tạo tín hiệu cộng hưởng từ."
+        },
+        {
+          "id": "ls-408",
+          "sourceNo": 408,
+          "q": "Một xung radio được phát vào hệ proton đang ở trong từ trường, sinh viên cần giải thích điều kiện hấp thụ năng lượng. Nhóm học tập cần làm rõ khái niệm “Từ trường chính B₀”. Mô tả nào đúng nhất?",
+          "options": [
+            "Từ trường biến đổi theo vị trí để mã hóa không gian.",
+            "Từ trường mạnh làm định hướng mômen từ hạt nhân.",
+            "Tần số quay tiến động của mômen từ trong từ trường.",
+            "Hiện tượng hạt nhân hấp thụ năng lượng RF trong từ trường phù hợp."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "B₀ tạo chênh lệch phân bố giữa các trạng thái spin, hình thành từ hóa tổng dọc theo từ trường. Không phải mọi proton đều cùng định hướng tuyệt đối; tín hiệu xuất phát từ phần chênh lệch rất nhỏ của quần thể."
+        },
+        {
+          "id": "ls-409",
+          "sourceNo": 409,
+          "q": "Khi tín hiệu cộng hưởng được thu nhận, sinh viên liên hệ quá trình hồi giãn với cơ sở tạo tương phản ảnh. Một sinh viên gặp thuật ngữ “Tần số Larmor”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Quá trình phục hồi từ hóa dọc theo từ trường chính.",
+            "Quá trình mất đồng pha của từ hóa ngang.",
+            "Tần số quay tiến động của mômen từ trong từ trường.",
+            "Từ trường mạnh làm định hướng mômen từ hạt nhân."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Tần số tiến động Larmor thỏa ω₀ = γB₀, hoặc f₀ = γB₀/(2π) khi γ dùng theo rad/s/T. Với cùng loại hạt nhân, tăng B₀ làm tăng tần số cộng hưởng; không nhầm tần số góc với tần số Hz."
+        },
+        {
+          "id": "ls-410",
+          "sourceNo": 410,
+          "q": "Trong phòng MRI, sinh viên ôn lại đặc tính spin và mômen từ của hạt nhân trong từ trường. Giảng viên yêu cầu nhận diện “Xung RF”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Quá trình mất đồng pha của từ hóa ngang.",
+            "Từ trường mạnh làm định hướng mômen từ hạt nhân.",
+            "Xung điện từ làm lệch vectơ từ hóa khỏi trạng thái cân bằng.",
+            "Quá trình phục hồi từ hóa dọc theo từ trường chính."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xung RF tạo từ trường dao động phù hợp cộng hưởng, làm xoay vectơ từ hóa khỏi hướng cân bằng. Góc lật phụ thuộc biên độ và thời gian xung; sau kích thích, hệ spin tạo tín hiệu và diễn ra thư giãn."
+        },
+        {
+          "id": "ls-411",
+          "sourceNo": 411,
+          "q": "Khi đặt cơ thể vào từ trường mạnh, nhóm học tập phân tích sự định hướng của proton và hiện tượng cộng hưởng. Nhóm học tập phân tích khái niệm “Thư giãn T1”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Quá trình phục hồi từ hóa dọc theo từ trường chính.",
+            "Từ trường biến đổi theo vị trí để mã hóa không gian.",
+            "Quá trình mất đồng pha của từ hóa ngang.",
+            "Mômen động lượng nội tại tạo mômen từ của hạt nhân."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "T1 là hằng số thời gian phục hồi thành phần từ hóa dọc về cân bằng nhờ trao đổi năng lượng với môi trường. Nó khác T2 là suy giảm thành phần ngang do mất đồng pha và không đơn thuần là thời gian toàn bộ lần chụp."
+        },
+        {
+          "id": "ls-412",
+          "sourceNo": 412,
+          "q": "Một xung radio được phát vào hệ proton đang ở trong từ trường, sinh viên cần giải thích điều kiện hấp thụ năng lượng. Nhóm học tập cần làm rõ khái niệm “Thư giãn T2”. Mô tả nào đúng nhất?",
+          "options": [
+            "Từ trường biến đổi theo vị trí để mã hóa không gian.",
+            "Quá trình mất đồng pha của từ hóa ngang.",
+            "Hiện tượng hạt nhân hấp thụ năng lượng RF trong từ trường phù hợp.",
+            "Mômen động lượng nội tại tạo mômen từ của hạt nhân."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "T2 mô tả suy giảm từ hóa ngang do các spin mất đồng pha bởi tương tác vi mô. T2* còn bao gồm mất đồng pha do bất đồng nhất từ trường, nên thường ngắn hơn hoặc bằng T2."
+        },
+        {
+          "id": "ls-413",
+          "sourceNo": 413,
+          "q": "Khi tín hiệu cộng hưởng được thu nhận, sinh viên liên hệ quá trình hồi giãn với cơ sở tạo tương phản ảnh. Một sinh viên gặp thuật ngữ “Gradient từ”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Quá trình phục hồi từ hóa dọc theo từ trường chính.",
+            "Từ trường biến đổi theo vị trí để mã hóa không gian.",
+            "Hiện tượng hạt nhân hấp thụ năng lượng RF trong từ trường phù hợp.",
+            "Từ trường mạnh làm định hướng mômen từ hạt nhân."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Gradient làm từ trường và do đó tần số hoặc pha tín hiệu phụ thuộc vị trí. Máy dùng sự phụ thuộc này để chọn lát và mã hóa không gian; nếu thiếu mã hóa, không thể gán tín hiệu thông thường vào đúng vị trí ảnh."
+        },
+        {
+          "id": "ls-414",
+          "sourceNo": 414,
+          "q": "Trong phòng MRI, sinh viên ôn lại đặc tính spin và mômen từ của hạt nhân trong từ trường. Hạt nhân được sử dụng phổ biến nhất trong MRI là:",
+          "options": [
+            "Neutron không từ tính.",
+            "Hydro (proton).",
+            "Heli alpha.",
+            "Electron tự do."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Proton hydro có nhiều trong nước và mỡ cơ thể, đồng thời cho tín hiệu cộng hưởng từ thuận lợi. Vì vậy MRI lâm sàng thông thường chủ yếu khai thác hydro-1, dù cũng có kỹ thuật nghiên cứu hạt nhân khác."
+        },
+        {
+          "id": "ls-415",
+          "sourceNo": 415,
+          "q": "Khi đặt cơ thể vào từ trường mạnh, nhóm học tập phân tích sự định hướng của proton và hiện tượng cộng hưởng. Gradient từ trong MRI dùng để:",
+          "options": [
+            "Làm tế bào thẩm thấu.",
+            "Tăng độ nhớt máu.",
+            "Tạo tia X.",
+            "Mã hóa vị trí không gian của tín hiệu."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Gradient làm từ trường và do đó tần số hoặc pha tín hiệu phụ thuộc vị trí. Máy dùng sự phụ thuộc này để chọn lát và mã hóa không gian; nếu thiếu mã hóa, không thể gán tín hiệu thông thường vào đúng vị trí ảnh."
+        },
+        {
+          "id": "ls-416",
+          "sourceNo": 416,
+          "q": "Một xung radio được phát vào hệ proton đang ở trong từ trường, sinh viên cần giải thích điều kiện hấp thụ năng lượng. Xung RF trong MRI có tác dụng:",
+          "options": [
+            "Tạo chất cản quang iod.",
+            "Làm lệch vectơ từ hóa và kích thích cộng hưởng.",
+            "Tạo sóng âm.",
+            "Ion hóa ADN trực tiếp."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xung RF tạo từ trường dao động phù hợp cộng hưởng, làm xoay vectơ từ hóa khỏi hướng cân bằng. Góc lật phụ thuộc biên độ và thời gian xung; sau kích thích, hệ spin tạo tín hiệu và diễn ra thư giãn."
+        },
+        {
+          "id": "ls-417",
+          "sourceNo": 417,
+          "q": "Khi tín hiệu cộng hưởng được thu nhận, sinh viên liên hệ quá trình hồi giãn với cơ sở tạo tương phản ảnh. T1 mô tả:",
+          "options": [
+            "Độ hấp thụ tia X.",
+            "Sự phục hồi từ hóa dọc.",
+            "Hoạt độ phóng xạ.",
+            "Sự mất đồng pha ngang."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "T1 là hằng số thời gian phục hồi thành phần từ hóa dọc về cân bằng nhờ trao đổi năng lượng với môi trường. Nó khác T2 là suy giảm thành phần ngang do mất đồng pha và không đơn thuần là thời gian toàn bộ lần chụp."
+        },
+        {
+          "id": "ls-418",
+          "sourceNo": 418,
+          "q": "Trong phòng MRI, sinh viên ôn lại đặc tính spin và mômen từ của hạt nhân trong từ trường. Từ tình huống trên, có nhận định: “MRI thường khai thác tín hiệu từ proton hydro trong cơ thể”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Proton hydro có nhiều trong nước và mỡ cơ thể, đồng thời cho tín hiệu cộng hưởng từ thuận lợi. Vì vậy MRI lâm sàng thông thường chủ yếu khai thác hydro-1, dù cũng có kỹ thuật nghiên cứu hạt nhân khác."
+        },
+        {
+          "id": "ls-419",
+          "sourceNo": 419,
+          "q": "Khi đặt cơ thể vào từ trường mạnh, nhóm học tập phân tích sự định hướng của proton và hiện tượng cộng hưởng. Từ tình huống trên, có nhận định: “Gradient từ không liên quan đến xác định vị trí tín hiệu”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Gradient làm từ trường và do đó tần số hoặc pha tín hiệu phụ thuộc vị trí. Máy dùng sự phụ thuộc này để chọn lát và mã hóa không gian; nếu thiếu mã hóa, không thể gán tín hiệu thông thường vào đúng vị trí ảnh."
+        },
+        {
+          "id": "ls-420",
+          "sourceNo": 420,
+          "q": "Một xung radio được phát vào hệ proton đang ở trong từ trường, sinh viên cần giải thích điều kiện hấp thụ năng lượng. Từ tình huống trên, có nhận định: “Tần số Larmor phụ thuộc cường độ từ trường chính”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Cơ sở vật lý của cộng hưởng từ hạt nhân",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai",
+            "bai-tap"
+          ],
+          "explain": "Tần số tiến động Larmor thỏa ω₀ = γB₀, hoặc f₀ = γB₀/(2π) khi γ dùng theo rad/s/T. Với cùng loại hạt nhân, tăng B₀ làm tăng tần số cộng hưởng; không nhầm tần số góc với tần số Hz."
+        },
+        {
+          "id": "ls-421",
+          "sourceNo": 421,
+          "q": "Trước khi chụp MRI, nhân viên y tế sàng lọc người bệnh về implant và dị vật kim loại. Nhóm học tập phân tích khái niệm “MRI”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Đặc điểm MRI không sử dụng tia X ion hóa.",
+            "Suy giảm chất lượng ảnh do bệnh nhân hoặc cơ quan chuyển động.",
+            "Âm thanh lớn do gradient từ thay đổi nhanh.",
+            "Kỹ thuật tạo ảnh bằng từ trường mạnh, xung RF và gradient."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "MRI kết hợp B₀, xung RF, gradient và cuộn thu để kích thích, định vị rồi ghi tín hiệu cộng hưởng từ. Máy tính tái tạo dữ liệu thành ảnh; cơ chế khác CT đo tia X truyền qua cơ thể."
+        },
+        {
+          "id": "ls-422",
+          "sourceNo": 422,
+          "q": "Khi tạo ảnh MRI, nhóm học tập phân tích vai trò của từ trường chính, xung radio và gradient từ. Nhóm học tập cần làm rõ khái niệm “Tương phản mô mềm”. Mô tả nào đúng nhất?",
+          "options": [
+            "Âm thanh lớn do gradient từ thay đổi nhanh.",
+            "Tình trạng cần đánh giá kỹ trước khi chụp MRI.",
+            "Đặc điểm MRI không sử dụng tia X ion hóa.",
+            "Khả năng phân biệt tốt nhiều loại mô mềm."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các mô khác nhau về mật độ proton, T1, T2 và nhiều đặc tính khác nên có thể tạo tương phản MRI phong phú. Chọn chuỗi xung giúp làm rõ mô quan tâm; ưu thế mô mềm không đồng nghĩa MRI luôn tốt nhất cho mọi mục tiêu."
+        },
+        {
+          "id": "ls-423",
+          "sourceNo": 423,
+          "q": "Một người bệnh cần chụp mô mềm, sinh viên so sánh ưu điểm của MRI với kỹ thuật dùng tia X. Một sinh viên gặp thuật ngữ “Không ion hóa”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Đặc điểm MRI không sử dụng tia X ion hóa.",
+            "Suy giảm chất lượng ảnh do bệnh nhân hoặc cơ quan chuyển động.",
+            "Âm thanh lớn do gradient từ thay đổi nhanh.",
+            "Tình trạng cần đánh giá kỹ trước khi chụp MRI."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "MRI dùng từ trường và sóng vô tuyến không ion hóa, không dùng tia X. Điều này loại bỏ phơi nhiễm tia X của kỹ thuật nhưng không loại bỏ các nguy cơ riêng như gia nhiệt RF, vật sắt từ hay tiếng ồn."
+        },
+        {
+          "id": "ls-424",
+          "sourceNo": 424,
+          "q": "Trong tình huống an toàn MRI, sinh viên cần nhận diện nguy cơ của vật liệu sắt từ và tiếng ồn trong phòng máy. Giảng viên yêu cầu nhận diện “Chống chỉ định tương đối”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Suy giảm chất lượng ảnh do bệnh nhân hoặc cơ quan chuyển động.",
+            "Tình trạng cần đánh giá kỹ trước khi chụp MRI.",
+            "Kỹ thuật tạo ảnh bằng từ trường mạnh, xung RF và gradient.",
+            "Đặc điểm MRI không sử dụng tia X ion hóa."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chống chỉ định tương đối nghĩa là phải đánh giá lợi ích, nguy cơ và điều kiện thực hiện, không tự động đồng nghĩa tuyệt đối không được chụp. Với implant, cần biết chính xác loại thiết bị và điều kiện tương thích MRI."
+        },
+        {
+          "id": "ls-425",
+          "sourceNo": 425,
+          "q": "Trước khi chụp MRI, nhân viên y tế sàng lọc người bệnh về implant và dị vật kim loại. Nhóm học tập phân tích khái niệm “Vật liệu sắt từ”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Vật có thể bị hút mạnh trong từ trường MRI.",
+            "Âm thanh lớn do gradient từ thay đổi nhanh.",
+            "Kỹ thuật tạo ảnh bằng từ trường mạnh, xung RF và gradient.",
+            "Khả năng phân biệt tốt nhiều loại mô mềm."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Từ trường và gradient không gian của từ trường tĩnh có thể tạo lực hút, mômen quay lên vật sắt từ. Vật không được kiểm soát có thể bị kéo mạnh vào máy; không phải mọi kim loại có cùng mức đáp ứng từ."
+        },
+        {
+          "id": "ls-426",
+          "sourceNo": 426,
+          "q": "Khi tạo ảnh MRI, nhóm học tập phân tích vai trò của từ trường chính, xung radio và gradient từ. Nhóm học tập cần làm rõ khái niệm “Nhiễu ảnh chuyển động”. Mô tả nào đúng nhất?",
+          "options": [
+            "Tình trạng cần đánh giá kỹ trước khi chụp MRI.",
+            "Vật có thể bị hút mạnh trong từ trường MRI.",
+            "Âm thanh lớn do gradient từ thay đổi nhanh.",
+            "Suy giảm chất lượng ảnh do bệnh nhân hoặc cơ quan chuyển động."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "MRI thu dữ liệu trong một khoảng thời gian, nên chuyển động làm dữ liệu giữa các lần thu không nhất quán, gây nhòe hoặc ảnh giả. Thời gian chụp và mức nhạy chuyển động tùy chuỗi xung; có kỹ thuật nhanh và bù chuyển động nhưng không loại bỏ mọi ảnh giả."
+        },
+        {
+          "id": "ls-427",
+          "sourceNo": 427,
+          "q": "Một người bệnh cần chụp mô mềm, sinh viên so sánh ưu điểm của MRI với kỹ thuật dùng tia X. Một sinh viên gặp thuật ngữ “Tiếng ồn MRI”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Đặc điểm MRI không sử dụng tia X ion hóa.",
+            "Suy giảm chất lượng ảnh do bệnh nhân hoặc cơ quan chuyển động.",
+            "Âm thanh lớn do gradient từ thay đổi nhanh.",
+            "Vật có thể bị hút mạnh trong từ trường MRI."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dòng điện thay đổi nhanh trong cuộn gradient chịu lực trong từ trường chính, làm cuộn và kết cấu rung phát tiếng ồn. Tiếng ồn không phải do tia X; bảo vệ thính giác là một phần quy trình an toàn MRI."
+        },
+        {
+          "id": "ls-428",
+          "sourceNo": 428,
+          "q": "Trong tình huống an toàn MRI, sinh viên cần nhận diện nguy cơ của vật liệu sắt từ và tiếng ồn trong phòng máy. Giảng viên yêu cầu nhận diện “Sàng lọc an toàn”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Tình trạng cần đánh giá kỹ trước khi chụp MRI.",
+            "Âm thanh lớn do gradient từ thay đổi nhanh.",
+            "Kiểm tra implant và vật kim loại trước khi vào phòng MRI.",
+            "Đặc điểm MRI không sử dụng tia X ion hóa."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Sàng lọc xác định implant, máy tạo nhịp và dị vật để đánh giá khả năng bị hút, nóng hoặc hoạt động sai trong môi trường MRI. Một số thiết bị chỉ an toàn khi đáp ứng điều kiện cụ thể; không chỉ hỏi “có kim loại hay không” rồi kết luận chung."
+        },
+        {
+          "id": "ls-429",
+          "sourceNo": 429,
+          "q": "Trước khi chụp MRI, nhân viên y tế sàng lọc người bệnh về implant và dị vật kim loại. Ưu điểm nổi bật của MRI là:",
+          "options": [
+            "Tương phản mô mềm tốt và không dùng tia X.",
+            "Không có từ trường.",
+            "Luôn nhanh hơn mọi kỹ thuật.",
+            "Không cần sàng lọc kim loại."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các mô khác nhau về mật độ proton, T1, T2 và nhiều đặc tính khác nên có thể tạo tương phản MRI phong phú. Chọn chuỗi xung giúp làm rõ mô quan tâm; ưu thế mô mềm không đồng nghĩa MRI luôn tốt nhất cho mọi mục tiêu."
+        },
+        {
+          "id": "ls-430",
+          "sourceNo": 430,
+          "q": "Khi tạo ảnh MRI, nhóm học tập phân tích vai trò của từ trường chính, xung radio và gradient từ. Nguy cơ chính của vật sắt từ trong phòng MRI là:",
+          "options": [
+            "Bị hút mạnh và trở thành vật phóng.",
+            "Làm giảm áp suất máu.",
+            "Bị hòa tan ngay.",
+            "Phát tia gamma."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Từ trường và gradient không gian của từ trường tĩnh có thể tạo lực hút, mômen quay lên vật sắt từ. Vật không được kiểm soát có thể bị kéo mạnh vào máy; không phải mọi kim loại có cùng mức đáp ứng từ."
+        },
+        {
+          "id": "ls-431",
+          "sourceNo": 431,
+          "q": "Một người bệnh cần chụp mô mềm, sinh viên so sánh ưu điểm của MRI với kỹ thuật dùng tia X. Trước khi chụp MRI cần đặc biệt hỏi về:",
+          "options": [
+            "Khả năng nghe âm cao.",
+            "Màu tóc.",
+            "Máy tạo nhịp, implant và dị vật kim loại.",
+            "Nhóm máu duy nhất."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Sàng lọc xác định implant, máy tạo nhịp và dị vật để đánh giá khả năng bị hút, nóng hoặc hoạt động sai trong môi trường MRI. Một số thiết bị chỉ an toàn khi đáp ứng điều kiện cụ thể; không chỉ hỏi “có kim loại hay không” rồi kết luận chung."
+        },
+        {
+          "id": "ls-432",
+          "sourceNo": 432,
+          "q": "Trong tình huống an toàn MRI, sinh viên cần nhận diện nguy cơ của vật liệu sắt từ và tiếng ồn trong phòng máy. Hạn chế thường gặp của MRI là:",
+          "options": [
+            "Thời gian chụp dài và nhạy với chuyển động.",
+            "Luôn dùng bức xạ ion hóa.",
+            "Không tạo được ảnh mô mềm.",
+            "Không có tiếng ồn."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "MRI thu dữ liệu trong một khoảng thời gian, nên chuyển động làm dữ liệu giữa các lần thu không nhất quán, gây nhòe hoặc ảnh giả. Thời gian chụp và mức nhạy chuyển động tùy chuỗi xung; có kỹ thuật nhanh và bù chuyển động nhưng không loại bỏ mọi ảnh giả."
+        },
+        {
+          "id": "ls-433",
+          "sourceNo": 433,
+          "q": "Trước khi chụp MRI, nhân viên y tế sàng lọc người bệnh về implant và dị vật kim loại. Từ tình huống trên, có nhận định: “MRI không sử dụng tia X ion hóa”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "MRI dùng từ trường và sóng vô tuyến không ion hóa, không dùng tia X. Điều này loại bỏ phơi nhiễm tia X của kỹ thuật nhưng không loại bỏ các nguy cơ riêng như gia nhiệt RF, vật sắt từ hay tiếng ồn."
+        },
+        {
+          "id": "ls-434",
+          "sourceNo": 434,
+          "q": "Khi tạo ảnh MRI, nhóm học tập phân tích vai trò của từ trường chính, xung radio và gradient từ. Từ tình huống trên, có nhận định: “Mọi vật kim loại đều an toàn tuyệt đối trong phòng MRI”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Không thể coi mọi kim loại an toàn: vật sắt từ có thể bị hút, còn vật dẫn điện không sắt từ vẫn có thể nóng do RF hoặc gây ảnh giả. Khả năng vào phòng/chụp MRI phải được xác minh theo loại vật và điều kiện thiết bị."
+        },
+        {
+          "id": "ls-435",
+          "sourceNo": 435,
+          "q": "Một người bệnh cần chụp mô mềm, sinh viên so sánh ưu điểm của MRI với kỹ thuật dùng tia X. Từ tình huống trên, có nhận định: “Bệnh nhân cần được sàng lọc implant và dị vật trước khi chụp MRI”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Tạo ảnh MRI, ưu điểm, hạn chế và an toàn",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Sàng lọc xác định implant, máy tạo nhịp và dị vật để đánh giá khả năng bị hút, nóng hoặc hoạt động sai trong môi trường MRI. Một số thiết bị chỉ an toàn khi đáp ứng điều kiện cụ thể; không chỉ hỏi “có kim loại hay không” rồi kết luận chung."
         }
       ]
     }

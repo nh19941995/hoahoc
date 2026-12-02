@@ -1,6 +1,6 @@
 # Góc ôn tập
 
-Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê và Hóa sinh. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ được lưu trong trình duyệt bằng localStorage.
+Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh và Vật lý đại cương – Lý sinh. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ được lưu trong trình duyệt bằng localStorage.
 
 ## Chạy và cập nhật
 
@@ -19,3 +19,14 @@ Nguồn đề: `gửi sinh viên tham khảo. bản sửa 15.11.2026. Test_Hoa_s
 - Đáp án được biên soạn để ôn tập, không phải đáp án chính thức của giảng viên. Nguồn đối chiếu nằm trong `references` và hiển thị trên giao diện môn học.
 
 Khi có đáp án xác nhận cho một câu cần đối chiếu, chuyển nguyên đối tượng vào `chapters[].questions`, thêm `answer` và cập nhật giải thích. Giữ nguyên `id` và `sourceNo` để không làm lệch tiến độ người học.
+
+## Bộ Vật lý đại cương – Lý sinh
+
+Nguồn: `Ngan_hang_cau_hoi_trac_nghiem_Ly_sinh_2026 tình huống ngắn.docx`, Trường Cao đẳng Y tế Hà Tĩnh, môn MH 10.
+
+- Đủ 435 câu theo 9 bài và 29 tiết: 348 câu lựa chọn, 87 câu đúng/sai.
+- Giữ nguyên nội dung câu hỏi, thứ tự phương án, số câu gốc và đáp án đánh dấu bằng `*` trong tài liệu. Dấu đánh đáp án được bỏ khỏi phương án hiển thị để người học tự làm bài.
+- Mỗi câu có giải thích bổ sung; `answerOrigin: "source-document"` phân biệt đáp án từ tài liệu với lời giải mới viết. Các cách diễn đạt giản lược được lưu ý trong giải thích, không đổi đáp án nguồn.
+- Giữ ổn định các mã `ls-001` đến `ls-435` để bảo toàn tiến độ từ các đợt cập nhật trước.
+
+Mục câu cần đối chiếu và nguồn tham khảo nằm trong **Cài đặt → Tài liệu**, theo môn đang chọn.
