@@ -5,9 +5,9 @@
     "file": "Ngan_hang_cau_hoi_trac_nghiem_Ly_sinh_2026 tình huống ngắn.docx",
     "institution": "Trường Cao đẳng Y tế Hà Tĩnh",
     "documentQuestionCount": 435,
-    "questionCount": 250,
+    "questionCount": 350,
     "status": "in-progress",
-    "note": "Đang cập nhật: 250/435 câu đã có lời giải. Câu hỏi, thứ tự phương án và đáp án giữ nguyên theo dấu * trong tài liệu nguồn. Phần giải thích được bổ sung để ôn tập; những chỗ diễn đạt giản lược được lưu ý trong lời giải."
+    "note": "Đang cập nhật: 350/435 câu đã có lời giải. Câu hỏi, thứ tự phương án và đáp án giữ nguyên theo dấu * trong tài liệu nguồn. Phần giải thích được bổ sung để ôn tập; những chỗ diễn đạt giản lược được lưu ý trong lời giải."
   },
   "references": [
     {
@@ -4525,6 +4525,1805 @@
             "bai-tap"
           ],
           "explain": "E = hf = hc/λ: năng lượng mỗi photon tỷ lệ thuận tần số và nghịch bước sóng. Tăng tần số gấp đôi làm năng lượng photon gấp đôi, không làm giảm; cường độ chùm sáng còn tùy số photon."
+        },
+        {
+          "id": "ls-251",
+          "sourceNo": 251,
+          "q": "Trong thảo luận về photon, sinh viên xem xét mối liên hệ giữa năng lượng lượng tử và tần số ánh sáng. Bước sóng và tần số của ánh sáng trong chân không:",
+          "options": [
+            "Tỉ lệ nghịch với nhau.",
+            "Không liên hệ.",
+            "Tỉ lệ thuận với nhau.",
+            "Luôn bằng nhau."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Bước sóng là khoảng cách giữa hai vị trí cùng pha liên tiếp, như hai đỉnh sóng. Trong chân không c = λf nên tần số tăng thì bước sóng giảm; khi đổi môi trường, tốc độ và bước sóng có thể đổi còn tần số giữ nguyên."
+        },
+        {
+          "id": "ls-252",
+          "sourceNo": 252,
+          "q": "Khi giải thích các hiện tượng quang học, nhóm học tập cần nhận diện bản chất kép sóng - hạt của ánh sáng. Tính chất giao thoa và nhiễu xạ chứng minh rõ nhất:",
+          "options": [
+            "Tính điện ly.",
+            "Tính chất sóng của ánh sáng.",
+            "Tính thẩm thấu.",
+            "Tính phóng xạ."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Giao thoa là sự chồng chất tạo tăng cường hoặc triệt tiêu; nhiễu xạ là sự lan rộng qua khe hoặc quanh vật cản. Cả hai được giải thích rõ bằng quan hệ pha và tính sóng."
+        },
+        {
+          "id": "ls-253",
+          "sourceNo": 253,
+          "q": "Khi phân tích ánh sáng dùng trong y học, sinh viên so sánh mô tả theo thuyết sóng điện từ và thuyết lượng tử. Từ tình huống trên, có nhận định: “Photon là lượng tử năng lượng của ánh sáng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Photon là lượng tử của trường điện từ, mang năng lượng E = hf. Hấp thụ hay phát bức xạ xảy ra theo các lượng tử; photon không phải hạt mang điện như electron."
+        },
+        {
+          "id": "ls-254",
+          "sourceNo": 254,
+          "q": "Một chùm sáng truyền trong môi trường được đặc trưng bởi bước sóng và tần số, nhóm học tập cần liên hệ các đại lượng này. Từ tình huống trên, có nhận định: “Năng lượng photon giảm khi tần số tăng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "E = hf = hc/λ: năng lượng mỗi photon tỷ lệ thuận tần số và nghịch bước sóng. Tăng tần số gấp đôi làm năng lượng photon gấp đôi, không làm giảm; cường độ chùm sáng còn tùy số photon."
+        },
+        {
+          "id": "ls-255",
+          "sourceNo": 255,
+          "q": "Trong thảo luận về photon, sinh viên xem xét mối liên hệ giữa năng lượng lượng tử và tần số ánh sáng. Từ tình huống trên, có nhận định: “Ánh sáng vừa có tính chất sóng vừa có tính chất hạt”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Bản chất ánh sáng theo thuyết sóng điện từ và thuyết lượng tử",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Ánh sáng thể hiện tính sóng trong giao thoa/nhiễu xạ và tính lượng tử trong trao đổi năng lượng. Hai mô tả bổ sung nhau; không thể dùng một tính chất để phủ nhận tính chất còn lại."
+        },
+        {
+          "id": "ls-256",
+          "sourceNo": 256,
+          "q": "Trong phép đo quang phổ, sinh viên chiếu ánh sáng qua mẫu và theo dõi mức hấp thụ. Giảng viên yêu cầu nhận diện “Hấp thụ ánh sáng”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Đồ thị mức hấp thụ của chất theo bước sóng.",
+            "Phát sáng gần như tắt ngay khi ngừng kích thích.",
+            "Độ hấp thụ tăng theo nồng độ và bề dày lớp dung dịch.",
+            "Quá trình vật chất nhận năng lượng từ photon."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi vật chất hấp thụ photon, năng lượng được chuyển sang các trạng thái của nguyên tử/phân tử hoặc cuối cùng thành nhiệt. Hấp thụ khác phản xạ là năng lượng quay lại mà không nhất thiết được giữ trong mẫu."
+        },
+        {
+          "id": "ls-257",
+          "sourceNo": 257,
+          "q": "Khi nồng độ chất hấp thụ thay đổi, nhóm học tập vận dụng định luật hấp thụ ánh sáng để dự đoán tín hiệu. Nhóm học tập phân tích khái niệm “Định luật Beer-Lambert”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Quá trình vật chất nhận năng lượng từ photon.",
+            "Chất hấp thụ năng lượng rồi phát ra bức xạ ánh sáng.",
+            "Đồ thị mức hấp thụ của chất theo bước sóng.",
+            "Độ hấp thụ tăng theo nồng độ và bề dày lớp dung dịch."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Trong miền tuyến tính và ở bước sóng xác định, Beer–Lambert cho A = εlc. Tăng nồng độ c hoặc bề dày quang học l làm A tăng; cần kiểm soát tán xạ, phản ứng hóa học và giới hạn tuyến tính của phép đo."
+        },
+        {
+          "id": "ls-258",
+          "sourceNo": 258,
+          "q": "Trong tình huống một chất phát sáng sau khi hấp thụ năng lượng, sinh viên cần phân biệt các dạng phát quang. Nhóm học tập cần làm rõ khái niệm “Độ truyền qua”. Mô tả nào đúng nhất?",
+          "options": [
+            "Đồ thị mức hấp thụ của chất theo bước sóng.",
+            "Tỷ phần cường độ ánh sáng đi qua mẫu so với ban đầu.",
+            "Phát sáng gần như tắt ngay khi ngừng kích thích.",
+            "Phát sáng còn kéo dài sau khi ngừng kích thích."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Độ truyền qua T = I/I₀ là tỷ lệ cường độ ra khỏi mẫu so với chiếu tới; độ hấp thụ A = −log₁₀T. Mẫu hấp thụ mạnh hơn làm T giảm và A tăng nếu các điều kiện khác không đổi."
+        },
+        {
+          "id": "ls-259",
+          "sourceNo": 259,
+          "q": "Khi sử dụng máy quang phổ, sinh viên xem xét mối liên hệ giữa bước sóng, độ hấp thụ và nồng độ. Một sinh viên gặp thuật ngữ “Huỳnh quang”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Tỷ phần cường độ ánh sáng đi qua mẫu so với ban đầu.",
+            "Thiết bị chọn bước sóng và đo cường độ ánh sáng qua mẫu.",
+            "Phát sáng còn kéo dài sau khi ngừng kích thích.",
+            "Phát sáng gần như tắt ngay khi ngừng kích thích."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Huỳnh quang thường phát trong thời gian rất ngắn sau kích thích, nên gần như tắt ngay khi nguồn kích thích ngừng. Thời gian sống ngắn là đặc điểm phân biệt với lân quang kéo dài."
+        },
+        {
+          "id": "ls-260",
+          "sourceNo": 260,
+          "q": "Trong phép đo quang phổ, sinh viên chiếu ánh sáng qua mẫu và theo dõi mức hấp thụ. Giảng viên yêu cầu nhận diện “Lân quang”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Đồ thị mức hấp thụ của chất theo bước sóng.",
+            "Phát sáng còn kéo dài sau khi ngừng kích thích.",
+            "Quá trình vật chất nhận năng lượng từ photon.",
+            "Tỷ phần cường độ ánh sáng đi qua mẫu so với ban đầu."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Lân quang tồn tại lâu hơn sau khi ngừng kích thích vì quá trình trở về trạng thái thấp có xác suất nhỏ hơn. Sự khác nhau nổi bật so với huỳnh quang là thời gian phát sáng, không chỉ màu ánh sáng."
+        },
+        {
+          "id": "ls-261",
+          "sourceNo": 261,
+          "q": "Khi nồng độ chất hấp thụ thay đổi, nhóm học tập vận dụng định luật hấp thụ ánh sáng để dự đoán tín hiệu. Nhóm học tập phân tích khái niệm “Quang phổ hấp thụ”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Độ hấp thụ tăng theo nồng độ và bề dày lớp dung dịch.",
+            "Đồ thị mức hấp thụ của chất theo bước sóng.",
+            "Tỷ phần cường độ ánh sáng đi qua mẫu so với ban đầu.",
+            "Phát sáng còn kéo dài sau khi ngừng kích thích."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các mức năng lượng đặc trưng khiến mỗi chất hấp thụ mạnh ở những vùng bước sóng nhất định. Vị trí dải phổ hỗ trợ nhận diện chất, còn độ hấp thụ trong điều kiện chuẩn hóa hỗ trợ định lượng; các chất vẫn có thể chồng lấp phổ."
+        },
+        {
+          "id": "ls-262",
+          "sourceNo": 262,
+          "q": "Trong tình huống một chất phát sáng sau khi hấp thụ năng lượng, sinh viên cần phân biệt các dạng phát quang. Nhóm học tập cần làm rõ khái niệm “Chất phát quang”. Mô tả nào đúng nhất?",
+          "options": [
+            "Thiết bị chọn bước sóng và đo cường độ ánh sáng qua mẫu.",
+            "Độ hấp thụ tăng theo nồng độ và bề dày lớp dung dịch.",
+            "Chất hấp thụ năng lượng rồi phát ra bức xạ ánh sáng.",
+            "Quá trình vật chất nhận năng lượng từ photon."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở dạng quang phát quang đang xét, chất hấp thụ năng lượng kích thích rồi phát photon khi trở về mức năng lượng thấp. Một phần năng lượng có thể mất không bức xạ, nên ánh sáng phát thường có bước sóng dài hơn ánh sáng kích thích."
+        },
+        {
+          "id": "ls-263",
+          "sourceNo": 263,
+          "q": "Khi sử dụng máy quang phổ, sinh viên xem xét mối liên hệ giữa bước sóng, độ hấp thụ và nồng độ. Một sinh viên gặp thuật ngữ “Máy quang phổ”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Tỷ phần cường độ ánh sáng đi qua mẫu so với ban đầu.",
+            "Quá trình vật chất nhận năng lượng từ photon.",
+            "Phát sáng còn kéo dài sau khi ngừng kích thích.",
+            "Thiết bị chọn bước sóng và đo cường độ ánh sáng qua mẫu."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Máy quang phổ hấp thụ phối hợp nguồn sáng, bộ chọn bước sóng, cuvet và detector để so sánh I với I₀. Đáp án nguồn mô tả máy quang phổ hấp thụ/quang phổ kế, không bao quát mọi loại thiết bị quang phổ."
+        },
+        {
+          "id": "ls-264",
+          "sourceNo": 264,
+          "q": "Trong phép đo quang phổ, sinh viên chiếu ánh sáng qua mẫu và theo dõi mức hấp thụ. Theo Beer-Lambert, khi nồng độ chất hấp thụ tăng thì độ hấp thụ:",
+          "options": [
+            "Giảm về không.",
+            "Tăng.",
+            "Không đổi.",
+            "Đổi dấu."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Trong miền tuyến tính và ở bước sóng xác định, Beer–Lambert cho A = εlc. Tăng nồng độ c hoặc bề dày quang học l làm A tăng; cần kiểm soát tán xạ, phản ứng hóa học và giới hạn tuyến tính của phép đo."
+        },
+        {
+          "id": "ls-265",
+          "sourceNo": 265,
+          "q": "Khi nồng độ chất hấp thụ thay đổi, nhóm học tập vận dụng định luật hấp thụ ánh sáng để dự đoán tín hiệu. Điểm khác nhau chính giữa huỳnh quang và lân quang là:",
+          "options": [
+            "Bản chất đều là sóng âm.",
+            "Thời gian phát sáng sau khi ngừng kích thích.",
+            "Huỳnh quang không cần hấp thụ năng lượng.",
+            "Chỉ lân quang có photon."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Lân quang tồn tại lâu hơn sau khi ngừng kích thích vì quá trình trở về trạng thái thấp có xác suất nhỏ hơn. Sự khác nhau nổi bật so với huỳnh quang là thời gian phát sáng, không chỉ màu ánh sáng."
+        },
+        {
+          "id": "ls-266",
+          "sourceNo": 266,
+          "q": "Trong tình huống một chất phát sáng sau khi hấp thụ năng lượng, sinh viên cần phân biệt các dạng phát quang. Quang phổ hấp thụ có thể dùng để:",
+          "options": [
+            "Đo trực tiếp huyết áp.",
+            "Tạo tia X.",
+            "Tạo điện thế hoạt động.",
+            "Định tính hoặc định lượng chất trong mẫu."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các mức năng lượng đặc trưng khiến mỗi chất hấp thụ mạnh ở những vùng bước sóng nhất định. Vị trí dải phổ hỗ trợ nhận diện chất, còn độ hấp thụ trong điều kiện chuẩn hóa hỗ trợ định lượng; các chất vẫn có thể chồng lấp phổ."
+        },
+        {
+          "id": "ls-267",
+          "sourceNo": 267,
+          "q": "Khi sử dụng máy quang phổ, sinh viên xem xét mối liên hệ giữa bước sóng, độ hấp thụ và nồng độ. Độ truyền qua giảm khi:",
+          "options": [
+            "Không có mẫu.",
+            "Mẫu hấp thụ ánh sáng mạnh hơn.",
+            "Nguồn sáng tắt hoàn toàn và vẫn đo được.",
+            "Mẫu hấp thụ yếu hơn."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Độ truyền qua T = I/I₀ là tỷ lệ cường độ ra khỏi mẫu so với chiếu tới; độ hấp thụ A = −log₁₀T. Mẫu hấp thụ mạnh hơn làm T giảm và A tăng nếu các điều kiện khác không đổi."
+        },
+        {
+          "id": "ls-268",
+          "sourceNo": 268,
+          "q": "Trong phép đo quang phổ, sinh viên chiếu ánh sáng qua mẫu và theo dõi mức hấp thụ. Từ tình huống trên, có nhận định: “Huỳnh quang thường tắt nhanh khi ngừng kích thích”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Huỳnh quang thường phát trong thời gian rất ngắn sau kích thích, nên gần như tắt ngay khi nguồn kích thích ngừng. Thời gian sống ngắn là đặc điểm phân biệt với lân quang kéo dài."
+        },
+        {
+          "id": "ls-269",
+          "sourceNo": 269,
+          "q": "Khi nồng độ chất hấp thụ thay đổi, nhóm học tập vận dụng định luật hấp thụ ánh sáng để dự đoán tín hiệu. Từ tình huống trên, có nhận định: “Độ hấp thụ giảm khi bề dày lớp dung dịch tăng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai",
+            "bai-tap"
+          ],
+          "explain": "Trong miền tuyến tính và ở bước sóng xác định, Beer–Lambert cho A = εlc. Tăng nồng độ c hoặc bề dày quang học l làm A tăng; cần kiểm soát tán xạ, phản ứng hóa học và giới hạn tuyến tính của phép đo."
+        },
+        {
+          "id": "ls-270",
+          "sourceNo": 270,
+          "q": "Trong tình huống một chất phát sáng sau khi hấp thụ năng lượng, sinh viên cần phân biệt các dạng phát quang. Từ tình huống trên, có nhận định: “Mỗi chất có thể có phổ hấp thụ đặc trưng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Hấp thụ ánh sáng, quang phổ và phát quang",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Các mức năng lượng đặc trưng khiến mỗi chất hấp thụ mạnh ở những vùng bước sóng nhất định. Vị trí dải phổ hỗ trợ nhận diện chất, còn độ hấp thụ trong điều kiện chuẩn hóa hỗ trợ định lượng; các chất vẫn có thể chồng lấp phổ."
+        },
+        {
+          "id": "ls-271",
+          "sourceNo": 271,
+          "q": "Khi da và mô sống tiếp nhận ánh sáng, sinh viên phân tích các tác dụng quang sinh có thể xảy ra. Nhóm học tập phân tích khái niệm “Quang sinh”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Bức xạ thường gây tác dụng nhiệt rõ trên mô.",
+            "Sắc tố hấp thụ bức xạ và góp phần bảo vệ da.",
+            "Vitamin có thể được tổng hợp ở da dưới tác dụng tia tử ngoại phù hợp.",
+            "Quá trình sinh học được khởi phát hoặc điều biến bởi ánh sáng."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Quang sinh nghiên cứu các đáp ứng sinh học do ánh sáng khởi phát hoặc điều biến. Tác động phụ thuộc bước sóng được hấp thụ, liều, mô đích và các phân tử nhạy sáng."
+        },
+        {
+          "id": "ls-272",
+          "sourceNo": 272,
+          "q": "Một người tiếp xúc tia tử ngoại, nhóm học tập xem xét cả tác dụng có lợi và nguy cơ tổn thương. Nhóm học tập cần làm rõ khái niệm “Quang hợp”. Mô tả nào đúng nhất?",
+          "options": [
+            "Bức xạ thường gây tác dụng nhiệt rõ trên mô.",
+            "Bức xạ có năng lượng cao hơn ánh sáng khả kiến tím.",
+            "Tổng năng lượng bức xạ tác dụng trên một đơn vị diện tích.",
+            "Quá trình dùng năng lượng ánh sáng để tổng hợp chất hữu cơ."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Quang hợp chuyển năng lượng ánh sáng thành năng lượng hóa học, hỗ trợ tổng hợp chất hữu cơ từ CO₂. Nó không đơn thuần là ánh sáng làm nóng mô."
+        },
+        {
+          "id": "ls-273",
+          "sourceNo": 273,
+          "q": "Trong tình huống quang hợp hoặc phản ứng quang hóa, sinh viên cần nhận diện vai trò của chất hấp thụ ánh sáng. Một sinh viên gặp thuật ngữ “Vitamin D”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Phản ứng hóa học được khởi phát bởi hấp thụ photon.",
+            "Bức xạ thường gây tác dụng nhiệt rõ trên mô.",
+            "Vitamin có thể được tổng hợp ở da dưới tác dụng tia tử ngoại phù hợp.",
+            "Tổng năng lượng bức xạ tác dụng trên một đơn vị diện tích."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "UVB thích hợp chuyển 7-dehydrocholesterol ở da thành tiền vitamin D₃, sau đó hình thành vitamin D₃. Khả năng tạo vitamin D không có nghĩa chiếu UV càng nhiều càng tốt hoặc bỏ qua nguy cơ tổn thương da."
+        },
+        {
+          "id": "ls-274",
+          "sourceNo": 274,
+          "q": "Khi áp dụng ánh sáng trong điều trị, sinh viên liên hệ bước sóng với mức hấp thụ và tác dụng sinh học. Giảng viên yêu cầu nhận diện “Melanin”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Tổng năng lượng bức xạ tác dụng trên một đơn vị diện tích.",
+            "Sắc tố hấp thụ bức xạ và góp phần bảo vệ da.",
+            "Bức xạ có năng lượng cao hơn ánh sáng khả kiến tím.",
+            "Bức xạ thường gây tác dụng nhiệt rõ trên mô."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Melanin hấp thụ và phân tán một phần năng lượng bức xạ, góp phần giảm tác động UV tới cấu trúc tế bào. Sắc tố bảo vệ không tạo miễn nhiễm hoàn toàn với tổn thương do nắng."
+        },
+        {
+          "id": "ls-275",
+          "sourceNo": 275,
+          "q": "Khi da và mô sống tiếp nhận ánh sáng, sinh viên phân tích các tác dụng quang sinh có thể xảy ra. Nhóm học tập phân tích khái niệm “Tia tử ngoại”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Phản ứng hóa học được khởi phát bởi hấp thụ photon.",
+            "Bức xạ có năng lượng cao hơn ánh sáng khả kiến tím.",
+            "Sắc tố hấp thụ bức xạ và góp phần bảo vệ da.",
+            "Vitamin có thể được tổng hợp ở da dưới tác dụng tia tử ngoại phù hợp."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tử ngoại có bước sóng ngắn hơn ánh sáng tím, nên năng lượng mỗi photon cao hơn theo E = hc/λ. Các dải UVA, UVB và UVC có tác động và khả năng xuyên mô khác nhau."
+        },
+        {
+          "id": "ls-276",
+          "sourceNo": 276,
+          "q": "Một người tiếp xúc tia tử ngoại, nhóm học tập xem xét cả tác dụng có lợi và nguy cơ tổn thương. Nhóm học tập cần làm rõ khái niệm “Tia hồng ngoại”. Mô tả nào đúng nhất?",
+          "options": [
+            "Quá trình dùng năng lượng ánh sáng để tổng hợp chất hữu cơ.",
+            "Bức xạ thường gây tác dụng nhiệt rõ trên mô.",
+            "Phản ứng hóa học được khởi phát bởi hấp thụ photon.",
+            "Bức xạ có năng lượng cao hơn ánh sáng khả kiến tím."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Photon hồng ngoại có năng lượng thấp hơn ánh sáng khả kiến và chủ yếu làm tăng chuyển động rung, chuyển thành nhiệt khi hấp thụ. Nó không chủ yếu gây ion hóa mạnh ADN như nhận định sai của đề."
+        },
+        {
+          "id": "ls-277",
+          "sourceNo": 277,
+          "q": "Trong tình huống quang hợp hoặc phản ứng quang hóa, sinh viên cần nhận diện vai trò của chất hấp thụ ánh sáng. Một sinh viên gặp thuật ngữ “Quang hóa”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Vitamin có thể được tổng hợp ở da dưới tác dụng tia tử ngoại phù hợp.",
+            "Phản ứng hóa học được khởi phát bởi hấp thụ photon.",
+            "Tổng năng lượng bức xạ tác dụng trên một đơn vị diện tích.",
+            "Bức xạ có năng lượng cao hơn ánh sáng khả kiến tím."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phản ứng quang hóa bắt đầu khi phân tử hấp thụ photon và đi vào trạng thái kích thích, từ đó có thể phản ứng theo đường khác. Chỉ ánh sáng được hấp thụ thích hợp mới khởi phát quá trình tương ứng."
+        },
+        {
+          "id": "ls-278",
+          "sourceNo": 278,
+          "q": "Khi áp dụng ánh sáng trong điều trị, sinh viên liên hệ bước sóng với mức hấp thụ và tác dụng sinh học. Giảng viên yêu cầu nhận diện “Liều chiếu sáng”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Bức xạ thường gây tác dụng nhiệt rõ trên mô.",
+            "Bức xạ có năng lượng cao hơn ánh sáng khả kiến tím.",
+            "Tổng năng lượng bức xạ tác dụng trên một đơn vị diện tích.",
+            "Quá trình sinh học được khởi phát hoặc điều biến bởi ánh sáng."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Liều năng lượng trên diện tích H = ∫Eₑdt; nếu suất chiếu Eₑ không đổi thì H = Eₑt, thường có đơn vị J/m² hoặc J/cm². Tác động sinh học còn phụ thuộc bước sóng và cách chiếu, không chỉ tổng năng lượng."
+        },
+        {
+          "id": "ls-279",
+          "sourceNo": 279,
+          "q": "Khi da và mô sống tiếp nhận ánh sáng, sinh viên phân tích các tác dụng quang sinh có thể xảy ra. Tác dụng nổi bật của tia hồng ngoại lên mô là:",
+          "options": [
+            "Ion hóa mạnh hạt nhân.",
+            "Tác dụng nhiệt.",
+            "Tạo điện thế nghỉ.",
+            "Giảm mọi chuyển hóa."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Photon hồng ngoại có năng lượng thấp hơn ánh sáng khả kiến và chủ yếu làm tăng chuyển động rung, chuyển thành nhiệt khi hấp thụ. Nó không chủ yếu gây ion hóa mạnh ADN như nhận định sai của đề."
+        },
+        {
+          "id": "ls-280",
+          "sourceNo": 280,
+          "q": "Một người tiếp xúc tia tử ngoại, nhóm học tập xem xét cả tác dụng có lợi và nguy cơ tổn thương. Tiếp xúc tia tử ngoại quá mức có thể:",
+          "options": [
+            "Tạo sóng siêu âm.",
+            "Luôn hoàn toàn vô hại.",
+            "Làm mất mọi sắc tố ngay lập tức.",
+            "Gây tổn thương da và mắt."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "UV quá mức có thể gây tổn thương quang hóa ở da và mắt, bao gồm tổn thương vật chất di truyền. Tác động phụ thuộc dải UV, liều và mô tiếp xúc; không nên coi mọi bức xạ quang học là vô hại."
+        },
+        {
+          "id": "ls-281",
+          "sourceNo": 281,
+          "q": "Trong tình huống quang hợp hoặc phản ứng quang hóa, sinh viên cần nhận diện vai trò của chất hấp thụ ánh sáng. Vai trò bảo vệ của melanin là:",
+          "options": [
+            "Tạo áp suất thủy tĩnh.",
+            "Tăng truyền tia UV vào sâu.",
+            "Hấp thụ một phần bức xạ tử ngoại.",
+            "Dẫn truyền xung thần kinh."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Melanin hấp thụ và phân tán một phần năng lượng bức xạ, góp phần giảm tác động UV tới cấu trúc tế bào. Sắc tố bảo vệ không tạo miễn nhiễm hoàn toàn với tổn thương do nắng."
+        },
+        {
+          "id": "ls-282",
+          "sourceNo": 282,
+          "q": "Khi áp dụng ánh sáng trong điều trị, sinh viên liên hệ bước sóng với mức hấp thụ và tác dụng sinh học. Quá trình tổng hợp vitamin D ở da liên quan chủ yếu đến:",
+          "options": [
+            "Tia gamma.",
+            "Sóng âm.",
+            "Tia tử ngoại phù hợp.",
+            "Dòng điện một chiều."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "UVB thích hợp chuyển 7-dehydrocholesterol ở da thành tiền vitamin D₃, sau đó hình thành vitamin D₃. Khả năng tạo vitamin D không có nghĩa chiếu UV càng nhiều càng tốt hoặc bỏ qua nguy cơ tổn thương da."
+        },
+        {
+          "id": "ls-283",
+          "sourceNo": 283,
+          "q": "Khi da và mô sống tiếp nhận ánh sáng, sinh viên phân tích các tác dụng quang sinh có thể xảy ra. Từ tình huống trên, có nhận định: “Quang sinh là quá trình sinh học có liên quan đến năng lượng ánh sáng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Quang sinh nghiên cứu các đáp ứng sinh học do ánh sáng khởi phát hoặc điều biến. Tác động phụ thuộc bước sóng được hấp thụ, liều, mô đích và các phân tử nhạy sáng."
+        },
+        {
+          "id": "ls-284",
+          "sourceNo": 284,
+          "q": "Một người tiếp xúc tia tử ngoại, nhóm học tập xem xét cả tác dụng có lợi và nguy cơ tổn thương. Từ tình huống trên, có nhận định: “Tia hồng ngoại chủ yếu gây ion hóa mạnh ADN”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Photon hồng ngoại có năng lượng thấp hơn ánh sáng khả kiến và chủ yếu làm tăng chuyển động rung, chuyển thành nhiệt khi hấp thụ. Nó không chủ yếu gây ion hóa mạnh ADN như nhận định sai của đề."
+        },
+        {
+          "id": "ls-285",
+          "sourceNo": 285,
+          "q": "Trong tình huống quang hợp hoặc phản ứng quang hóa, sinh viên cần nhận diện vai trò của chất hấp thụ ánh sáng. Từ tình huống trên, có nhận định: “Liều bức xạ quang học phụ thuộc cường độ và thời gian chiếu”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Tác dụng của ánh sáng lên cơ thể sống và các quá trình quang sinh",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai",
+            "bai-tap"
+          ],
+          "explain": "Liều năng lượng trên diện tích H = ∫Eₑdt; nếu suất chiếu Eₑ không đổi thì H = Eₑt, thường có đơn vị J/m² hoặc J/cm². Tác động sinh học còn phụ thuộc bước sóng và cách chiếu, không chỉ tổng năng lượng."
+        },
+        {
+          "id": "ls-286",
+          "sourceNo": 286,
+          "q": "Trong phòng điều trị bằng laser, sinh viên quan sát chùm tia có tính định hướng và đơn sắc cao. Nhóm học tập cần làm rõ khái niệm “Laser”. Mô tả nào đúng nhất?",
+          "options": [
+            "Photon tới gây phát photon mới đồng pha và cùng tần số.",
+            "Nguồn phát ánh sáng khuếch đại nhờ phát xạ kích thích.",
+            "Hệ gương làm ánh sáng qua lại và được khuếch đại.",
+            "Các sóng trong chùm laser có quan hệ pha ổn định."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Laser là khuếch đại ánh sáng bằng phát xạ kích thích. Năng lượng bơm tạo điều kiện khuếch đại trong môi trường hoạt chất, còn phản hồi quang chọn các mode phát."
+        },
+        {
+          "id": "ls-287",
+          "sourceNo": 287,
+          "q": "Khi phân tích cấu tạo máy laser, nhóm học tập xác định vai trò của môi trường hoạt chất và buồng cộng hưởng. Một sinh viên gặp thuật ngữ “Phát xạ kích thích”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Photon tới gây phát photon mới đồng pha và cùng tần số.",
+            "Chùm laser có dải bước sóng rất hẹp.",
+            "Trạng thái số hạt mức năng lượng cao vượt mức thấp.",
+            "Nguồn phát ánh sáng khuếch đại nhờ phát xạ kích thích."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Photon phù hợp tương tác với hạt đang kích thích, gây phát thêm photon có cùng tần số, hướng, phân cực và quan hệ pha với photon kích thích trong mô hình lý tưởng. Quá trình này khác phát xạ tự phát ngẫu nhiên."
+        },
+        {
+          "id": "ls-288",
+          "sourceNo": 288,
+          "q": "Một bác sĩ sử dụng laser để cắt hoặc đông mô, sinh viên liên hệ tính chất chùm tia với ứng dụng. Giảng viên yêu cầu nhận diện “Nghịch đảo mật độ”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Chùm laser có độ phân kỳ nhỏ.",
+            "Hệ gương làm ánh sáng qua lại và được khuếch đại.",
+            "Trạng thái số hạt mức năng lượng cao vượt mức thấp.",
+            "Photon tới gây phát photon mới đồng pha và cùng tần số."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nghịch đảo mật độ nghĩa là mức trên của chuyển tiếp laser có số hạt hiệu dụng nhiều hơn mức dưới, cho khuếch đại thắng hấp thụ. Đây là điều kiện khuếch đại trong mô hình laser thông thường của đề, chưa đủ một mình để bảo đảm phát laser."
+        },
+        {
+          "id": "ls-289",
+          "sourceNo": 289,
+          "q": "Trong tình huống sử dụng laser y học, sinh viên cần nhận diện nguy cơ đối với mắt và yêu cầu bảo hộ. Nhóm học tập phân tích khái niệm “Môi trường hoạt chất”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Vật chất tạo khuếch đại ánh sáng trong laser.",
+            "Trạng thái số hạt mức năng lượng cao vượt mức thấp.",
+            "Hệ gương làm ánh sáng qua lại và được khuếch đại.",
+            "Các sóng trong chùm laser có quan hệ pha ổn định."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Môi trường hoạt chất chứa các hạt có chuyển tiếp năng lượng dùng để khuếch đại ánh sáng, có thể là khí, rắn hoặc chất bán dẫn. Nó nhận năng lượng từ hệ bơm, không chỉ đóng vai trò gương phản xạ."
+        },
+        {
+          "id": "ls-290",
+          "sourceNo": 290,
+          "q": "Trong phòng điều trị bằng laser, sinh viên quan sát chùm tia có tính định hướng và đơn sắc cao. Nhóm học tập cần làm rõ khái niệm “Buồng cộng hưởng”. Mô tả nào đúng nhất?",
+          "options": [
+            "Trạng thái số hạt mức năng lượng cao vượt mức thấp.",
+            "Chùm laser có độ phân kỳ nhỏ.",
+            "Nguồn phát ánh sáng khuếch đại nhờ phát xạ kích thích.",
+            "Hệ gương làm ánh sáng qua lại và được khuếch đại."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Buồng cộng hưởng thường dùng hai gương cho ánh sáng đi nhiều lần qua hoạt chất; một gương truyền qua một phần để lấy chùm ra. Phản hồi này giúp khuếch đại và chọn mode, không tạo năng lượng từ không có."
+        },
+        {
+          "id": "ls-291",
+          "sourceNo": 291,
+          "q": "Khi phân tích cấu tạo máy laser, nhóm học tập xác định vai trò của môi trường hoạt chất và buồng cộng hưởng. Một sinh viên gặp thuật ngữ “Tính đơn sắc”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Hệ gương làm ánh sáng qua lại và được khuếch đại.",
+            "Chùm laser có dải bước sóng rất hẹp.",
+            "Chùm laser có độ phân kỳ nhỏ.",
+            "Photon tới gây phát photon mới đồng pha và cùng tần số."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tính đơn sắc nghĩa là dải bước sóng tương đối hẹp so với nguồn thông thường. Laser thực tế vẫn có độ rộng phổ và có thể nhiều mode, không bắt buộc chỉ đúng một bước sóng tuyệt đối."
+        },
+        {
+          "id": "ls-292",
+          "sourceNo": 292,
+          "q": "Một bác sĩ sử dụng laser để cắt hoặc đông mô, sinh viên liên hệ tính chất chùm tia với ứng dụng. Giảng viên yêu cầu nhận diện “Tính kết hợp”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Vật chất tạo khuếch đại ánh sáng trong laser.",
+            "Trạng thái số hạt mức năng lượng cao vượt mức thấp.",
+            "Nguồn phát ánh sáng khuếch đại nhờ phát xạ kích thích.",
+            "Các sóng trong chùm laser có quan hệ pha ổn định."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tính kết hợp thể hiện quan hệ pha có quy luật trong không gian và thời gian. Nhờ đó laser tạo được các hiệu ứng giao thoa rõ; nó khác tính đơn sắc dù hai tính chất có liên hệ."
+        },
+        {
+          "id": "ls-293",
+          "sourceNo": 293,
+          "q": "Trong tình huống sử dụng laser y học, sinh viên cần nhận diện nguy cơ đối với mắt và yêu cầu bảo hộ. Nhóm học tập phân tích khái niệm “Tính định hướng”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Chùm laser có độ phân kỳ nhỏ.",
+            "Các sóng trong chùm laser có quan hệ pha ổn định.",
+            "Vật chất tạo khuếch đại ánh sáng trong laser.",
+            "Nguồn phát ánh sáng khuếch đại nhờ phát xạ kích thích."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chùm laser thường có độ phân kỳ nhỏ nên giữ hướng tương đối tốt. Nhiễu xạ vẫn khiến chùm có phân kỳ hữu hạn; không nên hiểu laser luôn song song tuyệt đối."
+        },
+        {
+          "id": "ls-294",
+          "sourceNo": 294,
+          "q": "Trong phòng điều trị bằng laser, sinh viên quan sát chùm tia có tính định hướng và đơn sắc cao. Điều kiện cần để khuếch đại laser là:",
+          "options": [
+            "Không có môi trường hoạt chất.",
+            "Không có nguồn bơm.",
+            "Mọi hạt ở trạng thái cơ bản.",
+            "Nghịch đảo mật độ hạt."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nghịch đảo mật độ nghĩa là mức trên của chuyển tiếp laser có số hạt hiệu dụng nhiều hơn mức dưới, cho khuếch đại thắng hấp thụ. Đây là điều kiện khuếch đại trong mô hình laser thông thường của đề, chưa đủ một mình để bảo đảm phát laser."
+        },
+        {
+          "id": "ls-295",
+          "sourceNo": 295,
+          "q": "Khi phân tích cấu tạo máy laser, nhóm học tập xác định vai trò của môi trường hoạt chất và buồng cộng hưởng. Buồng cộng hưởng laser thường gồm:",
+          "options": [
+            "Một nguồn siêu âm.",
+            "Hai màng bán thấm.",
+            "Hai gương đặt hai phía môi trường hoạt chất.",
+            "Một ống tia X."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Buồng cộng hưởng thường dùng hai gương cho ánh sáng đi nhiều lần qua hoạt chất; một gương truyền qua một phần để lấy chùm ra. Phản hồi này giúp khuếch đại và chọn mode, không tạo năng lượng từ không có."
+        },
+        {
+          "id": "ls-296",
+          "sourceNo": 296,
+          "q": "Một bác sĩ sử dụng laser để cắt hoặc đông mô, sinh viên liên hệ tính chất chùm tia với ứng dụng. Ưu điểm giúp laser cắt mô chính xác là:",
+          "options": [
+            "Không mang năng lượng.",
+            "Tính định hướng và khả năng hội tụ cao.",
+            "Độ phân kỳ rất lớn.",
+            "Luôn phát đa bước sóng rộng."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chùm laser có thể hội tụ thành đốm nhỏ, tập trung mật độ năng lượng để xử lý mô chính xác. Kết quả còn phụ thuộc bước sóng, mức hấp thụ mô, công suất và thời gian chiếu."
+        },
+        {
+          "id": "ls-297",
+          "sourceNo": 297,
+          "q": "Trong tình huống sử dụng laser y học, sinh viên cần nhận diện nguy cơ đối với mắt và yêu cầu bảo hộ. Ứng dụng quang động lực trong điều trị dựa trên:",
+          "options": [
+            "Tăng áp suất máu.",
+            "Hoạt hóa chất nhạy sáng bằng bước sóng thích hợp.",
+            "Tạo bức xạ alpha.",
+            "Kích hoạt bơm Na⁺/K⁺."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trong quang động lực, ánh sáng phù hợp hoạt hóa chất nhạy sáng, tạo các dạng oxy hoạt tính gây tác động tại mô đích. Cơ chế khác việc laser chỉ đốt nóng hay cắt mô bằng nhiệt."
+        },
+        {
+          "id": "ls-298",
+          "sourceNo": 298,
+          "q": "Trong phòng điều trị bằng laser, sinh viên quan sát chùm tia có tính định hướng và đơn sắc cao. Từ tình huống trên, có nhận định: “Laser hoạt động dựa trên phát xạ kích thích”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Laser là khuếch đại ánh sáng bằng phát xạ kích thích. Năng lượng bơm tạo điều kiện khuếch đại trong môi trường hoạt chất, còn phản hồi quang chọn các mode phát."
+        },
+        {
+          "id": "ls-299",
+          "sourceNo": 299,
+          "q": "Khi phân tích cấu tạo máy laser, nhóm học tập xác định vai trò của môi trường hoạt chất và buồng cộng hưởng. Từ tình huống trên, có nhận định: “Chùm laser thường có độ phân kỳ rất lớn”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Chùm laser thường có độ phân kỳ nhỏ nên giữ hướng tương đối tốt. Nhiễu xạ vẫn khiến chùm có phân kỳ hữu hạn; không nên hiểu laser luôn song song tuyệt đối."
+        },
+        {
+          "id": "ls-300",
+          "sourceNo": 300,
+          "q": "Một bác sĩ sử dụng laser để cắt hoặc đông mô, sinh viên liên hệ tính chất chùm tia với ứng dụng. Từ tình huống trên, có nhận định: “Laser được ứng dụng trong phẫu thuật, nhãn khoa và điều trị quang động lực”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 4: Laser và ứng dụng trong y học",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Laser được dùng cho nhiều mục tiêu như cắt/đông mô, thủ thuật mắt hoặc hoạt hóa chất nhạy sáng. Mỗi ứng dụng cần thông số và bảo vệ mắt phù hợp; không phải một loại laser dùng được cho mọi chỉ định."
+        }
+      ]
+    },
+    {
+      "name": "BÀI 7. Y HỌC PHÓNG XẠ VÀ HẠT NHÂN",
+      "questions": [
+        {
+          "id": "ls-301",
+          "sourceNo": 301,
+          "q": "Trong phòng y học hạt nhân, sinh viên ôn lại cấu trúc nguyên tử, đồng vị và hiện tượng phóng xạ. Giảng viên yêu cầu nhận diện “Nguyên tử”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Số proton trong hạt nhân, xác định nguyên tố.",
+            "Tổng số proton và neutron trong hạt nhân.",
+            "Hệ gồm hạt nhân mang điện dương và electron xung quanh.",
+            "Sự biến đổi tự phát của hạt nhân không bền kèm bức xạ."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nguyên tử gồm hạt nhân mang điện dương và các electron mang điện âm phân bố xung quanh. Ở nguyên tử trung hòa, số electron bằng số proton; phần lớn khối lượng tập trung trong hạt nhân."
+        },
+        {
+          "id": "ls-302",
+          "sourceNo": 302,
+          "q": "Khi theo dõi một mẫu phóng xạ theo thời gian, nhóm học tập vận dụng quy luật phân rã và chu kỳ bán rã. Nhóm học tập phân tích khái niệm “Hạt nhân”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Hệ gồm hạt nhân mang điện dương và electron xung quanh.",
+            "Số proton trong hạt nhân, xác định nguyên tố.",
+            "Các nguyên tử cùng Z nhưng khác số neutron.",
+            "Phần trung tâm nguyên tử gồm proton và neutron."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hạt nhân thông thường gồm proton và neutron liên kết bằng tương tác hạt nhân. Ngoại lệ đơn giản là hạt nhân hydro-1 chỉ có một proton, không có neutron; cách mô tả của đáp án là mô hình tổng quát."
+        },
+        {
+          "id": "ls-303",
+          "sourceNo": 303,
+          "q": "Một đồng vị không bền tự phát phát bức xạ, sinh viên cần phân biệt các dạng phân rã thường gặp. Nhóm học tập cần làm rõ khái niệm “Số nguyên tử Z”. Mô tả nào đúng nhất?",
+          "options": [
+            "Bức xạ điện từ năng lượng cao, đâm xuyên mạnh.",
+            "Phần trung tâm nguyên tử gồm proton và neutron.",
+            "Chùm hạt nhân heli, ion hóa mạnh và đâm xuyên kém.",
+            "Số proton trong hạt nhân, xác định nguyên tố."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Z là số proton và xác định nguyên tố hóa học. Thay số neutron tạo đồng vị, còn thay số electron tạo ion mà không làm đổi nguyên tố."
+        },
+        {
+          "id": "ls-304",
+          "sourceNo": 304,
+          "q": "Khi đánh giá mức phơi nhiễm, sinh viên cần nhận diện các đại lượng và đơn vị liều bức xạ. Một sinh viên gặp thuật ngữ “Số khối A”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Tổng số proton và neutron trong hạt nhân.",
+            "Phần trung tâm nguyên tử gồm proton và neutron.",
+            "Chùm hạt nhân heli, ion hóa mạnh và đâm xuyên kém.",
+            "Số proton trong hạt nhân, xác định nguyên tố."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Số khối A = Z + N là tổng số proton và neutron, tức tổng số nucleon. A là số đếm nguyên, khác khối lượng nguyên tử trung bình thường ghi trong bảng tuần hoàn."
+        },
+        {
+          "id": "ls-305",
+          "sourceNo": 305,
+          "q": "Trong phòng y học hạt nhân, sinh viên ôn lại cấu trúc nguyên tử, đồng vị và hiện tượng phóng xạ. Giảng viên yêu cầu nhận diện “Đồng vị”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Sự biến đổi tự phát của hạt nhân không bền kèm bức xạ.",
+            "Các nguyên tử cùng Z nhưng khác số neutron.",
+            "Bức xạ điện từ năng lượng cao, đâm xuyên mạnh.",
+            "Tổng số proton và neutron trong hạt nhân."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các đồng vị có cùng Z nên thuộc cùng nguyên tố, nhưng khác số neutron N nên khác số khối A. Chúng có tính chất hóa học gần nhau nhưng độ bền hạt nhân có thể khác; không phải mọi đồng vị đều phóng xạ."
+        },
+        {
+          "id": "ls-306",
+          "sourceNo": 306,
+          "q": "Khi theo dõi một mẫu phóng xạ theo thời gian, nhóm học tập vận dụng quy luật phân rã và chu kỳ bán rã. Nhóm học tập phân tích khái niệm “Phóng xạ”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Các nguyên tử cùng Z nhưng khác số neutron.",
+            "Sự biến đổi tự phát của hạt nhân không bền kèm bức xạ.",
+            "Tổng số proton và neutron trong hạt nhân.",
+            "Chùm hạt nhân heli, ion hóa mạnh và đâm xuyên kém."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hạt nhân không bền tự biến đổi sang trạng thái hoặc hạt nhân khác và phát bức xạ. Không dự đoán được thời điểm phân rã của từng hạt nhân, nhưng có thể mô tả thống kê cả quần thể bằng định luật phân rã."
+        },
+        {
+          "id": "ls-307",
+          "sourceNo": 307,
+          "q": "Một đồng vị không bền tự phát phát bức xạ, sinh viên cần phân biệt các dạng phân rã thường gặp. Nhóm học tập cần làm rõ khái niệm “Tia alpha”. Mô tả nào đúng nhất?",
+          "options": [
+            "Chùm hạt nhân heli, ion hóa mạnh và đâm xuyên kém.",
+            "Phần trung tâm nguyên tử gồm proton và neutron.",
+            "Tổng số proton và neutron trong hạt nhân.",
+            "Các nguyên tử cùng Z nhưng khác số neutron."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hạt alpha gồm 2 proton và 2 neutron, mang điện +2e, truyền năng lượng mạnh trên quãng đường ngắn nên ion hóa mạnh nhưng xuyên kém. Bị chặn ngoài da không có nghĩa vô hại nếu chất phát alpha đi vào cơ thể."
+        },
+        {
+          "id": "ls-308",
+          "sourceNo": 308,
+          "q": "Khi đánh giá mức phơi nhiễm, sinh viên cần nhận diện các đại lượng và đơn vị liều bức xạ. Một sinh viên gặp thuật ngữ “Tia gamma”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Sự biến đổi tự phát của hạt nhân không bền kèm bức xạ.",
+            "Bức xạ điện từ năng lượng cao, đâm xuyên mạnh.",
+            "Phần trung tâm nguyên tử gồm proton và neutron.",
+            "Hệ gồm hạt nhân mang điện dương và electron xung quanh."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Gamma là photon phát từ chuyển tiếp hạt nhân, không mang điện và thường có khả năng xuyên lớn hơn alpha. Phân biệt tia X với gamma chủ yếu theo nguồn gốc phát, không chỉ theo một ngưỡng năng lượng cố định."
+        },
+        {
+          "id": "ls-309",
+          "sourceNo": 309,
+          "q": "Trong phòng y học hạt nhân, sinh viên ôn lại cấu trúc nguyên tử, đồng vị và hiện tượng phóng xạ. Các đồng vị của cùng một nguyên tố có:",
+          "options": [
+            "Cùng số khối tuyệt đối.",
+            "Cùng số proton nhưng khác số neutron.",
+            "Khác số proton và cùng số neutron.",
+            "Không có hạt nhân."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Các đồng vị có cùng Z nên thuộc cùng nguyên tố, nhưng khác số neutron N nên khác số khối A. Chúng có tính chất hóa học gần nhau nhưng độ bền hạt nhân có thể khác; không phải mọi đồng vị đều phóng xạ."
+        },
+        {
+          "id": "ls-310",
+          "sourceNo": 310,
+          "q": "Khi theo dõi một mẫu phóng xạ theo thời gian, nhóm học tập vận dụng quy luật phân rã và chu kỳ bán rã. Tia alpha có đặc điểm:",
+          "options": [
+            "Đâm xuyên mạnh nhất qua chì.",
+            "Là sóng âm.",
+            "Không ion hóa.",
+            "Ion hóa mạnh, khả năng đâm xuyên kém."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hạt alpha gồm 2 proton và 2 neutron, mang điện +2e, truyền năng lượng mạnh trên quãng đường ngắn nên ion hóa mạnh nhưng xuyên kém. Bị chặn ngoài da không có nghĩa vô hại nếu chất phát alpha đi vào cơ thể."
+        },
+        {
+          "id": "ls-311",
+          "sourceNo": 311,
+          "q": "Một đồng vị không bền tự phát phát bức xạ, sinh viên cần phân biệt các dạng phân rã thường gặp. Tia gamma là:",
+          "options": [
+            "Dòng proton trong dung dịch.",
+            "Bức xạ điện từ năng lượng cao.",
+            "Dòng electron chậm.",
+            "Hạt nhân heli."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Gamma là photon phát từ chuyển tiếp hạt nhân, không mang điện và thường có khả năng xuyên lớn hơn alpha. Phân biệt tia X với gamma chủ yếu theo nguồn gốc phát, không chỉ theo một ngưỡng năng lượng cố định."
+        },
+        {
+          "id": "ls-312",
+          "sourceNo": 312,
+          "q": "Khi đánh giá mức phơi nhiễm, sinh viên cần nhận diện các đại lượng và đơn vị liều bức xạ. Số khối A bằng:",
+          "options": [
+            "Chỉ số electron.",
+            "Số electron trừ số proton.",
+            "Chỉ số neutron.",
+            "Tổng số proton và neutron."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Số khối A = Z + N là tổng số proton và neutron, tức tổng số nucleon. A là số đếm nguyên, khác khối lượng nguyên tử trung bình thường ghi trong bảng tuần hoàn."
+        },
+        {
+          "id": "ls-313",
+          "sourceNo": 313,
+          "q": "Trong phòng y học hạt nhân, sinh viên ôn lại cấu trúc nguyên tử, đồng vị và hiện tượng phóng xạ. Từ tình huống trên, có nhận định: “Đồng vị có cùng số proton nhưng khác số neutron”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Các đồng vị có cùng Z nên thuộc cùng nguyên tố, nhưng khác số neutron N nên khác số khối A. Chúng có tính chất hóa học gần nhau nhưng độ bền hạt nhân có thể khác; không phải mọi đồng vị đều phóng xạ."
+        },
+        {
+          "id": "ls-314",
+          "sourceNo": 314,
+          "q": "Khi theo dõi một mẫu phóng xạ theo thời gian, nhóm học tập vận dụng quy luật phân rã và chu kỳ bán rã. Từ tình huống trên, có nhận định: “Tia alpha có khả năng đâm xuyên mạnh hơn tia gamma”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Hạt alpha gồm 2 proton và 2 neutron, mang điện +2e, truyền năng lượng mạnh trên quãng đường ngắn nên ion hóa mạnh nhưng xuyên kém. Bị chặn ngoài da không có nghĩa vô hại nếu chất phát alpha đi vào cơ thể."
+        },
+        {
+          "id": "ls-315",
+          "sourceNo": 315,
+          "q": "Một đồng vị không bền tự phát phát bức xạ, sinh viên cần phân biệt các dạng phân rã thường gặp. Từ tình huống trên, có nhận định: “Phóng xạ là quá trình biến đổi tự phát của hạt nhân không bền”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguyên tử, đồng vị, phóng xạ, quy luật phân rã và liều lượng",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Hạt nhân không bền tự biến đổi sang trạng thái hoặc hạt nhân khác và phát bức xạ. Không dự đoán được thời điểm phân rã của từng hạt nhân, nhưng có thể mô tả thống kê cả quần thể bằng định luật phân rã."
+        },
+        {
+          "id": "ls-316",
+          "sourceNo": 316,
+          "q": "Khi mô sống bị bức xạ ion hóa chiếu vào, sinh viên phân tích cơ chế tác dụng trực tiếp và gián tiếp. Nhóm học tập phân tích khái niệm “Chu kỳ bán rã”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Số phân rã xảy ra trong một đơn vị thời gian.",
+            "Thời gian để số hạt nhân phóng xạ giảm còn một nửa.",
+            "Năng lượng bức xạ hấp thụ trên một đơn vị khối lượng.",
+            "Đơn vị SI của liều hấp thụ."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chu kỳ bán rã T½ là thời gian để số hạt nhân mẹ chưa phân rã giảm còn một nửa theo thống kê. Sau mỗi chu kỳ, phần còn lại tiếp tục giảm một nửa; không phải mất một lượng cố định bằng nửa ban đầu ở mọi chu kỳ."
+        },
+        {
+          "id": "ls-317",
+          "sourceNo": 317,
+          "q": "Một mô có tế bào phân chia nhanh được chiếu xạ, nhóm học tập xem xét độ nhạy cảm bức xạ. Nhóm học tập cần làm rõ khái niệm “Hoạt độ phóng xạ”. Mô tả nào đúng nhất?",
+          "options": [
+            "Số hạt nhân giảm theo hàm mũ theo thời gian.",
+            "Thời gian để số hạt nhân phóng xạ giảm còn một nửa.",
+            "Đơn vị SI của hoạt độ, bằng một phân rã mỗi giây.",
+            "Số phân rã xảy ra trong một đơn vị thời gian."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hoạt độ A = −dN/dt = λN đo tốc độ phân rã của nguồn. Nó khác liều hấp thụ của người hoặc mô, vốn còn tùy năng lượng bức xạ, hình học chiếu và sự hấp thụ."
+        },
+        {
+          "id": "ls-318",
+          "sourceNo": 318,
+          "q": "Trong tình huống phơi nhiễm liều cao, sinh viên cần dự đoán mức độ tổn thương tế bào và cơ thể. Một sinh viên gặp thuật ngữ “Becquerel”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Số hạt nhân giảm theo hàm mũ theo thời gian.",
+            "Đơn vị SI của hoạt độ, bằng một phân rã mỗi giây.",
+            "Thời gian để số hạt nhân phóng xạ giảm còn một nửa.",
+            "Số phân rã xảy ra trong một đơn vị thời gian."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Becquerel (Bq) là một phân rã mỗi giây, đo hoạt độ nguồn. Bq không phải đơn vị năng lượng hay đơn vị liều mô nhận; một nguồn có cùng Bq vẫn có thể gây liều khác nhau theo hoàn cảnh."
+        },
+        {
+          "id": "ls-319",
+          "sourceNo": 319,
+          "q": "Khi đánh giá nguy cơ bức xạ, nhóm học tập liên hệ liều, loại bức xạ và đặc điểm mô. Giảng viên yêu cầu nhận diện “Định luật phân rã”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Đơn vị SI của liều tương đương hoặc hiệu dụng.",
+            "Số hạt nhân giảm theo hàm mũ theo thời gian.",
+            "Liều hấp thụ có tính đến loại và tác dụng sinh học bức xạ.",
+            "Số phân rã xảy ra trong một đơn vị thời gian."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Với một đồng vị có hằng số phân rã λ và không được bổ sung, N(t) = N₀e⁻λt. Hoạt độ cũng giảm cùng dạng hàm mũ vì A = λN; λ liên hệ T½ bằng λ = ln2/T½."
+        },
+        {
+          "id": "ls-320",
+          "sourceNo": 320,
+          "q": "Khi mô sống bị bức xạ ion hóa chiếu vào, sinh viên phân tích cơ chế tác dụng trực tiếp và gián tiếp. Nhóm học tập phân tích khái niệm “Liều hấp thụ”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Đơn vị SI của liều tương đương hoặc hiệu dụng.",
+            "Liều hấp thụ có tính đến loại và tác dụng sinh học bức xạ.",
+            "Năng lượng bức xạ hấp thụ trên một đơn vị khối lượng.",
+            "Số phân rã xảy ra trong một đơn vị thời gian."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Liều hấp thụ D là năng lượng bức xạ truyền cho vật chất trên đơn vị khối lượng. Đơn vị gray thỏa 1 Gy = 1 J/kg; nó không tự thể hiện đầy đủ khác biệt sinh học giữa các loại bức xạ."
+        },
+        {
+          "id": "ls-321",
+          "sourceNo": 321,
+          "q": "Một mô có tế bào phân chia nhanh được chiếu xạ, nhóm học tập xem xét độ nhạy cảm bức xạ. Nhóm học tập cần làm rõ khái niệm “Gray”. Mô tả nào đúng nhất?",
+          "options": [
+            "Đơn vị SI của liều tương đương hoặc hiệu dụng.",
+            "Số hạt nhân giảm theo hàm mũ theo thời gian.",
+            "Đơn vị SI của liều hấp thụ.",
+            "Liều hấp thụ có tính đến loại và tác dụng sinh học bức xạ."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Liều hấp thụ D là năng lượng bức xạ truyền cho vật chất trên đơn vị khối lượng. Đơn vị gray thỏa 1 Gy = 1 J/kg; nó không tự thể hiện đầy đủ khác biệt sinh học giữa các loại bức xạ."
+        },
+        {
+          "id": "ls-322",
+          "sourceNo": 322,
+          "q": "Trong tình huống phơi nhiễm liều cao, sinh viên cần dự đoán mức độ tổn thương tế bào và cơ thể. Một sinh viên gặp thuật ngữ “Liều tương đương”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Năng lượng bức xạ hấp thụ trên một đơn vị khối lượng.",
+            "Số hạt nhân giảm theo hàm mũ theo thời gian.",
+            "Liều hấp thụ có tính đến loại và tác dụng sinh học bức xạ.",
+            "Đơn vị SI của liều tương đương hoặc hiệu dụng."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Liều tương đương của một mô được tính từ liều hấp thụ nhân hệ số trọng số bức xạ, H = ΣwR·DR. Đây là đại lượng bảo vệ bức xạ có xét loại bức xạ, không phải phép dự báo chính xác tổn thương của từng cá nhân."
+        },
+        {
+          "id": "ls-323",
+          "sourceNo": 323,
+          "q": "Khi đánh giá nguy cơ bức xạ, nhóm học tập liên hệ liều, loại bức xạ và đặc điểm mô. Giảng viên yêu cầu nhận diện “Sievert”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Đơn vị SI của liều tương đương hoặc hiệu dụng.",
+            "Liều hấp thụ có tính đến loại và tác dụng sinh học bức xạ.",
+            "Thời gian để số hạt nhân phóng xạ giảm còn một nửa.",
+            "Đơn vị SI của liều hấp thụ."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Sievert (Sv) dùng cho liều tương đương và liều hiệu dụng. Hoạt độ dùng Bq và liều hấp thụ dùng Gy; các đại lượng này khác ý nghĩa nên không thể đổi trực tiếp chỉ bằng một hệ số chung."
+        },
+        {
+          "id": "ls-324",
+          "sourceNo": 324,
+          "q": "Khi mô sống bị bức xạ ion hóa chiếu vào, sinh viên phân tích cơ chế tác dụng trực tiếp và gián tiếp. Sau một chu kỳ bán rã, số hạt nhân chưa phân rã còn:",
+          "options": [
+            "Bằng không hoàn toàn.",
+            "Một phần tư ban đầu.",
+            "Gấp đôi ban đầu.",
+            "Một nửa ban đầu."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Chu kỳ bán rã T½ là thời gian để số hạt nhân mẹ chưa phân rã giảm còn một nửa theo thống kê. Sau mỗi chu kỳ, phần còn lại tiếp tục giảm một nửa; không phải mất một lượng cố định bằng nửa ban đầu ở mọi chu kỳ."
+        },
+        {
+          "id": "ls-325",
+          "sourceNo": 325,
+          "q": "Một mô có tế bào phân chia nhanh được chiếu xạ, nhóm học tập xem xét độ nhạy cảm bức xạ. Đơn vị Becquerel dùng đo:",
+          "options": [
+            "Liều hấp thụ.",
+            "Cường độ âm.",
+            "Áp suất.",
+            "Hoạt độ phóng xạ."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Becquerel (Bq) là một phân rã mỗi giây, đo hoạt độ nguồn. Bq không phải đơn vị năng lượng hay đơn vị liều mô nhận; một nguồn có cùng Bq vẫn có thể gây liều khác nhau theo hoàn cảnh."
+        },
+        {
+          "id": "ls-326",
+          "sourceNo": 326,
+          "q": "Trong tình huống phơi nhiễm liều cao, sinh viên cần dự đoán mức độ tổn thương tế bào và cơ thể. Đơn vị Gray dùng đo:",
+          "options": [
+            "Hoạt độ phóng xạ.",
+            "Tần số.",
+            "Liều hấp thụ.",
+            "Điện thế."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Liều hấp thụ D là năng lượng bức xạ truyền cho vật chất trên đơn vị khối lượng. Đơn vị gray thỏa 1 Gy = 1 J/kg; nó không tự thể hiện đầy đủ khác biệt sinh học giữa các loại bức xạ."
+        },
+        {
+          "id": "ls-327",
+          "sourceNo": 327,
+          "q": "Khi đánh giá nguy cơ bức xạ, nhóm học tập liên hệ liều, loại bức xạ và đặc điểm mô. Sự phân rã phóng xạ theo thời gian có dạng:",
+          "options": [
+            "Hàm mũ giảm.",
+            "Không thay đổi.",
+            "Dao động điều hòa.",
+            "Hàm tuyến tính tăng vô hạn."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet",
+            "bai-tap"
+          ],
+          "explain": "Với một đồng vị có hằng số phân rã λ và không được bổ sung, N(t) = N₀e⁻λt. Hoạt độ cũng giảm cùng dạng hàm mũ vì A = λN; λ liên hệ T½ bằng λ = ln2/T½."
+        },
+        {
+          "id": "ls-328",
+          "sourceNo": 328,
+          "q": "Khi mô sống bị bức xạ ion hóa chiếu vào, sinh viên phân tích cơ chế tác dụng trực tiếp và gián tiếp. Từ tình huống trên, có nhận định: “Hoạt độ phóng xạ là số phân rã trong một đơn vị thời gian”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Hoạt độ A = −dN/dt = λN đo tốc độ phân rã của nguồn. Nó khác liều hấp thụ của người hoặc mô, vốn còn tùy năng lượng bức xạ, hình học chiếu và sự hấp thụ."
+        },
+        {
+          "id": "ls-329",
+          "sourceNo": 329,
+          "q": "Một mô có tế bào phân chia nhanh được chiếu xạ, nhóm học tập xem xét độ nhạy cảm bức xạ. Từ tình huống trên, có nhận định: “Sievert là đơn vị của hoạt độ phóng xạ”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Sievert (Sv) dùng cho liều tương đương và liều hiệu dụng. Hoạt độ dùng Bq và liều hấp thụ dùng Gy; các đại lượng này khác ý nghĩa nên không thể đổi trực tiếp chỉ bằng một hệ số chung."
+        },
+        {
+          "id": "ls-330",
+          "sourceNo": 330,
+          "q": "Trong tình huống phơi nhiễm liều cao, sinh viên cần dự đoán mức độ tổn thương tế bào và cơ thể. Từ tình huống trên, có nhận định: “Sau hai chu kỳ bán rã, lượng chất phóng xạ còn một phần tư”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 2: Tác dụng sinh học của bức xạ ion hóa",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai",
+            "bai-tap"
+          ],
+          "explain": "Sau hai chu kỳ bán rã, N/N₀ = (1/2)² = 1/4, tức còn 25% số hạt nhân mẹ ban đầu. Cách tính này giả sử không bổ sung thêm nguồn và chỉ xét phân rã vật lý của đồng vị đó."
+        },
+        {
+          "id": "ls-331",
+          "sourceNo": 331,
+          "q": "Trong khoa y học hạt nhân, sinh viên quan sát việc dùng đồng vị phóng xạ cho chẩn đoán và điều trị. Nhóm học tập cần làm rõ khái niệm “Tác dụng trực tiếp”. Mô tả nào đúng nhất?",
+          "options": [
+            "Kỹ thuật ghi phân bố dược chất phóng xạ trong cơ thể.",
+            "Bức xạ phân ly nước tạo gốc tự do gây tổn thương.",
+            "Bức xạ ion hóa trực tiếp phân tử đích quan trọng như ADN.",
+            "Nhóm tế bào thường nhạy cảm với bức xạ hơn."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tác dụng trực tiếp xảy ra khi bức xạ truyền năng lượng, gây ion hóa hoặc kích thích ngay tại phân tử đích như ADN. Tổn thương có thể được sửa chữa hoặc dẫn tới thay đổi chức năng tùy mức độ và tế bào."
+        },
+        {
+          "id": "ls-332",
+          "sourceNo": 332,
+          "q": "Khi làm việc với nguồn phóng xạ, nhóm học tập áp dụng nguyên tắc giảm thời gian, tăng khoảng cách và che chắn. Một sinh viên gặp thuật ngữ “Tác dụng gián tiếp”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Bức xạ phân ly nước tạo gốc tự do gây tổn thương.",
+            "Dùng vật liệu thích hợp làm suy giảm bức xạ.",
+            "Kỹ thuật ghi phân bố dược chất phóng xạ trong cơ thể.",
+            "Giảm thời gian tiếp xúc để giảm liều nhận."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bức xạ có thể phân ly nước, tạo các gốc tự do như •OH; các sản phẩm phản ứng này tiếp tục tấn công ADN và phân tử khác. Vì nước là môi trường trung gian nên đây được gọi là tác dụng gián tiếp."
+        },
+        {
+          "id": "ls-333",
+          "sourceNo": 333,
+          "q": "Một kỹ thuật viên thao tác với nguồn hở, sinh viên cần chú ý thêm nguy cơ nhiễm bẩn phóng xạ. Giảng viên yêu cầu nhận diện “Độ nhạy phóng xạ”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Bức xạ phân ly nước tạo gốc tự do gây tổn thương.",
+            "Kỹ thuật ghi phân bố dược chất phóng xạ trong cơ thể.",
+            "Nhóm tế bào thường nhạy cảm với bức xạ hơn.",
+            "Mức dễ tổn thương của tế bào hoặc mô trước bức xạ."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Độ nhạy phóng xạ phản ánh mức đáp ứng hoặc tổn thương ở cùng điều kiện chiếu. Nó phụ thuộc loại tế bào, chu kỳ tế bào, oxy hóa, khả năng sửa chữa và tiêu chí đánh giá, không chỉ liều đơn độc."
+        },
+        {
+          "id": "ls-334",
+          "sourceNo": 334,
+          "q": "Khi lựa chọn đồng vị dùng trong y học, sinh viên xem xét đặc điểm bức xạ và chu kỳ bán rã phù hợp. Nhóm học tập phân tích khái niệm “Tế bào phân chia nhanh”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Bức xạ phân ly nước tạo gốc tự do gây tổn thương.",
+            "Kỹ thuật ghi phân bố dược chất phóng xạ trong cơ thể.",
+            "Nhóm tế bào thường nhạy cảm với bức xạ hơn.",
+            "Mức dễ tổn thương của tế bào hoặc mô trước bức xạ."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Theo quy luật kinh điển, tế bào phân chia nhanh, còn ít biệt hóa thường nhạy hơn với bức xạ, như nhiều tế bào tạo máu. Đây là xu hướng tổng quát có ngoại lệ, không phải mọi tế bào phân chia chậm đều kháng xạ."
+        },
+        {
+          "id": "ls-335",
+          "sourceNo": 335,
+          "q": "Trong khoa y học hạt nhân, sinh viên quan sát việc dùng đồng vị phóng xạ cho chẩn đoán và điều trị. Nhóm học tập cần làm rõ khái niệm “Xạ hình”. Mô tả nào đúng nhất?",
+          "options": [
+            "Nhóm tế bào thường nhạy cảm với bức xạ hơn.",
+            "Dùng bức xạ ion hóa để tiêu diệt hoặc kiểm soát mô bệnh.",
+            "Mức dễ tổn thương của tế bào hoặc mô trước bức xạ.",
+            "Kỹ thuật ghi phân bố dược chất phóng xạ trong cơ thể."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dược chất phóng xạ phân bố theo đặc tính sinh học; thiết bị ghi bức xạ phát ra để suy ra vị trí và hoạt động mô. Do đó xạ hình cung cấp thông tin chức năng, khác ảnh truyền qua dùng nguồn tia X bên ngoài."
+        },
+        {
+          "id": "ls-336",
+          "sourceNo": 336,
+          "q": "Khi làm việc với nguồn phóng xạ, nhóm học tập áp dụng nguyên tắc giảm thời gian, tăng khoảng cách và che chắn. Một sinh viên gặp thuật ngữ “Xạ trị”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Bức xạ ion hóa trực tiếp phân tử đích quan trọng như ADN.",
+            "Dùng bức xạ ion hóa để tiêu diệt hoặc kiểm soát mô bệnh.",
+            "Nhóm tế bào thường nhạy cảm với bức xạ hơn.",
+            "Dùng vật liệu thích hợp làm suy giảm bức xạ."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xạ trị đưa liều ion hóa có kế hoạch tới mô đích nhằm gây tổn thương tế bào bệnh và hạn chế tác động lên mô lành. Nó khác xạ hình chẩn đoán ở mục tiêu điều trị và cách lập kế hoạch liều."
+        },
+        {
+          "id": "ls-337",
+          "sourceNo": 337,
+          "q": "Một kỹ thuật viên thao tác với nguồn hở, sinh viên cần chú ý thêm nguy cơ nhiễm bẩn phóng xạ. Giảng viên yêu cầu nhận diện “Nguyên tắc thời gian”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Bức xạ ion hóa trực tiếp phân tử đích quan trọng như ADN.",
+            "Giảm thời gian tiếp xúc để giảm liều nhận.",
+            "Mức dễ tổn thương của tế bào hoặc mô trước bức xạ.",
+            "Nhóm tế bào thường nhạy cảm với bức xạ hơn."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Với suất liều không đổi, liều nhận xấp xỉ suất liều nhân thời gian tiếp xúc. Giảm thời gian không cần thiết gần nguồn làm giảm liều chiếu ngoài, trong khi vẫn phải hoàn thành công việc an toàn."
+        },
+        {
+          "id": "ls-338",
+          "sourceNo": 338,
+          "q": "Khi lựa chọn đồng vị dùng trong y học, sinh viên xem xét đặc điểm bức xạ và chu kỳ bán rã phù hợp. Nhóm học tập phân tích khái niệm “Nguyên tắc che chắn”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Dùng bức xạ ion hóa để tiêu diệt hoặc kiểm soát mô bệnh.",
+            "Kỹ thuật ghi phân bố dược chất phóng xạ trong cơ thể.",
+            "Dùng vật liệu thích hợp làm suy giảm bức xạ.",
+            "Mức dễ tổn thương của tế bào hoặc mô trước bức xạ."
+          ],
+          "answer": "C",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vật liệu che chắn được chọn theo loại và năng lượng bức xạ, bề dày và hình học. Một vật liệu phù hợp với tia X/gamma chưa chắc phù hợp nhất với beta hay neutron; không có tấm chắn chung loại bỏ mọi bức xạ."
+        },
+        {
+          "id": "ls-339",
+          "sourceNo": 339,
+          "q": "Trong khoa y học hạt nhân, sinh viên quan sát việc dùng đồng vị phóng xạ cho chẩn đoán và điều trị. Tác dụng gián tiếp của bức xạ chủ yếu qua:",
+          "options": [
+            "Áp suất thẩm thấu.",
+            "Tính đàn hồi mạch.",
+            "Sóng âm trong mô.",
+            "Các gốc tự do tạo từ phân ly nước."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bức xạ có thể phân ly nước, tạo các gốc tự do như •OH; các sản phẩm phản ứng này tiếp tục tấn công ADN và phân tử khác. Vì nước là môi trường trung gian nên đây được gọi là tác dụng gián tiếp."
+        },
+        {
+          "id": "ls-340",
+          "sourceNo": 340,
+          "q": "Khi làm việc với nguồn phóng xạ, nhóm học tập áp dụng nguyên tắc giảm thời gian, tăng khoảng cách và che chắn. Mô thường nhạy cảm hơn với bức xạ là mô có tế bào:",
+          "options": [
+            "Già hóa hoàn toàn.",
+            "Phân chia nhanh và ít biệt hóa.",
+            "Không chứa nước.",
+            "Không phân chia."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Theo quy luật kinh điển, tế bào phân chia nhanh, còn ít biệt hóa thường nhạy hơn với bức xạ, như nhiều tế bào tạo máu. Đây là xu hướng tổng quát có ngoại lệ, không phải mọi tế bào phân chia chậm đều kháng xạ."
+        },
+        {
+          "id": "ls-341",
+          "sourceNo": 341,
+          "q": "Một kỹ thuật viên thao tác với nguồn hở, sinh viên cần chú ý thêm nguy cơ nhiễm bẩn phóng xạ. Ba nguyên tắc cơ bản giảm liều chiếu ngoài là:",
+          "options": [
+            "Chỉ dùng nước làm che chắn mọi loại tia.",
+            "Giảm thời gian, tăng khoảng cách, che chắn.",
+            "Tăng thời gian, giảm khoảng cách, bỏ che chắn.",
+            "Tăng cường độ và thời gian."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bảo vệ chiếu ngoài phối hợp giảm thời gian gần nguồn, tăng khoảng cách và dùng che chắn phù hợp. Ba biện pháp này không thay thế kiểm soát nhiễm bẩn hoặc ngăn chất phóng xạ đi vào cơ thể."
+        },
+        {
+          "id": "ls-342",
+          "sourceNo": 342,
+          "q": "Khi lựa chọn đồng vị dùng trong y học, sinh viên xem xét đặc điểm bức xạ và chu kỳ bán rã phù hợp. Xạ hình chẩn đoán dựa trên:",
+          "options": [
+            "Đo điện thế màng.",
+            "Quan sát bằng kính hiển vi.",
+            "Ghi sóng âm phản xạ.",
+            "Ghi nhận phân bố chất đánh dấu phóng xạ."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dược chất phóng xạ phân bố theo đặc tính sinh học; thiết bị ghi bức xạ phát ra để suy ra vị trí và hoạt động mô. Do đó xạ hình cung cấp thông tin chức năng, khác ảnh truyền qua dùng nguồn tia X bên ngoài."
+        },
+        {
+          "id": "ls-343",
+          "sourceNo": 343,
+          "q": "Trong khoa y học hạt nhân, sinh viên quan sát việc dùng đồng vị phóng xạ cho chẩn đoán và điều trị. Từ tình huống trên, có nhận định: “Tác dụng gián tiếp của bức xạ có thể liên quan gốc tự do từ nước”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Bức xạ có thể phân ly nước, tạo các gốc tự do như •OH; các sản phẩm phản ứng này tiếp tục tấn công ADN và phân tử khác. Vì nước là môi trường trung gian nên đây được gọi là tác dụng gián tiếp."
+        },
+        {
+          "id": "ls-344",
+          "sourceNo": 344,
+          "q": "Khi làm việc với nguồn phóng xạ, nhóm học tập áp dụng nguyên tắc giảm thời gian, tăng khoảng cách và che chắn. Từ tình huống trên, có nhận định: “Tăng khoảng cách đến nguồn thường làm liều nhận tăng”. Nhận định này đúng hay sai?",
+          "options": [
+            "Sai",
+            "Đúng"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Xa nguồn hơn thường làm suất liều giảm; với nguồn điểm đẳng hướng trong điều kiện lý tưởng, suất liều tỷ lệ 1/r². Nguồn mở rộng, tán xạ và hấp thụ có thể làm khác quan hệ này nhưng không ủng hộ nhận định tăng khoảng cách thường tăng liều."
+        },
+        {
+          "id": "ls-345",
+          "sourceNo": 345,
+          "q": "Một kỹ thuật viên thao tác với nguồn hở, sinh viên cần chú ý thêm nguy cơ nhiễm bẩn phóng xạ. Từ tình huống trên, có nhận định: “Xạ trị sử dụng bức xạ ion hóa để kiểm soát mô bệnh”. Nhận định này đúng hay sai?",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 3: Ứng dụng phóng xạ trong y học và an toàn phóng xạ",
+          "tags": [
+            "ly-thuyet",
+            "dung-sai"
+          ],
+          "explain": "Xạ trị đưa liều ion hóa có kế hoạch tới mô đích nhằm gây tổn thương tế bào bệnh và hạn chế tác động lên mô lành. Nó khác xạ hình chẩn đoán ở mục tiêu điều trị và cách lập kế hoạch liều."
+        }
+      ]
+    },
+    {
+      "name": "BÀI 8. BỨC XẠ RƠNGHEN (TIA X) VÀ ỨNG DỤNG",
+      "questions": [
+        {
+          "id": "ls-346",
+          "sourceNo": 346,
+          "q": "Trong phòng X-quang, sinh viên quan sát ống phát tia X và quá trình electron năng lượng cao đập vào bia. Nhóm học tập phân tích khái niệm “Tia X”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Chất làm tăng tương phản nhờ hấp thụ tia X mạnh.",
+            "Tia X phát ra khi electron bị giảm tốc gần hạt nhân.",
+            "Ảnh tạo bởi sự suy giảm tia X khác nhau giữa các mô.",
+            "Bức xạ điện từ ion hóa có bước sóng rất ngắn."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tia X là bức xạ điện từ có photon đủ năng lượng để ion hóa trong ứng dụng X-quang y học. Khác sóng siêu âm, tia X không cần môi trường cơ học để truyền và thuộc nhóm bức xạ ion hóa."
+        },
+        {
+          "id": "ls-347",
+          "sourceNo": 347,
+          "q": "Khi chụp một vùng cơ thể, nhóm học tập phân tích sự khác nhau về hấp thụ tia X giữa các mô. Nhóm học tập cần làm rõ khái niệm “Ống tia X”. Mô tả nào đúng nhất?",
+          "options": [
+            "Quá trình cường độ tia giảm khi đi qua vật chất.",
+            "Điện cực đích nơi electron bị hãm và phát tia X.",
+            "Bức xạ điện từ ion hóa có bước sóng rất ngắn.",
+            "Thiết bị tạo tia X bằng electron năng lượng cao đập vào đối âm cực."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ống tia X tạo electron ở catot, gia tốc bằng hiệu điện thế cao rồi cho va vào bia anot. Một phần nhỏ năng lượng tạo tia X, phần lớn thành nhiệt nên anot cần được thiết kế tản nhiệt."
+        },
+        {
+          "id": "ls-348",
+          "sourceNo": 348,
+          "q": "Một kỹ thuật viên điều chỉnh thông số phát tia, sinh viên cần liên hệ nguồn phát và tính chất đâm xuyên của tia X. Một sinh viên gặp thuật ngữ “Catot”. Thuật ngữ này được hiểu đúng nhất là:",
+          "options": [
+            "Điện cực phát electron trong ống tia X.",
+            "Quá trình cường độ tia giảm khi đi qua vật chất.",
+            "Tia X phát ra khi electron bị giảm tốc gần hạt nhân.",
+            "Điện cực đích nơi electron bị hãm và phát tia X."
+          ],
+          "answer": "A",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dây tóc catot được nung nóng để phát electron theo cơ chế phát xạ nhiệt điện tử. Hiệu điện thế gia tốc kéo electron tới anot; catot không phải bia hãm chính tạo chùm tia X."
+        },
+        {
+          "id": "ls-349",
+          "sourceNo": 349,
+          "q": "Trong tình huống tạo ảnh X-quang, sinh viên giải thích vai trò của suy giảm bức xạ qua mô. Giảng viên yêu cầu nhận diện “Anot”. Phát biểu nào mô tả đúng nhất?",
+          "options": [
+            "Điện cực phát electron trong ống tia X.",
+            "Điện cực đích nơi electron bị hãm và phát tia X.",
+            "Ảnh tạo bởi sự suy giảm tia X khác nhau giữa các mô.",
+            "Tia X phát ra khi electron bị giảm tốc gần hạt nhân."
+          ],
+          "answer": "B",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Anot là bia nhận electron đã gia tốc; tương tác tại bia tạo bức xạ hãm và tia X đặc trưng. Nhiệt sinh ra rất lớn nên nhiều ống dùng anot quay để phân bố tải nhiệt."
+        },
+        {
+          "id": "ls-350",
+          "sourceNo": 350,
+          "q": "Trong phòng X-quang, sinh viên quan sát ống phát tia X và quá trình electron năng lượng cao đập vào bia. Nhóm học tập phân tích khái niệm “Bức xạ hãm”. Ý nghĩa phù hợp nhất là:",
+          "options": [
+            "Điện cực đích nơi electron bị hãm và phát tia X.",
+            "Điện cực phát electron trong ống tia X.",
+            "Ảnh tạo bởi sự suy giảm tia X khác nhau giữa các mô.",
+            "Tia X phát ra khi electron bị giảm tốc gần hạt nhân."
+          ],
+          "answer": "D",
+          "answerOrigin": "source-document",
+          "lesson": "Tiết 1: Nguồn phát, tính chất, tạo ảnh và ứng dụng tia X",
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Electron bị đổi hướng hoặc giảm tốc trong điện trường hạt nhân bia sẽ phát photon bức xạ hãm. Do mức năng lượng mất mỗi lần khác nhau, bức xạ hãm tạo phổ liên tục; tia X đặc trưng từ chuyển mức electron tạo các vạch riêng."
         }
       ]
     }
