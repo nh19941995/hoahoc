@@ -13,7 +13,7 @@ Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google đ
 - Phiên đăng nhập tối đa 30 ngày, cookie Secure/HttpOnly/SameSite. Google ID token được xác minh chữ ký, audience, issuer, thời hạn; chủ sở hữu dữ liệu lấy từ `sub` đã xác minh. Không có Client Secret ở phía trình duyệt.
 - Khi cloud lỗi/hết hạn mức hoặc chưa cấu hình, phần học và lưu trên máy vẫn hoạt động. GitHub Pages chỉ chạy chế độ cục bộ; cần triển khai Worker để có `/api/*`.
 
-Hướng dẫn cấu hình: [CLOUDFLARE.md](CLOUDFLARE.md). Cấu hình trong repo hiện là mẫu, chưa có Google Client ID và D1 database ID thật.
+Web đã triển khai tại https://hoahoc.goc-on-tap.workers.dev và đã kết nối D1. Đăng nhập/đồng bộ Google còn chờ cấu hình Google Client ID. Hướng dẫn cấu hình: [CLOUDFLARE.md](CLOUDFLARE.md).
 
 ## Chạy và cập nhật
 

@@ -7,7 +7,7 @@
   "vars": { "GOOGLE_CLIENT_ID": "" },
   "d1_databases": [{
     "binding": "DB", "database_name": "hoahoc-progress",
-    "database_id": "00000000-0000-0000-0000-000000000000",
+    "database_id": "0df00b91-eabf-42ae-a3fb-167799229954",
     "migrations_dir": "backend/migrations"
   }],
   "observability": { "enabled": false }
