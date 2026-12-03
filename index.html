@@ -117,7 +117,8 @@ const curType=()=>{const t=(S.set&&S.set.type)||"all";return TYPES.some(x=>x[0]=
 const fresh=()=>({stats:{},hist:[],sess:null,cur:null});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 if(!S.stats)S.stats={};if(!S.hist)S.hist=[];if(!S.star||typeof S.star!=="object")S.star={};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.dispatchEvent(new Event("quiz-progress-changed"))};
+let cloudModule;
 const mig=k=>String(k).includes("|")?k:"hoa-dai-cuong|"+k;
 (()=>{const ns={};for(const k in S.stats)ns[mig(k)]=S.stats[k];S.stats=ns;
   if(S.sess){S.sess.ids=S.sess.ids.map(mig);const na={};for(const k in S.sess.ans)na[mig(k)]=S.sess.ans[k];S.sess.ans=na}})();
@@ -194,7 +195,7 @@ function home(msg){
   const ss=S.sess&&!S.sess.sub?S.sess:null;
   const au=SUBJ[cur].d.author||AUTHOR;
   const done=ALL.filter(q=>S.stats[q.id]).length;
-  let h=`<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div>Góc ôn tập<small>HỌC MỖI NGÀY, VỮNG TỪNG CHÚT</small></div></div><div class="header-tools"><span class="save-label">Lưu tiến độ trên thiết bị</span><button id="gear" aria-label="Cài đặt">⚙ <span>Cài đặt</span></button></div></header>
+  let h=`<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div>Góc ôn tập<small>HỌC MỖI NGÀY, VỮNG TỪNG CHÚT</small></div></div><div class="header-tools"><span class="save-label" id="cloud-status">Lưu tiến độ trên thiết bị</span><button id="gear" aria-label="Cài đặt">⚙ <span>Cài đặt</span></button></div></header>
   <div class="hero"><div><div class="eyebrow">KHÔNG GIAN TỰ HỌC CỦA BẠN</div><h1>Mỗi câu hỏi,<br>một bước tiến.</h1><p>Chọn nội dung bạn muốn ôn, luyện tập theo nhịp riêng và theo dõi sự tiến bộ mỗi ngày.</p></div><svg class="hero-art" viewBox="0 0 140 120" fill="none" aria-hidden="true"><circle cx="70" cy="60" r="53" fill="currentColor" opacity=".07"/><ellipse cx="70" cy="60" rx="58" ry="23" stroke="currentColor" stroke-width="1.5" transform="rotate(-35 70 60)"/><ellipse cx="70" cy="60" rx="58" ry="23" stroke="currentColor" stroke-width="1.5" transform="rotate(35 70 60)"/><ellipse cx="70" cy="60" rx="23" ry="58" stroke="currentColor" stroke-width="1.5"/><circle cx="70" cy="60" r="9" fill="currentColor"/><circle cx="32" cy="23" r="5" fill="#d5a65b"/><circle cx="118" cy="84" r="5" fill="currentColor"/></svg></div>
   <div class="overview"><div class="metric"><span class="metric-icon" aria-hidden="true">▤</span><div><strong>${SUBJ.length}</strong><small>Môn học sẵn sàng</small></div></div><div class="metric"><span class="metric-icon" aria-hidden="true">✓</span><div><strong>${done}<span class="mut"> / ${ALL.length}</span></strong><small>Câu đã làm trong môn</small></div></div><div class="metric"><span class="metric-icon" aria-hidden="true">☆</span><div><strong>${ALL.filter(q=>S.star[q.id]).length}</strong><small>Câu đã đánh dấu</small></div></div></div>`;
   if(msg)h+=`<div class="card">${esc(msg)}</div>`;
@@ -247,6 +248,7 @@ function home(msg){
 }
 
 function quiz(){
+  screen="quiz";
   $.className="quiz-screen";
   const ss=S.sess;if(!ss){home();return}
   const sub=ss.sub,tot=ss.ids.length;let ok=0;
@@ -379,6 +381,7 @@ function settings(msg){
   screen="set";
   const c=cfg(),g=id=>document.getElementById(id);
   let h=`<div class="row"><button id="sBack">← Quay lại</button></div><h1>Cài đặt</h1>`;
+  h+=`<section id="cloud-settings"></section>`;
   const subjectInfo=subjectNotes(SUBJ[cur].d,true);
   if(subjectInfo)h+=`<h2>Tài liệu · ${esc(SUBJ[cur].title)}</h2>`+subjectInfo;
   if(msg)h+=`<div class="card">${esc(msg)}</div>`;
@@ -394,6 +397,7 @@ function settings(msg){
   <div class="row" style="margin-top:8px"><button id="qLoad">Nạp từ ô dán</button><button id="qOut">Xuất JSON môn đang chọn</button></div></div>`;
   h+=`<h2>Sao lưu tiến độ</h2><div class="card"><div class="mut">Muốn dùng ở thiết bị khác: Xuất dữ liệu, sao chép, rồi dán vào thiết bị kia và bấm Nhập dữ liệu.</div><textarea id="bk" placeholder="Dán dữ liệu tiến độ vào đây để nhập"></textarea><div class="row" style="margin-top:8px"><button id="ex">Xuất dữ liệu</button><button id="im">Nhập dữ liệu</button><button id="rs">Xóa toàn bộ tiến độ</button></div></div>`;
   $.innerHTML=h;
+  cloudModule?.mount(g("cloud-settings"));
   g("sBack").onclick=()=>{home();scrollTo(0,0)};
   g("snd").onchange=e=>{S.set=Object.assign(cfg(),{sound:e.target.checked});save()};
   g("fx").onchange=e=>{S.set=Object.assign(cfg(),{fx:e.target.checked});save()};
@@ -430,7 +434,19 @@ async function boot(){
   const m=LOADERR.length?"Không nạp được: "+LOADERR.join(" | "):"";
   SUBJ.length?home(m):empty(m);
 }
-boot();
+boot().then(async()=>{
+  try {
+    cloudModule=await import('./cloud.js');
+    const snapshot=()=>{const {stats,hist,star,pf,xp,dy,sess,cur}=S;return {stats,hist,star,pf,xp,dy,sess,cur}};
+    await cloudModule.init({snapshot,restore:data=>{
+      const next={...data,set:S.set};
+      localStorage.setItem(KEY,JSON.stringify(next));
+      S=next;rebuild();
+      if(screen==="set")settings();else if(screen==="quiz"&&S.sess)quiz();else home();
+    }});
+    if(screen==="set")cloudModule.mount(document.getElementById('cloud-settings'));
+  } catch(e) { /* Optional cloud must never block local study. */ }
+});
 
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20d98434977a4303bb7fd0cc0a30743e"}'></script><!-- End Cloudflare Web Analytics -->

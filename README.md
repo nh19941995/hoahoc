@@ -1,6 +1,19 @@
 # Góc ôn tập
 
-Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh và Vật lý đại cương – Lý sinh. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ được lưu trong trình duyệt bằng localStorage.
+Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh và Vật lý đại cương – Lý sinh. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ luôn được lưu trong trình duyệt bằng localStorage. Đăng nhập Google là tùy chọn để tự động đồng bộ qua Cloudflare Workers + D1.
+
+## Sao lưu tự động (tùy chọn)
+
+Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google được yêu cầu hiển thị tiếng Việt; màn hình chọn tài khoản do Google quản lý có thể theo ngôn ngữ tài khoản/trình duyệt.
+
+- Sau khi đăng nhập, tự lưu sau 15 giây không có thay đổi mới; kiểm tra bản cloud khi mở lại tab, có mạng trở lại và mỗi 60 giây khi tab đang mở. Chờ trạng thái “Đã đồng bộ” trước khi đóng trang nếu cần bản cloud cập nhật ngay.
+- Không hỏi chọn bản: so thời điểm **sửa tiến độ**, bản mới hơn thắng và thay thế toàn bộ tiến độ. Không gộp từng câu. Dùng giờ máy chủ để hiệu chỉnh đồng hồ; thời gian khi ngoại tuyến vẫn dựa vào đồng hồ thiết bị. Tiến độ từ phiên bản cũ chưa có mốc thời gian được coi là bản cục bộ tại lần mở đầu tiên.
+- Lưu cả bài đang làm dở, lịch sử, câu đánh dấu và XP. Môn tự nhập và tùy chọn âm thanh vẫn ở máy.
+- Trước khi tự tải bản cloud về, giữ một bản dự phòng trên máy để hoàn tác trong Cài đặt.
+- Phiên đăng nhập tối đa 30 ngày, cookie Secure/HttpOnly/SameSite. Google ID token được xác minh chữ ký, audience, issuer, thời hạn; chủ sở hữu dữ liệu lấy từ `sub` đã xác minh. Không có Client Secret ở phía trình duyệt.
+- Khi cloud lỗi/hết hạn mức hoặc chưa cấu hình, phần học và lưu trên máy vẫn hoạt động. GitHub Pages chỉ chạy chế độ cục bộ; cần triển khai Worker để có `/api/*`.
+
+Hướng dẫn cấu hình: [CLOUDFLARE.md](CLOUDFLARE.md). Cấu hình trong repo hiện là mẫu, chưa có Google Client ID và D1 database ID thật.
 
 ## Chạy và cập nhật
 

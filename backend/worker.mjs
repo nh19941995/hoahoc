@@ -1,0 +1,100 @@
+import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { progress, MAX_BYTES } from '../progress.js';
+const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
+const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'}});
+const hash = async token => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
+const cookieName = '__Host-quiz-session';
+function sessionCookie(value, age) {return `${cookieName}=${value}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${age}`;}
+export async function verify(token, clientId, jwks = keys) {
+  const {payload} = await jwtVerify(token, jwks, {
+    algorithms:['RS256'], audience:clientId,
+    issuer:['https://accounts.google.com', 'accounts.google.com'],
+    requiredClaims:['sub', 'exp', 'iat'], maxTokenAge:'2h'
+  });
+  if (typeof payload.sub !== 'string' || !payload.sub || payload.sub.length > 255) throw new Error('Invalid subject');
+  return payload;
+}
+async function body(request) {
+  if (!request.headers.get('content-type')?.startsWith('application/json')) throw new Error('Invalid content type');
+  const reader = request.body?.getReader();
+  if (!reader) throw new Error('Empty body');
+  let total = 0, chunks = [];
+  while (true) {
+    const {done,value} = await reader.read(); if (done) break;
+    total += value.byteLength;
+    if (total > MAX_BYTES + 4096) { await reader.cancel(); throw new Error('Too large'); }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total); let offset = 0;
+  for (const c of chunks) {bytes.set(c,offset); offset += c.length;}
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+export async function api(request, env, authenticate = verify) {
+  const url = new URL(request.url), path = url.pathname;
+  // Same-origin API: strict Origin checks for mutations and no cross-origin CORS grants.
+  const origin = request.headers.get('origin');
+  if ((origin && origin !== url.origin) || request.headers.get('sec-fetch-site') === 'cross-site') return json({error:'Nguồn yêu cầu không hợp lệ.'},403);
+  if (!['GET','HEAD'].includes(request.method) && origin !== url.origin) return json({error:'Nguồn yêu cầu không hợp lệ.'},403);
+  if (path === '/api/config' && request.method === 'GET') return json({clientId:env.GOOGLE_CLIENT_ID || '', enabled:!!(env.GOOGLE_CLIENT_ID && env.DB), serverTime:Date.now()});
+  if (!['/api/backup','/api/session'].includes(path)) return json({error:'Không tìm thấy.'},404);
+  if (!env.GOOGLE_CLIENT_ID || !env.DB) return json({error:'Sao lưu cloud chưa được cấu hình.'},503);
+  if (path === '/api/session' && request.method === 'POST') {
+  const bearer = request.headers.get('authorization') || '';
+  if (!bearer.startsWith('Bearer ') || bearer.length > 8192) return json({error:'Hãy đăng nhập Google để sao lưu.'},401);
+  let user;
+  try { user = await authenticate(bearer.slice(7),env.GOOGLE_CLIENT_ID); }
+  catch {return json({error:'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Hãy đăng nhập lại.'},401);}
+    try {
+      const token = Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+      const expires = Date.now() + 30 * 86400000;
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND expires_at < ?').bind(user.sub,Date.now()),
+        env.DB.prepare('INSERT INTO sessions (token_hash,user_id,email,expires_at) VALUES (?,?,?,?)').bind(await hash(token),user.sub,String(user.email || '').slice(0,320),expires)
+      ]);
+      const response = json({email:user.email || '', userId:user.sub});
+      response.headers.set('Set-Cookie',sessionCookie(token,30*86400)); return response;
+    } catch {return json({error:'Chưa thể đăng nhập. Hãy thử lại sau.'},503);}
+  }
+  try {
+    const token = (request.headers.get('cookie') || '').split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
+    if (!token || !/^[a-f0-9]{64}$/.test(token)) return json({error:'Hãy đăng nhập Google để sao lưu.'},401);
+    const tokenHash = await hash(token);
+    const session = await env.DB.prepare('SELECT user_id, email FROM sessions WHERE token_hash = ? AND expires_at > ?').bind(tokenHash,Date.now()).first();
+    if (!session) return json({error:'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.'},401);
+    const user = {sub:session.user_id,email:session.email};
+    if (path === '/api/session') {
+      if (request.method === 'GET') return json({email:user.email,userId:user.sub});
+      if (request.method === 'DELETE') {
+        await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run();
+        const response = json({ok:true}); response.headers.set('Set-Cookie',sessionCookie('',0)); return response;
+      }
+      return json({error:'Không hỗ trợ thao tác.'},405);
+    }
+    if (request.method === 'GET') {
+      const row = await env.DB.prepare('SELECT payload, revision, updated_at, modified_at FROM backups WHERE user_id = ?').bind(user.sub).first();
+      return json({email:typeof user.email === 'string' ? user.email : '', revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? JSON.parse(row.payload) : null});
+    }
+    if (!['PUT','DELETE'].includes(request.method)) return json({error:'Không hỗ trợ thao tác.'},405);
+    let input, payload = null;
+    try {
+      input = await body(request);
+      if (!Number.isSafeInteger(input.revision) || input.revision < 0) throw new Error();
+      if (request.method === 'PUT') {
+        if (input.schema !== 1) throw new Error();
+        if (!Number.isSafeInteger(input.modifiedAt) || input.modifiedAt < 1 || input.modifiedAt > Date.now() + 300000) throw new Error();
+        payload = JSON.stringify(progress(input.data));
+      }
+    } catch {return json({error:'Dữ liệu sao lưu không hợp lệ hoặc lớn hơn 512 KB.'},400);}
+    const now = new Date().toISOString();
+    // Atomic last-write-wins by EDIT time, not upload time (offline uploads may be old).
+    const statement = request.method === 'PUT'
+      ? env.DB.prepare('INSERT INTO backups (user_id,payload,revision,updated_at,modified_at) VALUES (?,?,1,?,?) ON CONFLICT(user_id) DO UPDATE SET payload=excluded.payload, revision=backups.revision+1, updated_at=excluded.updated_at, modified_at=excluded.modified_at WHERE excluded.modified_at > backups.modified_at').bind(user.sub,payload,now,input.modifiedAt)
+      : env.DB.prepare('UPDATE backups SET payload=NULL, revision=revision+1, updated_at=?, modified_at=? WHERE user_id=? AND revision=?').bind(now,Date.now(),user.sub,input.revision);
+    const result = await statement.run();
+    if (!result.meta.changes) return json({error:'Cloud có bản mới hơn.'},409);
+    return json({updatedAt:now});
+  } catch { return json({error:'Cloud tạm thời không khả dụng hoặc đã hết hạn mức miễn phí. Tiến độ trên máy vẫn được giữ.'},503); }
+}
+export default {fetch(request,env) {
+  return new URL(request.url).pathname.startsWith('/api/') ? api(request,env) : env.ASSETS.fetch(request);
+}};
