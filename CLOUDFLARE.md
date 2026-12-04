@@ -1,5 +1,11 @@
 # Triển khai miễn phí trên Cloudflare
 
+## Trạng thái hiện tại
+
+Đã triển khai tại https://hoahoc.goc-on-tap.workers.dev. D1 `hoahoc-progress` và Google Client ID đã được cấu hình trong `wrangler.jsonc`; Google Auth Platform đã chuyển Production. Ngày 04/12/2026 đã xác nhận đăng nhập thật, phiên còn hiệu lực sau tải lại và bản sao lưu tồn tại trong D1. Không cần tạo lại tài nguyên cho dự án này; sau khi cập nhật mã, chạy `pnpm deploy` để cập nhật web. Push GitHub riêng lẻ chưa tự triển khai Cloudflare.
+
+Các bước dưới đây dành cho việc dựng lại hoặc triển khai sang tài khoản khác.
+
 Dùng **Workers Free + D1 Free**, không bật Workers Paid hay mua tên miền. Cloudflare cung cấp địa chỉ `workers.dev`. Google Identity Services chỉ dùng đăng nhập, không cần Gmail API, Client Secret hay quyền đọc thư. Đăng nhập Google cần OAuth Client ID cho web.
 
 ## 1. Chuẩn bị
