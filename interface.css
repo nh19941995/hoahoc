@@ -30,3 +30,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 @media(max-width:380px){.hero-art{display:none}.hero h1{font-size:1.8rem}.subjects{grid-template-columns:1fr}.brand-mark{width:36px;height:36px}#gear span{display:none}}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:not(:disabled):hover{transform:none}.prog i{transition:none}}
 
+
+[hidden] { display: none !important; }
+#login-gate { max-width: 520px; padding-top: clamp(32px, 12vh, 120px); }
+#login-gate h1 { font-size: 1.7rem; }

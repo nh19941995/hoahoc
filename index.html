@@ -85,7 +85,8 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <link rel="stylesheet" href="interface.css">
 </head>
 <body>
-<main id="app"></main>
+<main id="login-gate"><div class="card"><h1>Chào mừng đến Góc ôn tập</h1><p>Đăng nhập Google để bắt đầu học và tự động lưu tiến độ.</p><div id="login-content" role="status">Đang kiểm tra đăng nhập…</div></div></main>
+<main id="app" hidden inert></main>
 <script>
 const KEY="hoa-dai-cuong-quiz-v1",DKEY="hoa-dai-cuong-data-v1",L="ABCDEF";
 const AUTHOR={name:"Nguyễn Trung Hiếu"};
@@ -445,7 +446,9 @@ boot().then(async()=>{
       if(screen==="set")settings();else if(screen==="quiz"&&S.sess)quiz();else home();
     }});
     if(screen==="set")cloudModule.mount(document.getElementById('cloud-settings'));
-  } catch(e) { /* Optional cloud must never block local study. */ }
+  } catch(e) {
+    document.getElementById('login-content').innerHTML='<p>Chưa kết nối được dịch vụ đăng nhập. Hãy kiểm tra mạng rồi tải lại trang.</p><button onclick="location.reload()">Thử lại</button>';
+  }
 });
 
 </script>

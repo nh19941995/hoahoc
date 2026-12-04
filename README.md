@@ -2,9 +2,9 @@
 
 Địa chỉ chính: **https://tronghieu.pages.dev** (Cloudflare Pages + Functions + D1). Triển khai cập nhật bằng `pnpm deploy:pages`. Link Workers cũ vẫn hoạt động và dùng chung bản sao lưu D1. Khi chuyển sang link mới, đăng nhập lại cùng tài khoản Google để tải tiến độ đã đồng bộ; dữ liệu chỉ lưu trên máy ở link cũ cần xuất/nhập trong Cài đặt.
 
-Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh và Vật lý đại cương – Lý sinh. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ luôn được lưu trong trình duyệt bằng localStorage. Đăng nhập Google là tùy chọn để tự động đồng bộ qua Cloudflare Workers + D1.
+Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh và Vật lý đại cương – Lý sinh. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ luôn được lưu trong trình duyệt bằng localStorage. Cần đăng nhập Google trước khi vào học và tự động đồng bộ qua Cloudflare Workers + D1.
 
-## Sao lưu tự động (tùy chọn)
+## Đăng nhập và sao lưu tự động
 
 Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google được yêu cầu hiển thị tiếng Việt; màn hình chọn tài khoản do Google quản lý có thể theo ngôn ngữ tài khoản/trình duyệt.
 
@@ -13,7 +13,7 @@ Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google đ
 - Lưu cả bài đang làm dở, lịch sử, câu đánh dấu và XP. Môn tự nhập và tùy chọn âm thanh vẫn ở máy.
 - Trước khi tự tải bản cloud về, giữ một bản dự phòng trên máy để hoàn tác trong Cài đặt.
 - Phiên đăng nhập tối đa 30 ngày, cookie Secure/HttpOnly/SameSite. Google ID token được xác minh chữ ký, audience, issuer, thời hạn; chủ sở hữu dữ liệu lấy từ `sub` đã xác minh. Không có Client Secret ở phía trình duyệt.
-- Khi cloud lỗi/hết hạn mức hoặc chưa cấu hình, phần học và lưu trên máy vẫn hoạt động. GitHub Pages chỉ chạy chế độ cục bộ; cần triển khai Worker để có `/api/*`.
+- Khi cloud lỗi/hết hạn mức hoặc chưa cấu hình, phần học và lưu trên máy vẫn hoạt động. Bản web yêu cầu đăng nhập trước khi học; cần Cloudflare Pages Functions hoặc Worker để có `/api/*`. GitHub Pages riêng lẻ không hỗ trợ luồng này.
 
 Web đang hoạt động tại https://hoahoc.goc-on-tap.workers.dev, đã kết nối D1 và bật đăng nhập Google. Google Auth Platform ở trạng thái Production. Đã kiểm tra đăng nhập thực tế, giữ phiên sau tải lại và bản sao lưu trong D1 ngày 04/12/2026. Hướng dẫn cấu hình: [CLOUDFLARE.md](CLOUDFLARE.md).
 

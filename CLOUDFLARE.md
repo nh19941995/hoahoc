@@ -63,4 +63,3 @@ Website chính: https://tronghieu.pages.dev. Project Pages `tronghieu` dùng c�
 Chạy `pnpm deploy:pages` để build và triển khai Pages. `pnpm deploy` vẫn cập nhật Worker cũ. Google OAuth đã thêm origin `https://tronghieu.pages.dev`, giữ origin Workers cũ. Đã kiểm tra website, API config và nút Google tiếng Việt; chưa kiểm tra hoàn tất đăng nhập thực tế trên địa chỉ Pages mới.
 
 Trình duyệt tách dữ liệu và cookie theo địa chỉ web. Đăng nhập cùng Google trên link mới để lấy bản cloud. Với tiến độ chưa đồng bộ, dùng Xuất dữ liệu ở link cũ rồi Nhập dữ liệu ở link mới. Link cũ vẫn hoạt động.
-
