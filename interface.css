@@ -34,3 +34,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 [hidden] { display: none !important; }
 #login-gate { max-width: 520px; padding-top: clamp(32px, 12vh, 120px); }
 #login-gate h1 { font-size: 1.7rem; }
+#login-subjects { list-style: none; padding: 0; display: grid; gap: 8px; }
+#login-subjects li { padding: 12px; border: 1px solid var(--bd); border-radius: 12px; }
+#login-subjects span { display: block; color: var(--mut); font-size: .88rem; }
+#guest-entry { width: 100%; margin-top: 14px; font-weight: 600; }

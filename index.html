@@ -85,11 +85,16 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <link rel="stylesheet" href="interface.css">
 </head>
 <body>
-<main id="login-gate"><div class="card"><h1>Chào mừng đến Góc ôn tập</h1><p>Đăng nhập Google để bắt đầu học và tự động lưu tiến độ.</p><div id="login-content" role="status">Đang kiểm tra đăng nhập…</div></div></main>
+<main id="login-gate"><div class="card"><h1>Chào mừng đến Góc ôn tập</h1><p>Chọn cách vào học phù hợp với bạn.</p><section aria-labelledby="login-subjects-title"><h2 id="login-subjects-title">Các môn có trên web</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul></section><div id="login-content" role="status">Đang kiểm tra đăng nhập…</div><button id="guest-entry" disabled>Vào học không đăng nhập</button><p class="mut">Không đăng nhập: tiến độ và lịch ôn SM-2 được lưu trên trình duyệt này. Bạn có thể đăng nhập sau trong Cài đặt để sao lưu.</p></div></main>
 <main id="app" hidden inert></main>
 <script type="module">
 import { review, dueQuestions } from './sm2.js';
 import { sm2State } from './progress.js';
+document.getElementById('guest-entry').onclick=()=>{
+  const main=document.getElementById('app');main.dataset.guest='true';main.hidden=false;main.inert=false;
+  document.getElementById('login-gate').hidden=true;
+  document.getElementById('login-content').replaceChildren();
+};
 const KEY="hoa-dai-cuong-quiz-v1",DKEY="hoa-dai-cuong-data-v1",L="ABCDEF";
 const AUTHOR={name:"Nguyễn Trung Hiếu"};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -458,6 +463,8 @@ async function boot(){
     catch(e){LOADERR.push(n+": "+(typeof e==="string"?e:"sai định dạng JSON"));return null}}));
   BASEL=res.filter(Boolean);
   rebuild();
+  document.getElementById('login-subjects').innerHTML=SUBJ.length?SUBJ.map(s=>`<li><b>${esc(s.title)}</b><span>${s.chs.reduce((n,c)=>n+c.q.length,0)} câu luyện tập</span></li>`).join(''):'<li>Chưa tải được môn học. Hãy kiểm tra kết nối.</li>';
+  document.getElementById('guest-entry').disabled=false;
   const m=LOADERR.length?"Không nạp được: "+LOADERR.join(" | "):"";
   SUBJ.length?home(m):empty(m);
 }

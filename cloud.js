@@ -23,16 +23,18 @@ async function request(path, options={}) {
 function render() {
   const gate=document.getElementById('login-gate'), main=document.getElementById('app');
   if(gate && main) {
-    gate.hidden=!!user; main.hidden=!user; main.inert=!user;
-    if(user)document.getElementById('login-content').replaceChildren();
-    if(!user)host=document.getElementById('login-content');
+    if(user)delete main.dataset.guest;
+    const allowed=!!user || main.dataset.guest==='true';
+    gate.hidden=allowed; main.hidden=!allowed; main.inert=!allowed;
+    if(allowed)document.getElementById('login-content').replaceChildren();
+    if(!allowed)host=document.getElementById('login-content');
     else if(host?.id==='login-content')host=document.getElementById('cloud-settings');
   }
   const badge=document.getElementById('cloud-status');
   if(badge) badge.textContent=status;
   if(!host?.isConnected) return;
   host.innerHTML=`<h2>Đăng nhập và sao lưu tự động</h2><div class="card cloud-card">
-  <p>Đăng nhập Google để vào học. Tiến độ được tự động lưu; bản thay đổi mới hơn sẽ được dùng trên các thiết bị.</p>
+  <p>Đăng nhập Google để tự động sao lưu tiến độ và lịch ôn. Bản thay đổi mới hơn sẽ được dùng trên các thiết bị.</p>
   <p role="status" aria-live="polite">${esc(status)}</p>
   ${user?`<p><b>${esc(user.email || 'Tài khoản Google')}</b></p><div class="row"><button id="cloud-sync" ${busy?'disabled':''}>Đồng bộ ngay</button><button id="cloud-logout" ${busy?'disabled':''}>Đăng xuất</button><button id="cloud-delete" ${busy?'disabled':''}>Xóa bản cloud và đăng xuất</button></div>`:
   `<div id="google-signin"></div><button id="cloud-login" ${!config?.enabled?'disabled':''}>Đăng nhập bằng Google</button>`}
