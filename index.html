@@ -90,6 +90,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <script type="module">
 import { review, dueQuestions } from './sm2.js';
 import { sm2State } from './progress.js';
+import { recordStudy } from './game.js';
 import { initCommunity, mountCommunity, reportQuestion } from './community.js';
 document.getElementById('guest-entry').onclick=()=>{
   const main=document.getElementById('app');main.dataset.guest='true';main.hidden=false;main.inert=false;
@@ -315,7 +316,7 @@ function quiz(){
     const full=allq.every(q=>S.stats[q.id]&&S.stats[q.id].ok>0);
     const love=full&&!(S.pf&&S.pf[sb])?"Vợ iu đã làm đúng mọi câu hỏi ít nhất 1 lần của môn học "+sj.title:"";
     if(love){S.pf=S.pf||{};S.pf[sb]=1}
-    const rw=reward(c,tot,rec);ss.sub=true;ss.rec=rec;ss.love=love;save();quiz();scrollTo(0,0);showResult(c,tot,rec,rw,love)};
+    const rw=reward(c,tot,rec);ss.sub=true;ss.rec=rec;ss.love=love;save();quiz();scrollTo(0,0);showResult(c,tot,rec,rw,love);void recordStudy(ss)};
   else document.getElementById("redo").onclick=()=>{const w=ss.ids.filter(id=>ss.ans[id]!==BY[id].a);S.sess={mode:"Làm lại câu sai",ids:w,ans:{},sub:false};save();quiz();scrollTo(0,0)};
 }
 const ymd=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();

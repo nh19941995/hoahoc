@@ -1,3 +1,5 @@
+import {initGame,openGame,coinLabel} from './game.js';
+import {avatarMarkup} from './avatars.js';
 import {currentUser,apiRequest,updateProfile} from './cloud.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=t=>t?new Date(t).toLocaleString('vi-VN'):'Chưa có';
@@ -28,12 +30,12 @@ function pager(offset,count,limit,load){
 }
 export function mountCommunity(){
  document.querySelectorAll('[data-community-menu]').forEach(el=>{
-   const u=currentUser();el.innerHTML=`<button data-panel="ranking">🏆 Bảng xếp hạng${u?'':' · Đăng nhập để xem'}</button><button data-panel="messages">Nhắn tin cho admin</button>${u?'<button data-panel="profile">Tên hiển thị</button>':''}${u?.isAdmin?'<button data-panel="admin">Quản trị</button>':''}`;
-   el.querySelectorAll('button').forEach(b=>b.onclick=()=>({ranking:ranking,messages:messages,profile:profile,admin:adminUsers})[b.dataset.panel]());
+   const u=currentUser();el.innerHTML=`<button data-panel="ranking">🏆 Bảng xếp hạng${u?'':' · Đăng nhập để xem'}</button><button data-panel="messages">Nhắn tin cho admin</button>${u?`<button data-panel="pvp">⚔ PvP 1v1</button><button data-panel="wallet">${coinLabel()}</button><button data-panel="profile">Tên hiển thị</button>`:''}${u?.isAdmin?'<button data-panel="admin">Quản trị</button>':''}`;
+   el.querySelectorAll('button').forEach(b=>b.onclick=()=>({ranking:ranking,messages:messages,profile:profile,admin:adminUsers,pvp:()=>openGame('pvp'),wallet:()=>openGame('wallet')})[b.dataset.panel]());
  });
 }
 export function initCommunity({login,lookup}){
- loginAction=login;questionLookup=lookup;
+ loginAction=login;questionLookup=lookup;initGame({login});
  window.addEventListener('quiz-account-changed',()=>{
    mountCommunity();const u=currentUser();
    if(u&&!u.displayName&&prompted!==u.userId){prompted=u.userId;queueMicrotask(profile);}
@@ -43,7 +45,7 @@ export function initCommunity({login,lookup}){
 }
 async function profile(){
  show('Tên hiển thị của bạn');if(!requireLogin())return;
- content.innerHTML=`<p>Tên này xuất hiện trên bảng xếp hạng. Email không hiển thị cho người học khác.</p><form><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
+ content.innerHTML=`${avatarMarkup(currentUser().avatar,80)}<p>Tên này xuất hiện trên bảng xếp hạng. Email không hiển thị cho người học khác.</p><form><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
  const form=content.querySelector('form');form.onsubmit=async e=>{
    e.preventDefault();const b=form.querySelector('button');b.disabled=true;
    try{const u=await post('profile',{displayName:form.elements.displayName.value},'PUT');updateProfile(u);dialog.close();}
@@ -54,7 +56,7 @@ async function ranking(offset=0){
  const run=show('Bảng xếp hạng');if(!requireLogin())return;
  try{
    const d=await apiRequest('leaderboard?offset='+offset);if(run!==view)return;
-   content.innerHTML=`<p>Xếp theo số câu khác nhau đã trả lời đúng trong bộ đề của web. Làm đúng lại một câu không cộng thêm. Các tài khoản cùng điểm có cùng hạng.</p><p class="mut">Tính từ tiến độ đã đồng bộ, không phải bảng điểm thi được giám sát.</p>${d.mine?`<p class="rank-mine"><b>Bạn: hạng ${d.mine.rank} · ${d.mine.correct} câu đúng</b></p>`:'<p>Hãy đặt tên hiển thị để tham gia xếp hạng.</p>'}<div class="tw"><table><thead><tr><th>Hạng</th><th>Tên</th><th>Câu đúng</th><th>Đã làm</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td>${r.rank}</td><td>${esc(r.name)}${r.me?' (bạn)':''}</td><td>${r.correct}</td><td>${r.answered}</td></tr>`).join('')}</tbody></table></div>${d.rows.length?'':'<p>Chưa có người học trong bảng xếp hạng.</p>'}`;
+   content.innerHTML=`<p>Xếp theo số câu khác nhau đã trả lời đúng trong bộ đề của web. Làm đúng lại một câu không cộng thêm. Các tài khoản cùng điểm có cùng hạng.</p><p class="mut">Tính từ tiến độ đã đồng bộ, không phải bảng điểm thi được giám sát.</p>${d.mine?`<p class="rank-mine"><b>Bạn: hạng ${d.mine.rank} · ${d.mine.correct} câu đúng</b></p>`:'<p>Hãy đặt tên hiển thị để tham gia xếp hạng.</p>'}<div class="tw"><table><thead><tr><th>Hạng</th><th>Tên</th><th>Câu đúng</th><th>Đã làm</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td>${r.rank}</td><td>${avatarMarkup(r.avatar,36)} ${esc(r.name)}${r.me?' (bạn)':''}</td><td>${r.correct}</td><td>${r.answered}</td></tr>`).join('')}</tbody></table></div>${d.rows.length?'':'<p>Chưa có người học trong bảng xếp hạng.</p>'}`;
    pager(offset,d.rows.length,30,ranking);
  }catch(e){if(run===view)error(e);}
 }

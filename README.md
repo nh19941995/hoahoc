@@ -63,3 +63,14 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 - Tài khoản cũ cần đăng xuất rồi đăng nhập lại một lần để có cờ email Google đã xác minh và quyền admin. Chặn thu hồi tất cả phiên của tài khoản, cấm đăng nhập/đồng bộ/gửi báo cáo và ẩn khỏi xếp hạng; vẫn có thể học ở chế độ khách. Không xóa dữ liệu học khi chặn.
 - Migration 0002 thêm hồ sơ/hộp thư; 0003 đưa 1.331 câu chính thức vào danh mục để xếp hạng và báo cáo. Khi thay đổi ngân hàng câu hỏi, cập nhật danh mục bằng migration mới.
 - Đã kiểm tra 8 nhóm test backend/SM-2, kèm mô phỏng trình duyệt với backend SQLite thật cho đăng nhập giả lập, đặt tên, khóa xếp hạng khách, thoát HTML tên, báo cáo, trả lời, trạng thái xử lý, tiến độ và chặn.
+
+## PvP, coin và avatar
+
+- Đăng nhập và đặt tên rồi chọn PvP 1v1. Tạo phòng theo môn, gửi mã 8 ký tự cho bạn bè. Mỗi tài khoản chỉ có một phòng đang chờ/đang đấu.
+- Ví cấp 10 coin một lần cho mỗi tài khoản (bao gồm tài khoản hiện có khi mở tính năng). Mỗi bên trả 5 coin; người thắng được cộng 7 coin. Phòng chờ tối đa 10 phút, hủy/hết hạn được hoàn phí.
+- Khi đủ 2 người, cả hai làm cùng 10 câu, thứ tự đáp án đã trộn, thời hạn 5 phút từ lúc người thứ hai vào. Máy chủ chấm đáp án; nhiều câu đúng hơn thắng. Bằng điểm hoàn 5 coin mỗi người. Người không nộp đúng hạn thua người đã nộp; cả hai không nộp được hoàn phí. Không dùng thời gian trả lời để phá hòa.
+- Đóng cửa sổ không hủy trận đang diễn ra. Mở lại từ sảnh để tiếp tục; lựa chọn chưa nộp được giữ trên trình duyệt hiện tại. Trận hết hạn được chốt khi phòng/ví được truy cập lại, không cần cron trả phí. Giao diện kiểm tra phòng khoảng 5 giây/lần, 15 giây nếu tab ẩn.
+- Nộp một bài luyện tập trong bộ đề có ít nhất một đáp án đã chọn: +2 coin/ngày Việt Nam (UTC+7), mỗi 7 ngày liên tiếp +5 coin. Phần thưởng chỉ nhận một lần/ngày; bỏ ngày đặt lại streak. Cần đăng nhập và gửi yêu cầu nhận thưởng trong ngày; lỗi mạng có thể thử lại trong Coin & Avatar. PvP không cộng thưởng streak của bài luyện tập.
+- Avatar: Mầm tri thức 50, Cú tinh vân 100, Phượng hoàng 1.000, Long vương ngân hà 5.000 coin. Mua một lần rồi Sử dụng; hiển thị trên hồ sơ, bảng xếp hạng và PvP. SVG được tạo bằng scripts/generate-avatars.mjs, không tải ảnh bên ngoài.
+- Ví, sổ coin, sở hữu avatar, ngày thưởng và phòng đấu lưu riêng trong D1, không lấy số dư từ localStorage/bản backup. Các trigger trừ phí/cộng thưởng chạy cùng giao dịch thay đổi trạng thái; khóa sự kiện duy nhất ngăn thưởng/trừ lặp. Chấm điểm server không đồng nghĩa chống tra cứu bộ câu hỏi công khai hoặc nhiều tài khoản. Coin không mua bằng tiền, không quy đổi tiền.
+- Migration 0004 thêm các bảng và trigger, không xóa tiến độ. Đã kiểm tra 13 nhóm test và mô phỏng hai trình duyệt với backend SQLite thật: ghép phòng đồng thời, thiếu coin, nộp lặp, thắng/hòa/hết hạn, streak 7 ngày, mua trùng và trang bị avatar.
