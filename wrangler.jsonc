@@ -3,12 +3,26 @@
   "name": "hoahoc",
   "main": "backend/worker.mjs",
   "compatibility_date": "2026-12-02",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  "vars": { "GOOGLE_CLIENT_ID": "361700955115-9ruia4vpcoilqj3oc0fltlu7kmhut96q.apps.googleusercontent.com" },
-  "d1_databases": [{
-    "binding": "DB", "database_name": "hoahoc-progress",
-    "database_id": "0df00b91-eabf-42ae-a3fb-167799229954",
-    "migrations_dir": "backend/migrations"
-  }],
-  "observability": { "enabled": false }
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "GOOGLE_CLIENT_ID": "361700955115-9ruia4vpcoilqj3oc0fltlu7kmhut96q.apps.googleusercontent.com",
+    "ADMIN_EMAIL": "fanozawaht@gmail.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hoahoc-progress",
+      "database_id": "0df00b91-eabf-42ae-a3fb-167799229954",
+      "migrations_dir": "backend/migrations"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
 }

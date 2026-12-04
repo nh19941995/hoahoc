@@ -17,10 +17,11 @@ function schedule(delay=15000) {clearTimeout(timer); if(user) timer=setTimeout(s
 async function request(path, options={}) {
   const r=await fetch('/api/'+path,{...options,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json',...options.headers}});
   const data=await r.json();
-  if(!r.ok) {const e=new Error(data.error || 'Không kết nối được cloud.');e.status=r.status;throw e;}
+  if(!r.ok) {const e=new Error(data.error || 'Không kết nối được cloud.');e.status=r.status;e.code=data.code;throw e;}
   return data;
 }
 function render() {
+  window.dispatchEvent(new CustomEvent('quiz-account-changed',{detail:user||null}));
   const gate=document.getElementById('login-gate'), main=document.getElementById('app');
   if(gate && main) {
     if(user)delete main.dataset.guest;
@@ -109,11 +110,19 @@ async function sync() {
     }
     status='Đang chờ đồng bộ với thiết bị khác…';schedule(30000);
   }catch(e){
-    if(e.status===401){user=null;status='Phiên đăng nhập hết hạn. Vào Cài đặt để đăng nhập lại; tiến độ vẫn lưu trên máy.';}
+    if(e.status===401 || e.code==='BLOCKED'){user=null;status=e.code==='BLOCKED'?e.message:'Phiên đăng nhập hết hạn. Vào Cài đặt để đăng nhập lại; tiến độ vẫn lưu trên máy.';}
     else {status='Chưa đồng bộ · '+e.message;schedule(60000);}
   }finally{busy=false;render();}
 }
 export function mount(element) {host=element;render();}
+export function currentUser(){return user||null;}
+export async function apiRequest(path,options={}){
+  try{return await request(path,options);}catch(e){
+    if(e.status===401||e.code==='BLOCKED'){user=null;status=e.message;render();}
+    throw e;
+  }
+}
+export function updateProfile(profile){user=profile;render();}
 export async function init(adapter) {
   app=adapter;
   window.addEventListener('quiz-progress-changed',changed);

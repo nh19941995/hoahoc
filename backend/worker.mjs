@@ -1,5 +1,6 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { progress, MAX_BYTES } from '../progress.js';
+import { community, publicSession } from './community.mjs';
 const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'}});
 const hash = async token => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -36,7 +37,6 @@ export async function api(request, env, authenticate = verify) {
   if ((origin && origin !== url.origin) || request.headers.get('sec-fetch-site') === 'cross-site') return json({error:'Nguồn yêu cầu không hợp lệ.'},403);
   if (!['GET','HEAD'].includes(request.method) && origin !== url.origin) return json({error:'Nguồn yêu cầu không hợp lệ.'},403);
   if (path === '/api/config' && request.method === 'GET') return json({clientId:env.GOOGLE_CLIENT_ID || '', enabled:!!(env.GOOGLE_CLIENT_ID && env.DB), serverTime:Date.now()});
-  if (!['/api/backup','/api/session'].includes(path)) return json({error:'Không tìm thấy.'},404);
   if (!env.GOOGLE_CLIENT_ID || !env.DB) return json({error:'Sao lưu cloud chưa được cấu hình.'},503);
   if (path === '/api/session' && request.method === 'POST') {
   const bearer = request.headers.get('authorization') || '';
@@ -45,13 +45,16 @@ export async function api(request, env, authenticate = verify) {
   try { user = await authenticate(bearer.slice(7),env.GOOGLE_CLIENT_ID); }
   catch {return json({error:'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Hãy đăng nhập lại.'},401);}
     try {
+      await env.DB.prepare('INSERT INTO profiles(user_id,email,email_verified,created_at) VALUES (?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET email=excluded.email,email_verified=excluded.email_verified').bind(user.sub,String(user.email||'').slice(0,320),user.email_verified===true?1:0,Date.now()).run();
+      const profile=await env.DB.prepare('SELECT * FROM profiles WHERE user_id=?').bind(user.sub).first();
+      if(profile.blocked)return json({error:'Tài khoản đã bị admin chặn.',code:'BLOCKED'},403);
       const token = Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
       const expires = Date.now() + 30 * 86400000;
       await env.DB.batch([
         env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND expires_at < ?').bind(user.sub,Date.now()),
         env.DB.prepare('INSERT INTO sessions (token_hash,user_id,email,expires_at) VALUES (?,?,?,?)').bind(await hash(token),user.sub,String(user.email || '').slice(0,320),expires)
       ]);
-      const response = json({email:user.email || '', userId:user.sub});
+      const response = json(publicSession(profile,env));
       response.headers.set('Set-Cookie',sessionCookie(token,30*86400)); return response;
     } catch {return json({error:'Chưa thể đăng nhập. Hãy thử lại sau.'},503);}
   }
@@ -62,14 +65,18 @@ export async function api(request, env, authenticate = verify) {
     const session = await env.DB.prepare('SELECT user_id, email FROM sessions WHERE token_hash = ? AND expires_at > ?').bind(tokenHash,Date.now()).first();
     if (!session) return json({error:'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.'},401);
     const user = {sub:session.user_id,email:session.email};
+    const profile=await env.DB.prepare('SELECT * FROM profiles WHERE user_id=?').bind(user.sub).first();
+    if(!profile)return json({error:'Vui lòng đăng nhập lại để cập nhật hồ sơ.'},401);
+    if(profile.blocked)return json({error:'Tài khoản đã bị admin chặn.',code:'BLOCKED'},403);
     if (path === '/api/session') {
-      if (request.method === 'GET') return json({email:user.email,userId:user.sub});
+      if (request.method === 'GET') return json(publicSession(profile,env));
       if (request.method === 'DELETE') {
         await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run();
         const response = json({ok:true}); response.headers.set('Set-Cookie',sessionCookie('',0)); return response;
       }
       return json({error:'Không hỗ trợ thao tác.'},405);
     }
+    if(path!=='/api/backup')return await community(request,env,profile,body);
     if (request.method === 'GET') {
       const row = await env.DB.prepare('SELECT payload, revision, updated_at, modified_at FROM backups WHERE user_id = ?').bind(user.sub).first();
       return json({email:typeof user.email === 'string' ? user.email : '', revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? JSON.parse(row.payload) : null});

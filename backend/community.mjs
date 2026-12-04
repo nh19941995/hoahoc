@@ -1,0 +1,83 @@
+export const isAdmin = (profile,env) => !!env.ADMIN_EMAIL && profile.email_verified === 1 && profile.email.toLowerCase() === env.ADMIN_EMAIL.toLowerCase();
+export const publicSession = (profile,env) => ({userId:profile.user_id,email:profile.email,displayName:profile.display_name,isAdmin:isAdmin(profile,env)});
+const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+const fail=(message,status=400)=>json({error:message},status);
+const text=(v,min,max)=>typeof v==='string' && v.trim().length>=min && v.trim().length<=max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
+const rows=async stmt=>(await stmt.all()).results;
+// Derive the score from distinct official question IDs, never from uploaded XP or a claimed rank.
+const scores=`WITH scores AS (
+ SELECT p.user_id,p.display_name,p.email,p.blocked,p.created_at,
+ COUNT(CASE WHEN c.id IS NOT NULL AND json_extract(j.value,'$.n')>0 THEN 1 END) answered,
+ COUNT(CASE WHEN c.id IS NOT NULL AND json_extract(j.value,'$.ok')>0 THEN 1 END) correct
+ FROM profiles p LEFT JOIN backups b ON b.user_id=p.user_id
+ LEFT JOIN json_each(COALESCE(b.payload,'{}'),'$.stats') j ON 1=1
+ LEFT JOIN question_catalog c ON c.id=j.key GROUP BY p.user_id
+)`;
+export async function community(request,env,profile,readBody) {
+ const url=new URL(request.url),path=url.pathname,method=request.method,db=env.DB;
+ const admin=isAdmin(profile,env),offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
+ if(path.startsWith('/api/admin/')&&!admin)return fail('Chỉ quản trị viên được truy cập.',403);
+ let input;
+ if(['POST','PUT','PATCH'].includes(method)){try{input=await readBody(request);}catch{return fail('Dữ liệu gửi không hợp lệ.');}}
+ if(path==='/api/profile'&&method==='PUT'){
+   if(!text(input?.displayName,2,40))return fail('Tên hiển thị cần từ 2 đến 40 ký tự.');
+   const name=input.displayName.trim().replace(/\s+/g,' ');
+   await db.prepare('UPDATE profiles SET display_name=? WHERE user_id=?').bind(name,profile.user_id).run();
+   return json({...publicSession(profile,env),displayName:name});
+ }
+ if(path==='/api/leaderboard'&&method==='GET'){
+   const ranked=scores+`, ranked AS (SELECT user_id,display_name,correct,answered,DENSE_RANK() OVER(ORDER BY correct DESC) rank FROM scores WHERE blocked=0 AND display_name<>'')`;
+   const results=await rows(db.prepare(ranked+' SELECT display_name AS name,correct,answered,rank,user_id=? AS me FROM ranked ORDER BY correct DESC,display_name,user_id LIMIT 30 OFFSET ?').bind(profile.user_id,offset));
+   const mine=await db.prepare(ranked+' SELECT display_name AS name,correct,answered,rank FROM ranked WHERE user_id=?').bind(profile.user_id).first();
+   return json({rows:results,mine,offset,next:results.length===30?offset+30:null});
+ }
+ if(path==='/api/messages'&&method==='GET'){
+   return json({rows:await rows(db.prepare('SELECT id,kind,body,question_id,parent_id,status,created_at FROM feedback WHERE owner_id=? ORDER BY id DESC LIMIT 50 OFFSET ?').bind(profile.user_id,offset)),offset});
+ }
+ if((path==='/api/messages'||path==='/api/reports')&&method==='POST'){
+   if(!text(input?.body,3,2000))return fail('Nội dung cần từ 3 đến 2.000 ký tự.');
+   const kind=path.endsWith('reports')?'report':'message';
+   if(kind==='report'&&(!text(input.questionId,1,200)||!await db.prepare('SELECT id FROM question_catalog WHERE id=?').bind(input.questionId).first()))return fail('Chỉ báo cáo được câu hỏi trong bộ đề của web.');
+   // One atomic insert enforces a per-account daily limit even under concurrent requests.
+   const result=await db.prepare("INSERT INTO feedback(owner_id,kind,body,question_id,created_at) SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM feedback WHERE owner_id=? AND kind<>'reply' AND created_at>?)<30").bind(profile.user_id,kind,input.body.trim(),kind==='report'?input.questionId:null,Date.now(),profile.user_id,Date.now()-86400000).run();
+   if(!result.meta.changes)return fail('Bạn đã gửi đủ 30 nội dung trong 24 giờ. Hãy thử lại sau.',429);
+   return json({ok:true});
+ }
+ if(path==='/api/admin/users'&&method==='GET')return json({rows:await rows(db.prepare(scores+' SELECT * FROM scores ORDER BY created_at DESC,user_id LIMIT 30 OFFSET ?').bind(offset)),offset});
+ if(path==='/api/admin/progress'&&method==='GET'){
+   const id=url.searchParams.get('userId')||'';
+   const person=await db.prepare('SELECT user_id,email,display_name,blocked FROM profiles WHERE user_id=?').bind(id).first();
+   if(!person)return fail('Không tìm thấy tài khoản.',404);
+   const backup=await db.prepare('SELECT payload,updated_at FROM backups WHERE user_id=?').bind(id).first();
+   return json({person,updatedAt:backup?.updated_at||null,data:backup?.payload?JSON.parse(backup.payload):null});
+ }
+ if(path==='/api/admin/block'&&method==='POST'){
+   if(typeof input?.blocked!=='boolean'||!text(input.userId,1,255))return fail('Yêu cầu không hợp lệ.');
+   const person=await db.prepare('SELECT * FROM profiles WHERE user_id=?').bind(input.userId).first();
+   if(!person)return fail('Không tìm thấy tài khoản.',404);
+   if(person.user_id===profile.user_id||isAdmin(person,env))return fail('Không thể chặn tài khoản admin.');
+   await db.batch([
+     db.prepare('UPDATE profiles SET blocked=? WHERE user_id=?').bind(input.blocked?1:0,input.userId),
+     db.prepare('DELETE FROM sessions WHERE user_id=?').bind(input.userId)
+   ]);
+   return json({ok:true});
+ }
+ if(path==='/api/admin/inbox'&&method==='GET')return json({rows:await rows(db.prepare("SELECT f.*,p.display_name,p.email,c.subject,c.question,c.options,c.answer FROM feedback f JOIN profiles p ON p.user_id=f.owner_id LEFT JOIN question_catalog c ON c.id=f.question_id WHERE f.parent_id IS NULL ORDER BY f.id DESC LIMIT 30 OFFSET ?").bind(offset)),offset});
+ if(path==='/api/admin/thread'&&method==='GET'){
+   const id=Number(url.searchParams.get('id'));
+   return json({rows:await rows(db.prepare('SELECT id,kind,body,status,created_at FROM feedback WHERE id=? OR parent_id=? ORDER BY id').bind(id,id))});
+ }
+ if(path==='/api/admin/reply'&&method==='POST'){
+   if(!Number.isSafeInteger(input?.id)||!text(input.body,1,2000))return fail('Phản hồi không hợp lệ.');
+   const root=await db.prepare('SELECT owner_id FROM feedback WHERE id=? AND parent_id IS NULL').bind(input.id).first();
+   if(!root)return fail('Không tìm thấy nội dung.',404);
+   await db.prepare("INSERT INTO feedback(owner_id,kind,body,parent_id,created_at) VALUES (?,'reply',?,?,?)").bind(root.owner_id,input.body.trim(),input.id,Date.now()).run();
+   return json({ok:true});
+ }
+ if(path==='/api/admin/resolve'&&method==='POST'){
+   if(!Number.isSafeInteger(input?.id)||!['open','resolved'].includes(input.status))return fail('Trạng thái không hợp lệ.');
+   const result=await db.prepare('UPDATE feedback SET status=? WHERE id=? AND parent_id IS NULL').bind(input.status,input.id).run();
+   return result.meta.changes?json({ok:true}):fail('Không tìm thấy nội dung.',404);
+ }
+ return fail('Không tìm thấy chức năng.',404);
+}

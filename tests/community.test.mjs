@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { api } from '../backend/worker.mjs';
+
+function setup(){
+ const sql=new DatabaseSync(':memory:');
+ for(const name of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+name,import.meta.url),'utf8'));
+ const DB={prepare(query){return {bind(...args){return {first:async()=>sql.prepare(query).get(...args)||null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>({meta:sql.prepare(query).run(...args)})}}}},batch(statements){return Promise.all(statements.map(s=>s.run()));}};
+ const env={DB,GOOGLE_CLIENT_ID:'test',ADMIN_EMAIL:'owner@gmail.com'};
+ const call=(path,method='GET',cookie='',data,headers={})=>api(new Request('https://quiz.test/api/'+path,{method,headers:{Origin:'https://quiz.test','Content-Type':'application/json',Cookie:cookie,...headers},body:data===undefined?undefined:JSON.stringify(data)}),env,async token=>({sub:token,email:token==='admin'||token==='unverified'?'owner@gmail.com':token+'@gmail.com',email_verified:token!=='unverified'}));
+ const login=async name=>{const r=await call('session','POST','',undefined,{Authorization:'Bearer '+name});return {r,cookie:r.headers.get('set-cookie')?.split(';')[0]};};
+ return {sql,call,login};
+}
+test('profiles, private ranking, distinct official scores, admin progress and blocking',async()=>{
+ const {sql,call,login}=setup();
+ assert.equal((await call('leaderboard')).status,401);
+ const a=(await login('a')).cookie,b=(await login('b')).cookie,admin=(await login('admin')).cookie;
+ const unverified=await login('unverified');
+ assert.equal((await unverified.r.json()).isAdmin,false);
+ assert.equal((await call('admin/users','GET',unverified.cookie)).status,403);
+ assert.equal((await call('admin/progress?userId=b','GET',a)).status,403);
+ assert.equal((await call('profile','PUT',a,{displayName:'A'})).status,400);
+ await call('profile','PUT',a,{displayName:'Bạn A',isAdmin:true,blocked:false});
+ await call('profile','PUT',b,{displayName:'Bạn B'});
+ assert.equal((await (await call('session','GET',a)).json()).isAdmin,false);
+ const ids=sql.prepare('SELECT id FROM question_catalog LIMIT 2').all().map(r=>r.id);
+ const stats={[ids[0]]:{n:50,ok:50,last:1},[ids[1]]:{n:1,ok:0,last:0},'fake|question':{n:100,ok:100,last:1}};
+ const backup={schema:1,revision:0,modifiedAt:Date.now()-1000,data:{stats,hist:[]}};
+ assert.equal((await call('backup','PUT',a,backup)).status,200);
+ const ranked=await (await call('leaderboard','GET',b)).json();
+ const top=ranked.rows[0];assert.equal(top.name,'Bạn A');assert.equal(top.correct,1);assert.equal(top.answered,2);
+ assert.equal('email' in top,false);assert.equal('user_id' in top,false);
+ const detail=await (await call('admin/progress?userId=a','GET',admin)).json();assert.equal(detail.data.stats[ids[0]].ok,50);
+ assert.equal((await call('admin/block','POST',a,{userId:'b',blocked:true})).status,403);
+ assert.equal((await call('admin/block','POST',admin,{userId:'admin',blocked:true})).status,400);
+ assert.equal((await call('admin/block','POST',admin,{userId:'a',blocked:true})).status,200);
+ assert.equal((await call('backup','GET',a)).status,401);
+ assert.equal((await login('a')).r.status,403);
+ assert.equal((await (await call('leaderboard','GET',b)).json()).rows.some(r=>r.name==='Bạn A'),false);
+ assert.equal((await call('admin/block','POST',admin,{userId:'a',blocked:false})).status,200);
+ assert.equal((await login('a')).r.status,200);
+});
+test('reports and messages stay private, admin replies/status and rate limit',async()=>{
+ const {sql,call,login}=setup();const a=(await login('a')).cookie,b=(await login('b')).cookie,admin=(await login('admin')).cookie;
+ const questionId=sql.prepare('SELECT id FROM question_catalog LIMIT 1').get().id;
+ assert.equal((await call('reports','POST',a,{questionId:'missing',body:'Sai đáp án'})).status,400);
+ assert.equal((await call('reports','POST',a,{questionId,body:'Đề nghị kiểm tra đáp án.'})).status,200);
+ assert.equal((await call('messages','POST',a,{body:'Nhờ admin hỗ trợ.'})).status,200);
+ assert.equal((await (await call('messages?userId=a','GET',b)).json()).rows.length,0);
+ assert.equal((await call('admin/inbox','GET',a)).status,403);
+ const inbox=await (await call('admin/inbox','GET',admin)).json();assert.equal(inbox.rows.length,2);
+ const id=inbox.rows.find(r=>r.kind==='report').id;
+ assert.equal((await call('admin/reply','POST',b,{id,body:'Giả admin'})).status,403);
+ assert.equal((await call('admin/reply','POST',admin,{id,body:'Đã nhận báo cáo.'})).status,200);
+ assert.equal((await call('admin/resolve','POST',admin,{id,status:'resolved'})).status,200);
+ const mine=await (await call('messages','GET',a)).json();assert(mine.rows.some(r=>r.kind==='reply'&&r.parent_id===id));assert(mine.rows.some(r=>r.id===id&&r.status==='resolved'));
+ assert.equal((await (await call('messages','GET',b)).json()).rows.length,0);
+ assert.equal((await call('messages','POST',a,{body:'x'.repeat(2001)})).status,400);
+ assert.equal((await call('messages','POST',a,{body:'Cross origin'},{Origin:'https://evil.test'})).status,403);
+ for(let i=2;i<30;i++)assert.equal((await call('messages','POST',a,{body:'Tin nhắn '+i})).status,200);
+ assert.equal((await call('messages','POST',a,{body:'Quá giới hạn'})).status,429);
+});

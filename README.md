@@ -53,3 +53,13 @@ Sau khi nộp bài, đánh giá mức nhớ từng câu: 0–2 cho câu sai, 3�
 Lịch ôn và điểm nhớ được lưu trong stats, đồng bộ D1 và xuất/nhập dữ liệu. Câu cũ chưa đánh giá không tự suy ra mức nhớ; chỉ bắt đầu có lịch sau khi đánh giá. Bài đã chấm nhưng chưa đánh giá hết có thể mở lại bằng Tiếp tục (trước khi bắt đầu bài mới).
 
 Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài kiểm thử backend/SM-2 và mô phỏng trình duyệt cho đánh giá, sao lưu, tiếp tục bài, hàng đợi đến hạn.
+
+## Hồ sơ, xếp hạng và hỗ trợ
+
+- Khi đăng nhập lần đầu, người học đặt tên hiển thị (2–40 ký tự); đổi tên trong menu Tên hiển thị. Bảng xếp hạng chỉ người đã đăng nhập xem được, chỉ hiện tên và số câu. Khách thấy lời mời đăng nhập.
+- Xếp hạng theo số ID câu chính thức khác nhau có ít nhất một lần đúng trong bản sao lưu. Không dùng XP, không cộng nhiều lần cho một câu, không tính câu tự nhập. Đồng điểm cùng hạng. Đây là thành tích từ tiến độ đồng bộ, không phải hệ thống chống gian lận thi cử: dữ liệu học vẫn được lưu/chỉnh sửa ở máy.
+- Sau nộp bài, mỗi câu có nút Báo cáo đáp án sai. Nhắn tin cho admin hiển thị cả báo cáo, tin nhắn và phản hồi. Người học chỉ xem trao đổi của mình. Giới hạn 30 nội dung mới/24 giờ/tài khoản, mỗi nội dung tối đa 2.000 ký tự.
+- Admin duy nhất được cấu hình bằng ADMIN_EMAIL ở cả hai cấu hình Cloudflare. Quyền được kiểm tra ở server từ email Google đã xác minh, không nhận vai trò từ trình duyệt. Admin có menu Quản trị: danh sách tài khoản, tiến độ từng môn/từng câu/lịch sử, chặn và bỏ chặn, hộp thư/báo cáo, phản hồi và trạng thái xử lý.
+- Tài khoản cũ cần đăng xuất rồi đăng nhập lại một lần để có cờ email Google đã xác minh và quyền admin. Chặn thu hồi tất cả phiên của tài khoản, cấm đăng nhập/đồng bộ/gửi báo cáo và ẩn khỏi xếp hạng; vẫn có thể học ở chế độ khách. Không xóa dữ liệu học khi chặn.
+- Migration 0002 thêm hồ sơ/hộp thư; 0003 đưa 1.331 câu chính thức vào danh mục để xếp hạng và báo cáo. Khi thay đổi ngân hàng câu hỏi, cập nhật danh mục bằng migration mới.
+- Đã kiểm tra 8 nhóm test backend/SM-2, kèm mô phỏng trình duyệt với backend SQLite thật cho đăng nhập giả lập, đặt tên, khóa xếp hạng khách, thoát HTML tên, báo cáo, trả lời, trạng thái xử lý, tiến độ và chặn.

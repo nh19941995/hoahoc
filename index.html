@@ -85,11 +85,12 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <link rel="stylesheet" href="interface.css">
 </head>
 <body>
-<main id="login-gate"><div class="card"><h1>Chào mừng đến Góc ôn tập</h1><p>Chọn cách vào học phù hợp với bạn.</p><section aria-labelledby="login-subjects-title"><h2 id="login-subjects-title">Các môn có trên web</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul></section><div id="login-content" role="status">Đang kiểm tra đăng nhập…</div><button id="guest-entry" disabled>Vào học không đăng nhập</button><p class="mut">Không đăng nhập: tiến độ và lịch ôn SM-2 được lưu trên trình duyệt này. Bạn có thể đăng nhập sau trong Cài đặt để sao lưu.</p></div></main>
+<main id="login-gate"><div class="card"><h1>Chào mừng đến Góc ôn tập</h1><p>Chọn cách vào học phù hợp với bạn.</p><section aria-labelledby="login-subjects-title"><h2 id="login-subjects-title">Các môn có trên web</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul></section><div id="login-content" role="status">Đang kiểm tra đăng nhập…</div><nav class="community-menu" data-community-menu></nav><button id="guest-entry" disabled>Vào học không đăng nhập</button><p class="mut">Không đăng nhập: tiến độ và lịch ôn SM-2 được lưu trên trình duyệt này. Bạn có thể đăng nhập sau trong Cài đặt để sao lưu.</p></div></main>
 <main id="app" hidden inert></main>
 <script type="module">
 import { review, dueQuestions } from './sm2.js';
 import { sm2State } from './progress.js';
+import { initCommunity, mountCommunity, reportQuestion } from './community.js';
 document.getElementById('guest-entry').onclick=()=>{
   const main=document.getElementById('app');main.dataset.guest='true';main.hidden=false;main.inert=false;
   document.getElementById('login-gate').hidden=true;
@@ -205,7 +206,7 @@ function home(msg){
   const au=SUBJ[cur].d.author||AUTHOR;
   const done=ALL.filter(q=>S.stats[q.id]).length;
   let h=`<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div>Góc ôn tập<small>HỌC MỖI NGÀY, VỮNG TỪNG CHÚT</small></div></div><div class="header-tools"><span class="save-label" id="cloud-status">Lưu tiến độ trên thiết bị</span><button id="gear" aria-label="Cài đặt">⚙ <span>Cài đặt</span></button></div></header>
-  <div class="hero"><div><div class="eyebrow">KHÔNG GIAN TỰ HỌC CỦA BẠN</div><h1>Mỗi câu hỏi,<br>một bước tiến.</h1><p>Chọn nội dung bạn muốn ôn, luyện tập theo nhịp riêng và theo dõi sự tiến bộ mỗi ngày.</p></div><svg class="hero-art" viewBox="0 0 140 120" fill="none" aria-hidden="true"><circle cx="70" cy="60" r="53" fill="currentColor" opacity=".07"/><ellipse cx="70" cy="60" rx="58" ry="23" stroke="currentColor" stroke-width="1.5" transform="rotate(-35 70 60)"/><ellipse cx="70" cy="60" rx="58" ry="23" stroke="currentColor" stroke-width="1.5" transform="rotate(35 70 60)"/><ellipse cx="70" cy="60" rx="23" ry="58" stroke="currentColor" stroke-width="1.5"/><circle cx="70" cy="60" r="9" fill="currentColor"/><circle cx="32" cy="23" r="5" fill="#d5a65b"/><circle cx="118" cy="84" r="5" fill="currentColor"/></svg></div>
+  <nav class="community-menu" data-community-menu></nav><div class="hero"><div><div class="eyebrow">KHÔNG GIAN TỰ HỌC CỦA BẠN</div><h1>Mỗi câu hỏi,<br>một bước tiến.</h1><p>Chọn nội dung bạn muốn ôn, luyện tập theo nhịp riêng và theo dõi sự tiến bộ mỗi ngày.</p></div><svg class="hero-art" viewBox="0 0 140 120" fill="none" aria-hidden="true"><circle cx="70" cy="60" r="53" fill="currentColor" opacity=".07"/><ellipse cx="70" cy="60" rx="58" ry="23" stroke="currentColor" stroke-width="1.5" transform="rotate(-35 70 60)"/><ellipse cx="70" cy="60" rx="58" ry="23" stroke="currentColor" stroke-width="1.5" transform="rotate(35 70 60)"/><ellipse cx="70" cy="60" rx="23" ry="58" stroke="currentColor" stroke-width="1.5"/><circle cx="70" cy="60" r="9" fill="currentColor"/><circle cx="32" cy="23" r="5" fill="#d5a65b"/><circle cx="118" cy="84" r="5" fill="currentColor"/></svg></div>
   <div class="overview"><div class="metric"><span class="metric-icon" aria-hidden="true">▤</span><div><strong>${SUBJ.length}</strong><small>Môn học sẵn sàng</small></div></div><div class="metric"><span class="metric-icon" aria-hidden="true">✓</span><div><strong>${done}<span class="mut"> / ${ALL.length}</span></strong><small>Câu đã làm trong môn</small></div></div><div class="metric"><span class="metric-icon" aria-hidden="true">☆</span><div><strong>${ALL.filter(q=>S.star[q.id]).length}</strong><small>Câu đã đánh dấu</small></div></div></div>`;
   if(msg)h+=`<div class="card">${esc(msg)}</div>`;
   if(ss)h+=`<div class="card"><div>${ss.sub?"Bài đã chấm còn câu chưa đánh giá SM-2.":`Bạn đang làm dở một bài (${Object.keys(ss.ans).length}/${ss.ids.length} câu đã chọn).`}</div><div class="row" style="margin-top:8px"><button class="p" id="resume">Tiếp tục</button></div></div>`;
@@ -230,7 +231,7 @@ function home(msg){
   h+=`</section></div><div class="analytics"><section><h2>Tiến độ · ${esc(SUBJ[cur].title)}</h2><div class="card tw"><table><tr><th>Bài</th><th>Đã làm</th><th>Đúng</th><th>Sai</th></tr>`+CH.map(c=>{const d=c.q.filter(q=>S.stats[q.id]);const ok=d.filter(q=>S.stats[q.id].last===1).length;return `<tr><td>${esc(short(c))}</td><td>${d.length}/${c.q.length}</td><td>${ok}</td><td>${d.length-ok}</td></tr>`}).join("")+`</table><div class="mut" style="margin-top:6px">Đúng, Sai tính theo lần làm gần nhất của từng câu.</div></div>`;
   h+=`</section><section><h2>Lịch sử luyện tập</h2><div class="card tw">`+(S.hist.length?`<table><tr><th>Thời gian</th><th>Chế độ</th><th>Kết quả</th></tr>`+S.hist.slice(-10).reverse().map(x=>`<tr><td>${new Date(x.t).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(x.mode)}</td><td>${x.ok}/${x.tot} (${Math.round(100*x.ok/x.tot)}%)</td></tr>`).join("")+`</table>`:`<div class="empty-history"><b>Một khởi đầu mới</b><span>Hoàn thành bài đầu tiên để thấy kết quả tại đây.</span></div>`)+`</div>`;
   h+=`</section></div><div class="foot">Tác giả: <b>${esc(au.name||"")}</b><div class="mut" style="margin-top:10px">Liên hệ nếu bạn muốn làm bài học tương tự cho môn học của mình:<br><a href="https://www.facebook.com/profile.php?id=61593373552027" target="_blank" rel="noopener noreferrer">Facebook của tác giả</a></div></div>`;
-  $.innerHTML=h;
+  $.innerHTML=h;mountCommunity();
   const g=id=>document.getElementById(id);
   $.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{cur=+b.dataset.s;S.cur=SUBJ[cur].id;save();pick();home()});
   $.querySelectorAll("[data-c]").forEach(e=>e.onchange=()=>{sel=[...$.querySelectorAll("[data-c]")].filter(x=>x.checked).map(x=>+x.dataset.c);if(!sel.length)sel=CH.map((_,i)=>i);home()});
@@ -274,7 +275,7 @@ function quiz(){
   const n=Object.keys(ss.ans).length;
   h+=sub?`<div class="bar"><div class="info">Kết quả: ${ok}/${tot}</div><div class="row"><button id="redo" ${ok===tot?"disabled":""}>Làm lại câu sai</button><button class="p" id="back">Về trang chính</button></div></div>`
   :`<div class="bar"><div class="prog"><i id="pg" style="width:${100*n/tot}%"></i></div><div class="info" id="cnt">Đã chọn ${n}/${tot}</div><div class="row"><button id="back">Thoát (lưu nháp)</button><button class="p" id="sub">Nộp bài</button></div></div>`;
-  $.innerHTML=h;
+  $.innerHTML=h;mountCommunity();
   if(sub){
     const labels=['0 · Không nhớ','1 · Sai, nhận ra khi xem đáp án','2 · Sai, gần nhớ ra','3 · Đúng nhưng rất khó nhớ','4 · Đúng, còn do dự','5 · Đúng, nhớ chắc'];
     $.querySelector('.score').insertAdjacentHTML('afterend',`<p class="mut">SM-2: đánh giá mức nhớ từng câu để lên lịch ôn. Còn ${pending} câu chưa đánh giá. Điểm đúng/sai phía trên giữ nguyên.</p>`);
@@ -286,6 +287,7 @@ function quiz(){
     ss.ids.forEach(id=>{
       const card=[...$.querySelectorAll('[data-q]')].find(b=>b.dataset.q===id)?.closest('.card');
       if(!card)return;
+      const report=document.createElement("button");report.className="report-answer";report.textContent="Báo cáo đáp án sai";report.onclick=()=>reportQuestion(BY[id]);card.append(report);
       const state=S.stats[id]?.sm2, rated=ss.rated?.[id];
       card.insertAdjacentHTML('beforeend',rated!==undefined?`<p class="sm2-result">Đã đánh giá ${rated}/5 · Ôn tiếp: ${new Date(state.dueAt).toLocaleDateString('vi-VN')} (${state.interval} ngày)</p>`:`<div class="sm2-rating"><p><b>Bạn nhớ câu này ở mức nào?</b></p><div class="row">${(ss.ans[id]===BY[id].a?[3,4,5]:[0,1,2]).map(q=>`<button data-rate="${q}" data-id="${esc(id)}">${labels[q]}</button>`).join('')}</div></div>`);
     });
@@ -413,7 +415,7 @@ function settings(msg){
   screen="set";
   const c=cfg(),g=id=>document.getElementById(id);
   let h=`<div class="row"><button id="sBack">← Quay lại</button></div><h1>Cài đặt</h1>`;
-  h+=`<section id="cloud-settings"></section>`;
+  h+=`<section id="cloud-settings"></section><nav class="community-menu" data-community-menu></nav>`;
   const subjectInfo=subjectNotes(SUBJ[cur].d,true);
   if(subjectInfo)h+=`<h2>Tài liệu · ${esc(SUBJ[cur].title)}</h2>`+subjectInfo;
   if(msg)h+=`<div class="card">${esc(msg)}</div>`;
@@ -428,7 +430,7 @@ function settings(msg){
   <textarea id="qd" placeholder="Hoặc dán nội dung JSON của một môn vào đây"></textarea>
   <div class="row" style="margin-top:8px"><button id="qLoad">Nạp từ ô dán</button><button id="qOut">Xuất JSON môn đang chọn</button></div></div>`;
   h+=`<h2>Sao lưu tiến độ</h2><div class="card"><div class="mut">Muốn dùng ở thiết bị khác: Xuất dữ liệu, sao chép, rồi dán vào thiết bị kia và bấm Nhập dữ liệu.</div><textarea id="bk" placeholder="Dán dữ liệu tiến độ vào đây để nhập"></textarea><div class="row" style="margin-top:8px"><button id="ex">Xuất dữ liệu</button><button id="im">Nhập dữ liệu</button><button id="rs">Xóa toàn bộ tiến độ</button></div></div>`;
-  $.innerHTML=h;
+  $.innerHTML=h;mountCommunity();
   cloudModule?.mount(g("cloud-settings"));
   g("sBack").onclick=()=>{home();scrollTo(0,0)};
   g("snd").onchange=e=>{S.set=Object.assign(cfg(),{sound:e.target.checked});save()};
@@ -468,6 +470,7 @@ async function boot(){
   const m=LOADERR.length?"Không nạp được: "+LOADERR.join(" | "):"";
   SUBJ.length?home(m):empty(m);
 }
+initCommunity({login:()=>{document.getElementById('app').dataset.guest='true';document.getElementById('app').hidden=false;document.getElementById('app').inert=false;document.getElementById('login-gate').hidden=true;document.getElementById('login-content').replaceChildren();settings();},lookup:id=>BY[id]});
 boot().then(async()=>{
   try {
     cloudModule=await import('./cloud.js');

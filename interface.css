@@ -38,3 +38,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 #login-subjects li { padding: 12px; border: 1px solid var(--bd); border-radius: 12px; }
 #login-subjects span { display: block; color: var(--mut); font-size: .88rem; }
 #guest-entry { width: 100%; margin-top: 14px; font-weight: 600; }
+.community-menu { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+.community-menu button { flex:1 1 160px; }
+.community-dialog { width:min(760px,94vw); max-height:90dvh; overflow:auto; border:1px solid var(--bd); border-radius:20px; background:var(--bg); color:var(--fg); padding:20px; }
+.community-dialog::backdrop { background:rgba(0,0,0,.55); }
+.community-dialog header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.community-dialog header h2 { margin:0; }
+.community-dialog label { display:block; margin:12px 0; }
+.community-dialog input,.community-dialog textarea { display:block; width:100%; margin-top:8px; padding:12px; border:1px solid var(--bd); border-radius:10px; background:var(--card); color:var(--fg); }
+.community-dialog small { display:block; color:var(--mut); }
+.community-dialog .message-body { white-space:pre-wrap; overflow-wrap:anywhere; }
+.rank-mine { background:var(--acbg); font-weight:600; }
+.report-answer { margin-top:12px; font-size:.88rem; }
