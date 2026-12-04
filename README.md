@@ -1,5 +1,7 @@
 # Góc ôn tập
 
+Địa chỉ chính: **https://tronghieu.pages.dev** (Cloudflare Pages + Functions + D1). Triển khai cập nhật bằng `pnpm deploy:pages`. Link Workers cũ vẫn hoạt động và dùng chung bản sao lưu D1. Khi chuyển sang link mới, đăng nhập lại cùng tài khoản Google để tải tiến độ đã đồng bộ; dữ liệu chỉ lưu trên máy ở link cũ cần xuất/nhập trong Cài đặt.
+
 Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh và Vật lý đại cương – Lý sinh. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ luôn được lưu trong trình duyệt bằng localStorage. Đăng nhập Google là tùy chọn để tự động đồng bộ qua Cloudflare Workers + D1.
 
 ## Sao lưu tự động (tùy chọn)

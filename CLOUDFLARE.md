@@ -56,3 +56,11 @@ pnpm dev
 Theo tài liệu Cloudflare kiểm tra ngày 02/12/2026: Workers Free có 100.000 yêu cầu Worker/ngày; D1 Free có 5 triệu dòng đọc/ngày, 100.000 dòng ghi/ngày và tổng 5 GB lưu trữ. Tài nguyên tĩnh có chính sách tính phí riêng. Giữ tài khoản ở Free; khi hết hạn mức, đồng bộ trả lỗi và tiến độ vẫn ở máy, không tự nâng gói. Miễn phí có giới hạn, không bảo đảm phục vụ lượng người dùng không giới hạn.
 
 Nguồn: [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/), [Static assets billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [Google setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid).
+# Địa chỉ Pages mới (04/12/2026)
+
+Website chính: https://tronghieu.pages.dev. Project Pages `tronghieu` dùng cấu hình `pages/wrangler.jsonc`; Functions trong `pages/functions/api/[[path]].js` gọi chung backend hiện có và cùng D1 `hoahoc-progress`. Không cần chuyển hay tạo lại dữ liệu.
+
+Chạy `pnpm deploy:pages` để build và triển khai Pages. `pnpm deploy` vẫn cập nhật Worker cũ. Google OAuth đã thêm origin `https://tronghieu.pages.dev`, giữ origin Workers cũ. Đã kiểm tra website, API config và nút Google tiếng Việt; chưa kiểm tra hoàn tất đăng nhập thực tế trên địa chỉ Pages mới.
+
+Trình duyệt tách dữ liệu và cookie theo địa chỉ web. Đăng nhập cùng Google trên link mới để lấy bản cloud. Với tiến độ chưa đồng bộ, dùng Xuất dữ liệu ở link cũ rồi Nhập dữ liệu ở link mới. Link cũ vẫn hoạt động.
+
