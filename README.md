@@ -45,3 +45,11 @@ Nguồn: `Ngan_hang_cau_hoi_trac_nghiem_Ly_sinh_2026 tình huống ngắn.docx`,
 - Giữ ổn định các mã `ls-001` đến `ls-435` để bảo toàn tiến độ từ các đợt cập nhật trước.
 
 Mục câu cần đối chiếu và nguồn tham khảo nằm trong **Cài đặt → Tài liệu**, theo môn đang chọn.
+
+## Ôn tập SM-2
+
+Sau khi nộp bài, đánh giá mức nhớ từng câu: 0–2 cho câu sai, 3–5 cho câu đúng. Điểm bài vẫn là số câu đúng; SM-2 dùng điểm nhớ để lên lịch. Hệ số ban đầu 2,5, tối thiểu 1,3; các lượt nhớ đạt bắt đầu ở 1 ngày, 6 ngày, sau đó nhân hệ số và làm tròn lên. Điểm dưới 3 đặt lại chuỗi ôn. Có nút ôn lại trong ngày cho điểm dưới 4 và nút Ôn đến hạn trên trang chính.
+
+Lịch ôn và điểm nhớ được lưu trong stats, đồng bộ D1 và xuất/nhập dữ liệu. Câu cũ chưa đánh giá không tự suy ra mức nhớ; chỉ bắt đầu có lịch sau khi đánh giá. Bài đã chấm nhưng chưa đánh giá hết có thể mở lại bằng Tiếp tục (trước khi bắt đầu bài mới).
+
+Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài kiểm thử backend/SM-2 và mô phỏng trình duyệt cho đánh giá, sao lưu, tiếp tục bài, hàng đợi đến hạn.
