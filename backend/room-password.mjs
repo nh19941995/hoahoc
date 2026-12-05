@@ -1,5 +1,5 @@
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
-export const validPassword=value=>typeof value==='string'&&value.length>=4&&value.length<=64;
+export const validPassword=value=>typeof value==='string';
 export async function hashPassword(password,salt){
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},key,256);

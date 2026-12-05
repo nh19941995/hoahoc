@@ -110,8 +110,8 @@ test('password lobby exposes no secrets, rejects wrong passwords without charges
 test('new wagers validate stakes, charge the selected amount and pay stake plus exactly 20 percent',async()=>{
  const t=setup(),a=await t.login('a'),b=await t.login('b');await t.get('wallet',a);await t.get('wallet',b);
  for(const stake of [0,1,6,5.5,100005,'10'])assert.equal((await t.post('create',a,{subject:t.subject,stake})).status,400);
- assert.equal((await t.post('create',a,{subject:t.subject,password:''})).status,400);
- assert.equal((await t.post('create',a,{subject:t.subject,password:'x'.repeat(65)})).status,400);
+ assert.equal((await t.post('create',a,{subject:t.subject,password:123})).status,400);
+ for(const password of ['', '1', ' 🔑 mật khẩu ', 'x'.repeat(100)]){const created=await t.post('create',a,{subject:t.subject,password});assert.equal(created.status,200);const r=await created.json();const raw=t.sql.prepare('SELECT password_salt,password_hash FROM duels WHERE code=?').get(r.code);assert(await checkPassword(password,raw.password_salt,raw.password_hash));await t.post('cancel',a,{code:r.code});}
  t.sql.prepare("INSERT INTO coin_ledger VALUES ('stake-credit-a','a',10,'test',?)").run(Date.now());
  t.sql.prepare("INSERT INTO coin_ledger VALUES ('stake-credit-b','b',10,'test',?)").run(Date.now());
  const r=await(await t.post('create',a,{subject:t.subject,stake:20,winPayout:9999})).json();assert.equal(r.stake,20);assert.equal(r.entryCost,20);assert.equal(r.winPayout,24);assert.equal(t.balance('a'),0);

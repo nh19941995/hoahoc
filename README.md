@@ -66,7 +66,7 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 
 ## PvP, coin và avatar
 
-- Đăng nhập và đặt tên rồi chọn PvP 1v1. Tạo phòng theo môn, đặt mật khẩu 4–64 ký tự và mức cược. Người khác chọn phòng trong sảnh công khai dành cho người đã đăng nhập rồi nhập mật khẩu. Mỗi tài khoản chỉ có một phòng đang chờ/đang đấu.
+- Đăng nhập và đặt tên rồi chọn PvP 1v1. Tạo phòng theo môn, đặt mật khẩu tùy ý (kể cả để trống) và mức cược. Người khác chọn phòng trong sảnh công khai dành cho người đã đăng nhập rồi nhập mật khẩu. Mỗi tài khoản chỉ có một phòng đang chờ/đang đấu.
 - Ví cấp 10 coin một lần cho mỗi tài khoản (bao gồm tài khoản hiện có khi mở tính năng). Phòng mới: mỗi bên đặt cùng số coin (bội số 5, từ 5 đến 100.000). Thắng nhận lại tiền cược +20%, thua mất tiền cược. Ví dụ cược 10: giữ 10, thắng trả 12. Cơ chế này thay phí 5/thưởng 7 cũ. Phòng chờ tối đa 10 phút, hủy/hết hạn được hoàn toàn bộ cược.
 - Khi đủ 2 người, cả hai làm cùng 10 câu, thứ tự đáp án đã trộn, thời hạn 5 phút từ lúc người thứ hai vào. Máy chủ chấm đáp án; nhiều câu đúng hơn thắng. Bằng điểm hoàn toàn bộ coin đã giữ mỗi người. Người không nộp đúng hạn thua người đã nộp; cả hai không nộp được hoàn phí. Không dùng thời gian trả lời để phá hòa. Khi cả hai đã nộp, server trả kết quả ngay, không chờ hết hạn; người nộp trước kiểm tra kết quả mỗi giây khi tab đang mở.
 - Đóng cửa sổ không hủy trận đang diễn ra. Mở lại từ sảnh để tiếp tục; lựa chọn chưa nộp được giữ trên trình duyệt hiện tại. Trận hết hạn được chốt khi phòng/ví được truy cập lại, không cần cron trả phí. Giao diện kiểm tra phòng khoảng 5 giây/lần khi đang làm, 1 giây/lần sau khi đã nộp, 15 giây nếu tab ẩn; danh sách sảnh cập nhật khoảng 10 giây/lần.

@@ -87,7 +87,7 @@ export async function game(request,env,profile,readBody){
  }
  if(path==='/api/game/create'&&method==='POST'){
    if(!profile.display_name)return fail('Hãy đặt tên hiển thị trước khi thách đấu.');
-   if(!validPassword(input.password))return fail('Mật khẩu phòng cần từ 4 đến 64 ký tự.');
+   if(!validPassword(input.password))return fail('Mật khẩu phòng phải là chuỗi ký tự.');
    if(!Number.isSafeInteger(input.stake)||input.stake<5||input.stake>100000||input.stake%5!==0)return fail('Mức cược phải là bội số của 5, từ 5 đến 100.000 coin.');
    await clearExpired(db,id,now);
    if(await db.prepare('SELECT code FROM duel_seats WHERE user_id=?').bind(id).first())return fail('Bạn đang có một phòng. Hãy tiếp tục hoặc hủy phòng chờ.',409);
