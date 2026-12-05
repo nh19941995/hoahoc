@@ -66,11 +66,17 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 
 ## PvP, coin và avatar
 
-- Đăng nhập và đặt tên rồi chọn PvP 1v1. Tạo phòng theo môn, gửi mã 8 ký tự cho bạn bè. Mỗi tài khoản chỉ có một phòng đang chờ/đang đấu.
-- Ví cấp 10 coin một lần cho mỗi tài khoản (bao gồm tài khoản hiện có khi mở tính năng). Mỗi bên trả 5 coin; người thắng được cộng 7 coin. Phòng chờ tối đa 10 phút, hủy/hết hạn được hoàn phí.
-- Khi đủ 2 người, cả hai làm cùng 10 câu, thứ tự đáp án đã trộn, thời hạn 5 phút từ lúc người thứ hai vào. Máy chủ chấm đáp án; nhiều câu đúng hơn thắng. Bằng điểm hoàn 5 coin mỗi người. Người không nộp đúng hạn thua người đã nộp; cả hai không nộp được hoàn phí. Không dùng thời gian trả lời để phá hòa.
-- Đóng cửa sổ không hủy trận đang diễn ra. Mở lại từ sảnh để tiếp tục; lựa chọn chưa nộp được giữ trên trình duyệt hiện tại. Trận hết hạn được chốt khi phòng/ví được truy cập lại, không cần cron trả phí. Giao diện kiểm tra phòng khoảng 5 giây/lần, 15 giây nếu tab ẩn.
+- Đăng nhập và đặt tên rồi chọn PvP 1v1. Tạo phòng theo môn, đặt mật khẩu 4–64 ký tự và mức cược. Người khác chọn phòng trong sảnh công khai dành cho người đã đăng nhập rồi nhập mật khẩu. Mỗi tài khoản chỉ có một phòng đang chờ/đang đấu.
+- Ví cấp 10 coin một lần cho mỗi tài khoản (bao gồm tài khoản hiện có khi mở tính năng). Phòng mới: mỗi bên đặt cùng số coin (bội số 5, từ 5 đến 100.000). Thắng nhận lại tiền cược +20%, thua mất tiền cược. Ví dụ cược 10: giữ 10, thắng trả 12. Cơ chế này thay phí 5/thưởng 7 cũ. Phòng chờ tối đa 10 phút, hủy/hết hạn được hoàn toàn bộ cược.
+- Khi đủ 2 người, cả hai làm cùng 10 câu, thứ tự đáp án đã trộn, thời hạn 5 phút từ lúc người thứ hai vào. Máy chủ chấm đáp án; nhiều câu đúng hơn thắng. Bằng điểm hoàn toàn bộ coin đã giữ mỗi người. Người không nộp đúng hạn thua người đã nộp; cả hai không nộp được hoàn phí. Không dùng thời gian trả lời để phá hòa. Khi cả hai đã nộp, server trả kết quả ngay, không chờ hết hạn; người nộp trước kiểm tra kết quả mỗi giây khi tab đang mở.
+- Đóng cửa sổ không hủy trận đang diễn ra. Mở lại từ sảnh để tiếp tục; lựa chọn chưa nộp được giữ trên trình duyệt hiện tại. Trận hết hạn được chốt khi phòng/ví được truy cập lại, không cần cron trả phí. Giao diện kiểm tra phòng khoảng 5 giây/lần khi đang làm, 1 giây/lần sau khi đã nộp, 15 giây nếu tab ẩn; danh sách sảnh cập nhật khoảng 10 giây/lần.
 - Nộp một bài luyện tập trong bộ đề có ít nhất một đáp án đã chọn: +2 coin/ngày Việt Nam (UTC+7), mỗi 7 ngày liên tiếp +5 coin. Phần thưởng chỉ nhận một lần/ngày; bỏ ngày đặt lại streak. Cần đăng nhập và gửi yêu cầu nhận thưởng trong ngày; lỗi mạng có thể thử lại trong Coin & Avatar. PvP không cộng thưởng streak của bài luyện tập.
 - Avatar: Mầm tri thức 50, Cú tinh vân 100, Phượng hoàng 1.000, Long vương ngân hà 5.000 coin. Mua một lần rồi Sử dụng; hiển thị trên hồ sơ, bảng xếp hạng và PvP. SVG được tạo bằng scripts/generate-avatars.mjs, không tải ảnh bên ngoài.
 - Ví, sổ coin, sở hữu avatar, ngày thưởng và phòng đấu lưu riêng trong D1, không lấy số dư từ localStorage/bản backup. Các trigger trừ phí/cộng thưởng chạy cùng giao dịch thay đổi trạng thái; khóa sự kiện duy nhất ngăn thưởng/trừ lặp. Chấm điểm server không đồng nghĩa chống tra cứu bộ câu hỏi công khai hoặc nhiều tài khoản. Coin không mua bằng tiền, không quy đổi tiền.
 - Migration 0004 thêm các bảng và trigger, không xóa tiến độ. Đã kiểm tra 13 nhóm test và mô phỏng hai trình duyệt với backend SQLite thật: ghép phòng đồng thời, thiếu coin, nộp lặp, thắng/hòa/hết hạn, streak 7 ngày, mua trùng và trang bị avatar.
+
+### Sảnh có mật khẩu và cược (05/12/2026)
+
+Migration 0005 giữ entry_cost/win_payout riêng cho từng phòng: trận cũ vẫn theo phí 5/thưởng 7, không bị đổi luật giữa chừng. Chỉ phòng mới có mật khẩu hiện ở sảnh. API sảnh không trả email, ID tài khoản, mật khẩu/hash/salt hay câu hỏi; phòng đầy/hết hạn/chủ phòng bị chặn không xuất hiện. Mật khẩu dùng PBKDF2-SHA256 với salt ngẫu nhiên; giới hạn 10 lần thử vào phòng/tài khoản/phút. Không lưu mật khẩu vào localStorage.
+
+Đã kiểm tra 16 nhóm test, cùng mô phỏng hai trình duyệt: chọn phòng ở sảnh, sai/đúng mật khẩu, cược 10 trả 12, kết quả trước hạn và trong dưới 4,5 giây ở người nộp trước, giữ luật trận cũ, không trừ coin khi sai mật khẩu.

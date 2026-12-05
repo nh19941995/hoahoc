@@ -72,5 +72,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .duel-result { text-align:center; background:var(--acbg); padding:20px; border-radius:18px; }
 .duel-result>strong { font-size:1.8rem; }
 #duel-history { display:grid; gap:8px; }
+.lobby-room { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:16px 0; border-bottom:1px solid var(--bd); }
+.lobby-room>div { flex:1 1 180px; }
+.lobby-room p { margin:4px 0; font-size:.88rem; }
+.lobby-room button { flex:1 1 120px; }
 .duel-questions .opt:disabled { opacity:1; cursor:default; }
 @media(max-width:420px){.avatar-shop{grid-template-columns:1fr 1fr}.avatar-card{padding:14px 8px}.avatar-card .game-avatar{width:110px;height:110px}.avatar-card h3{font-size:1rem}}

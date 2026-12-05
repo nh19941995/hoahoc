@@ -4,14 +4,15 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {api} from '../backend/worker.mjs';
 import {vietnamDay} from '../backend/game.mjs';
+import {createPassword,checkPassword} from '../backend/room-password.mjs';
 function setup(){
  const sql=new DatabaseSync(':memory:');
- for(const f of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql','0004_pvp_coins.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+f,import.meta.url),'utf8'));
+ for(const f of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql','0004_pvp_coins.sql','0005_duel_lobby.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+f,import.meta.url),'utf8'));
  const DB={prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args)||null,all:async()=>({results:sql.prepare(q).all(...args)}),run:async()=>({meta:sql.prepare(q).run(...args)})}}}},batch(s){return Promise.all(s.map(x=>x.run()))}};
  const call=(p,method='GET',cookie='',data)=>api(new Request('https://quiz.test/api/'+p,{method,headers:{Origin:'https://quiz.test','Content-Type':'application/json',Cookie:cookie,...(p==='session'&&method==='POST'?{Authorization:'Bearer '+data}: {})},body:method==='GET'||p==='session'?undefined:JSON.stringify(data)}),{DB,GOOGLE_CLIENT_ID:'test'},async token=>({sub:token,email:token+'@gmail.com',email_verified:true}));
  const login=async id=>{const r=await call('session','POST','',id),cookie=r.headers.get('set-cookie').split(';')[0];await call('profile','PUT',cookie,{displayName:'Người '+id});return cookie;};
  const get=async(p,c)=>(await call('game/'+p,'GET',c)).json();
- const post=(p,c,d)=>call('game/'+p,'POST',c,d);
+ const post=(p,c,d)=>call('game/'+p,'POST',c,p==='create'?{password:'TestPass123',stake:5,...d}:p==='join'?{password:'TestPass123',...d}:d);
  const balance=id=>sql.prepare('SELECT coins FROM wallets WHERE user_id=?').get(id)?.coins;
  const subject=sql.prepare('SELECT subject FROM question_catalog LIMIT 1').get().subject;
  return {sql,call,login,get,post,balance,subject};
@@ -29,9 +30,9 @@ test('wallet initial grant, atomic PvP fees, server grading, one-time prize and 
  const answers=JSON.parse(t.sql.prepare('SELECT questions FROM duels WHERE code=?').get(made.code).questions).map(q=>q.answer);
  assert.equal((await t.post('submit',c,{code:made.code,answers})).status,403);
  await t.post('submit',a,{code:made.code,answers,score:100});await t.post('submit',a,{code:made.code,answers:Array(10).fill(-1)});
- const ended=await (await t.post('submit',b,{code:made.code,answers:Array(10).fill(-1)})).json();assert.equal(ended.outcome,'loss');assert.equal(ended.hostScore,10);assert.equal(ended.guestScore,0);
- assert.equal(t.balance('a'),12);assert.equal(t.balance('b'),5);
- await Promise.all([t.get('room?code='+made.code,a),t.get('room?code='+made.code,b)]);assert.equal(t.balance('a'),12);
+ const ended=await (await t.post('submit',b,{code:made.code,answers:Array(10).fill(-1)})).json();assert.equal(ended.status,'finished');assert(ended.deadline>Date.now(),'both submissions settle before the deadline');assert.equal(ended.outcome,'loss');assert.equal(ended.hostScore,10);assert.equal(ended.guestScore,0);
+ assert.equal(t.balance('a'),11);assert.equal(t.balance('b'),5);
+ await Promise.all([t.get('room?code='+made.code,a),t.get('room?code='+made.code,b)]);assert.equal(t.balance('a'),11);
  assert.equal(t.sql.prepare("SELECT COUNT(*) n FROM coin_ledger WHERE reason='win'").get().n,1);
  assert.equal(t.sql.prepare('SELECT COUNT(*) n FROM duel_seats').get().n,0);
 });
@@ -69,8 +70,8 @@ test('no-funds join rolls back; one submitted player wins after deadline; active
  await t.post('join',b,{code:made.code});await t.post('cancel',a,{code:made.code});assert.equal(t.balance('a'),5);
  await t.post('submit',a,{code:made.code,answers:Array(10).fill(0)});
  t.sql.prepare('UPDATE duels SET deadline=0 WHERE code=?').run(made.code);
- const result=await t.get('room?code='+made.code,a);assert.equal(result.outcome,'win');assert.equal(t.balance('a'),12);assert.equal(t.balance('b'),0);
- await t.post('submit',b,{code:made.code,answers:Array(10).fill(0)});assert.equal(t.balance('a'),12);
+ const result=await t.get('room?code='+made.code,a);assert.equal(result.outcome,'win');assert.equal(t.balance('a'),11);assert.equal(t.balance('b'),0);
+ await t.post('submit',b,{code:made.code,answers:Array(10).fill(0)});assert.equal(t.balance('a'),11);
 });
 test('daily streak uses Vietnam date, grants once, bonus at seven days, resets after a gap',async()=>{
  const t=setup(),a=await t.login('a'),qid=t.sql.prepare('SELECT id FROM question_catalog LIMIT 1').get().id;
@@ -87,4 +88,44 @@ test('daily streak uses Vietnam date, grants once, bonus at seven days, resets a
   const reset=await(await t.post('study',a,{day:vietnamDay(now),answers:[{id:qid,answer:0}]})).json();assert.equal(reset.streak,1);assert.equal(reset.added,2);
   assert.equal(vietnamDay(Date.UTC(2026,11,5,16,59)),'2026-12-05');assert.equal(vietnamDay(Date.UTC(2026,11,5,17)),'2026-12-06');
  }finally{Date.now=realNow;}
+});
+test('password lobby exposes no secrets, rejects wrong passwords without charges and limits attempts',async()=>{
+ const t=setup(),a=await t.login('a'),b=await t.login('b');
+ const password='Test phòng 123',secret=await createPassword(password),other=await createPassword(password);
+ assert.notEqual(secret.salt,other.salt);assert.notEqual(secret.hash,other.hash);
+ assert(await checkPassword(password,secret.salt,secret.hash));assert.equal(await checkPassword('wrong',secret.salt,secret.hash),false);
+ const made=await(await t.post('create',a,{subject:t.subject})).json();
+ t.sql.prepare('UPDATE duels SET rules_version=2,password_salt=?,password_hash=? WHERE code=?').run(secret.salt,secret.hash,made.code);
+ assert.equal((await t.call('game/lobby')).status,401);
+ const lobby=await t.get('lobby',b);assert.equal(lobby.rooms.length,1);assert.equal(lobby.rooms[0].code,made.code);
+ for(const hidden of ['password','password_salt','password_hash','email','host_id','questions'])assert.equal(hidden in lobby.rooms[0],false);
+ assert.equal((await t.post('join',b,{code:made.code,password:'wrong'})).status,403);assert.equal(t.balance('b'),10);
+ assert.equal((await t.post('join',b,{code:made.code,password})).status,200);assert.equal(t.balance('b'),5);
+ assert.equal((await t.get('lobby',b)).rooms.length,0);
+ const c=await t.login('c'),d=await t.login('d');const next=await(await t.post('create',c,{subject:t.subject})).json();
+ t.sql.prepare('UPDATE duels SET rules_version=2,password_salt=?,password_hash=? WHERE code=?').run(secret.salt,secret.hash,next.code);
+ for(let i=0;i<10;i++)assert.equal((await t.post('join',d,{code:next.code,password:'wrong'})).status,403);
+ assert.equal((await t.post('join',d,{code:next.code,password})).status,429);assert.equal(t.balance('d'),10);
+});
+test('new wagers validate stakes, charge the selected amount and pay stake plus exactly 20 percent',async()=>{
+ const t=setup(),a=await t.login('a'),b=await t.login('b');await t.get('wallet',a);await t.get('wallet',b);
+ for(const stake of [0,1,6,5.5,100005,'10'])assert.equal((await t.post('create',a,{subject:t.subject,stake})).status,400);
+ assert.equal((await t.post('create',a,{subject:t.subject,password:''})).status,400);
+ assert.equal((await t.post('create',a,{subject:t.subject,password:'x'.repeat(65)})).status,400);
+ t.sql.prepare("INSERT INTO coin_ledger VALUES ('stake-credit-a','a',10,'test',?)").run(Date.now());
+ t.sql.prepare("INSERT INTO coin_ledger VALUES ('stake-credit-b','b',10,'test',?)").run(Date.now());
+ const r=await(await t.post('create',a,{subject:t.subject,stake:20,winPayout:9999})).json();assert.equal(r.stake,20);assert.equal(r.entryCost,20);assert.equal(r.winPayout,24);assert.equal(t.balance('a'),0);
+ const raw=t.sql.prepare('SELECT password_hash,password_salt FROM duels WHERE code=?').get(r.code);assert(raw.password_hash);assert.notEqual(raw.password_hash,'TestPass123');assert(!JSON.stringify(r).includes(raw.password_hash));
+ await t.post('join',b,{code:r.code});assert.equal(t.balance('b'),0);
+ const answers=JSON.parse(t.sql.prepare('SELECT questions FROM duels WHERE code=?').get(r.code).questions).map(q=>q.answer);
+ await t.post('submit',a,{code:r.code,answers});await t.post('submit',b,{code:r.code,answers:Array(10).fill(-1)});
+ assert.equal(t.balance('a'),24);assert.equal(t.balance('b'),0);await t.get('room?code='+r.code,a);assert.equal(t.balance('a'),24);
+});
+test('pre-existing room rules still charge five and award seven after migration',async()=>{
+ const t=setup(),a=await t.login('a'),b=await t.login('b');await t.get('wallet',a);await t.get('wallet',b);
+ const q=JSON.stringify(Array.from({length:10},(_,i)=>({id:'legacy'+i,question:'Câu cũ',options:['A','B'],answer:0})));
+ t.sql.prepare('INSERT INTO duels(code,host_id,subject,questions,created_at,expires_at) VALUES (?,?,?,?,?,?)').run('LEGACY01','a',t.subject,q,Date.now(),Date.now()+600000);
+ assert.equal((await t.get('lobby',b)).rooms.length,0);
+ await t.post('join',b,{code:'LEGACY01'});await t.post('submit',a,{code:'LEGACY01',answers:Array(10).fill(0)});await t.post('submit',b,{code:'LEGACY01',answers:Array(10).fill(1)});
+ assert.equal(t.balance('a'),12);assert.equal(t.balance('b'),5);
 });

@@ -1,3 +1,4 @@
+import {validPassword,createPassword,checkPassword} from './room-password.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const fail=(error,status=400)=>json({error},status);
 const rows=async s=>(await s.all()).results;
@@ -35,6 +36,7 @@ async function room(db,code,id,now){
  const host=r.host_id===id,finished=['finished','cancelled'].includes(r.status);
  const q=JSON.parse(r.questions),ownAnswers=host?r.host_answers:r.guest_answers;
  return {code:r.code,status:r.status,subject:r.subject,host:person(r.host_id),guest:person(r.guest_id),isHost:host,
+   stake:r.stake,entryCost:r.entry_cost,winPayout:r.win_payout,rulesVersion:r.rules_version,
    expiresAt:r.expires_at,deadline:r.deadline,serverTime:now,submitted:ownAnswers!==null,opponentSubmitted:(host?r.guest_answers:r.host_answers)!==null,
    questions:r.status==='waiting'||r.status==='cancelled'?[]:q.map(x=>finished?x:({id:x.id,question:x.question,options:x.options})),
    ownAnswers:ownAnswers?JSON.parse(ownAnswers):null,
@@ -78,22 +80,37 @@ export async function game(request,env,profile,readBody){
    await db.prepare('UPDATE profiles SET avatar_id=? WHERE user_id=?').bind(avatar,id).run();return json({ok:true,avatar});
  }
  if(path==='/api/game/subjects'&&method==='GET')return json({subjects:await rows(db.prepare('SELECT subject,COUNT(*) count FROM question_catalog GROUP BY subject HAVING COUNT(*)>=10 ORDER BY subject').bind())});
+ if(path==='/api/game/lobby'&&method==='GET'){
+   const offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
+   const rooms=await rows(db.prepare("SELECT d.code,d.subject,d.stake,d.entry_cost AS entryCost,d.win_payout AS winPayout,d.expires_at AS expiresAt,p.display_name AS hostName,p.avatar_id AS avatar,d.host_id=? AS mine FROM duels d JOIN profiles p ON p.user_id=d.host_id WHERE d.status='waiting' AND d.rules_version=2 AND d.expires_at>? AND p.blocked=0 ORDER BY d.created_at DESC,d.code LIMIT 30 OFFSET ?").bind(id,now,offset));
+   return json({rooms,offset,next:rooms.length===30?offset+30:null,serverTime:now});
+ }
  if(path==='/api/game/create'&&method==='POST'){
    if(!profile.display_name)return fail('Hãy đặt tên hiển thị trước khi thách đấu.');
+   if(!validPassword(input.password))return fail('Mật khẩu phòng cần từ 4 đến 64 ký tự.');
+   if(!Number.isSafeInteger(input.stake)||input.stake<5||input.stake>100000||input.stake%5!==0)return fail('Mức cược phải là bội số của 5, từ 5 đến 100.000 coin.');
    await clearExpired(db,id,now);
    if(await db.prepare('SELECT code FROM duel_seats WHERE user_id=?').bind(id).first())return fail('Bạn đang có một phòng. Hãy tiếp tục hoặc hủy phòng chờ.',409);
    const questions=await rows(db.prepare('SELECT id,question,options,answer FROM question_catalog WHERE subject=? ORDER BY RANDOM() LIMIT 10').bind(String(input.subject||'')));
    if(questions.length!==10)return fail('Môn học không hợp lệ.');
    const prepared=questions.map(q=>{const correct='ABCDEF'.indexOf(q.answer),options=shuffle(JSON.parse(q.options).map((text,index)=>({text,index})));return {id:q.id,question:q.question,options:options.map(o=>o.text),answer:options.findIndex(o=>o.index===correct)};});
    const code=roomCode();
-   await db.prepare('INSERT INTO duels(code,host_id,subject,questions,created_at,expires_at) VALUES (?,?,?,?,?,?)').bind(code,id,input.subject,JSON.stringify(prepared),now,now+600000).run();
+   const secret=await createPassword(input.password);
+   await db.prepare('INSERT INTO duels(code,host_id,subject,questions,created_at,expires_at,rules_version,stake,entry_cost,win_payout,password_salt,password_hash) VALUES (?,?,?,?,?,?,2,?,?,?,?,?)').bind(code,id,input.subject,JSON.stringify(prepared),now,now+600000,input.stake,input.stake,input.stake+input.stake/5,secret.salt,secret.hash).run();
    return json(await room(db,code,id,now));
  }
  if(path==='/api/game/join'&&method==='POST'){
    if(!profile.display_name)return fail('Hãy đặt tên hiển thị trước khi thách đấu.');
    const code=String(input.code||'').trim().toUpperCase();await clearExpired(db,id,now);await settle(db,code,now);
-   const existing=await db.prepare('SELECT host_id,guest_id FROM duels WHERE code=?').bind(code).first();
+   const existing=await db.prepare('SELECT host_id,guest_id,status,expires_at,rules_version,password_salt,password_hash FROM duels WHERE code=?').bind(code).first();
    if(existing?.guest_id===id||existing?.host_id===id)return json(await room(db,code,id,now));
+   if(!existing||existing.status!=='waiting'||existing.expires_at<=now)return fail('Phòng không tồn tại, đã hết hạn hoặc đã đủ người.',409);
+   if(existing.rules_version===2){
+     const bucket=Math.floor(now/60000);
+     const attempt=await db.prepare('INSERT INTO duel_join_attempts(user_id,bucket,attempts) VALUES (?,?,1) ON CONFLICT(user_id) DO UPDATE SET bucket=excluded.bucket,attempts=CASE WHEN duel_join_attempts.bucket=excluded.bucket THEN duel_join_attempts.attempts+1 ELSE 1 END WHERE duel_join_attempts.bucket<>excluded.bucket OR duel_join_attempts.attempts<10').bind(id,bucket).run();
+     if(!attempt.meta.changes)return fail('Bạn đã thử quá nhiều lần. Vui lòng chờ một phút.',429);
+     if(!await checkPassword(input.password,existing.password_salt,existing.password_hash))return fail('Mật khẩu phòng không đúng.',403);
+   }
    const changed=await db.prepare("UPDATE duels SET guest_id=?,status='active',started_at=?,deadline=? WHERE code=? AND status='waiting' AND guest_id IS NULL AND host_id<>? AND expires_at>? AND EXISTS(SELECT 1 FROM profiles WHERE user_id=host_id AND blocked=0)").bind(id,now,now+300000,code,id,now).run();
    if(!changed.meta.changes)return fail('Phòng không tồn tại, đã hết hạn hoặc đã đủ người.',409);
    return json(await room(db,code,id,now));

@@ -6,7 +6,7 @@ import { generateKeyPair, SignJWT, createLocalJWKSet, exportJWK } from 'jose';
 import { api, verify } from '../backend/worker.mjs';
 import { progress } from '../progress.js';
 function database() {
-  const sql=new DatabaseSync(':memory:');for(const name of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql','0004_pvp_coins.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+name,import.meta.url),'utf8'));
+  const sql=new DatabaseSync(':memory:');for(const name of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql','0004_pvp_coins.sql','0005_duel_lobby.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+name,import.meta.url),'utf8'));
   return {prepare(query){return {bind(...args){return {first:async()=>sql.prepare(query).get(...args)||null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>({meta:sql.prepare(query).run(...args)})}}}},batch(statements){return Promise.all(statements.map(s=>s.run()));}};
 }
 const data={stats:{'hoa-sinh|hs-001':{n:1,ok:1,last:1}},hist:[],star:{},sess:{mode:'Ôn tập',ids:['hoa-sinh|hs-001'],ans:{'hoa-sinh|hs-001':1},sub:false}};
