@@ -12,3 +12,10 @@ export function dueQuestions(questions, stats, now = Date.now()) {
   return questions.filter(q => stats[q.id]?.sm2?.dueAt <= now)
     .sort((a,b) => stats[a.id].sm2.dueAt - stats[b.id].sm2.dueAt);
 }
+
+// Mastery follows the latest answer and latest memory rating; overdue reviews stay visible separately.
+export function masteryProgress(questions, stats) {
+ const ids=[...new Set(questions.map(q=>q.id))];
+ const learned=ids.filter(id=>stats[id]?.last===1 && stats[id]?.sm2?.quality>=4).length;
+ return {learned,total:ids.length,percent:ids.length?Math.round(learned/ids.length*100):0};
+}

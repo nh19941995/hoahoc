@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {review,dueQuestions} from '../sm2.js';
+import {review,dueQuestions,masteryProgress} from '../sm2.js';
 import {progress} from '../progress.js';
 
 test('SM-2 intervals, ease floor, failure and relearning',()=>{
@@ -32,4 +32,13 @@ test('exam deadline survives cloud restore and rejects invalid timestamps',()=>{
  const data={stats:{},hist:[],sess:{mode:'Thi thử',ids:['a'],ans:{},sub:false,deadline:1800000000000}};
  assert.equal(progress(data).sess.deadline,data.sess.deadline);
  for(const deadline of [-1,0,'tomorrow',NaN])assert.throws(()=>progress({...data,sess:{...data.sess,deadline}}));
+});
+
+test('subject mastery counts only current subject, latest correct and remembered questions',()=>{
+ const questions=Array.from({length:20},(_,i)=>({id:'q'+i}));
+ const stats=Object.fromEntries(questions.slice(0,7).map(q=>[q.id,{last:1,sm2:{quality:4}}]));
+ stats.q7={last:0,sm2:{quality:5}};stats.q8={last:1,sm2:{quality:3}};stats.q9={last:1};stats.other={last:1,sm2:{quality:5}};
+ assert.deepEqual(masteryProgress(questions,stats),{learned:7,total:20,percent:35});
+ assert.deepEqual(masteryProgress([],stats),{learned:0,total:0,percent:0});
+ assert.equal(masteryProgress([{id:'q0'},{id:'q0'}],stats).percent,100);
 });

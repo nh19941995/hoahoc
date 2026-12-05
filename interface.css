@@ -78,3 +78,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .lobby-room button { flex:1 1 120px; }
 .duel-questions .opt:disabled { opacity:1; cursor:default; }
 @media(max-width:420px){.avatar-shop{grid-template-columns:1fr 1fr}.avatar-card{padding:14px 8px}.avatar-card .game-avatar{width:110px;height:110px}.avatar-card h3{font-size:1rem}}
+
+/* Fill each subject card to its remembered-question percentage. */
+.subjects button,.subjects button.p{overflow:hidden;background:var(--card);isolation:isolate}
+.subjects button::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--mastery,0%);background:var(--okbg);border-bottom:4px solid var(--ok);z-index:-1;pointer-events:none}
+.subjects button.p{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.subjects .subject-mastery{display:block;margin-top:9px;font-weight:650;color:var(--ok);opacity:1}
