@@ -55,7 +55,7 @@
   ],
   "chapters": [
     {
-      "name": "BÀI 1. TẾ BÀO VÀ HỆ THỐNG TẾ BÀO - TIẾT 1",
+      "name": "BÀI 1. TẾ BÀO VÀ HỆ THỐNG TẾ BÀO",
       "questions": [
         {
           "id": "shdt-001",
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 1",
+      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO",
       "questions": [
         {
           "id": "shdt-010",
@@ -455,12 +455,7 @@
           "explain": "Bắt đầu bằng tình huống, phân tích cấu trúc để giải thích chức năng rồi kiểm tra căn cứ thể hiện vận dụng kiến thức. Những phương án chỉ chú thích hay ghi nhớ chưa đạt mục tiêu này tốt bằng.",
           "answer": "C",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 2",
-      "questions": [
+        },
         {
           "id": "shdt-021",
           "sourceNo": 1,
@@ -657,12 +652,7 @@
           "explain": "Lần theo đường đi từ dữ kiện rồi nêu bằng chứng giúp học viên giải thích từng khâu và phát hiện sự gán nhầm chức năng; bước tự điều chỉnh hoàn tất vòng kiểm tra.",
           "answer": "B",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 3",
-      "questions": [
+        },
         {
           "id": "shdt-031",
           "sourceNo": 1,
@@ -859,12 +849,7 @@
           "explain": "Nhận dữ kiện rồi giải thích lựa chọn và tự điều chỉnh buộc học viên phân biệt tiêu hóa nội bào, xử lý peroxide và chức năng của các lạp thể bằng căn cứ cụ thể.",
           "answer": "B",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 4",
-      "questions": [
+        },
         {
           "id": "shdt-041",
           "sourceNo": 1,
@@ -1061,12 +1046,7 @@
           "explain": "Nhận dữ kiện, giải thích và nêu căn cứ kiểm tra khả năng vận dụng; tự điều chỉnh giúp phát hiện lỗi. Các chuỗi chỉ nhận diện hoặc ghép chức năng thiên về ghi nhớ.",
           "answer": "B",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 5",
-      "questions": [
+        },
         {
           "id": "shdt-051",
           "sourceNo": 1,
@@ -1283,12 +1263,7 @@
           "explain": "rARN là thành phần thiết yếu của ribosome. Giảm tổng hợp rARN tại hạch nhân ảnh hưởng trực tiếp tạo các tiểu đơn vị, từ đó giảm khả năng dịch mã.",
           "answer": "A",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 6",
-      "questions": [
+        },
         {
           "id": "shdt-062",
           "sourceNo": 1,
@@ -1504,12 +1479,7 @@
           "explain": "Bơm bình thường duy trì Na⁺ cao ở ngoài và K⁺ cao ở trong. Khi bị ức chế, các dòng rò làm gradien giảm dần; khuếch tán thụ động không vì vậy mất hoàn toàn.",
           "answer": "C",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 7",
-      "questions": [
+        },
         {
           "id": "shdt-074",
           "sourceNo": 1,
@@ -1687,12 +1657,7 @@
           "explain": "Nêu căn cứ rồi tự điều chỉnh giúp kiểm tra lập luận đứng sau đáp án. Thêm thuật ngữ, hình hoặc câu nhận diện không trực tiếp giải quyết thiếu sót này.",
           "answer": "B",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 8",
-      "questions": [
+        },
         {
           "id": "shdt-084",
           "sourceNo": 1,
@@ -1873,7 +1838,7 @@
       ]
     },
     {
-      "name": "BÀI 3. SỰ PHÂN CHIA TẾ BÀO - TIẾT 1",
+      "name": "BÀI 3. SỰ PHÂN CHIA TẾ BÀO",
       "questions": [
         {
           "id": "shdt-094",
@@ -2055,7 +2020,7 @@
       ]
     },
     {
-      "name": "BÀI 4. SỰ PHÁT SINH GIAO TỬ Ở NGƯỜI - TIẾT 1",
+      "name": "BÀI 4. SỰ PHÁT SINH GIAO TỬ Ở NGƯỜI",
       "questions": [
         {
           "id": "shdt-104",
@@ -2276,7 +2241,7 @@
       ]
     },
     {
-      "name": "BÀI 5. SINH HỌC PHÁT TRIỂN - TIẾT 1",
+      "name": "BÀI 5. SINH HỌC PHÁT TRIỂN",
       "questions": [
         {
           "id": "shdt-115",
@@ -2454,12 +2419,7 @@
           "explain": "D tích hợp cấu tạo giao tử, các loại trứng, thụ tinh và cơ chế ngăn đa tinh, đồng thời yêu cầu vận dụng dữ kiện và tự sửa kết luận có căn cứ.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 5. SINH HỌC PHÁT TRIỂN - TIẾT 2",
-      "questions": [
+        },
         {
           "id": "shdt-125",
           "sourceNo": 1,
@@ -2676,12 +2636,7 @@
           "explain": "Tín hiệu của mô này làm thay đổi hướng biệt hóa của mô khác là cảm ứng phôi. Hiện tượng này khác với việc chỉ tăng số tế bào bằng phân cắt.",
           "answer": "B",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 5. SINH HỌC PHÁT TRIỂN - TIẾT 3",
-      "questions": [
+        },
         {
           "id": "shdt-137",
           "sourceNo": 1,
@@ -2878,12 +2833,7 @@
           "explain": "Sơ đồ kết hợp tình huống, giải thích, căn cứ và tự điều chỉnh kiểm tra cả tổ chức kiến thức lẫn vận dụng. Chỉ dự đoán tên giai đoạn chưa bao phủ mục tiêu.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 5. SINH HỌC PHÁT TRIỂN - TIẾT 4",
-      "questions": [
+        },
         {
           "id": "shdt-147",
           "sourceNo": 1,
@@ -3084,7 +3034,7 @@
       ]
     },
     {
-      "name": "BÀI 6. CÁC QUY LUẬT DI TRUYỀN - TIẾT 1",
+      "name": "BÀI 6. CÁC QUY LUẬT DI TRUYỀN",
       "questions": [
         {
           "id": "shdt-157",
@@ -3282,12 +3232,7 @@
           "explain": "D kết nối thuật ngữ với phép lai và quy luật, yêu cầu giải thích, kiểm tra giả thuyết và tự sửa. Điều này bao quát mục tiêu hơn việc chỉ lập bảng thuật ngữ.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 6. CÁC QUY LUẬT DI TRUYỀN - TIẾT 2",
-      "questions": [
+        },
         {
           "id": "shdt-167",
           "sourceNo": 1,
@@ -3484,12 +3429,7 @@
           "explain": "Sơ đồ cần liên kết cơ chế phân ly, kết quả biến dị và các dạng tương tác; dữ kiện, căn cứ và tự kiểm tra giúp đánh giá vận dụng đầy đủ hơn.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 6. CÁC QUY LUẬT DI TRUYỀN - TIẾT 3",
-      "questions": [
+        },
         {
           "id": "shdt-177",
           "sourceNo": 1,
@@ -3686,12 +3626,7 @@
           "explain": "D bao phủ đủ đơn gen, nhiều alen, đa gen và đa nhân tố, đồng thời có tình huống và tự kiểm tra bằng chứng. Các phương án còn lại thiếu một phần phạm vi.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 6. CÁC QUY LUẬT DI TRUYỀN - TIẾT 4",
-      "questions": [
+        },
         {
           "id": "shdt-187",
           "sourceNo": 1,
@@ -3892,7 +3827,7 @@
       ]
     },
     {
-      "name": "BÀI 7. DI TRUYỀN GIỚI TÍNH VÀ BỆNH HỌC DI TRUYỀN GIỚI TÍNH - TIẾT 1",
+      "name": "BÀI 7. DI TRUYỀN GIỚI TÍNH VÀ BỆNH HỌC DI TRUYỀN GIỚI TÍNH",
       "questions": [
         {
           "id": "shdt-197",
@@ -4114,7 +4049,7 @@
       ]
     },
     {
-      "name": "BÀI 8. NHIỄM SẮC THỂ NGƯỜI VÀ BỆNH HỌC NHIỄM SẮC THỂ - TIẾT 1",
+      "name": "BÀI 8. NHIỄM SẮC THỂ NGƯỜI VÀ BỆNH HỌC NHIỄM SẮC THỂ",
       "questions": [
         {
           "id": "shdt-208",
@@ -4312,12 +4247,7 @@
           "explain": "Thiết kế cần phối hợp hình thái, vật thể Barr và karyotype, đồng thời giải thích và kiểm tra bằng dữ kiện. D bao quát đủ nội dung và bước tự sửa.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 8. NHIỄM SẮC THỂ NGƯỜI VÀ BỆNH HỌC NHIỄM SẮC THỂ - TIẾT 2",
-      "questions": [
+        },
         {
           "id": "shdt-218",
           "sourceNo": 1,
@@ -4514,12 +4444,7 @@
           "explain": "Có cả dòng 46,XY và 47,XY,+21 là bằng chứng nhiều dòng tế bào, phù hợp khảm trisomy 21. Dòng bình thường không xóa bỏ ý nghĩa của dòng +21.",
           "answer": "C",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 8. NHIỄM SẮC THỂ NGƯỜI VÀ BỆNH HỌC NHIỄM SẮC THỂ - TIẾT 3",
-      "questions": [
+        },
         {
           "id": "shdt-229",
           "sourceNo": 1,
@@ -4716,12 +4641,7 @@
           "explain": "D tích hợp các trisomy và NST giới, đọc karyotype, kiểm tra mẫu, giải thích có căn cứ và điều chỉnh; tránh kết luận chỉ theo hình ảnh chưa được xác nhận.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 8. NHIỄM SẮC THỂ NGƯỜI VÀ BỆNH HỌC NHIỄM SẮC THỂ - TIẾT 4",
-      "questions": [
+        },
         {
           "id": "shdt-239",
           "sourceNo": 1,
@@ -4961,7 +4881,7 @@
       ]
     },
     {
-      "name": "BÀI 9. SINH HỌC PHÂN TỬ - TIẾT 1",
+      "name": "BÀI 9. SINH HỌC PHÂN TỬ",
       "questions": [
         {
           "id": "shdt-251",
@@ -5159,12 +5079,7 @@
           "explain": "D bao phủ thành phần nucleotide, bổ sung, bán bảo tồn, chiều tổng hợp và so sánh hai nhóm, kèm vận dụng và kiểm chứng; các phương án còn lại bỏ một số nội dung.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 9. SINH HỌC PHÂN TỬ - TIẾT 2",
-      "questions": [
+        },
         {
           "id": "shdt-261",
           "sourceNo": 1,
@@ -5361,12 +5276,7 @@
           "explain": "D tích hợp ba loại ARN, phiên mã, xử lý tiền mARN và so sánh nhân sơ–nhân chuẩn; yêu cầu vận dụng cùng kiểm tra căn cứ giúp đánh giá hiểu cơ chế.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 9. SINH HỌC PHÂN TỬ - TIẾT 3",
-      "questions": [
+        },
         {
           "id": "shdt-271",
           "sourceNo": 1,
@@ -5543,12 +5453,7 @@
           "explain": "D nối thành phần protein, mã bộ ba, AUG, tARN, ribosome và dịch mã; có tình huống và kiểm tra bằng chứng, đáp ứng phạm vi đầy đủ nhất.",
           "answer": "D",
           "answerOrigin": "assistant-solved"
-        }
-      ]
-    },
-    {
-      "name": "BÀI 9. SINH HỌC PHÂN TỬ - TIẾT 4",
-      "questions": [
+        },
         {
           "id": "shdt-281",
           "sourceNo": 1,
@@ -5749,7 +5654,7 @@
       ]
     },
     {
-      "name": "BÀI 10. NGUYÊN LÝ SINH THÁI - TIẾT 1",
+      "name": "BÀI 10. NGUYÊN LÝ SINH THÁI",
       "questions": [
         {
           "id": "shdt-291",

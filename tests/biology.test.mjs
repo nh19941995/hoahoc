@@ -5,7 +5,7 @@ import {DatabaseSync} from 'node:sqlite';
 const bank=JSON.parse(readFileSync(new URL('../mon-hoc/sinh-hoc-di-truyen.json',import.meta.url),'utf8'));
 test('biology source coverage, answer bounds, explanations and backend catalogue agree',()=>{
  const scored=bank.chapters.flatMap(c=>c.questions),review=bank.reviewQuestions,all=[...scored,...review];
- assert.equal(scored.length,292);assert.equal(review.length,8);assert.equal(all.length,300);assert.equal(bank.chapters.length,29);
+ assert.equal(scored.length,292);assert.equal(review.length,8);assert.equal(all.length,300);assert.equal(bank.chapters.length,10);
  assert.deepEqual(all.map(q=>q.sourceSequence).sort((a,b)=>a-b),Array.from({length:300},(_,i)=>i+1));
  assert.equal(new Set(all.map(q=>q.id)).size,300);
  assert.equal(all.filter(q=>q.options.length===2).length,90);
