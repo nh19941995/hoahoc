@@ -1,3 +1,4 @@
+import {initFriends,openFriends} from './friends.js';
 import {initGame,openGame,coinLabel} from './game.js';
 import {avatarMarkup} from './avatars.js';
 import {currentUser,apiRequest,updateProfile} from './cloud.js';
@@ -30,12 +31,12 @@ function pager(offset,count,limit,load){
 }
 export function mountCommunity(){
  document.querySelectorAll('[data-community-menu]').forEach(el=>{
-   const u=currentUser();el.innerHTML=`<button data-panel="ranking">🏆 Bảng xếp hạng${u?'':' · Đăng nhập để xem'}</button><button data-panel="messages">Nhắn tin cho admin</button>${u?`<button data-panel="pvp">⚔ PvP 1v1</button><button data-panel="wallet">${coinLabel()}</button><button data-panel="profile">Tên hiển thị</button>`:''}${u?.isAdmin?'<button data-panel="admin">Quản trị</button>':''}`;
-   el.querySelectorAll('button').forEach(b=>b.onclick=()=>({ranking:ranking,messages:messages,profile:profile,admin:adminUsers,pvp:()=>openGame('pvp'),wallet:()=>openGame('wallet')})[b.dataset.panel]());
+   const u=currentUser();el.innerHTML=`<button data-panel="ranking">🏆 Bảng xếp hạng${u?'':' · Đăng nhập để xem'}</button><button data-panel="messages">Nhắn tin cho admin</button>${u?`<button data-panel="pvp">⚔ PvP 1v1</button><button data-panel="wallet">${coinLabel()}</button><button data-panel="friends">👥 Bạn bè</button><button data-panel="profile">Hồ sơ</button>`:''}${u?.isAdmin?'<button data-panel="admin">Quản trị</button>':''}`;
+   el.querySelectorAll('button').forEach(b=>b.onclick=()=>({friends:openFriends,ranking:ranking,messages:messages,profile:profile,admin:adminUsers,pvp:()=>openGame('pvp'),wallet:()=>openGame('wallet')})[b.dataset.panel]());
  });
 }
 export function initCommunity({login,lookup}){
- loginAction=login;questionLookup=lookup;initGame({login});
+ loginAction=login;questionLookup=lookup;initGame({login});initFriends({profile,login});
  window.addEventListener('quiz-account-changed',()=>{
    mountCommunity();const u=currentUser();
    if(u&&!u.displayName&&prompted!==u.userId){prompted=u.userId;queueMicrotask(profile);}
@@ -44,11 +45,11 @@ export function initCommunity({login,lookup}){
  mountCommunity();
 }
 async function profile(){
- show('Tên hiển thị của bạn');if(!requireLogin())return;
- content.innerHTML=`${avatarMarkup(currentUser().avatar,80)}<p>Tên này xuất hiện trên bảng xếp hạng. Email không hiển thị cho người học khác.</p><form><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
+ show('Hồ sơ của bạn');if(!requireLogin())return;
+ content.innerHTML=`${avatarMarkup(currentUser().avatar,80)}<p>Tên này xuất hiện trên bảng xếp hạng. Email không hiển thị cho người học khác.</p><form><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><label>Username để bạn bè tìm<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" autocomplete="username" placeholder="Ví dụ: trong_hieu" value="${esc(currentUser().username||'')}"></label><p class="mut">Username là duy nhất, gồm 3–24 chữ không dấu, số hoặc dấu gạch dưới. Không phân biệt chữ hoa/thường.</p><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
  const form=content.querySelector('form');form.onsubmit=async e=>{
    e.preventDefault();const b=form.querySelector('button');b.disabled=true;
-   try{const u=await post('profile',{displayName:form.elements.displayName.value},'PUT');updateProfile(u);dialog.close();}
+   try{const u=await post('profile',{displayName:form.elements.displayName.value,...(form.elements.username.value.trim()?{username:form.elements.username.value}:{})},'PUT');updateProfile(u);dialog.close();}
    catch(err){form.querySelector('[role=status]').textContent=err.message;}finally{b.disabled=false;}
  };
 }

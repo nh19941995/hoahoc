@@ -84,3 +84,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .subjects button::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--mastery,0%);background:var(--okbg);border-bottom:4px solid var(--ok);z-index:-1;pointer-events:none}
 .subjects button.p{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
 .subjects .subject-mastery{display:block;margin-top:9px;font-weight:650;color:var(--ok);opacity:1}
+
+.friend-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}.friend-card>div{flex:1;min-width:0}.friend-card p{margin:4px 0}.friend-card .row{margin-top:10px}.friend-presence{color:var(--mut);font-size:.85rem}.friend-presence.is-online{color:var(--ok);font-weight:650}
+
+.login-benefits ul{padding-left:22px;display:grid;gap:10px}.login-benefits li{line-height:1.55}.login-benefits h3{margin-top:12px}

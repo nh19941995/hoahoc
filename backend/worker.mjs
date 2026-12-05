@@ -1,3 +1,4 @@
+import { friends } from './friends.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { progress, MAX_BYTES } from '../progress.js';
 import { community, publicSession } from './community.mjs';
@@ -77,6 +78,7 @@ export async function api(request, env, authenticate = verify) {
       }
       return json({error:'Không hỗ trợ thao tác.'},405);
     }
+    if(path==='/api/friends'||path.startsWith('/api/friends/'))return await friends(request,env,profile,body,tokenHash);
     if(path.startsWith('/api/game/'))return await game(request,env,profile,body);
     if(path!=='/api/backup')return await community(request,env,profile,body);
     if (request.method === 'GET') {

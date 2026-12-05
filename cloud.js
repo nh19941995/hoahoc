@@ -36,6 +36,7 @@ function render() {
   if(!host?.isConnected) return;
   host.innerHTML=`<h2>Đăng nhập và sao lưu tự động</h2><div class="card cloud-card">
   <p>Đăng nhập Google để tự động sao lưu tiến độ và lịch ôn. Bản thay đổi mới hơn sẽ được dùng trên các thiết bị.</p>
+  ${!user?'<section class="login-benefits" aria-label="Các chức năng khi đăng nhập"><h3>Đăng nhập miễn phí để mở thêm</h3><ul><li><b>Đồng bộ mọi thiết bị:</b> tự lưu tiến độ, bài đang làm và lịch ôn SM-2; dùng bản thay đổi mới hơn.</li><li><b>Bảng xếp hạng:</b> xem thành tích của bạn và người học khác.</li><li><b>Kết bạn:</b> đặt username, tìm bạn, gửi lời mời và xem bạn bè đang online.</li><li><b>PvP 1v1:</b> tạo phòng có mật khẩu, vào sảnh chờ và đấu cùng bạn bè bằng coin.</li><li><b>Streak và avatar:</b> hoàn thành bài mỗi ngày để nhận coin, dùng coin mua avatar. Tài khoản mới nhận 10 coin.</li><li><b>Góp ý và hỗ trợ:</b> báo cáo đáp án sai, nhắn tin cho admin và xem phản hồi.</li></ul><p class="mut">Không đăng nhập vẫn luyện tập, thi thử và ôn SM-2 được; tiến độ lưu trên trình duyệt đang dùng.</p></section>':''}
   <p role="status" aria-live="polite">${esc(status)}</p>
   ${user?`<p><b>${esc(user.email || 'Tài khoản Google')}</b></p><div class="row"><button id="cloud-sync" ${busy?'disabled':''}>Đồng bộ ngay</button><button id="cloud-logout" ${busy?'disabled':''}>Đăng xuất</button><button id="cloud-delete" ${busy?'disabled':''}>Xóa bản cloud và đăng xuất</button></div>`:
   `<div id="google-signin"></div><button id="cloud-login" ${!config?.enabled?'disabled':''}>Đăng nhập bằng Google</button>`}

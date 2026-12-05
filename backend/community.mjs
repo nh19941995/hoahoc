@@ -1,5 +1,6 @@
+import {normalizeUsername,validUsername} from './friends.mjs';
 export const isAdmin = (profile,env) => !!env.ADMIN_EMAIL && profile.email_verified === 1 && profile.email.toLowerCase() === env.ADMIN_EMAIL.toLowerCase();
-export const publicSession = (profile,env) => ({userId:profile.user_id,email:profile.email,displayName:profile.display_name,avatar:profile.avatar_id||'default',isAdmin:isAdmin(profile,env)});
+export const publicSession = (profile,env) => ({userId:profile.user_id,email:profile.email,displayName:profile.display_name,username:profile.username||null,avatar:profile.avatar_id||'default',isAdmin:isAdmin(profile,env)});
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const fail=(message,status=400)=>json({error:message},status);
 const text=(v,min,max)=>typeof v==='string' && v.trim().length>=min && v.trim().length<=max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
@@ -22,8 +23,11 @@ export async function community(request,env,profile,readBody) {
  if(path==='/api/profile'&&method==='PUT'){
    if(!text(input?.displayName,2,40))return fail('Tên hiển thị cần từ 2 đến 40 ký tự.');
    const name=input.displayName.trim().replace(/\s+/g,' ');
-   await db.prepare('UPDATE profiles SET display_name=? WHERE user_id=?').bind(name,profile.user_id).run();
-   return json({...publicSession(profile,env),displayName:name});
+   let username=profile.username||null;
+   if(input.username!==undefined){username=normalizeUsername(input.username);if(!validUsername(username))return fail('Username cần 3–24 ký tự: chữ không dấu, số, dấu gạch dưới; bắt đầu bằng chữ hoặc số.');}
+   try{if(input.username!==undefined)await db.prepare('UPDATE profiles SET display_name=?,username=? WHERE user_id=?').bind(name,username,profile.user_id).run();else await db.prepare('UPDATE profiles SET display_name=? WHERE user_id=?').bind(name,profile.user_id).run();}
+   catch(e){if(String(e.message).includes('UNIQUE'))return fail('Username đã được sử dụng. Hãy chọn tên khác.',409);throw e;}
+   return json({...publicSession(profile,env),displayName:name,username});
  }
  if(path==='/api/leaderboard'&&method==='GET'){
    const ranked=scores+`, ranked AS (SELECT user_id,display_name,avatar_id,correct,answered,DENSE_RANK() OVER(ORDER BY correct DESC) rank FROM scores WHERE blocked=0 AND display_name<>'')`;
