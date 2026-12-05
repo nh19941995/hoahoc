@@ -27,3 +27,9 @@ test('cloud round trip retains scheduling and zero grade; legacy progress still 
   assert.deepEqual(progress({stats:{a:{n:1,ok:0,last:0}},hist:[]}).stats.a,{n:1,ok:0,last:0});
   assert.throws(()=>progress({...data,stats:{a:{n:1,ok:0,last:0,sm2:{...sm2,ease:NaN}}}}));
 });
+
+test('exam deadline survives cloud restore and rejects invalid timestamps',()=>{
+ const data={stats:{},hist:[],sess:{mode:'Thi thử',ids:['a'],ans:{},sub:false,deadline:1800000000000}};
+ assert.equal(progress(data).sess.deadline,data.sess.deadline);
+ for(const deadline of [-1,0,'tomorrow',NaN])assert.throws(()=>progress({...data,sess:{...data.sess,deadline}}));
+});

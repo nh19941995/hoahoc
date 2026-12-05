@@ -80,3 +80,5 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 Migration 0005 giữ entry_cost/win_payout riêng cho từng phòng: trận cũ vẫn theo phí 5/thưởng 7, không bị đổi luật giữa chừng. Chỉ phòng mới có mật khẩu hiện ở sảnh. API sảnh không trả email, ID tài khoản, mật khẩu/hash/salt hay câu hỏi; phòng đầy/hết hạn/chủ phòng bị chặn không xuất hiện. Mật khẩu dùng PBKDF2-SHA256 với salt ngẫu nhiên; giới hạn 10 lần thử vào phòng/tài khoản/phút. Không lưu mật khẩu vào localStorage.
 
 Đã kiểm tra 16 nhóm test, cùng mô phỏng hai trình duyệt: chọn phòng ở sảnh, sai/đúng mật khẩu, cược 10 trả 12, kết quả trước hạn và trong dưới 4,5 giây ở người nộp trước, giữ luật trận cũ, không trừ coin khi sai mật khẩu.
+
+Thi thử: chọn số câu và thời gian (phút), lấy ngẫu nhiên từ nội dung đang chọn. Nộp bài hoặc hết giờ sẽ chấm trên thang 10; câu bỏ trống tính sai. Mốc hết giờ được lưu cùng tiến độ, không đặt lại khi tải lại trang. Nếu đóng web, bài hết hạn được chấm khi mở lại. Phòng PvP chờ có nút Xóa phòng ngay tại sảnh và trong phòng, hoàn coin; không thể tạo thêm phòng khi còn phòng chờ hoặc trận đang đấu.
