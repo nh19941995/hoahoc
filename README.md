@@ -85,6 +85,6 @@ Thi thử: chọn số câu và thời gian (phút), lấy ngẫu nhiên từ n�
 
 ## Bộ Sinh học đại cương và Di truyền
 
-Nguồn: `Bộ câu hỏi trắc nghiệm  gửi Sinh viên (1).docx`, Trường Cao đẳng Y tế Hà Tĩnh. Giữ đủ 300 mục (90 đúng/sai, 210 lựa chọn) gộp theo 10 bài (nguồn gồm 29 tiết); 292 mục có đáp án do trợ lý giải và lời giải, 8 mục thiếu dữ kiện hoặc chưa có đáp án duy nhất được giữ trong Cài đặt, không tính điểm. Đây chưa phải đáp án giảng viên xác nhận. Mã shdt-001…shdt-300 ổn định theo thứ tự trong tài liệu; sourceNo giữ số câu từng tiết nên có số lặp. Tách ba ghi chú biên tập khỏi phương án, bổ sung nhãn A bị thiếu cho lựa chọn Đúng ở Bài 1 câu 6, bỏ ký tự b dư sau dấu hỏi ở mục 278.
+Nguồn: `Bộ câu hỏi trắc nghiệm  gửi Sinh viên (1).docx`, Trường Cao đẳng Y tế Hà Tĩnh. Giữ đủ 300 mục (90 đúng/sai, 210 lựa chọn) gộp theo 10 bài (nguồn gồm 29 tiết); 300 mục có đáp án và lời giải; 8 đáp án do người dùng cung cấp được đưa vào chấm điểm, kèm ghi chú “Cần đối chiếu giáo trình” trong từng lời giải. Đây chưa phải đáp án giảng viên xác nhận. Mã shdt-001…shdt-300 ổn định theo thứ tự trong tài liệu; sourceNo giữ số câu từng tiết nên có số lặp. Tách ba ghi chú biên tập khỏi phương án, bổ sung nhãn A bị thiếu cho lựa chọn Đúng ở Bài 1 câu 6, bỏ ký tự b dư sau dấu hỏi ở mục 278.
 
-Danh mục backend được bổ sung bởi migration 0006_biology_catalog.sql để hỗ trợ PvP, streak, báo cáo và xếp hạng. Các câu đối chiếu không được thêm vào danh mục chấm điểm.
+Danh mục backend được bổ sung bởi migration 0006_biology_catalog.sql để hỗ trợ PvP, streak, báo cáo và xếp hạng. Migration 0007_biology_confirmed_answers.sql bổ sung 8 câu được người dùng xác nhận vào danh mục chấm điểm; ghi chú đối chiếu giáo trình vẫn được giữ.

@@ -6,10 +6,11 @@
     "sha256": "a34ea6ef36073af09bc75efdb6b2bd32f25582c7e90c6a825f8de39349bc8ca9",
     "institution": "Trường Cao đẳng Y tế Hà Tĩnh",
     "documentQuestionCount": 300,
-    "questionCount": 292,
-    "reviewQuestionCount": 8,
-    "status": "complete-with-review",
-    "note": "Đã xử lý 300 câu trong tài liệu: 292 câu có đáp án và giải thích, 8 câu cần đối chiếu không tính điểm (xem trong Cài đặt). Đáp án do trợ lý giải, chưa phải đáp án chính thức của giảng viên. Giữ thứ tự câu và số câu của từng tiết; đề có chỗ trùng số, bỏ số và lặp nội dung. Ba ghi chú biên tập lẫn trong phương án đã được tách bỏ."
+    "questionCount": 300,
+    "reviewQuestionCount": 0,
+    "status": "complete",
+    "note": "Đủ 300 câu, gộp theo 10 bài, có đáp án và giải thích. 8 đáp án bổ sung theo bảng người dùng cung cấp vẫn được ghi chú “Cần đối chiếu giáo trình” trong lời giải và được tính điểm. Các đáp án còn lại do trợ lý giải, chưa phải đáp án chính thức của giảng viên. Giữ thứ tự câu và số câu của từng tiết; đề có chỗ trùng số, bỏ số và lặp nội dung. Ba ghi chú biên tập lẫn trong phương án đã được tách bỏ.",
+    "textbookReviewQuestionCount": 8
   },
   "references": [
     {
@@ -1442,6 +1443,27 @@
           "answerOrigin": "assistant-solved"
         },
         {
+          "id": "shdt-071",
+          "sourceNo": 10,
+          "sourceSequence": 71,
+          "lesson": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 6",
+          "level": "Sáng tạo | MT4, MT5, MT6",
+          "q": "Nhóm thiết kế một sản phẩm học tập ngắn về vận chuyển thụ động và các yếu tố ảnh hưởng khuếch tán qua màng. Phương án nào thể hiện rõ nhất khả năng vận dụng và kiểm chứng kết quả?",
+          "options": [
+            "Tình huống → xác định yếu tố → dự đoán tốc độ → đối chiếu kết quả.",
+            "Dữ kiện → lựa chọn cơ chế → giải thích kết quả → so sánh với mẫu.",
+            "Ví dụ thực tế → phân tích yếu tố → dự đoán hướng khuếch tán → điều chỉnh kết luận.",
+            "Mô hình → nhận diện quá trình → xác định yếu tố → kiểm tra đáp án."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần đối chiếu giáo trình. Đáp án A theo bảng người dùng cung cấp.\n\nChuỗi tình huống → xác định yếu tố → dự đoán tốc độ → đối chiếu kết quả cho phép vận dụng kiến thức khuếch tán và kiểm tra dự đoán bằng dữ kiện.",
+          "answer": "A",
+          "answerOrigin": "user-confirmed",
+          "needsTextbookReview": true
+        },
+        {
           "id": "shdt-072",
           "sourceNo": 11,
           "sourceSequence": 72,
@@ -1518,6 +1540,26 @@
           "explain": "Khuếch tán đơn thuần qua lớp lipid; khuếch tán được hỗ trợ nhờ protein nhưng vẫn thụ động; vận chuyển chủ động cần năng lượng và có thể ngược gradien.",
           "answer": "A",
           "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "shdt-076",
+          "sourceNo": 3,
+          "sourceSequence": 76,
+          "lesson": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 7",
+          "level": "Áp dụng | MT4, MT5",
+          "q": "Tình huống này phù hợp với Vận chuyển chủ động: Cần protein vận tải hoặc bơm, tiêu tốn năng lượng và có thể đi ngược gradien.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Cần đối chiếu giáo trình. Đáp án A theo bảng người dùng cung cấp.\n\nPhần mô tả vận chuyển chủ động là đúng: cần protein vận tải, dùng năng lượng trực tiếp hoặc gián tiếp và có thể đưa chất ngược gradien điện hóa. Đề chưa nêu tình huống cụ thể nên lời giải này chỉ xác nhận phần mô tả cơ chế.",
+          "answer": "A",
+          "answerOrigin": "user-confirmed",
+          "needsTextbookReview": true
         },
         {
           "id": "shdt-077",
@@ -1816,6 +1858,27 @@
           "answerOrigin": "assistant-solved"
         },
         {
+          "id": "shdt-092",
+          "sourceNo": 9,
+          "sourceSequence": 92,
+          "lesson": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 8",
+          "level": "Đánh giá | MT4, MT5",
+          "q": "Một sinh viên khẳng định: “Màng lõm vào để thu nhận dịch ngoại bào.” Khi đối chiếu với kiến thức về vận chuyển bằng túi, nhận xét nào phù hợp nhất?",
+          "options": [
+            "Nhận định phù hợp với cơ chế tạo túi, nhưng cần xác định rõ chiều vận chuyển của vật chất.",
+            "Nhận định phù hợp với ngoại thực bào vì màng thay đổi hình dạng khi trao đổi vật chất.",
+            "Nhận định cần xem xét lại vì thu nhận dịch ngoại bào liên quan đến sự lõm vào và tạo túi của màng.",
+            "Nhận định có thể chấp nhận nếu dịch ngoại bào được đưa vào tế bào qua màng sinh chất."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần đối chiếu giáo trình. Đáp án A theo bảng người dùng cung cấp.\n\nMàng lõm vào và tạo túi chứa dịch ngoại bào là ẩm bào, đưa vật chất từ ngoài vào trong tế bào. Cần xác định chiều này để phân biệt với xuất bào, khi túi hòa màng và giải phóng chất ra ngoài.",
+          "answer": "A",
+          "answerOrigin": "user-confirmed",
+          "needsTextbookReview": true
+        },
+        {
           "id": "shdt-093",
           "sourceNo": 10,
           "sourceSequence": 93,
@@ -1996,6 +2059,27 @@
           "explain": "Chưa nhân đôi ADN nhưng vẫn tăng trưởng phù hợp pha G1 của tế bào đang trong chu kỳ. Pha G2 và nguyên phân xảy ra sau pha S, nên không phù hợp dữ kiện.",
           "answer": "A",
           "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "shdt-102",
+          "sourceNo": 9,
+          "sourceSequence": 102,
+          "lesson": "BÀI 3. SỰ PHÂN CHIA TẾ BÀO - TIẾT 1",
+          "level": "Đánh giá | MT3",
+          "q": "Một sinh viên khẳng định: “Tạo hai tế bào lưỡng bội giống hệt tế bào mẹ.” Cách đánh giá nhận định trên phù hợp nhất là gì?",
+          "options": [
+            "Chấp nhận nhận định vì sau khi ADN nhân đôi, mỗi tế bào con đều nhận được một bộ nhiễm sắc thể đầy đủ, tương ứng với bộ NST của tế bào mẹ.",
+            "Chấp nhận một phần nhận định vì quá trình phân bào đều tạo tế bào con từ một tế bào mẹ, nhưng số lượng tế bào con có thể thay đổi tùy từng trường hợp.",
+            "Không chấp nhận nhận định; cần đối chiếu với quá trình giảm phân: một tế bào 2n trải qua hai lần phân chia sau một lần nhân đôi ADN, tạo bốn tế bào n.",
+            "Không chấp nhận hoàn toàn vì trong giảm phân, ADN chỉ nhân đôi sau lần phân chia thứ nhất, sau đó tế bào tiếp tục phân chia để tạo các tế bào con có bộ NST giảm một nửa."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần đối chiếu giáo trình. Đáp án A theo bảng người dùng cung cấp.\n\nĐáp án A được hiểu trong ngữ cảnh nguyên phân của tế bào lưỡng bội: sau nhân đôi ADN và phân ly bình thường, hai tế bào con nhận bộ NST tương ứng với tế bào mẹ. Nhận định không áp dụng cho giảm phân; “giống hệt” ở đây xét thông tin di truyền trong điều kiện không có biến đổi.",
+          "answer": "A",
+          "answerOrigin": "user-confirmed",
+          "needsTextbookReview": true
         },
         {
           "id": "shdt-103",
@@ -2322,6 +2406,27 @@
           "answerOrigin": "assistant-solved"
         },
         {
+          "id": "shdt-119",
+          "sourceNo": 5,
+          "sourceSequence": 119,
+          "lesson": "BÀI 5. SINH HỌC PHÁT TRIỂN - TIẾT 1",
+          "level": "Áp dụng | MT2",
+          "q": "Khi hoàn thiện một poster về quá trình hình thành hợp tử, nhóm sinh viên ghi: “Tinh trùng và trứng hợp nhất tạo hợp tử, sau đó hợp tử bắt đầu phân chia.” Trước khi nộp poster, nhóm nên thực hiện bước kiểm tra nào sau đây để bảo đảm nội dung vừa đúng cơ chế, vừa giải thích được kết quả của sự thụ tinh?",
+          "options": [
+            "Xác định sự kiện tinh trùng và trứng hợp nhất có phải là thụ tinh hay không, rồi kiểm tra sự thay đổi về bộ NST của hợp tử sau khi hai giao tử kết hợp.",
+            "Xác định sự kiện tinh trùng và trứng hợp nhất có đồng thời hoạt hóa trứng hay không, rồi kiểm tra liệu hoạt động phân chia của hợp tử có được khởi động sau sự kiện này.",
+            "Xác định vai trò của tinh trùng và trứng trong sự hình thành hợp tử, rồi kiểm tra xem đặc điểm cấu tạo của hai giao tử có phù hợp với chức năng của chúng trong thụ tinh.",
+            "Xác định hợp tử được hình thành trước hay sau khi các giao tử kết hợp, rồi kiểm tra xem những lần phân chia đầu tiên của hợp tử có diễn ra sau khi quá trình thụ tinh hoàn tất."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần đối chiếu giáo trình. Đáp án A theo bảng người dùng cung cấp.\n\nKiểm tra sự hợp nhất giao tử và sự khôi phục bộ NST từ n + n thành 2n giúp xác nhận cơ chế và kết quả di truyền của thụ tinh. Thụ tinh còn hoạt hóa trứng để khởi động phát triển.",
+          "answer": "A",
+          "answerOrigin": "user-confirmed",
+          "needsTextbookReview": true
+        },
+        {
           "id": "shdt-120",
           "sourceNo": 6,
           "sourceSequence": 120,
@@ -2576,6 +2681,27 @@
           "explain": "Dãy 2, 4, 8 phôi bào là dấu hiệu trực tiếp của phân cắt. C gọi đúng quá trình và giới hạn kết luận theo dữ kiện, không nhầm với sinh trưởng ở cơ thể trưởng thành.",
           "answer": "C",
           "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "shdt-133",
+          "sourceNo": 9,
+          "sourceSequence": 133,
+          "lesson": "BÀI 5. SINH HỌC PHÁT TRIỂN - TIẾT 2",
+          "level": "Đánh giá | MT2",
+          "q": "Một sinh viên khẳng định: “Tạo não, tủy sống và biểu bì da.” Cách đánh giá phù hợp nhất là gì?",
+          "options": [
+            "Không chấp nhận; đối chiếu với nguồn gốc và sản phẩm của nội bì.",
+            "Chấp nhận; đây là các sản phẩm điển hình của một lá phôi.",
+            "Chưa kết luận; cần đối chiếu sản phẩm của ba lá phôi.",
+            "Chấp nhận; các lá phôi đều có thể biệt hóa thành nhiều cơ quan."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần đối chiếu giáo trình. Đáp án B theo bảng người dùng cung cấp.\n\nNão, tủy sống và biểu bì da là các sản phẩm điển hình có nguồn gốc ngoại bì: ngoại bì thần kinh tạo hệ thần kinh trung ương, ngoại bì bề mặt tạo biểu bì. Đáp án B được hiểu với lá phôi này, không phải mọi lá phôi.",
+          "answer": "B",
+          "answerOrigin": "user-confirmed",
+          "needsTextbookReview": true
         },
         {
           "id": "shdt-134",
@@ -4406,6 +4532,27 @@
           "answerOrigin": "assistant-solved"
         },
         {
+          "id": "shdt-226",
+          "sourceNo": 9,
+          "sourceSequence": 226,
+          "lesson": "BÀI 8. NHIỄM SẮC THỂ NGƯỜI VÀ BỆNH HỌC NHIỄM SẮC THỂ - TIẾT 2",
+          "level": "Đánh giá | MT5",
+          "q": "Một sinh viên khẳng định: “Cả hai cặp NST tương đồng đều không bắt cặp ở kỳ đầu I.” Cách đánh giá phù hợp nhất là gì?",
+          "options": [
+            "Không thể đánh giá vì mọi cách giải thích đều đúng như nhau.",
+            "Chấp nhận hoàn toàn vì Cả hai cặp NST tương đồng đều không bắt cặp ở kỳ đầu I.",
+            "Chấp nhận nếu nhiều người trong nhóm cùng đồng ý, không cần căn cứ.",
+            "Không chấp nhận; cần đối chiếu chứng cứ: Chromatid chị em không tách ở lần phân bào II, tạo một số giao tử bình thường và bất thường."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần đối chiếu giáo trình. Đáp án D theo bảng người dùng cung cấp.\n\nĐáp án D được hiểu trong ngữ cảnh không phân ly giảm phân II: chromatid chị em không tách ở lần phân chia II. Nếu giảm phân I bình thường và chỉ một tế bào con gặp lỗi, có thể tạo hai giao tử bình thường, một giao tử thừa và một giao tử thiếu NST; khác với việc không bắt cặp ở kỳ đầu I.",
+          "answer": "D",
+          "answerOrigin": "user-confirmed",
+          "needsTextbookReview": true
+        },
+        {
           "id": "shdt-227",
           "sourceNo": 10,
           "sourceSequence": 227,
@@ -5297,6 +5444,27 @@
           "answerOrigin": "assistant-solved"
         },
         {
+          "id": "shdt-272",
+          "sourceNo": 2,
+          "sourceSequence": 272,
+          "lesson": "BÀI 9. SINH HỌC PHÂN TỬ - TIẾT 3",
+          "level": "Hiểu | MT8",
+          "q": "Trong tình huống: Một đoạn mARN được đọc theo từng nhóm ba nucleotide. Mô tả nào phù hợp nhất với Bộ ba đối mã\n?",
+          "options": [
+            "Bộ ba nucleotide trên mARN quy định amino acid hoặc tín hiệu khởi đầu/kết thúc.",
+            "Thường khởi đầu dịch mã và quy định methionine (fMet ở nhân sơ theo giáo trình).",
+            "Đưa amino acid tới ribosome; đối mã bắt cặp bổ sung với codon.",
+            "Liên kết các amino acid thành chuỗi polypeptide."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần đối chiếu giáo trình. Đáp án C theo bảng người dùng cung cấp.\n\nPhương án C mô tả vai trò của tARN mang amino acid và sự bắt cặp anticodon–codon. Cần phân biệt: codon nằm trên mARN, anticodon nằm trên tARN; chính phân tử tARN mang amino acid, không phải riêng bộ ba đối mã. Đề dùng dữ kiện mARN nhưng hỏi đối mã nên thuật ngữ cần được kiểm tra lại.",
+          "answer": "C",
+          "answerOrigin": "user-confirmed",
+          "needsTextbookReview": true
+        },
+        {
           "id": "shdt-273",
           "sourceNo": 3,
           "sourceSequence": 273,
@@ -5856,149 +6024,5 @@
       ]
     }
   ],
-  "reviewQuestions": [
-    {
-      "id": "shdt-071",
-      "sourceNo": 10,
-      "sourceSequence": 71,
-      "lesson": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 6",
-      "level": "Sáng tạo | MT4, MT5, MT6",
-      "q": "Nhóm thiết kế một sản phẩm học tập ngắn về vận chuyển thụ động và các yếu tố ảnh hưởng khuếch tán qua màng. Phương án nào thể hiện rõ nhất khả năng vận dụng và kiểm chứng kết quả?",
-      "options": [
-        "Tình huống → xác định yếu tố → dự đoán tốc độ → đối chiếu kết quả.",
-        "Dữ kiện → lựa chọn cơ chế → giải thích kết quả → so sánh với mẫu.",
-        "Ví dụ thực tế → phân tích yếu tố → dự đoán hướng khuếch tán → điều chỉnh kết luận.",
-        "Mô hình → nhận diện quá trình → xác định yếu tố → kiểm tra đáp án."
-      ],
-      "tags": [
-        "ly-thuyet"
-      ],
-      "explain": "A và C đều có thể đáp ứng yêu cầu vận dụng, kiểm chứng: A dự đoán tốc độ rồi đối chiếu kết quả; C phân tích, dự đoán hướng rồi điều chỉnh kết luận. Đề chưa có tiêu chí đủ rõ để chọn duy nhất. Tạm để đối chiếu giáo trình, không tính điểm."
-    },
-    {
-      "id": "shdt-076",
-      "sourceNo": 3,
-      "sourceSequence": 76,
-      "lesson": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 7",
-      "level": "Áp dụng | MT4, MT5",
-      "q": "Tình huống này phù hợp với Vận chuyển chủ động: Cần protein vận tải hoặc bơm, tiêu tốn năng lượng và có thể đi ngược gradien.",
-      "options": [
-        "Đúng",
-        "Sai"
-      ],
-      "tags": [
-        "dung-sai",
-        "ly-thuyet"
-      ],
-      "explain": "Đề viết “tình huống này” nhưng không đưa tình huống cụ thể. Phần mô tả vận chuyển chủ động là đúng về kiến thức, nhưng chưa đủ dữ kiện để xác nhận sự phù hợp với tình huống. Tạm không tính điểm."
-    },
-    {
-      "id": "shdt-092",
-      "sourceNo": 9,
-      "sourceSequence": 92,
-      "lesson": "BÀI 2. CẤU TRÚC VÀ CHỨC NĂNG CỦA TẾ BÀO - TIẾT 8",
-      "level": "Đánh giá | MT4, MT5",
-      "q": "Một sinh viên khẳng định: “Màng lõm vào để thu nhận dịch ngoại bào.” Khi đối chiếu với kiến thức về vận chuyển bằng túi, nhận xét nào phù hợp nhất?",
-      "options": [
-        "Nhận định phù hợp với cơ chế tạo túi, nhưng cần xác định rõ chiều vận chuyển của vật chất.",
-        "Nhận định phù hợp với ngoại thực bào vì màng thay đổi hình dạng khi trao đổi vật chất.",
-        "Nhận định cần xem xét lại vì thu nhận dịch ngoại bào liên quan đến sự lõm vào và tạo túi của màng.",
-        "Nhận định có thể chấp nhận nếu dịch ngoại bào được đưa vào tế bào qua màng sinh chất."
-      ],
-      "tags": [
-        "ly-thuyet"
-      ],
-      "explain": "Màng lõm vào thu nhận dịch là mô tả đúng của ẩm bào. A và D đều có phần chấp nhận nhận định nhưng thêm điều kiện chưa cần thiết; đề không phân biệt rõ đáp án tốt nhất. Tạm không tính điểm và cần đối chiếu đáp án giảng viên."
-    },
-    {
-      "id": "shdt-102",
-      "sourceNo": 9,
-      "sourceSequence": 102,
-      "lesson": "BÀI 3. SỰ PHÂN CHIA TẾ BÀO - TIẾT 1",
-      "level": "Đánh giá | MT3",
-      "q": "Một sinh viên khẳng định: “Tạo hai tế bào lưỡng bội giống hệt tế bào mẹ.” Cách đánh giá nhận định trên phù hợp nhất là gì?",
-      "options": [
-        "Chấp nhận nhận định vì sau khi ADN nhân đôi, mỗi tế bào con đều nhận được một bộ nhiễm sắc thể đầy đủ, tương ứng với bộ NST của tế bào mẹ.",
-        "Chấp nhận một phần nhận định vì quá trình phân bào đều tạo tế bào con từ một tế bào mẹ, nhưng số lượng tế bào con có thể thay đổi tùy từng trường hợp.",
-        "Không chấp nhận nhận định; cần đối chiếu với quá trình giảm phân: một tế bào 2n trải qua hai lần phân chia sau một lần nhân đôi ADN, tạo bốn tế bào n.",
-        "Không chấp nhận hoàn toàn vì trong giảm phân, ADN chỉ nhân đôi sau lần phân chia thứ nhất, sau đó tế bào tiếp tục phân chia để tạo các tế bào con có bộ NST giảm một nửa."
-      ],
-      "tags": [
-        "ly-thuyet"
-      ],
-      "explain": "Câu hỏi không nêu nhận định đang mô tả nguyên phân hay giảm phân. Với nguyên phân của tế bào 2n, ý tạo hai tế bào con lưỡng bội phù hợp; với giảm phân thì C mới đúng. Cần bổ sung tên quá trình trước khi chấm."
-    },
-    {
-      "id": "shdt-119",
-      "sourceNo": 5,
-      "sourceSequence": 119,
-      "lesson": "BÀI 5. SINH HỌC PHÁT TRIỂN - TIẾT 1",
-      "level": "Áp dụng | MT2",
-      "q": "Khi hoàn thiện một poster về quá trình hình thành hợp tử, nhóm sinh viên ghi: “Tinh trùng và trứng hợp nhất tạo hợp tử, sau đó hợp tử bắt đầu phân chia.” Trước khi nộp poster, nhóm nên thực hiện bước kiểm tra nào sau đây để bảo đảm nội dung vừa đúng cơ chế, vừa giải thích được kết quả của sự thụ tinh?",
-      "options": [
-        "Xác định sự kiện tinh trùng và trứng hợp nhất có phải là thụ tinh hay không, rồi kiểm tra sự thay đổi về bộ NST của hợp tử sau khi hai giao tử kết hợp.",
-        "Xác định sự kiện tinh trùng và trứng hợp nhất có đồng thời hoạt hóa trứng hay không, rồi kiểm tra liệu hoạt động phân chia của hợp tử có được khởi động sau sự kiện này.",
-        "Xác định vai trò của tinh trùng và trứng trong sự hình thành hợp tử, rồi kiểm tra xem đặc điểm cấu tạo của hai giao tử có phù hợp với chức năng của chúng trong thụ tinh.",
-        "Xác định hợp tử được hình thành trước hay sau khi các giao tử kết hợp, rồi kiểm tra xem những lần phân chia đầu tiên của hợp tử có diễn ra sau khi quá trình thụ tinh hoàn tất."
-      ],
-      "tags": [
-        "ly-thuyet"
-      ],
-      "explain": "A kiểm tra sự khôi phục bộ NST, B kiểm tra hoạt hóa trứng và khởi động phân chia; cả hai đều là kết quả cơ bản của thụ tinh. Câu hỏi chưa chỉ rõ kết quả nào được ưu tiên, nên cần đối chiếu trước khi chọn duy nhất."
-    },
-    {
-      "id": "shdt-133",
-      "sourceNo": 9,
-      "sourceSequence": 133,
-      "lesson": "BÀI 5. SINH HỌC PHÁT TRIỂN - TIẾT 2",
-      "level": "Đánh giá | MT2",
-      "q": "Một sinh viên khẳng định: “Tạo não, tủy sống và biểu bì da.” Cách đánh giá phù hợp nhất là gì?",
-      "options": [
-        "Không chấp nhận; đối chiếu với nguồn gốc và sản phẩm của nội bì.",
-        "Chấp nhận; đây là các sản phẩm điển hình của một lá phôi.",
-        "Chưa kết luận; cần đối chiếu sản phẩm của ba lá phôi.",
-        "Chấp nhận; các lá phôi đều có thể biệt hóa thành nhiều cơ quan."
-      ],
-      "tags": [
-        "ly-thuyet"
-      ],
-      "explain": "Nhận định không nêu lá phôi nào “tạo não, tủy sống và biểu bì da”. Những sản phẩm này phù hợp ngoại bì nhưng không phù hợp nội bì; thiếu chủ thể nên không thể chọn một đáp án chấm điểm chắc chắn."
-    },
-    {
-      "id": "shdt-226",
-      "sourceNo": 9,
-      "sourceSequence": 226,
-      "lesson": "BÀI 8. NHIỄM SẮC THỂ NGƯỜI VÀ BỆNH HỌC NHIỄM SẮC THỂ - TIẾT 2",
-      "level": "Đánh giá | MT5",
-      "q": "Một sinh viên khẳng định: “Cả hai cặp NST tương đồng đều không bắt cặp ở kỳ đầu I.” Cách đánh giá phù hợp nhất là gì?",
-      "options": [
-        "Không thể đánh giá vì mọi cách giải thích đều đúng như nhau.",
-        "Chấp nhận hoàn toàn vì Cả hai cặp NST tương đồng đều không bắt cặp ở kỳ đầu I.",
-        "Chấp nhận nếu nhiều người trong nhóm cùng đồng ý, không cần căn cứ.",
-        "Không chấp nhận; cần đối chiếu chứng cứ: Chromatid chị em không tách ở lần phân bào II, tạo một số giao tử bình thường và bất thường."
-      ],
-      "tags": [
-        "ly-thuyet"
-      ],
-      "explain": "Câu không nêu quá trình mà sinh viên đang mô tả. D giải thích không phân ly giảm phân II, nhưng đề thiếu dữ kiện xác định lần phân bào; không thể tự bổ sung giả định này để chấm. Cần đối chiếu đề gốc."
-    },
-    {
-      "id": "shdt-272",
-      "sourceNo": 2,
-      "sourceSequence": 272,
-      "lesson": "BÀI 9. SINH HỌC PHÂN TỬ - TIẾT 3",
-      "level": "Hiểu | MT8",
-      "q": "Trong tình huống: Một đoạn mARN được đọc theo từng nhóm ba nucleotide. Mô tả nào phù hợp nhất với Bộ ba đối mã\n?",
-      "options": [
-        "Bộ ba nucleotide trên mARN quy định amino acid hoặc tín hiệu khởi đầu/kết thúc.",
-        "Thường khởi đầu dịch mã và quy định methionine (fMet ở nhân sơ theo giáo trình).",
-        "Đưa amino acid tới ribosome; đối mã bắt cặp bổ sung với codon.",
-        "Liên kết các amino acid thành chuỗi polypeptide."
-      ],
-      "tags": [
-        "ly-thuyet"
-      ],
-      "explain": "Dữ kiện đọc từng nhóm ba trên mARN mô tả codon, phù hợp A; nhưng câu hỏi lại hỏi “bộ ba đối mã”, vốn nằm trên tARN. C mô tả chức năng toàn phân tử tARN chứ không định nghĩa riêng anticodon. Cần sửa codon/anticodon trong đề trước khi chấm."
-    }
-  ]
+  "reviewQuestions": []
 }
