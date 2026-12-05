@@ -2,7 +2,7 @@
 
 Địa chỉ chính: **https://tronghieu.pages.dev** (Cloudflare Pages + Functions + D1). Triển khai cập nhật bằng `pnpm deploy:pages`. Link Workers cũ vẫn hoạt động và dùng chung bản sao lưu D1. Khi chuyển sang link mới, đăng nhập lại cùng tài khoản Google để tải tiến độ đã đồng bộ; dữ liệu chỉ lưu trên máy ở link cũ cần xuất/nhập trong Cài đặt.
 
-Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh và Vật lý đại cương – Lý sinh. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ luôn được lưu trong trình duyệt bằng localStorage. Có thể vào học không đăng nhập; đăng nhập Google để tự động đồng bộ qua Cloudflare Workers + D1.
+Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh, Vật lý đại cương – Lý sinh và Sinh học đại cương và Di truyền. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ luôn được lưu trong trình duyệt bằng localStorage. Có thể vào học không đăng nhập; đăng nhập Google để tự động đồng bộ qua Cloudflare Workers + D1.
 
 ## Đăng nhập và sao lưu tự động
 
@@ -82,3 +82,9 @@ Migration 0005 giữ entry_cost/win_payout riêng cho từng phòng: trận cũ 
 Đã kiểm tra 16 nhóm test, cùng mô phỏng hai trình duyệt: chọn phòng ở sảnh, sai/đúng mật khẩu, cược 10 trả 12, kết quả trước hạn và trong dưới 4,5 giây ở người nộp trước, giữ luật trận cũ, không trừ coin khi sai mật khẩu.
 
 Thi thử: chọn số câu và thời gian (phút), lấy ngẫu nhiên từ nội dung đang chọn. Nộp bài hoặc hết giờ sẽ chấm trên thang 10; câu bỏ trống tính sai. Mốc hết giờ được lưu cùng tiến độ, không đặt lại khi tải lại trang. Nếu đóng web, bài hết hạn được chấm khi mở lại. Phòng PvP chờ có nút Xóa phòng ngay tại sảnh và trong phòng, hoàn coin; không thể tạo thêm phòng khi còn phòng chờ hoặc trận đang đấu.
+
+## Bộ Sinh học đại cương và Di truyền
+
+Nguồn: `Bộ câu hỏi trắc nghiệm  gửi Sinh viên (1).docx`, Trường Cao đẳng Y tế Hà Tĩnh. Giữ đủ 300 mục (90 đúng/sai, 210 lựa chọn) theo 29 tiết; 292 mục có đáp án do trợ lý giải và lời giải, 8 mục thiếu dữ kiện hoặc chưa có đáp án duy nhất được giữ trong Cài đặt, không tính điểm. Đây chưa phải đáp án giảng viên xác nhận. Mã shdt-001…shdt-300 ổn định theo thứ tự trong tài liệu; sourceNo giữ số câu từng tiết nên có số lặp. Tách ba ghi chú biên tập khỏi phương án, bổ sung nhãn A bị thiếu cho lựa chọn Đúng ở Bài 1 câu 6, bỏ ký tự b dư sau dấu hỏi ở mục 278.
+
+Danh mục backend được bổ sung bởi migration 0006_biology_catalog.sql để hỗ trợ PvP, streak, báo cáo và xếp hạng. Các câu đối chiếu không được thêm vào danh mục chấm điểm.

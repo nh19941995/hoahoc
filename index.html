@@ -104,7 +104,7 @@ function subjectNotes(d,includeDetails=false){
   let h=d.source&&d.source.note?`<p class="source-note">${esc(d.source.note)}</p>`:"";
   if(!includeDetails)return h;
   const review=Array.isArray(d.reviewQuestions)?d.reviewQuestions:[];
-  if(review.length)h+=`<details class="card review-list"><summary>${review.length} câu cần đối chiếu · không tính điểm</summary><p class="source-note">Các câu này được giữ lại để tra cứu, không xuất hiện trong bài chấm điểm.</p>`+review.map(q=>`<article class="review-question"><b>Câu ${esc(q.sourceNo)}.</b><p>${esc(q.q)}</p><ol type="A">${(q.options||[]).map(o=>`<li>${esc(o)}</li>`).join("")}</ol><div class="exp">${esc(q.explain)}</div></article>`).join("")+`</details>`;
+  if(review.length)h+=`<details class="card review-list"><summary>${review.length} câu cần đối chiếu · không tính điểm</summary><p class="source-note">Các câu này được giữ lại để tra cứu, không xuất hiện trong bài chấm điểm.</p>`+review.map(q=>`<article class="review-question"><b>Câu ${esc(q.sourceNo)}.</b>${q.lesson?`<p class="mut">${esc(q.lesson)}</p>`:""}<p>${esc(q.q)}</p><ol type="A">${(q.options||[]).map(o=>`<li>${esc(o)}</li>`).join("")}</ol><div class="exp">${esc(q.explain)}</div></article>`).join("")+`</details>`;
   const refs=(Array.isArray(d.references)?d.references:[]).filter(r=>r&&/^https?:\/\//i.test(r.url));
   if(refs.length)h+=`<details class="card review-list"><summary>Nguồn đối chiếu lời giải</summary><ul>`+refs.map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a></li>`).join("")+`</ul></details>`;
   return h;
