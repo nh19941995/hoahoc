@@ -1,3 +1,4 @@
+import { validSelection } from './answers.js';
 // Shared validation for untrusted cloud data. Only known fields survive a restore.
 export const MAX_BYTES = 512 * 1024;
 const object = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -40,7 +41,7 @@ export function progress(input) {
   if (input.sess) {
     const s = input.sess;
     requireValue(object(s) && str(s.mode) && Array.isArray(s.ids) && s.ids.length <= 10000 && s.ids.every(key) && typeof s.sub === 'boolean');
-    out.sess = {mode:s.mode, ids:[...new Set(s.ids)], sub:s.sub, ans:map(s.ans, v => {requireValue(num(v, 5)); return v;})};
+    out.sess = {mode:s.mode, ids:[...new Set(s.ids)], sub:s.sub, ans:map(s.ans, v => {requireValue(validSelection(v)); return Array.isArray(v)?[...v]:v;})};
     if(s.deadline!==undefined){requireValue(num(s.deadline,8e15)&&s.deadline>0);out.sess.deadline=s.deadline;}
     if(s.rated)out.sess.rated=map(s.rated,v=>{requireValue(num(v,5));return v;});
   }

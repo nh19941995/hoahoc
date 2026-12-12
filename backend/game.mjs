@@ -1,3 +1,4 @@
+import { answerIndices, validSelection, selected, isCorrect } from '../answers.js';
 import {validPassword,createPassword,checkPassword} from './room-password.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const fail=(error,status=400)=>json({error},status);
@@ -38,7 +39,7 @@ async function room(db,code,id,now){
  return {code:r.code,status:r.status,subject:r.subject,host:person(r.host_id),guest:person(r.guest_id),isHost:host,
    stake:r.stake,entryCost:r.entry_cost,winPayout:r.win_payout,rulesVersion:r.rules_version,
    expiresAt:r.expires_at,deadline:r.deadline,serverTime:now,submitted:ownAnswers!==null,opponentSubmitted:(host?r.guest_answers:r.host_answers)!==null,
-   questions:r.status==='waiting'||r.status==='cancelled'?[]:q.map(x=>finished?x:({id:x.id,question:x.question,options:x.options})),
+   questions:r.status==='waiting'||r.status==='cancelled'?[]:q.map(x=>finished?x:({id:x.id,question:x.question,options:x.options,multiple:selected(x.answer).length>1})),
    ownAnswers:ownAnswers?JSON.parse(ownAnswers):null,
    ...(finished?{hostScore:r.host_score,guestScore:r.guest_score,result:r.result,outcome:r.winner_id?(r.winner_id===id?'win':'loss'):r.result}: {})};
 }
@@ -60,11 +61,11 @@ export async function game(request,env,profile,readBody){
  }
  if(path==='/api/game/study'&&method==='POST'){
    if(input.day!==vietnamDay(now)||!Array.isArray(input.answers)||!input.answers.length||input.answers.length>2000)return fail('Chỉ nhận thưởng cho bài đã hoàn thành trong hôm nay (giờ Việt Nam).');
-   const valid=input.answers.filter(a=>a&&typeof a.id==='string'&&a.id.length<=200&&Number.isInteger(a.answer)&&a.answer>=0&&a.answer<6);
+   const valid=input.answers.filter(a=>a&&typeof a.id==='string'&&a.id.length<=200&&validSelection(a.answer));
    if(valid.length!==input.answers.length)return fail('Đáp án bài học không hợp lệ.');
    // Validate a completed answer against the official catalogue; never trust client XP, coins or dates.
    const official=await db.prepare('SELECT options FROM question_catalog WHERE id=?').bind(valid[0].id).first();
-   if(!official||valid[0].answer>=JSON.parse(official.options).length)return fail('Hoàn thành bài trong bộ đề của web để nhận thưởng.');
+   if(!official||!validSelection(valid[0].answer,JSON.parse(official.options).length))return fail('Hoàn thành bài trong bộ đề của web để nhận thưởng.');
    const result=await db.prepare('INSERT OR IGNORE INTO study_days VALUES (?,?,?)').bind(id,vietnamDay(now),now).run();
    const w=await db.prepare('SELECT coins,streak FROM wallets WHERE user_id=?').bind(id).first();
    return json({...w,added:result.meta.changes?2+(w.streak%7===0?5:0):0,claimedToday:true});
@@ -93,7 +94,7 @@ export async function game(request,env,profile,readBody){
    if(await db.prepare('SELECT code FROM duel_seats WHERE user_id=?').bind(id).first())return fail('Bạn đang có một phòng. Hãy tiếp tục hoặc hủy phòng chờ.',409);
    const questions=await rows(db.prepare('SELECT id,question,options,answer FROM question_catalog WHERE subject=? ORDER BY RANDOM() LIMIT 10').bind(String(input.subject||'')));
    if(questions.length!==10)return fail('Môn học không hợp lệ.');
-   const prepared=questions.map(q=>{const correct='ABCDEF'.indexOf(q.answer),options=shuffle(JSON.parse(q.options).map((text,index)=>({text,index})));return {id:q.id,question:q.question,options:options.map(o=>o.text),answer:options.findIndex(o=>o.index===correct)};});
+   const prepared=questions.map(q=>{const correct=answerIndices(q.answer,JSON.parse(q.options).length),options=shuffle(JSON.parse(q.options).map((text,index)=>({text,index})));return {id:q.id,question:q.question,options:options.map(o=>o.text),answer:correct.length===1?options.findIndex(o=>o.index===correct[0]):options.flatMap((o,i)=>correct.includes(o.index)?[i]:[])};});
    const code=roomCode();
    const secret=await createPassword(input.password);
    await db.prepare('INSERT INTO duels(code,host_id,subject,questions,created_at,expires_at,rules_version,stake,entry_cost,win_payout,password_salt,password_hash) VALUES (?,?,?,?,?,?,2,?,?,?,?,?)').bind(code,id,input.subject,JSON.stringify(prepared),now,now+600000,input.stake,input.stake,input.stake+input.stake/5,secret.salt,secret.hash).run();
@@ -130,8 +131,8 @@ export async function game(request,env,profile,readBody){
    if(!r||![r.host_id,r.guest_id].includes(id))return fail('Bạn không ở trong phòng này.',403);
    if(r.status!=='active'||r.deadline<=now){await settle(db,code,now);return json(await room(db,code,id,now));}
    const q=JSON.parse(r.questions),a=input.answers;
-   if(!Array.isArray(a)||a.length!==q.length||a.some((v,i)=>!Number.isInteger(v)||v< -1||v>=q[i].options.length))return fail('Đáp án không hợp lệ.');
-   const score=a.reduce((n,v,i)=>n+(v===q[i].answer?1:0),0),side=id===r.host_id?'host':'guest';
+   if(!Array.isArray(a)||a.length!==q.length||a.some((v,i)=>!validSelection(v,q[i].options.length,true)))return fail('Đáp án không hợp lệ.');
+   const score=a.reduce((n,v,i)=>n+(isCorrect(v,q[i].answer)?1:0),0),side=id===r.host_id?'host':'guest';
    await db.prepare(`UPDATE duels SET ${side}_answers=?,${side}_score=? WHERE code=? AND status='active' AND deadline>? AND ${side}_answers IS NULL`).bind(JSON.stringify(a),score,code,now).run();
    await settle(db,code,now);return json(await room(db,code,id,now));
  }

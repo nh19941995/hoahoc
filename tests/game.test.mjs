@@ -129,3 +129,22 @@ test('pre-existing room rules still charge five and award seven after migration'
  await t.post('join',b,{code:'LEGACY01'});await t.post('submit',a,{code:'LEGACY01',answers:Array(10).fill(0)});await t.post('submit',b,{code:'LEGACY01',answers:Array(10).fill(1)});
  assert.equal(t.balance('a'),12);assert.equal(t.balance('b'),5);
 });
+
+
+test('multi-answer PvP shuffles keys correctly, hides keys, rejects invalid sets and grades exactly',async()=>{
+ const t=setup();
+ for(let i=0;i<10;i++)t.sql.prepare('INSERT INTO question_catalog VALUES (?,?,?,?,?)').run('multi|'+i,'Multi test','Question '+i,JSON.stringify(['correct A','wrong B','correct C','wrong D']),'AC');
+ const a=await t.login('multiA'),b=await t.login('multiB');
+ const made=await(await t.post('create',a,{subject:'Multi test'})).json();
+ const joined=await(await t.post('join',b,{code:made.code})).json();
+ assert(joined.questions.every(q=>q.multiple===true&&!('answer' in q)));
+ const stored=JSON.parse(t.sql.prepare('SELECT questions FROM duels WHERE code=?').get(made.code).questions);
+ for(const q of stored)assert.deepEqual(q.answer.map(i=>q.options[i]).sort(),['correct A','correct C']);
+ const right=stored.map(q=>[...q.answer].reverse());
+ const duplicate=right.map(a=>[a[0],a[0]]);assert.equal((await t.post('submit',a,{code:made.code,answers:duplicate})).status,400);
+ await t.post('submit',a,{code:made.code,answers:right});
+ const wrong=stored.map((q,i)=>i%2?[q.answer[0]]:[...q.answer,q.options.findIndex(o=>o==='wrong B')]);
+ const end=await(await t.post('submit',b,{code:made.code,answers:wrong})).json();
+ assert.equal(end.hostScore,10);assert.equal(end.guestScore,0);assert.equal(end.status,'finished');
+ const reward=await t.post('study',a,{day:vietnamDay(),answers:[{id:'multi|0',answer:[0,2]}]});assert.equal(reward.status,200);
+});
