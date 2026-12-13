@@ -162,3 +162,55 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .admin-score progress::-webkit-progress-value{background:var(--ac);border-radius:8px}
 .admin-score progress::-moz-progress-bar{background:var(--ac)}
 @media(max-width:480px){.admin-nav button{justify-content:flex-start;line-height:1.35}.admin-metrics>div{padding:10px}}
+
+/* Leaderboard */
+.community-dialog.rank-shell{padding:0;width:min(800px,96vw);max-width:96vw;border-radius:22px;box-shadow:0 24px 80px #061f2e44;font-size:14px;font-variant-numeric:tabular-nums}
+.rank-shell>header{padding:18px 24px;background:linear-gradient(115deg,#103c38,#14705e);color:white}
+.rank-shell>header h2{font-size:1.35rem;display:flex;align-items:center;gap:12px}
+.rank-shell>header h2:before{content:"🏆";display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#ffffff17}
+.rank-shell button{font-size:13px;min-height:36px;padding:8px 13px;font-weight:600}
+.rank-shell>header button{background:#ffffff12;border-color:#ffffff40;color:white}
+.rank-shell #community-content{padding:0 22px 22px}
+.rank-shell .ranking-tabs{position:relative;scrollbar-width:thin;scrollbar-color:var(--bd) transparent;padding:16px 0 10px;gap:7px}
+.rank-shell .ranking-tabs button{border-radius:20px}
+.rank-shell .ranking-tabs [aria-selected=true]{color:var(--on-ac,#fff);background:var(--ac);border-color:var(--ac)}
+.place-1{--medal:#e7ad37;--tint:#fff2c9;--ink:#865005}
+.place-2{--medal:#92a7bc;--tint:#e6eef7;--ink:#395671}
+.place-3{--medal:#cb8354;--tint:#fbe6d8;--ink:#94431b}
+.rank-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:35px 0 18px;text-align:center}
+.rank-podium>div{background:linear-gradient(165deg,color-mix(in srgb,var(--medal) 15%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--medal) 45%,var(--bd));border-radius:18px;padding:0 8px 15px}
+.rank-podium .place-1{grid-column:2;grid-row:1;padding-bottom:33px}
+.rank-podium .place-2{grid-column:1;grid-row:1}
+.rank-portrait{position:relative;width:60px;height:60px;border-radius:50%;background:var(--card);box-shadow:0 0 0 3px var(--medal),0 6px 16px #172e3520;margin:-20px auto 16px}
+.rank-portrait svg{position:absolute;bottom:calc(100% + 4px);width:27px;left:50%;transform:translateX(-50%)}
+.rank-portrait b,.rank-num{display:inline-grid;place-items:center;font-size:13px;min-width:28px;height:28px;border-radius:10px;background:var(--tint,transparent);color:var(--ink,var(--mut))}
+.rank-portrait b{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);border-radius:50%;border:2px solid var(--card)}
+.rank-podium strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-podium span{color:var(--ac);font-weight:600;font-size:13px}
+.rank-summary,.rank-join,.rank-caption,.rank-table td:nth-child(2)>div{display:flex;align-items:center;gap:12px}
+.rank-summary,.rank-join{margin:12px 0;border-radius:14px;padding:13px 16px;border:1px solid var(--bd)}
+.rank-summary strong{font-size:1.3rem;color:var(--ac);border-right:1px solid var(--bd);padding-right:14px}
+.rank-summary b{text-align:right;margin-left:auto;flex-shrink:0}
+.rank-shell small{font-weight:400;font-size:12px}.rank-join{background:var(--card);justify-content:space-between}.rank-join button{flex-shrink:0}
+.rank-caption{justify-content:space-between;margin:15px 0 10px}.rank-caption h3{margin:0;font-size:16px}.rank-caption button{background:none;color:var(--ac);border:none;flex-shrink:0;padding:5px}
+.rank-table{border:1px solid var(--bd);border-radius:15px;background:var(--card);overflow:hidden}
+.rank-table table{width:100%;min-width:0;border-collapse:collapse;table-layout:auto}
+.rank-table th,.rank-table td{padding:10px 12px;text-align:right;white-space:normal;font-size:13px}
+.rank-table th:first-child,.rank-table td:first-child{text-align:center;width:62px}
+.rank-table th:nth-child(2),.rank-table td:nth-child(2){text-align:left;width:45%}
+.rank-table td:nth-child(3){color:var(--ac);font-weight:700}
+.rank-table tr.rank-mine{box-shadow:inset 3px 0 var(--ac)}
+.rank-table td:nth-child(2) span{min-width:0;overflow-wrap:anywhere}
+.rank-shell .row{margin-top:12px}
+@media(max-width:580px){
+ .rank-shell #community-content{padding:0 12px 14px}.rank-shell>header{padding:13px 16px}.rank-shell>header h2{font-size:18px}
+ .rank-summary,.rank-join{gap:8px;padding:11px;font-size:13px}.rank-summary strong{padding-right:8px;font-size:17px}
+ .rank-podium{gap:6px;margin-top:38px}.rank-podium>div{padding:0 4px 10px;border-radius:12px}.rank-podium .place-1{padding-bottom:23px}
+ .rank-portrait,.rank-portrait img{width:44px;height:44px}.rank-podium strong,.rank-podium span{font-size:11px}
+ .rank-table th,.rank-table td{font-size:12px;padding:10px 4px;line-height:1.45}.rank-table th:first-child,.rank-table td:first-child{width:40px}
+ .rank-table td:nth-child(2)>div{gap:5px}.rank-table th:nth-child(2),.rank-table td:nth-child(2){width:40%}.rank-table .game-avatar{width:26px;height:26px}
+ .rank-shell .rank-num{min-width:24px;height:24px;font-size:12px}
+}
+
+@media(min-width:581px){.rank-shell .ranking-tabs{flex-wrap:wrap;justify-content:center}.rank-podium{margin-top:45px}}
+@media(max-width:580px){.rank-table th:nth-child(n+3){min-width:40px}.rank-table td:nth-child(2)>div{align-items:center}.rank-summary span{min-width:0}}

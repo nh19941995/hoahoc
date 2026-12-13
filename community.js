@@ -15,7 +15,7 @@ function show(title){
    dialog.querySelector('header button').onclick=()=>dialog.close();
    content=dialog.querySelector('#community-content');
  }
- dialog.classList.toggle('admin-shell',title.startsWith('Quản trị'));dialog.scrollTop=0;
+ dialog.classList.toggle('rank-shell',title==='Bảng xếp hạng');dialog.classList.toggle('admin-shell',title.startsWith('Quản trị'));dialog.scrollTop=0;
  view++;dialog.querySelector('h2').textContent=title;content.innerHTML='<p role="status">Đang tải…</p>';
  if(!dialog.open)dialog.showModal();return view;
 }
@@ -55,15 +55,40 @@ async function profile(){
    catch(err){form.querySelector('[role=status]').textContent=err.message;}finally{b.disabled=false;}
  };
 }
+function rankAvatar(r,size){
+ return avatarMarkup(r.avatar,size).replace(/alt="[^"]*"/,'alt=""');
+}
+function podium(rows){
+ const top=rows.slice(0,3);
+ if(top.length<3||top.some((r,i)=>r.rank!==i+1||!r.correct)||rows[3]?.rank===3)return '';
+ return `<section class="rank-podium" aria-label="Ba người dẫn đầu">${top.map(r=>`
+   <div class="place-${r.rank}">
+    <div class="rank-portrait">${r.rank===1?'<svg aria-hidden="true" viewBox="0 0 36 24"><path fill="#edb345" d="M4 19 1 4l10 7 7-10 7 10 10-7-3 15zM4 21h28v3H4z"/></svg>':''}${rankAvatar(r,60)}<b>${r.rank}</b></div>
+    <strong title="${esc(r.name)}">${esc(r.name.replace(/^Người học #([A-F0-9]{10})$/, '#$1'))}${r.me?' (bạn)':''}</strong>
+    <span>${r.correct.toLocaleString('vi-VN')} câu đúng</span>
+   </div>`).join('')}</section>`;
+}
 async function ranking(offset=0,subject=''){
  const run=show('Bảng xếp hạng');
  try{
    await registerVisit(true);await syncGuestRanking();
    const d=await apiRequest('leaderboard?offset='+offset+'&subject='+encodeURIComponent(subject));if(run!==view)return;
-   content.innerHTML=`<div class="ranking-tabs" role="tablist" aria-label="Môn xếp hạng">${['',...d.subjects].map(s=>`<button role="tab" aria-selected="${s===subject}" class="${s===subject?'p':''}" data-rank-subject="${esc(s)}">${esc(s||'Tổng hợp')}</button>`).join('')}</div><p>${subject?'Xếp theo số câu khác nhau trả lời đúng trong môn. Nếu bằng điểm, xét tổng câu đúng của các môn khác.':'Xếp theo tổng số câu khác nhau trả lời đúng ở tất cả các môn.'} Nếu các tiêu chí đều bằng nhau thì đồng hạng.</p><p class="mut">Điểm từ tiến độ học, mỗi câu chỉ cộng một lần; đây không phải bảng điểm thi được giám sát.</p>${!d.namesVisible?'<section class="ranking-invite"><h3>Muốn biết ai đang đứng trên bạn?</h3><p>Đăng nhập miễn phí để xem tên mọi người, đặt tên riêng cho bạn và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p" id="ranking-login">Đăng nhập để xem tên và đặt tên của bạn</button><p class="mut">Bạn vẫn được xếp hạng khi học không đăng nhập.</p></section>':''}${d.mine?`<p class="rank-mine"><b>${esc(d.mine.name)} · Hạng ${d.mine.rank} · ${d.mine.correct} câu đúng${subject?' · '+d.mine.otherCorrect+' câu đúng môn khác':''}</b></p>`:'<p>Hoàn thành bài học để cập nhật điểm. Đăng nhập để đặt tên của bạn.</p>'}<div class="tw"><table><thead><tr><th>Hạng</th><th>${d.namesVisible?'Tên':'Tên tạm'}</th><th>Câu đúng</th>${subject?'<th>Môn khác</th>':''}<th>Đã làm</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td>${r.rank}</td><td>${avatarMarkup(r.avatar,36)} ${esc(r.name)}${r.me?' (bạn)':''}</td><td>${r.correct}</td>${subject?`<td>${r.otherCorrect}</td>`:''}<td>${r.answered}</td></tr>`).join('')}</tbody></table></div>${d.rows.length?'':'<p>Chưa có người học trong bảng xếp hạng.</p>'}`;
-   content.querySelectorAll('[data-rank-subject]').forEach(b=>b.onclick=()=>ranking(0,b.dataset.rankSubject));
+   const mine=d.mine;
+   content.innerHTML=`
+    <div class="ranking-tabs" role="tablist" aria-label="Môn xếp hạng">${['',...d.subjects].map(s=>`<button role="tab" aria-selected="${s===subject}" data-rank-subject="${esc(s)}">${esc(s||'Tổng hợp')}</button>`).join('')}</div>
+    ${offset===0?podium(d.rows):''}
+    ${mine?`<p class="rank-mine rank-summary"><strong>#${mine.rank}</strong><span>Hạng của bạn<small>${esc(mine.name)}</small></span><b>${mine.correct} câu đúng<small>${subject?mine.otherCorrect+' câu đúng môn khác':mine.answered+' câu đã làm'}</small></b></p>`:'<p class="mut">Hoàn thành một bài để cập nhật thứ hạng.</p>'}
+    ${!d.namesVisible?'<section class="rank-join"><div><b>Bạn đang dùng tên tạm</b><small>Đăng nhập để đặt tên, xem tên mọi người và đồng bộ tiến độ.</small></div><button class="p" id="ranking-login">Đăng nhập</button></section>':''}
+    <div class="rank-caption"><h3>${esc(subject||'Tất cả môn học')}</h3><button aria-expanded="false" aria-controls="rank-rules" id="rank-info">Cách tính hạng</button></div>
+    <p class="mut" id="rank-rules" hidden>Mỗi câu trả lời đúng chỉ cộng một lần. ${subject?'Nếu bằng điểm môn này, người có nhiều câu đúng hơn ở các môn khác sẽ xếp trên. ':''}Cùng điểm ở tất cả tiêu chí thì đồng hạng. Điểm dựa trên tiến độ học đã đồng bộ.</p>
+    ${d.rows.length?`<div class="rank-table"><table><thead><tr><th>Hạng</th><th>Người học</th><th>Câu đúng</th>${subject?'<th>Môn khác</th>':''}<th>Đã làm</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td><b class="rank-num ${r.correct&&r.rank<4?'place-'+r.rank:''}">${r.rank}</b></td><td><div>${rankAvatar(r,34)}<span>${esc(r.name)}${r.me?' (bạn)':''}</span></div></td><td>${r.correct}</td>${subject?`<td>${r.otherCorrect}</td>`:''}<td>${r.answered}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Chưa có người học trên trang này.</p>'}`;
+   const tabs=content.querySelector('.ranking-tabs');
+   const active=tabs.querySelector('[aria-selected=true]');
+   tabs.scrollLeft=active.offsetLeft-(tabs.clientWidth-active.offsetWidth)/2;
+   tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>ranking(0,b.dataset.rankSubject));
+   content.querySelector('#rank-info').onclick=e=>{const p=content.querySelector('#rank-rules');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',String(!p.hidden));};
    content.querySelector('#ranking-login')?.addEventListener('click',()=>{dialog.close();loginAction();});
-   pager(offset,d.rows.length,30,n=>ranking(n,subject));
+   if(offset||d.rows.length===30)pager(offset,d.rows.length,30,n=>ranking(n,subject));
  }catch(e){if(run===view)error(e);}
 }
 function feedbackForm(kind,questionId){
