@@ -1,0 +1,52 @@
+import {progress} from '../progress.js';
+import {visitorIdentity,visitorProfile} from './devices.mjs';
+const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+export async function guestProgress(request,env,readBody){
+ if(request.method!=='POST')return json({error:'Không hỗ trợ thao tác.'},405);
+ const device=await visitorIdentity(request,env.DB);
+ if(!device)return json({error:'Chưa có ID trình duyệt. Hãy cho phép cookie của trang rồi thử lại.'},400);
+ if(device.rank_user_id)return json({ok:true,linked:true});
+ const now=Date.now();let input,stats;
+ try{input=await readBody(request);if(!Number.isSafeInteger(input.modifiedAt)||input.modifiedAt<1||input.modifiedAt>now+300000)throw Error();stats=progress({stats:input.stats,hist:[]}).stats;}catch{return json({error:'Tiến độ không hợp lệ.'},400);}
+ const old=await env.DB.prepare('SELECT modified_at,updated_at FROM visitor_scores WHERE device_id=?').bind(device.id).first();
+ if(old&&old.modified_at>=input.modifiedAt)return json({ok:true});
+ if(old&&old.updated_at>now-15000)return json({error:'Vui lòng chờ một chút để cập nhật điểm.'},429);
+ const values=Object.fromEntries(Object.entries(stats).filter(([,s])=>s.n>0).map(([id,s])=>[id,s.ok>0?1:0]));
+ const official=await env.DB.prepare("SELECT json_group_object(j.key,j.value) answers FROM json_each(?) j JOIN question_catalog c ON c.id=j.key").bind(JSON.stringify(values)).first();
+ await env.DB.prepare('INSERT INTO visitor_scores(device_id,answers,modified_at,updated_at) SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM visitor_devices WHERE id=? AND rank_user_id IS NULL) ON CONFLICT(device_id) DO UPDATE SET answers=excluded.answers,modified_at=excluded.modified_at,updated_at=excluded.updated_at WHERE excluded.modified_at>visitor_scores.modified_at').bind(device.id,official.answers||'{}',input.modifiedAt,now,device.id).run();
+ return json({ok:true});
+}
+const rankingSQL=`WITH scope AS (SELECT ? subject), attempts AS (
+ SELECT 'u:'||p.user_id identity,j.key qid,c.subject,CASE WHEN json_extract(j.value,'$.ok')>0 THEN 1 ELSE 0 END correct
+ FROM profiles p JOIN backups b ON b.user_id=p.user_id JOIN json_each(COALESCE(b.payload,'{}'),'$.stats') j
+ JOIN question_catalog c ON c.id=j.key WHERE p.blocked=0 AND json_extract(j.value,'$.n')>0
+ UNION ALL
+ SELECT 'd:'||d.id,j.key,c.subject,j.value FROM visitor_devices d JOIN visitor_scores s ON s.device_id=d.id JOIN json_each(s.answers) j
+ JOIN question_catalog c ON c.id=j.key WHERE d.rank_user_id IS NULL
+), identities AS (
+ SELECT 'u:'||user_id identity,display_name name,avatar_id avatar FROM profiles WHERE blocked=0 AND display_name<>''
+ UNION ALL SELECT 'd:'||d.id,'','default' FROM visitor_devices d JOIN visitor_scores s ON s.device_id=d.id WHERE d.rank_user_id IS NULL
+), scores AS (
+ SELECT i.identity,i.name,i.avatar,
+ COUNT(CASE WHEN scope.subject='' OR a.subject=scope.subject THEN a.qid END) answered,
+ COALESCE(SUM(CASE WHEN scope.subject='' OR a.subject=scope.subject THEN a.correct ELSE 0 END),0) correct,
+ COALESCE(SUM(a.correct),0) overallCorrect
+ FROM identities i CROSS JOIN scope LEFT JOIN attempts a ON a.identity=i.identity GROUP BY i.identity
+), ranked AS (SELECT *,DENSE_RANK() OVER(ORDER BY correct DESC,overallCorrect DESC) rank FROM scores)`;
+const alias=async(identity)=>{
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(identity));
+ return 'Người học #'+Array.from(new Uint8Array(digest).slice(0,5),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+};
+export async function leaderboard(request,env){
+ if(request.method!=='GET')return json({error:'Không hỗ trợ thao tác.'},405);
+ const profile=await visitorProfile(request,env.DB),device=await visitorIdentity(request,env.DB),url=new URL(request.url);
+ const subject=(url.searchParams.get('subject')||'').slice(0,200),offset=Math.max(0,Math.min(100000,parseInt(url.searchParams.get('offset')||'0',10)||0));
+ const subjects=(await env.DB.prepare('SELECT DISTINCT subject FROM question_catalog ORDER BY subject').bind().all()).results.map(r=>r.subject);
+ if(subject&&!subjects.includes(subject))return json({error:'Môn học không hợp lệ.'},400);
+ const mineId=profile?'u:'+profile.user_id:device?(device.rank_user_id?'u:'+device.rank_user_id:'d:'+device.id):'';
+ const args=[subject];
+ const rows=(await env.DB.prepare(rankingSQL+' SELECT * FROM ranked ORDER BY correct DESC,overallCorrect DESC,identity LIMIT 30 OFFSET ?').bind(...args,offset).all()).results;
+ const mine=await env.DB.prepare(rankingSQL+' SELECT * FROM ranked WHERE identity=?').bind(...args,mineId).first();
+ const present=async r=>({name:profile&&r.name?r.name:await alias(r.identity),avatar:profile?r.avatar:'default',correct:r.correct,answered:r.answered,otherCorrect:r.overallCorrect-r.correct,overallCorrect:r.overallCorrect,rank:r.rank,me:r.identity===mineId});
+ return json({rows:await Promise.all(rows.map(present)),mine:mine?await present(mine):null,offset,subjects,subject,namesVisible:!!profile});
+}

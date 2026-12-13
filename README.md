@@ -56,7 +56,7 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 
 ## Hồ sơ, xếp hạng và hỗ trợ
 
-- Khi đăng nhập lần đầu, người học đặt tên hiển thị (2–40 ký tự); đổi tên trong menu Tên hiển thị. Bảng xếp hạng chỉ người đã đăng nhập xem được, chỉ hiện tên và số câu. Khách thấy lời mời đăng nhập.
+- Khi đăng nhập lần đầu, người học đặt tên hiển thị (2–40 ký tự); đổi tên trong menu Tên hiển thị. Bảng xếp hạng mở cho khách với tên tạm; chỉ đăng nhập mới thấy tên thật và được đặt tên. Có tab tổng hợp và từng môn; cùng điểm môn thì xét điểm các môn khác, vẫn bằng thì đồng hạng.
 - Xếp hạng theo số ID câu chính thức khác nhau có ít nhất một lần đúng trong bản sao lưu. Không dùng XP, không cộng nhiều lần cho một câu, không tính câu tự nhập. Đồng điểm cùng hạng. Đây là thành tích từ tiến độ đồng bộ, không phải hệ thống chống gian lận thi cử: dữ liệu học vẫn được lưu/chỉnh sửa ở máy.
 - Sau nộp bài, mỗi câu có nút Báo cáo đáp án sai. Nhắn tin cho admin hiển thị cả báo cáo, tin nhắn và phản hồi. Người học chỉ xem trao đổi của mình. Giới hạn 30 nội dung mới/24 giờ/tài khoản, mỗi nội dung tối đa 2.000 ký tự.
 - Admin duy nhất được cấu hình bằng ADMIN_EMAIL ở cả hai cấu hình Cloudflare. Quyền được kiểm tra ở server từ email Google đã xác minh, không nhận vai trò từ trình duyệt. Admin có menu Quản trị: danh sách tài khoản, tiến độ từng môn/từng câu/lịch sử, chặn và bỏ chặn, hộp thư/báo cáo, phản hồi và trạng thái xử lý.
@@ -98,3 +98,9 @@ Danh mục backend được bổ sung bởi migration 0006_biology_catalog.sql �
 Trường `answer` hỗ trợ một chữ cái (`A`) hoặc nhiều chữ cái (`AB`, `AC`…), giữ đúng đáp án nguồn. Người học có thể chọn/bỏ chọn từng phương án; chỉ chọn đúng toàn bộ tập đáp án, không thiếu và không thừa, mới được tính đúng. Áp dụng cho luyện tập, thi thử, đồng bộ tiến độ và PvP.
 
 Môn Chính trị có 694 câu, trong đó 24 câu nhiều đáp án; giữ nguyên file và đáp án người dùng cung cấp. Danh sách môn giữ tên file Tiếng Anh đang có (`tieng-anh.json`) để tránh mất môn do danh sách nguồn dùng tên khác.
+
+## Thiết bị và xếp hạng khách
+
+Admin → Thiết bị truy cập: ID ngẫu nhiên bằng cookie HttpOnly riêng từng hostname, loại thiết bị/trình duyệt/hệ điều hành, lần đầu/gần nhất, phiên (ngắt 30 phút), tài khoản ở lần ghi nhận gần nhất. Không lưu IP hoặc fingerprint. ID đại diện trình duyệt, không bảo đảm nhận ra cùng máy sau khi xóa cookie/ẩn danh. Ghi nhận khi tab hiển thị mỗi 2 phút, hạn chế cập nhật tối đa mỗi phút, không dùng dịch vụ trả phí.
+
+Khách được xếp hạng qua mã câu đã làm và trạng thái từng đúng; không cho tự đặt tên, tên thật của người khác được loại ở API. Khi đăng nhập, ẩn hàng khách đã liên kết để không tính trùng; điểm tài khoản do đồng bộ sao lưu quyết định. Chính trị gộp thành 10 chương/bài và giữ nguyên ID cũ cùng đáp án. Migration 0010–0012 bổ sung thiết bị, điểm khách và danh mục Tiếng Anh.

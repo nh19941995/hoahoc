@@ -29,12 +29,6 @@ export async function community(request,env,profile,readBody) {
    catch(e){if(String(e.message).includes('UNIQUE'))return fail('Username đã được sử dụng. Hãy chọn tên khác.',409);throw e;}
    return json({...publicSession(profile,env),displayName:name,username});
  }
- if(path==='/api/leaderboard'&&method==='GET'){
-   const ranked=scores+`, ranked AS (SELECT user_id,display_name,avatar_id,correct,answered,DENSE_RANK() OVER(ORDER BY correct DESC) rank FROM scores WHERE blocked=0 AND display_name<>'')`;
-   const results=await rows(db.prepare(ranked+' SELECT display_name AS name,avatar_id AS avatar,correct,answered,rank,user_id=? AS me FROM ranked ORDER BY correct DESC,display_name,user_id LIMIT 30 OFFSET ?').bind(profile.user_id,offset));
-   const mine=await db.prepare(ranked+' SELECT display_name AS name,correct,answered,rank FROM ranked WHERE user_id=?').bind(profile.user_id).first();
-   return json({rows:results,mine,offset,next:results.length===30?offset+30:null});
- }
  if(path==='/api/messages'&&method==='GET'){
    return json({rows:await rows(db.prepare('SELECT id,kind,body,question_id,parent_id,status,created_at FROM feedback WHERE owner_id=? ORDER BY id DESC LIMIT 50 OFFSET ?').bind(profile.user_id,offset)),offset});
  }

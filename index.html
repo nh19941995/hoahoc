@@ -85,9 +85,10 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <link rel="stylesheet" href="interface.css">
 </head>
 <body>
-<main id="login-gate"><div class="card"><h1>Chào mừng đến Góc ôn tập</h1><p>Chọn cách vào học phù hợp với bạn.</p><section aria-labelledby="login-subjects-title"><h2 id="login-subjects-title">Các môn có trên web</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul></section><div id="login-content" role="status">Đang kiểm tra đăng nhập…</div><nav class="community-menu" data-community-menu></nav><button id="guest-entry" disabled>Vào học không đăng nhập</button><p class="mut">Không đăng nhập: tiến độ và lịch ôn SM-2 được lưu trên trình duyệt này. Bạn có thể đăng nhập sau trong Cài đặt để sao lưu.</p></div></main>
+<main id="login-gate"><div class="card"><h1>Chào mừng đến Góc ôn tập</h1><p>Chọn cách vào học phù hợp với bạn.</p><p class="mut visitor-notice">Web ghi nhận ID trình duyệt, loại thiết bị và điểm học để thống kê, xếp hạng khách kể cả khi chưa đăng nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p><section aria-labelledby="login-subjects-title"><h2 id="login-subjects-title">Các môn có trên web</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul></section><div id="login-content" role="status">Đang kiểm tra đăng nhập…</div><nav class="community-menu" data-community-menu></nav><button id="guest-entry" disabled>Vào học không đăng nhập</button><p class="mut">Không đăng nhập: tiến độ và lịch ôn SM-2 được lưu trên trình duyệt này. Bạn có thể đăng nhập sau trong Cài đặt để sao lưu.</p></div></main>
 <main id="app" hidden inert></main>
 <script type="module">
+import './devices.js';
 import { answerIndices, selected, hasChoice, isCorrect, toggleChoice, answerLabel } from './answers.js';
 import { review, dueQuestions, masteryProgress } from './sm2.js';
 import { sm2State } from './progress.js';

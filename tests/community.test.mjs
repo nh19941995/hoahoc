@@ -6,7 +6,7 @@ import { api } from '../backend/worker.mjs';
 
 function setup(){
  const sql=new DatabaseSync(':memory:');
- for(const name of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql','0004_pvp_coins.sql','0005_duel_lobby.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+name,import.meta.url),'utf8'));
+ for(const name of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql','0004_pvp_coins.sql','0005_duel_lobby.sql','0010_devices.sql','0011_guest_rankings.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+name,import.meta.url),'utf8'));
  const DB={prepare(query){return {bind(...args){return {first:async()=>sql.prepare(query).get(...args)||null,all:async()=>({results:sql.prepare(query).all(...args)}),run:async()=>({meta:sql.prepare(query).run(...args)})}}}},batch(statements){return Promise.all(statements.map(s=>s.run()));}};
  const env={DB,GOOGLE_CLIENT_ID:'test',ADMIN_EMAIL:'owner@gmail.com'};
  const call=(path,method='GET',cookie='',data,headers={})=>api(new Request('https://quiz.test/api/'+path,{method,headers:{Origin:'https://quiz.test','Content-Type':'application/json',Cookie:cookie,...headers},body:data===undefined?undefined:JSON.stringify(data)}),env,async token=>({sub:token,email:token==='admin'||token==='unverified'?'owner@gmail.com':token+'@gmail.com',email_verified:token!=='unverified'}));
@@ -15,7 +15,7 @@ function setup(){
 }
 test('profiles, private ranking, distinct official scores, admin progress and blocking',async()=>{
  const {sql,call,login}=setup();
- assert.equal((await call('leaderboard')).status,401);
+ assert.equal((await call('leaderboard')).status,200);assert.equal((await (await call('leaderboard')).json()).namesVisible,false);
  const a=(await login('a')).cookie,b=(await login('b')).cookie,admin=(await login('admin')).cookie;
  const unverified=await login('unverified');
  assert.equal((await unverified.r.json()).isAdmin,false);

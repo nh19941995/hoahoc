@@ -25,7 +25,7 @@ test('cloud restore preserves multi-answer drafts and legacy single answers',()=
 
 test('politics catalogue preserves every source answer and all banks remain valid',()=>{
  const base=new URL('../mon-hoc/',import.meta.url), bank=JSON.parse(readFileSync(new URL('chinh-tri.json',base),'utf8'));
- const questions=bank.chapters.flatMap(c=>c.questions);assert.equal(questions.length,694);assert.equal(questions.filter(q=>answerIndices(q.answer).length>1).length,24);
+ const questions=bank.chapters.flatMap(c=>c.questions);assert.equal(bank.chapters.length,10);assert(bank.chapters.every(c=>!c.name.includes("phần")));assert.equal(new Set(questions.map(q=>q.id)).size,694);assert.equal(questions.length,694);assert.equal(questions.filter(q=>answerIndices(q.answer).length>1).length,24);
  const sql=new DatabaseSync(':memory:');try{
  const dir=new URL('../backend/migrations/',import.meta.url);for(const f of readdirSync(dir).filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync(new URL(f,dir),'utf8'));
  assert.equal(sql.prepare('SELECT COUNT(*) n FROM question_catalog WHERE subject=?').get(bank.title).n,694);

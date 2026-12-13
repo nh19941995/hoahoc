@@ -101,3 +101,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 @media(max-width:760px){.study-panels{margin-top:24px;gap:18px}}
 
 .multi-answer-note{padding:10px 12px;border-radius:10px;background:var(--acbg);color:var(--fg);font-size:.85rem}.answer-summary{font-size:.88rem}.opt:disabled{opacity:1;cursor:default}
+
+.device-id{overflow-wrap:anywhere;font-family:monospace;font-size:.85rem}.device-card p{font-size:.85rem}.visitor-notice{font-size:.8rem}
+
+.ranking-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0}.ranking-tabs button{flex:0 0 auto}.ranking-invite{padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--acbg);margin:16px 0}.ranking-invite h3{margin-top:0}

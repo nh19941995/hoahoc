@@ -1,3 +1,5 @@
+import {leaderboard,guestProgress} from './rankings.mjs';
+import {recordVisit,listDevices} from './devices.mjs';
 import { friends } from './friends.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { progress, MAX_BYTES } from '../progress.js';
@@ -40,6 +42,8 @@ export async function api(request, env, authenticate = verify) {
   if (!['GET','HEAD'].includes(request.method) && origin !== url.origin) return json({error:'Nguồn yêu cầu không hợp lệ.'},403);
   if (path === '/api/config' && request.method === 'GET') return json({clientId:env.GOOGLE_CLIENT_ID || '', enabled:!!(env.GOOGLE_CLIENT_ID && env.DB), serverTime:Date.now()});
   if (!env.GOOGLE_CLIENT_ID || !env.DB) return json({error:'Sao lưu cloud chưa được cấu hình.'},503);
+  if(path==='/api/leaderboard'||path==='/api/visitor-progress'){try{return path==='/api/leaderboard'?await leaderboard(request,env):await guestProgress(request,env,body)}catch{return json({error:'Bảng xếp hạng tạm thời không khả dụng.'},503)}}
+  if(path==='/api/visit'){try{return await recordVisit(request,env)}catch{return json({error:'Thống kê tạm thời không khả dụng.'},503)}}
   if (path === '/api/session' && request.method === 'POST') {
   const bearer = request.headers.get('authorization') || '';
   if (!bearer.startsWith('Bearer ') || bearer.length > 8192) return json({error:'Hãy đăng nhập Google để sao lưu.'},401);
@@ -78,6 +82,7 @@ export async function api(request, env, authenticate = verify) {
       }
       return json({error:'Không hỗ trợ thao tác.'},405);
     }
+    if(path==='/api/admin/devices')return await listDevices(request,env,profile);
     if(path==='/api/friends'||path.startsWith('/api/friends/'))return await friends(request,env,profile,body,tokenHash);
     if(path.startsWith('/api/game/'))return await game(request,env,profile,body);
     if(path!=='/api/backup')return await community(request,env,profile,body);

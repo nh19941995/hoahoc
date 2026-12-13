@@ -1,3 +1,4 @@
+import {syncGuestRanking,registerVisit} from './devices.js';
 import {initFriends,openFriends} from './friends.js';
 import {initGame,openGame,coinLabel} from './game.js';
 import {avatarMarkup} from './avatars.js';
@@ -31,7 +32,7 @@ function pager(offset,count,limit,load){
 }
 export function mountCommunity(){
  document.querySelectorAll('[data-community-menu]').forEach(el=>{
-   const u=currentUser();el.innerHTML=`<button data-panel="ranking">🏆 Bảng xếp hạng${u?'':' · Đăng nhập để xem'}</button><button data-panel="messages">Nhắn tin cho admin</button>${u?`<button data-panel="pvp">⚔ PvP 1v1</button><button data-panel="wallet">${coinLabel()}</button><button data-panel="friends">👥 Bạn bè</button><button data-panel="profile">Hồ sơ</button>`:''}${u?.isAdmin?'<button data-panel="admin">Quản trị</button>':''}`;
+   const u=currentUser();el.innerHTML=`<button data-panel="ranking">🏆 Bảng xếp hạng${u?'':' · Xem thứ hạng'}</button><button data-panel="messages">Nhắn tin cho admin</button>${u?`<button data-panel="pvp">⚔ PvP 1v1</button><button data-panel="wallet">${coinLabel()}</button><button data-panel="friends">👥 Bạn bè</button><button data-panel="profile">Hồ sơ</button>`:''}${u?.isAdmin?'<button data-panel="admin">Quản trị</button>':''}`;
    el.querySelectorAll('button').forEach(b=>b.onclick=()=>({friends:openFriends,ranking:ranking,messages:messages,profile:profile,admin:adminUsers,pvp:()=>openGame('pvp'),wallet:()=>openGame('wallet')})[b.dataset.panel]());
  });
 }
@@ -53,12 +54,15 @@ async function profile(){
    catch(err){form.querySelector('[role=status]').textContent=err.message;}finally{b.disabled=false;}
  };
 }
-async function ranking(offset=0){
- const run=show('Bảng xếp hạng');if(!requireLogin())return;
+async function ranking(offset=0,subject=''){
+ const run=show('Bảng xếp hạng');
  try{
-   const d=await apiRequest('leaderboard?offset='+offset);if(run!==view)return;
-   content.innerHTML=`<p>Xếp theo số câu khác nhau đã trả lời đúng trong bộ đề của web. Làm đúng lại một câu không cộng thêm. Các tài khoản cùng điểm có cùng hạng.</p><p class="mut">Tính từ tiến độ đã đồng bộ, không phải bảng điểm thi được giám sát.</p>${d.mine?`<p class="rank-mine"><b>Bạn: hạng ${d.mine.rank} · ${d.mine.correct} câu đúng</b></p>`:'<p>Hãy đặt tên hiển thị để tham gia xếp hạng.</p>'}<div class="tw"><table><thead><tr><th>Hạng</th><th>Tên</th><th>Câu đúng</th><th>Đã làm</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td>${r.rank}</td><td>${avatarMarkup(r.avatar,36)} ${esc(r.name)}${r.me?' (bạn)':''}</td><td>${r.correct}</td><td>${r.answered}</td></tr>`).join('')}</tbody></table></div>${d.rows.length?'':'<p>Chưa có người học trong bảng xếp hạng.</p>'}`;
-   pager(offset,d.rows.length,30,ranking);
+   await registerVisit(true);await syncGuestRanking();
+   const d=await apiRequest('leaderboard?offset='+offset+'&subject='+encodeURIComponent(subject));if(run!==view)return;
+   content.innerHTML=`<div class="ranking-tabs" role="tablist" aria-label="Môn xếp hạng">${['',...d.subjects].map(s=>`<button role="tab" aria-selected="${s===subject}" class="${s===subject?'p':''}" data-rank-subject="${esc(s)}">${esc(s||'Tổng hợp')}</button>`).join('')}</div><p>${subject?'Xếp theo số câu khác nhau trả lời đúng trong môn. Nếu bằng điểm, xét tổng câu đúng của các môn khác.':'Xếp theo tổng số câu khác nhau trả lời đúng ở tất cả các môn.'} Nếu các tiêu chí đều bằng nhau thì đồng hạng.</p><p class="mut">Điểm từ tiến độ học, mỗi câu chỉ cộng một lần; đây không phải bảng điểm thi được giám sát.</p>${!d.namesVisible?'<section class="ranking-invite"><h3>Muốn biết ai đang đứng trên bạn?</h3><p>Đăng nhập miễn phí để xem tên mọi người, đặt tên riêng cho bạn và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p" id="ranking-login">Đăng nhập để xem tên và đặt tên của bạn</button><p class="mut">Bạn vẫn được xếp hạng khi học không đăng nhập.</p></section>':''}${d.mine?`<p class="rank-mine"><b>${esc(d.mine.name)} · Hạng ${d.mine.rank} · ${d.mine.correct} câu đúng${subject?' · '+d.mine.otherCorrect+' câu đúng môn khác':''}</b></p>`:'<p>Hoàn thành bài học để cập nhật điểm. Đăng nhập để đặt tên của bạn.</p>'}<div class="tw"><table><thead><tr><th>Hạng</th><th>${d.namesVisible?'Tên':'Tên tạm'}</th><th>Câu đúng</th>${subject?'<th>Môn khác</th>':''}<th>Đã làm</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td>${r.rank}</td><td>${avatarMarkup(r.avatar,36)} ${esc(r.name)}${r.me?' (bạn)':''}</td><td>${r.correct}</td>${subject?`<td>${r.otherCorrect}</td>`:''}<td>${r.answered}</td></tr>`).join('')}</tbody></table></div>${d.rows.length?'':'<p>Chưa có người học trong bảng xếp hạng.</p>'}`;
+   content.querySelectorAll('[data-rank-subject]').forEach(b=>b.onclick=()=>ranking(0,b.dataset.rankSubject));
+   content.querySelector('#ranking-login')?.addEventListener('click',()=>{dialog.close();loginAction();});
+   pager(offset,d.rows.length,30,n=>ranking(n,subject));
  }catch(e){if(run===view)error(e);}
 }
 function feedbackForm(kind,questionId){
@@ -82,8 +86,8 @@ async function messages(offset=0){
  }catch(e){if(run===view)error(e);}
 }
 function adminNav(){
- const nav=document.createElement('nav');nav.className='row';nav.innerHTML='<button>Tài khoản và tiến độ</button><button>Hộp thư / Báo cáo</button>';
- nav.children[0].onclick=()=>adminUsers();nav.children[1].onclick=()=>adminInbox();content.prepend(nav);
+ const nav=document.createElement('nav');nav.className='row';nav.innerHTML='<button>Tài khoản và tiến độ</button><button>Hộp thư / Báo cáo</button><button>Thiết bị truy cập</button>';
+ nav.children[0].onclick=()=>adminUsers();nav.children[1].onclick=()=>adminInbox();nav.children[2].onclick=()=>adminDevices();content.prepend(nav);
 }
 function requireAdmin(){if(!requireLogin())return false;if(!currentUser().isAdmin){content.textContent='Chỉ admin được truy cập.';return false;}return true;}
 async function adminUsers(offset=0){
@@ -122,5 +126,17 @@ async function adminInbox(offset=0){
      card.querySelector('.history').onclick=async()=>{try{const t=await apiRequest('admin/thread?id='+r.id);card.querySelector('.thread').innerHTML=t.rows.filter(x=>x.kind==='reply').map(x=>`<p>Admin · ${date(x.created_at)}: ${esc(x.body)}</p>`).join('')||'<p>Chưa có phản hồi.</p>';}catch(e){form.querySelector('[role=status]').textContent=e.message;}};
      content.append(card);
    });if(!d.rows.length)content.innerHTML='<p>Chưa có tin nhắn hoặc báo cáo.</p>';pager(offset,d.rows.length,30,adminInbox);adminNav();
+ }catch(e){if(run===view)error(e);}
+}
+
+async function adminDevices(offset=0,query=''){
+ const run=show('Quản trị · Thiết bị truy cập');if(!requireAdmin())return;
+ try{
+  const d=await apiRequest('admin/devices?offset='+offset+'&q='+encodeURIComponent(query));if(run!==view)return;
+  content.innerHTML=`<p>Mỗi ID đại diện cho một trình duyệt trên một địa chỉ web. Truy cập lại dùng cùng ID; đổi trình duyệt, xóa cookie hoặc dùng ẩn danh có thể tạo ID mới. Không nhận diện bằng IP.</p><p><b>${d.totals.total}</b> thiết bị · <b>${d.totals.online}</b> hoạt động trong 3 phút · <b>${d.totals.guests}</b> khách ở lần ghi nhận gần nhất · <b>${d.totals.visits}</b> phiên truy cập</p><form id="device-search"><label>Tìm theo ID thiết bị<input name="query" value="${esc(query)}" maxlength="36" placeholder="Nhập ID hoặc phần đầu ID"></label><div class="row"><button>Tìm kiếm</button><button type="button" id="devices-refresh">Làm mới</button></div></form><p class="mut">Một phiên mới được tính sau ít nhất 30 phút không hoạt động. Chỉ có dữ liệu từ khi bật chức năng này. Loại thiết bị là ước lượng từ trình duyệt.</p>`;
+  content.querySelector('#device-search').onsubmit=e=>{e.preventDefault();void adminDevices(0,e.target.elements.query.value.trim())};
+  content.querySelector('#devices-refresh').onclick=()=>adminDevices(offset,query);
+  for(const r of d.rows){const card=document.createElement('article');card.className='card device-card';card.innerHTML=`<b>${esc(r.kind)} · ${esc(r.browser)} · ${esc(r.os)}</b><p class="device-id">ID: ${esc(r.id)}</p><p>${esc(r.hostname)} · ${r.visits} phiên</p><p>${r.user_id?'Đã đăng nhập: '+esc(r.display_name||r.email||'Tài khoản'):'Khách · Chưa đăng nhập ở lần ghi nhận gần nhất'}</p><p>Đầu tiên: ${date(r.first_seen)}<br>Gần nhất: ${date(r.last_seen)} · ${r.last_seen>=d.serverTime-180000?'Đang hoạt động':'Ngoại tuyến'}</p>`;content.append(card);}
+  if(!d.rows.length)content.insertAdjacentHTML('beforeend','<p>Chưa có thiết bị phù hợp.</p>');pager(offset,d.rows.length,30,n=>adminDevices(n,query));adminNav();
  }catch(e){if(run===view)error(e);}
 }
