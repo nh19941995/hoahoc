@@ -41,7 +41,12 @@ export async function community(request,env,profile,readBody) {
    if(!result.meta.changes)return fail('Bạn đã gửi đủ 30 nội dung trong 24 giờ. Hãy thử lại sau.',429);
    return json({ok:true});
  }
- if(path==='/api/admin/users'&&method==='GET')return json({rows:await rows(db.prepare(scores+' SELECT * FROM scores ORDER BY created_at DESC,user_id LIMIT 30 OFFSET ?').bind(offset)),offset});
+ if(path==='/api/admin/users'&&method==='GET'){
+   const q=(url.searchParams.get('q')||'').trim().slice(0,100);
+   const filter=" WHERE instr(lower(display_name||' '||email),lower(?))>0";
+   const totals=await db.prepare('SELECT COUNT(*) total,COUNT(CASE WHEN blocked=1 THEN 1 END) blocked FROM profiles'+filter).bind(q).first();
+   return json({rows:await rows(db.prepare(scores+' SELECT * FROM scores'+filter+' ORDER BY created_at DESC,user_id LIMIT 30 OFFSET ?').bind(q,offset)),offset,totals});
+ }
  if(path==='/api/admin/progress'&&method==='GET'){
    const id=url.searchParams.get('userId')||'';
    const person=await db.prepare('SELECT user_id,email,display_name,blocked FROM profiles WHERE user_id=?').bind(id).first();
@@ -60,7 +65,7 @@ export async function community(request,env,profile,readBody) {
    ]);
    return json({ok:true});
  }
- if(path==='/api/admin/inbox'&&method==='GET')return json({rows:await rows(db.prepare("SELECT f.*,p.display_name,p.email,c.subject,c.question,c.options,c.answer FROM feedback f JOIN profiles p ON p.user_id=f.owner_id LEFT JOIN question_catalog c ON c.id=f.question_id WHERE f.parent_id IS NULL ORDER BY f.id DESC LIMIT 30 OFFSET ?").bind(offset)),offset});
+ if(path==='/api/admin/inbox'&&method==='GET')return json({totals:await db.prepare("SELECT COUNT(*) total,COUNT(CASE WHEN status='open' THEN 1 END) pending,COUNT(CASE WHEN kind='report' THEN 1 END) reports FROM feedback WHERE parent_id IS NULL").bind().first(),rows:await rows(db.prepare("SELECT f.*,p.display_name,p.email,c.subject,c.question,c.options,c.answer FROM feedback f JOIN profiles p ON p.user_id=f.owner_id LEFT JOIN question_catalog c ON c.id=f.question_id WHERE f.parent_id IS NULL ORDER BY f.id DESC LIMIT 30 OFFSET ?").bind(offset)),offset});
  if(path==='/api/admin/thread'&&method==='GET'){
    const id=Number(url.searchParams.get('id'));
    return json({rows:await rows(db.prepare('SELECT id,kind,body,status,created_at FROM feedback WHERE id=? OR parent_id=? ORDER BY id').bind(id,id))});
