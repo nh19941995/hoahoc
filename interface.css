@@ -214,3 +214,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 
 @media(min-width:581px){.rank-shell .ranking-tabs{flex-wrap:wrap;justify-content:center}.rank-podium{margin-top:45px}}
 @media(max-width:580px){.rank-table th:nth-child(n+3){min-width:40px}.rank-table td:nth-child(2)>div{align-items:center}.rank-summary span{min-width:0}}
+
+/* In-attempt navigation */
+.question-map{margin:8px 0;font-variant-numeric:tabular-nums}
+.map-controls{display:flex;gap:8px}
+.map-controls button{flex:1 1 auto;font-size:14px;font-weight:650;padding:8px;min-height:40px}
+.map-controls button[data-filter=todo]{color:var(--bad);background:var(--badbg);border-color:transparent}
+.map-controls button.complete,.map-cell.state-1{color:var(--ok);background:var(--okbg);border-color:transparent}
+.map-controls button[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
+.map-panel{padding:8px 0 2px}
+.map-key{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0 0 6px}
+.map-key span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px;background:var(--bad)}
+.map-key span:nth-child(2):before{background:var(--ok)}
+.map-key span:nth-child(3):before{background:#cf8b18}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:min(28dvh,224px);overflow-y:auto;overscroll-behavior:contain;padding:4px;font-size:14px}
+.map-grid:empty{display:block}
+.map-grid:not(:has(button)){display:block;color:var(--ok)}
+.map-cell{padding:4px;min-height:40px;border-radius:9px;font-weight:650;font-size:14px}
+.map-cell.state-0{background:var(--badbg);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.map-cell.state-2{background:#fff0cd;color:#854c09;border-color:#e9ba61}
+.quiz-item{scroll-margin-top:12px}
+.duel-questions>section{scroll-margin-top:66px}
+.quiz-item:focus,.duel-questions>section:focus{outline:2px solid var(--ac);outline-offset:2px}
+.duel-map{position:sticky;bottom:0;z-index:2;background:var(--card);padding:2px 10px;border:1px solid var(--bd);border-radius:14px;margin:12px 0}
+.bar:has(.question-map) .info{margin:4px 0 8px;font-size:13px}
+@media(max-width:480px){.map-controls button{font-size:13px;padding:7px 5px}.bar:has(.question-map){padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px))}.bar:has(.question-map) .row button{flex:1 1 0;font-size:14px;padding:8px 4px}}
+@media(max-height:550px){.bar:has(.question-map),.duel-map{max-height:75dvh;overflow:auto}.map-grid{max-height:23dvh}}
+body:has(.question-map) .toast{top:calc(16px + env(safe-area-inset-top,0px));bottom:auto;pointer-events:none}

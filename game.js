@@ -1,3 +1,4 @@
+import {questionMap} from './question-map.js';
 import { validSelection, selected, hasChoice, toggleChoice, answerLabel } from './answers.js';
 import {currentUser,apiRequest,updateProfile} from './cloud.js';
 import {avatars,avatarMarkup} from './avatars.js';
@@ -127,7 +128,11 @@ function paintRoom(r){
  }else content.insertAdjacentHTML('beforeend',`<p id="duel-clock" class="duel-clock"></p><p>${r.submitted?'Bạn đã nộp bài. Đang chờ kết quả.':r.opponentSubmitted?'Đối thủ đã nộp bài. Bạn vẫn còn thời gian trả lời.':'Cùng đề, cùng thời hạn. Nộp bài khi sẵn sàng.'}</p>`);
  if(r.questions.length){
   content.insertAdjacentHTML('beforeend',`<div class="duel-questions">${r.questions.map((q,i)=>`<section class="card"><h3>Câu ${i+1}/10</h3><p>${esc(q.question)}</p>${q.multiple||selected(q.answer).length>1?'<p class="multi-answer-note">Chọn tất cả đáp án đúng; chọn thiếu hoặc thừa sẽ tính sai.</p>':''}<div>${q.options.map((o,j)=>`<button class="opt ${finished&&hasChoice(q.answer,j)?'ok':hasChoice(draft[i],j)?(finished?'bad':'sel'):''}" data-duel-q="${i}" data-answer="${j}" aria-pressed="${hasChoice(draft[i],j)}" ${r.submitted||finished?'disabled':''}><i>${'ABCDEF'[j]}.</i><span>${esc(o)}</span></button>`).join('')}</div>${finished?`<p>Đáp án: ${answerLabel(q.answer)} · Bạn chọn: ${answerLabel(draft[i])}</p>`:''}</section>`).join('')}</div>${!finished&&!r.submitted?'<button class="p" id="submit-duel">Nộp bài PvP</button>':''}`);
-  content.querySelectorAll('[data-duel-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.duelQ;draft[i]=toggleChoice(draft[i],+b.dataset.answer,r.questions[i].multiple);try{localStorage.setItem(draftKey(r.code),JSON.stringify(draft));}catch{}content.querySelectorAll(`[data-duel-q="${i}"]`).forEach(x=>{const on=hasChoice(draft[i],+x.dataset.answer);x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});});
+  const mapHost=document.createElement('div');
+  mapHost.className='duel-map';
+  if(!finished&&!r.submitted)content.querySelector('.duel-questions').after(mapHost);
+  const updateMap=mapHost.isConnected?questionMap(mapHost,content.querySelectorAll('.duel-questions>section'),i=>draft[i],i=>r.questions[i].multiple):null;
+  content.querySelectorAll('[data-duel-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.duelQ;draft[i]=toggleChoice(draft[i],+b.dataset.answer,r.questions[i].multiple);updateMap?.();try{localStorage.setItem(draftKey(r.code),JSON.stringify(draft));}catch{}content.querySelectorAll(`[data-duel-q="${i}"]`).forEach(x=>{const on=hasChoice(draft[i],+x.dataset.answer);x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});});
   content.querySelector('#submit-duel')?.addEventListener('click',async e=>{e.target.disabled=true;const run=token;try{const next=await post('submit',{code:r.code,answers:draft});if(run===token)await openRoom(r.code,next);}catch(err){if(run===token){content.querySelector('#duel-network').textContent=err.message;e.target.disabled=false;}}});
  }
  if(finished){try{localStorage.removeItem(draftKey(r.code));}catch{}content.insertAdjacentHTML('beforeend','<button class="p" id="duel-home">Về sảnh PvP</button>');content.querySelector('#duel-home').onclick=()=>openGame('pvp');}
