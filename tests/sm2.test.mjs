@@ -23,15 +23,14 @@ test('due queue excludes ungraded questions and orders overdue questions',()=>{
 test('cloud round trip retains scheduling and zero grade; legacy progress still valid',()=>{
   const sm2=review(null,0,1000),data={stats:{a:{n:1,ok:0,last:0,sm2}},hist:[],sess:{mode:'Ôn',ids:['a'],ans:{a:1},sub:true,rated:{a:0}}};
   const saved=progress(data);
-  assert.deepEqual(saved.stats.a.sm2,sm2);assert.equal(saved.sess.rated.a,0);
+  assert.deepEqual(saved.stats.a.sm2,sm2);assert.equal('sess' in saved,false);
   assert.deepEqual(progress({stats:{a:{n:1,ok:0,last:0}},hist:[]}).stats.a,{n:1,ok:0,last:0});
   assert.throws(()=>progress({...data,stats:{a:{n:1,ok:0,last:0,sm2:{...sm2,ease:NaN}}}}));
 });
 
-test('exam deadline survives cloud restore and rejects invalid timestamps',()=>{
+test('old exam timers cannot resume from cloud progress',()=>{
  const data={stats:{},hist:[],sess:{mode:'Thi thử',ids:['a'],ans:{},sub:false,deadline:1800000000000}};
- assert.equal(progress(data).sess.deadline,data.sess.deadline);
- for(const deadline of [-1,0,'tomorrow',NaN])assert.throws(()=>progress({...data,sess:{...data.sess,deadline}}));
+ assert.deepEqual(progress(data),progress({stats:{},hist:[]}));
 });
 
 test('subject mastery counts only current subject, latest correct and remembered questions',()=>{

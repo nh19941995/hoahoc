@@ -35,7 +35,8 @@ test('sessions, isolation, last-edit-wins, CSRF, validation, deletion and logout
   assert.equal((await call('backup','PUT',cookie,put(now-100))).status,409);
   assert.equal((await call('backup','PUT',cookie,put(now))).status,409);
   assert.equal((await call('backup','PUT',cookie,put(now+100,{...data,xp:30}))).status,200);
-  assert.equal((await (await call('backup','GET',cookie)).json()).data.xp,30);
+  const stored=(await (await call('backup','GET',cookie)).json()).data;
+  assert.equal(stored.xp,30);assert.equal('sess' in stored,false);
   assert.equal((await call('backup','PUT',cookie,put(now+200),{Origin:'https://evil.test'})).status,403);
   assert.equal((await call('backup','PUT',cookie,put(now+200),{Origin:''})).status,403);
   assert.equal((await call('backup','PUT',cookie,put(now+200,{stats:{},hist:'bad'}))).status,400);
@@ -48,7 +49,7 @@ test('sessions, isolation, last-edit-wins, CSRF, validation, deletion and logout
   assert.equal((await call('backup','GET',cookie)).status,401);
 });
 test('restore rejects malformed progress and prototype keys',()=>{
-  assert.deepEqual(progress(data).sess.ids,data.sess.ids);
+  assert.equal('sess' in progress(data),false);
   assert.throws(()=>progress({...data,stats:JSON.parse('{"__proto__":{}}')}));
-  assert.throws(()=>progress({...data,sess:{ids:'invalid'}}));
+  assert.throws(()=>progress({...data,stats:{a:{n:-1}}}));
 });

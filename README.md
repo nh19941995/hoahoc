@@ -10,7 +10,7 @@ Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google đ
 
 - Sau khi đăng nhập, tự lưu sau 15 giây không có thay đổi mới; kiểm tra bản cloud khi mở lại tab, có mạng trở lại và mỗi 60 giây khi tab đang mở. Chờ trạng thái “Đã đồng bộ” trước khi đóng trang nếu cần bản cloud cập nhật ngay.
 - Không hỏi chọn bản: so thời điểm **sửa tiến độ**, bản mới hơn thắng và thay thế toàn bộ tiến độ. Không gộp từng câu. Dùng giờ máy chủ để hiệu chỉnh đồng hồ; thời gian khi ngoại tuyến vẫn dựa vào đồng hồ thiết bị. Tiến độ từ phiên bản cũ chưa có mốc thời gian được coi là bản cục bộ tại lần mở đầu tiên.
-- Lưu cả bài đang làm dở, lịch sử, câu đánh dấu và XP. Môn tự nhập và tùy chọn âm thanh vẫn ở máy.
+- Lưu kết quả đã nộp, lịch sử, câu đánh dấu và XP. Thoát bài hoặc tải lại trang sẽ mất các lựa chọn chưa nộp. Môn tự nhập và tùy chọn âm thanh vẫn ở máy.
 - Trước khi tự tải bản cloud về, giữ một bản dự phòng trên máy để hoàn tác trong Cài đặt.
 - Phiên đăng nhập tối đa 30 ngày, cookie Secure/HttpOnly/SameSite. Google ID token được xác minh chữ ký, audience, issuer, thời hạn; chủ sở hữu dữ liệu lấy từ `sub` đã xác minh. Không có Client Secret ở phía trình duyệt.
 - Khi cloud lỗi/hết hạn mức hoặc chưa cấu hình, phần học và lưu trên máy vẫn hoạt động. Màn hình đầu có nút Vào học không đăng nhập và danh sách các môn; cần Cloudflare Pages Functions hoặc Worker để có `/api/*`. GitHub Pages riêng lẻ không hỗ trợ luồng này.
@@ -52,7 +52,7 @@ Sau khi nộp bài, đánh giá mức nhớ từng câu: 0–2 cho câu sai, 3�
 
 Lịch ôn và điểm nhớ được lưu trong stats, đồng bộ D1 và xuất/nhập dữ liệu. Câu cũ chưa đánh giá không tự suy ra mức nhớ; chỉ bắt đầu có lịch sau khi đánh giá. Bài đã chấm nhưng chưa đánh giá hết có thể mở lại bằng Tiếp tục (trước khi bắt đầu bài mới).
 
-Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài kiểm thử backend/SM-2 và mô phỏng trình duyệt cho đánh giá, sao lưu, tiếp tục bài, hàng đợi đến hạn.
+Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài kiểm thử backend/SM-2 và mô phỏng trình duyệt cho đánh giá, sao lưu, hàng đợi đến hạn.
 
 ## Hồ sơ, xếp hạng và hỗ trợ
 
@@ -69,7 +69,7 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 - Đăng nhập và đặt tên rồi chọn PvP 1v1. Tạo phòng theo môn, đặt mật khẩu tùy ý (kể cả để trống) và mức cược. Người khác chọn phòng trong sảnh công khai dành cho người đã đăng nhập rồi nhập mật khẩu. Mỗi tài khoản chỉ có một phòng đang chờ/đang đấu.
 - Ví cấp 10 coin một lần cho mỗi tài khoản (bao gồm tài khoản hiện có khi mở tính năng). Phòng mới: mỗi bên đặt cùng số coin (bội số 5, từ 5 đến 100.000). Thắng nhận lại tiền cược +20%, thua mất tiền cược. Ví dụ cược 10: giữ 10, thắng trả 12. Cơ chế này thay phí 5/thưởng 7 cũ. Phòng chờ tối đa 10 phút, hủy/hết hạn được hoàn toàn bộ cược.
 - Khi đủ 2 người, cả hai làm cùng 10 câu, thứ tự đáp án đã trộn, thời hạn 5 phút từ lúc người thứ hai vào. Máy chủ chấm đáp án; nhiều câu đúng hơn thắng. Bằng điểm hoàn toàn bộ coin đã giữ mỗi người. Người không nộp đúng hạn thua người đã nộp; cả hai không nộp được hoàn phí. Không dùng thời gian trả lời để phá hòa. Khi cả hai đã nộp, server trả kết quả ngay, không chờ hết hạn; người nộp trước kiểm tra kết quả mỗi giây khi tab đang mở.
-- Đóng cửa sổ không hủy trận đang diễn ra. Mở lại từ sảnh để tiếp tục; lựa chọn chưa nộp được giữ trên trình duyệt hiện tại. Trận hết hạn được chốt khi phòng/ví được truy cập lại, không cần cron trả phí. Giao diện kiểm tra phòng khoảng 5 giây/lần khi đang làm, 1 giây/lần sau khi đã nộp, 15 giây nếu tab ẩn; danh sách sảnh cập nhật khoảng 10 giây/lần.
+- Đóng cửa sổ không hủy trận đang diễn ra. Có thể mở lại phòng từ sảnh nhưng các lựa chọn chưa nộp sẽ mất khi đóng phòng hoặc tải lại trang. Trận hết hạn được chốt khi phòng/ví được truy cập lại, không cần cron trả phí. Giao diện kiểm tra phòng khoảng 5 giây/lần khi đang làm, 1 giây/lần sau khi đã nộp, 15 giây nếu tab ẩn; danh sách sảnh cập nhật khoảng 10 giây/lần.
 - Nộp một bài luyện tập trong bộ đề có ít nhất một đáp án đã chọn: +2 coin/ngày Việt Nam (UTC+7), mỗi 7 ngày liên tiếp +5 coin. Phần thưởng chỉ nhận một lần/ngày; bỏ ngày đặt lại streak. Cần đăng nhập và gửi yêu cầu nhận thưởng trong ngày; lỗi mạng có thể thử lại trong Coin & Avatar. PvP không cộng thưởng streak của bài luyện tập.
 - Avatar: Mầm tri thức 50, Cú tinh vân 100, Phượng hoàng 1.000, Long vương ngân hà 5.000 coin. Mua một lần rồi Sử dụng; hiển thị trên hồ sơ, bảng xếp hạng và PvP. SVG được tạo bằng scripts/generate-avatars.mjs, không tải ảnh bên ngoài.
 - Ví, sổ coin, sở hữu avatar, ngày thưởng và phòng đấu lưu riêng trong D1, không lấy số dư từ localStorage/bản backup. Các trigger trừ phí/cộng thưởng chạy cùng giao dịch thay đổi trạng thái; khóa sự kiện duy nhất ngăn thưởng/trừ lặp. Chấm điểm server không đồng nghĩa chống tra cứu bộ câu hỏi công khai hoặc nhiều tài khoản. Coin không mua bằng tiền, không quy đổi tiền.

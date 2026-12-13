@@ -16,11 +16,10 @@ test('multi-answer grading requires the exact set, independent of order',()=>{
  assert(!validSelection([0,4],4));
 });
 
-test('cloud restore preserves multi-answer drafts and legacy single answers',()=>{
+test('cloud restore drops old selections for both multi- and single-answer questions',()=>{
  const input={stats:{},hist:[],sess:{mode:'Thi thử',ids:['a','b'],sub:false,ans:{a:[2,0],b:1},deadline:Date.now()+60000}};
  const restored=progress(JSON.parse(JSON.stringify(input)));
- assert.deepEqual(restored.sess.ans.a,[2,0]);assert.equal(restored.sess.ans.b,1);assert.equal(restored.sess.deadline,input.sess.deadline);
- for(const bad of [[0,0],[6],['A'],[],[null]])assert.throws(()=>progress({...input,sess:{...input.sess,ans:{a:bad}}}));
+ assert.equal('sess' in restored,false);
 });
 
 test('politics catalogue preserves every source answer and all banks remain valid',()=>{

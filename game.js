@@ -5,10 +5,10 @@ import {avatars,avatarMarkup} from './avatars.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const post=(path,data)=>apiRequest('game/'+path,{method:'POST',body:JSON.stringify(data)});
 const day=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
-let dialog,content,loginAction,token=0,pollTimer,clockTimer,accountId='',wallet=null,activeRoom=null,signature='',clockOffset=0;
+let dialog,content,loginAction,token=0,pollTimer,clockTimer,accountId='',wallet=null,activeRoom=null,choices=null,signature='',clockOffset=0;
 export function coinLabel(){return wallet?`${wallet.coins} coin · Avatar`:'Coin & Avatar';}
 function notify(message){const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),5000);}
-function stop(){clearTimeout(pollTimer);clearInterval(clockTimer);token++;activeRoom=null;signature='';}
+function stop(){clearTimeout(pollTimer);clearInterval(clockTimer);token++;activeRoom=null;choices=null;signature='';}
 function show(title){
  if(!dialog){dialog=document.createElement('dialog');dialog.className='community-dialog game-dialog';dialog.innerHTML='<header><h2 id="game-title"></h2><button aria-label="Đóng PvP và coin">✕</button></header><div id="game-content"></div>';dialog.setAttribute('aria-labelledby','game-title');document.body.append(dialog);content=dialog.querySelector('#game-content');dialog.querySelector('header button').onclick=()=>dialog.close();dialog.addEventListener('close',stop);}
  stop();dialog.querySelector('h2').textContent=title;content.innerHTML='<p role="status">Đang tải…</p>';if(!dialog.open)dialog.showModal();return token;
@@ -108,13 +108,11 @@ async function openRoom(code,initial){
  }
  if(initial)paintRoom(initial);await poll();
 }
-function draftKey(code){return 'quiz-duel:'+currentUser()?.userId+':'+code;}
-function readDraft(r){try{const a=JSON.parse(localStorage.getItem(draftKey(r.code)));if(Array.isArray(a)&&a.length===r.questions.length)return a.map((v,i)=>validSelection(v,r.questions[i].options.length,true)?v:-1);}catch{}return r.questions.map(()=>-1);}
 function paintRoom(r){
  clockOffset=r.serverTime-Date.now();
  const sig=JSON.stringify([r.code,r.status,r.submitted,r.opponentSubmitted,r.hostScore,r.guestScore,r.result,r.outcome]);
  if(sig===signature)return;signature=sig;clearInterval(clockTimer);
- const finished=['finished','cancelled'].includes(r.status),draft=r.ownAnswers||readDraft(r);
+ const finished=['finished','cancelled'].includes(r.status),answers=r.ownAnswers||(choices?.length===r.questions.length?choices:(choices=r.questions.map(()=>-1)));
  content.innerHTML=`<div class="duel-players"><div>${avatarMarkup(r.host.avatar,70)}<b>${esc(r.host.name)}${r.isHost?' (bạn)':''}</b></div><strong>VS</strong><div>${r.guest?avatarMarkup(r.guest.avatar,70):'<span class="waiting-avatar">?</span>'}<b>${r.guest?esc(r.guest.name)+(!r.isHost?' (bạn)':''):'Chờ bạn bè'}</b></div></div><p><b>${esc(r.subject)}</b> · Mã phòng <strong class="room-code">${esc(r.code)}</strong></p><p id="duel-network" role="status"></p>`;
  if(r.status==='waiting'){
   content.insertAdjacentHTML('beforeend',`<p>${r.rulesVersion===2?'Phòng của bạn đã xuất hiện trong sảnh. Gửi mật khẩu cho người bạn muốn đấu.':'Phòng cũ: gửi mã này cho bạn bè.'}</p><p>Cần ${r.entryCost} coin/người để vào. Thắng nhận ${r.winPayout} coin.</p><p id="duel-clock"></p><button id="copy-room">Sao chép mã</button><button id="cancel-room">Xóa phòng · hoàn ${r.entryCost} coin</button><button id="waiting-lobby">Về sảnh chờ</button>`);
@@ -127,15 +125,15 @@ function paintRoom(r){
   content.insertAdjacentHTML('beforeend',`<div class="duel-result"><h3>${title}</h3><strong>${r.hostScore??'Không nộp'} — ${r.guestScore??'Không nộp'}</strong><p>Thang điểm: số câu đúng trên 10 câu.</p></div>`);
  }else content.insertAdjacentHTML('beforeend',`<p id="duel-clock" class="duel-clock"></p><p>${r.submitted?'Bạn đã nộp bài. Đang chờ kết quả.':r.opponentSubmitted?'Đối thủ đã nộp bài. Bạn vẫn còn thời gian trả lời.':'Cùng đề, cùng thời hạn. Nộp bài khi sẵn sàng.'}</p>`);
  if(r.questions.length){
-  content.insertAdjacentHTML('beforeend',`<div class="duel-questions">${r.questions.map((q,i)=>`<section class="card"><h3>Câu ${i+1}/10</h3><p>${esc(q.question)}</p>${q.multiple||selected(q.answer).length>1?'<p class="multi-answer-note">Chọn tất cả đáp án đúng; chọn thiếu hoặc thừa sẽ tính sai.</p>':''}<div>${q.options.map((o,j)=>`<button class="opt ${finished&&hasChoice(q.answer,j)?'ok':hasChoice(draft[i],j)?(finished?'bad':'sel'):''}" data-duel-q="${i}" data-answer="${j}" aria-pressed="${hasChoice(draft[i],j)}" ${r.submitted||finished?'disabled':''}><i>${'ABCDEF'[j]}.</i><span>${esc(o)}</span></button>`).join('')}</div>${finished?`<p>Đáp án: ${answerLabel(q.answer)} · Bạn chọn: ${answerLabel(draft[i])}</p>`:''}</section>`).join('')}</div>${!finished&&!r.submitted?'<button class="p" id="submit-duel">Nộp bài PvP</button>':''}`);
+  content.insertAdjacentHTML('beforeend',`<div class="duel-questions">${r.questions.map((q,i)=>`<section class="card"><h3>Câu ${i+1}/10</h3><p>${esc(q.question)}</p>${q.multiple||selected(q.answer).length>1?'<p class="multi-answer-note">Chọn tất cả đáp án đúng; chọn thiếu hoặc thừa sẽ tính sai.</p>':''}<div>${q.options.map((o,j)=>`<button class="opt ${finished&&hasChoice(q.answer,j)?'ok':hasChoice(answers[i],j)?(finished?'bad':'sel'):''}" data-duel-q="${i}" data-answer="${j}" aria-pressed="${hasChoice(answers[i],j)}" ${r.submitted||finished?'disabled':''}><i>${'ABCDEF'[j]}.</i><span>${esc(o)}</span></button>`).join('')}</div>${finished?`<p>Đáp án: ${answerLabel(q.answer)} · Bạn chọn: ${answerLabel(answers[i])}</p>`:''}</section>`).join('')}</div>${!finished&&!r.submitted?'<button class="p" id="submit-duel">Nộp bài PvP</button>':''}`);
   const mapHost=document.createElement('div');
   mapHost.className='duel-map';
   if(!finished&&!r.submitted)content.querySelector('.duel-questions').after(mapHost);
-  const updateMap=mapHost.isConnected?questionMap(mapHost,content.querySelectorAll('.duel-questions>section'),i=>draft[i],i=>r.questions[i].multiple):null;
-  content.querySelectorAll('[data-duel-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.duelQ;draft[i]=toggleChoice(draft[i],+b.dataset.answer,r.questions[i].multiple);updateMap?.();try{localStorage.setItem(draftKey(r.code),JSON.stringify(draft));}catch{}content.querySelectorAll(`[data-duel-q="${i}"]`).forEach(x=>{const on=hasChoice(draft[i],+x.dataset.answer);x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});});
-  content.querySelector('#submit-duel')?.addEventListener('click',async e=>{e.target.disabled=true;const run=token;try{const next=await post('submit',{code:r.code,answers:draft});if(run===token)await openRoom(r.code,next);}catch(err){if(run===token){content.querySelector('#duel-network').textContent=err.message;e.target.disabled=false;}}});
+  const updateMap=mapHost.isConnected?questionMap(mapHost,content.querySelectorAll('.duel-questions>section'),i=>answers[i],i=>r.questions[i].multiple):null;
+  content.querySelectorAll('[data-duel-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.duelQ;answers[i]=toggleChoice(answers[i],+b.dataset.answer,r.questions[i].multiple);updateMap?.();content.querySelectorAll(`[data-duel-q="${i}"]`).forEach(x=>{const on=hasChoice(answers[i],+x.dataset.answer);x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});});
+  content.querySelector('#submit-duel')?.addEventListener('click',async e=>{e.target.disabled=true;const run=token;try{const next=await post('submit',{code:r.code,answers});if(run===token)await openRoom(r.code,next);}catch(err){if(run===token){content.querySelector('#duel-network').textContent=err.message;e.target.disabled=false;}}});
  }
- if(finished){try{localStorage.removeItem(draftKey(r.code));}catch{}content.insertAdjacentHTML('beforeend','<button class="p" id="duel-home">Về sảnh PvP</button>');content.querySelector('#duel-home').onclick=()=>openGame('pvp');}
+ if(finished){content.insertAdjacentHTML('beforeend','<button class="p" id="duel-home">Về sảnh PvP</button>');content.querySelector('#duel-home').onclick=()=>openGame('pvp');}
  const tick=()=>{const el=content.querySelector('#duel-clock');if(!el)return;const sec=Math.max(0,Math.ceil(((r.status==='waiting'?r.expiresAt:r.deadline)-(Date.now()+clockOffset))/1000));el.textContent=(r.status==='waiting'?'Thời gian chờ: ':'Còn lại: ')+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(!sec){const b=content.querySelector('#submit-duel');if(b)b.disabled=true;el.textContent+=' · Đang chốt kết quả';}};
  tick();if(!finished)clockTimer=setInterval(tick,1000);
 }

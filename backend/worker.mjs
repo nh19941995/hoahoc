@@ -88,7 +88,7 @@ export async function api(request, env, authenticate = verify) {
     if(path!=='/api/backup')return await community(request,env,profile,body);
     if (request.method === 'GET') {
       const row = await env.DB.prepare('SELECT payload, revision, updated_at, modified_at FROM backups WHERE user_id = ?').bind(user.sub).first();
-      return json({email:typeof user.email === 'string' ? user.email : '', revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? JSON.parse(row.payload) : null});
+      return json({email:typeof user.email === 'string' ? user.email : '', revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? progress(JSON.parse(row.payload)) : null});
     }
     if (!['PUT','DELETE'].includes(request.method)) return json({error:'Không hỗ trợ thao tác.'},405);
     let input, payload = null;
