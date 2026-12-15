@@ -366,3 +366,18 @@ sup{line-height:0}
   .game-banner .game-avatar{width:47px;height:47px}
   #game-content .game-banner strong{font-size:17px}
 }
+
+#guest-only[aria-pressed=true],.device-progress{color:var(--ac);background:var(--acbg);border-color:var(--ac)}
+#guest-only[aria-pressed=true]:before{content:"✓ "}
+.device-progress{margin-top:14px;width:100%;font-weight:600}
+#guest-details .admin-detail{margin-bottom:14px}
+#guest-details .device-id{margin:6px 0;font-size:13px}
+.guest-subject{border:1px solid var(--bd);border-radius:var(--radius);background:var(--card);padding:14px;margin:10px 0;font-size:14px}
+.guest-subject span{display:block}
+.guest-subject summary span,.guest-subject>div:first-child span{color:var(--mut);font-size:13px;margin:6px 0}
+.guest-subject .prog{margin:0}
+.guest-questions{max-height:42dvh;overflow:auto;margin-top:12px}
+.guest-questions>div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--bd);font-size:13px}
+.guest-questions strong{font-size:12px;text-align:right;flex-shrink:0}
+.guest-questions .ever{color:var(--ok)}
+.guest-questions .never{color:var(--bad)}

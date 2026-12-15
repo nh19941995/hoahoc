@@ -5,15 +5,25 @@ export async function guestProgress(request,env,readBody){
  if(request.method!=='POST')return json({error:'Không hỗ trợ thao tác.'},405);
  const device=await visitorIdentity(request,env.DB);
  if(!device)return json({error:'Chưa có ID trình duyệt. Hãy cho phép cookie của trang rồi thử lại.'},400);
- if(device.rank_user_id)return json({ok:true,linked:true});
+ // A linked browser stays excluded from guest rankings. After logout only merge
+ // submitted guest questions, never the browser's shared account snapshot.
+ const linked=!!device.rank_user_id;
+ if(device.user_id||await visitorProfile(request,env.DB))return json({ok:true,linked});
  const now=Date.now();let input,stats;
- try{input=await readBody(request);if(!Number.isSafeInteger(input.modifiedAt)||input.modifiedAt<1||input.modifiedAt>now+300000)throw Error();stats=progress({stats:input.stats,hist:[]}).stats;}catch{return json({error:'Tiến độ không hợp lệ.'},400);}
- const old=await env.DB.prepare('SELECT modified_at,updated_at FROM visitor_scores WHERE device_id=?').bind(device.id).first();
+ try{input=await readBody(request);if(!Number.isSafeInteger(input.modifiedAt)||input.modifiedAt<1||input.modifiedAt>now+300000)throw Error();
+   if(linked&&!input.submitted)return json({ok:true,linked});
+   stats=progress({stats:linked?input.submitted:input.stats,hist:[]}).stats;}catch{return json({error:'Tiến độ không hợp lệ.'},400);}
+ const old=await env.DB.prepare('SELECT modified_at,updated_at,answers FROM visitor_scores WHERE device_id=?').bind(device.id).first();
  if(old&&old.modified_at>=input.modifiedAt)return json({ok:true});
- if(old&&old.updated_at>now-15000)return json({error:'Vui lòng chờ một chút để cập nhật điểm.'},429);
+ const limited=old&&old.updated_at>now-15000;
+ if(limited&&old.answers!=='{}')return json({error:'Vui lòng chờ một chút để cập nhật điểm.'},429);
  const values=Object.fromEntries(Object.entries(stats).filter(([,s])=>s.n>0).map(([id,s])=>[id,s.ok>0?1:0]));
+ if(linked&&old){
+   for(const [key,correct] of Object.entries(JSON.parse(old.answers)))values[key]=Math.max(values[key]||0,correct);
+ }
  const official=await env.DB.prepare("SELECT json_group_object(j.key,j.value) answers FROM json_each(?) j JOIN question_catalog c ON c.id=j.key").bind(JSON.stringify(values)).first();
- await env.DB.prepare('INSERT INTO visitor_scores(device_id,answers,modified_at,updated_at) SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM visitor_devices WHERE id=? AND rank_user_id IS NULL) ON CONFLICT(device_id) DO UPDATE SET answers=excluded.answers,modified_at=excluded.modified_at,updated_at=excluded.updated_at WHERE excluded.modified_at>visitor_scores.modified_at').bind(device.id,official.answers||'{}',input.modifiedAt,now,device.id).run();
+ if(limited&&official.answers==='{}')return json({ok:true});
+ await env.DB.prepare('INSERT INTO visitor_scores(device_id,answers,modified_at,updated_at) SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM visitor_devices WHERE id=? AND user_id IS NULL AND rank_user_id IS ?) ON CONFLICT(device_id) DO UPDATE SET answers=excluded.answers,modified_at=excluded.modified_at,updated_at=excluded.updated_at WHERE excluded.modified_at>visitor_scores.modified_at').bind(device.id,official.answers||'{}',input.modifiedAt,now,device.id,device.rank_user_id).run();
  return json({ok:true});
 }
 const rankingSQL=`WITH scope AS (SELECT ? subject), attempts AS (

@@ -92,7 +92,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
   <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span>Góc ôn tập</div>
   <h1>Chào bạn!</h1>
   <p>Đăng nhập để đồng bộ tiến độ, đặt tên và xem thứ hạng của bạn bè.</p>
-  <p class="mut visitor-notice">Web ghi nhận ID trình duyệt, loại thiết bị và điểm học để thống kê, xếp hạng cả khi chưa đăng nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
+  <p class="mut visitor-notice">Web ghi nhận ID trình duyệt, loại thiết bị và tiến độ để thống kê, xếp hạng. Khi học không đăng nhập, admin có thể xem các câu đã làm và từng trả lời đúng theo ID này. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
   <div id="login-content">Đang kiểm tra đăng nhập…</div>
   <button id="guest-entry" disabled>Vào học không đăng nhập</button>
   <p class="mut">Khi học với tư cách khách, tiến độ và lịch ôn được lưu trên trình duyệt này.</p>
@@ -104,7 +104,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <script type="module">
 import {icon, subjectIcon, navigation, bindNav, appearance, appearancePanel, activity} from './study.js';
 import {mountAttempt, mountReview, closePrompt} from './attempt.js';
-import './devices.js';
+import {guestSubmitted} from './devices.js';
 import { answerIndices, selected, hasChoice, isCorrect, toggleChoice, answerLabel } from './answers.js';
 import { review, dueQuestions, masteryProgress } from './sm2.js';
 import { sm2State } from './progress.js';
@@ -384,7 +384,8 @@ function submitQuiz(){
     const full=allq.every(q=>S.stats[q.id]&&S.stats[q.id].ok>0);
     const love=full&&!(S.pf&&S.pf[sb])?"Vợ iu đã làm đúng mọi câu hỏi ít nhất 1 lần của môn học "+sj.title:"";
     if(love){S.pf=S.pf||{};S.pf[sb]=1}
-    const rw=reward(c,tot,rec);ss.sub=true;ss.rec=rec;ss.love=love;save();quiz();scrollTo(0,0);showResult(c,tot,rec,rw,love);void recordStudy(ss)
+    const rw=reward(c,tot,rec);ss.sub=true;ss.rec=rec;ss.love=love;save();quiz();scrollTo(0,0);showResult(c,tot,rec,rw,love);void recordStudy(ss);
+    if($.dataset.guest==='true')guestSubmitted(ss.ids.filter(id=>ss.ans[id]!==undefined).map(id=>[id,isCorrect(ss.ans[id],BY[id].a)]));
 }
 function examTick(){
  const ss=attempt;if(!ss?.deadline||ss.sub||!ss.ids.every(id=>BY[id]))return;

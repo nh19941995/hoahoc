@@ -47,6 +47,23 @@ export async function community(request,env,profile,readBody) {
    const totals=await db.prepare('SELECT COUNT(*) total,COUNT(CASE WHEN blocked=1 THEN 1 END) blocked FROM profiles'+filter).bind(q).first();
    return json({rows:await rows(db.prepare(scores+' SELECT * FROM scores'+filter+' ORDER BY created_at DESC,user_id LIMIT 30 OFFSET ?').bind(q,offset)),offset,totals});
  }
+ if(path==='/api/admin/guest-progress'&&method==='GET'){
+   const id=url.searchParams.get('deviceId')||'';
+   if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id))return fail('ID thiết bị không hợp lệ.');
+   const device=await db.prepare(`SELECT d.id,d.kind,d.browser,d.os,d.hostname,d.last_seen,s.updated_at,s.answers
+     FROM visitor_devices d LEFT JOIN visitor_scores s ON d.id=s.device_id
+     WHERE d.id=? AND d.user_id IS NULL`).bind(id).first();
+   if(!device)return fail('Không tìm thấy thiết bị khách. Hãy làm mới danh sách.',404);
+   const {answers,...info}=device;
+   if(!answers)return json({device:info,subjects:[]});
+   // Only official IDs and the ever-correct flag are available for guest progress.
+   const counts=await rows(db.prepare('SELECT subject,COUNT(*) total FROM question_catalog GROUP BY subject').bind());
+   const subjects=new Map(counts.map(({subject,total})=>[subject,{subject,total,questions:[]}]));
+   const attempts=await rows(db.prepare(`SELECT c.subject,c.id,j.value correct FROM json_each(?) j
+     JOIN question_catalog c ON c.id=j.key ORDER BY c.subject,c.id`).bind(answers));
+   for(const a of attempts)subjects.get(a.subject)?.questions.push({id:a.id,correct:a.correct===1});
+   return json({device:info,subjects:[...subjects.values()]});
+ }
  if(path==='/api/admin/progress'&&method==='GET'){
    const id=url.searchParams.get('userId')||'';
    const person=await db.prepare('SELECT user_id,email,display_name,blocked FROM profiles WHERE user_id=?').bind(id).first();

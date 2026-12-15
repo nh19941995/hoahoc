@@ -179,13 +179,15 @@ async function adminUsers(offset=0,query=''){
   adminPager(offset,total,n=>adminUsers(n,query));adminNav();
  }catch(e){if(run===view)error(e);}
 }
-async function adminProgress(id,offset=0,query=''){
+async function adminProgress(id,offset=0,query='',backToDevices=null){
  const run=show('Quản trị · Tiến độ học');if(!requireAdmin())return;
  try{
    const d=await apiRequest('admin/progress?userId='+encodeURIComponent(id));if(run!==view)return;
    const stats=Object.entries(d.data?.stats||{}),groups=Object.create(null);
    for(const [qid,s] of stats){const subject=questionLookup(qid)?.sub.title||qid.split('|')[0];const g=groups[subject]??={done:0,correct:0,due:0};if(s.n>0)g.done++;if(s.ok>0)g.correct++;if(s.sm2?.dueAt<=Date.now())g.due++;}
-   content.innerHTML=`<button id="admin-return">← Danh sách tài khoản</button><section class="admin-detail"><h3>${esc(d.person.display_name||d.person.email)}</h3><p>${esc(d.person.email)} · Cập nhật: ${date(d.updatedAt)}</p>${!d.data?'<p>Chưa có bản tiến độ trên cloud.</p>':`<div class="tw"><table><tr><th>Môn</th><th>Đã làm</th><th>Từng đúng</th><th>Đến hạn ôn</th></tr>${Object.entries(groups).map(([name,g])=>`<tr><td>${esc(name)}</td><td>${g.done}</td><td>${g.correct}</td><td>${g.due}</td></tr>`).join('')}</table></div><details><summary>Chi tiết ${stats.length} câu</summary><div class="tw"><table><tr><th>Câu</th><th>Lượt làm</th><th>Lượt đúng</th><th>Ôn tiếp</th></tr>${stats.map(([qid,s])=>`<tr><td>${esc(qid)}</td><td>${s.n}</td><td>${s.ok}</td><td>${s.sm2?date(s.sm2.dueAt):'Chưa đánh giá'}</td></tr>`).join('')}</table></div></details><h3>Lịch sử gần đây</h3>${(d.data.hist||[]).slice(-20).reverse().map(h=>`<p>${date(h.t)} · ${esc(h.sub)} · ${esc(h.mode)} · ${h.ok}/${h.tot}</p>`).join('')}`}</section>`;content.querySelector("#admin-return").onclick=()=>adminUsers(offset,query);adminNav();
+   content.innerHTML=`<button id="admin-return">← Danh sách tài khoản</button><section class="admin-detail"><h3>${esc(d.person.display_name||d.person.email)}</h3><p>${esc(d.person.email)} · Cập nhật: ${date(d.updatedAt)}</p>${!d.data?'<p>Chưa có bản tiến độ trên cloud.</p>':`<div class="tw"><table><tr><th>Môn</th><th>Đã làm</th><th>Từng đúng</th><th>Đến hạn ôn</th></tr>${Object.entries(groups).map(([name,g])=>`<tr><td>${esc(name)}</td><td>${g.done}</td><td>${g.correct}</td><td>${g.due}</td></tr>`).join('')}</table></div><details><summary>Chi tiết ${stats.length} câu</summary><div class="tw"><table><tr><th>Câu</th><th>Lượt làm</th><th>Lượt đúng</th><th>Ôn tiếp</th></tr>${stats.map(([qid,s])=>`<tr><td>${esc(qid)}</td><td>${s.n}</td><td>${s.ok}</td><td>${s.sm2?date(s.sm2.dueAt):'Chưa đánh giá'}</td></tr>`).join('')}</table></div></details><h3>Lịch sử gần đây</h3>${(d.data.hist||[]).slice(-20).reverse().map(h=>`<p>${date(h.t)} · ${esc(h.sub)} · ${esc(h.mode)} · ${h.ok}/${h.tot}</p>`).join('')}`}</section>`;const back=content.querySelector('#admin-return');
+   if(backToDevices)back.textContent='← Danh sách thiết bị';
+   back.onclick=backToDevices||(()=>adminUsers(offset,query));adminNav(backToDevices?2:0);
  }catch(e){if(run===view)error(e);}
 }
 async function adminInbox(offset=0){
@@ -203,13 +205,15 @@ async function adminInbox(offset=0){
  }catch(e){if(run===view)error(e);}
 }
 
-async function adminDevices(offset=0,query=''){
+async function adminDevices(offset=0,query='',guestsOnly=false){
  const run=show('Quản trị · Thiết bị truy cập');if(!requireAdmin())return;
  try{
-  const d=await apiRequest('admin/devices?offset='+offset+'&q='+encodeURIComponent(query));if(run!==view)return;
-  content.innerHTML=metrics([['Thiết bị',d.totals.total],['Hoạt động gần đây',d.totals.online],['Khách',d.totals.guests],['Phiên truy cập',d.totals.visits]])+`<form class="admin-search" id="device-search"><input type="search" aria-label="Tìm theo ID thiết bị" name="query" value="${esc(query)}" maxlength="36" placeholder="Nhập ID hoặc phần đầu ID"><button class="p">Tìm kiếm</button><button type="button" id="devices-refresh">Làm mới</button></form><details class="admin-help"><summary>Cách tính thiết bị và phiên truy cập</summary><p>Mỗi ID đại diện cho một trình duyệt trên một địa chỉ web. Đổi trình duyệt, xóa cookie hoặc dùng ẩn danh có thể tạo ID mới. Loại thiết bị được ước lượng. Hoạt động gần đây tính trong 3 phút. Sau 30 phút không hoạt động, lần truy cập tiếp theo được tính là phiên mới.</p></details><div class="device-grid"></div>`;
-  content.querySelector('#device-search').onsubmit=e=>{e.preventDefault();void adminDevices(0,e.target.elements.query.value.trim())};
-  content.querySelector('#devices-refresh').onclick=()=>adminDevices(offset,query);
+  const d=await apiRequest('admin/devices?guests='+(guestsOnly?'1':'0')+'&offset='+offset+'&q='+encodeURIComponent(query));if(run!==view)return;
+  content.innerHTML=metrics([['Thiết bị',d.totals.total],['Hoạt động gần đây',d.totals.online],['Khách',d.totals.guests],['Phiên truy cập',d.totals.visits]])+`<form class="admin-search" id="device-search"><input type="search" aria-label="Tìm theo ID thiết bị" name="query" value="${esc(query)}" maxlength="36" placeholder="Nhập ID hoặc phần đầu ID"><button class="p">Tìm kiếm</button><button type="button" id="guest-only" aria-pressed="${guestsOnly}">Chỉ xem khách</button><button type="button" id="devices-refresh">Làm mới</button></form><details class="admin-help"><summary>Cách tính thiết bị và phiên truy cập</summary><p>Mỗi ID đại diện cho một trình duyệt trên một địa chỉ web. Đổi trình duyệt, xóa cookie hoặc dùng ẩn danh có thể tạo ID mới. Loại thiết bị được ước lượng. Hoạt động gần đây tính trong 3 phút. Sau 30 phút không hoạt động, lần truy cập tiếp theo được tính là phiên mới.</p></details><div class="device-grid"></div>`;
+  content.querySelector('#device-search').onsubmit=e=>{e.preventDefault();void adminDevices(0,e.target.elements.query.value.trim(),guestsOnly)};
+  const back=()=>adminDevices(offset,query,guestsOnly);
+  content.querySelector('#devices-refresh').onclick=back;
+  content.querySelector('#guest-only').onclick=()=>adminDevices(0,content.querySelector('#device-search input').value.trim(),!guestsOnly);
   for(const r of d.rows){
    const card=document.createElement('article');card.className='device-card';
    const online=r.last_seen>=d.serverTime-180000;
@@ -218,8 +222,65 @@ async function adminDevices(offset=0,query=''){
     <p>${r.user_id?esc(r.display_name||r.email||'Tài khoản'):'Khách chưa đăng nhập'}</p>
     <div class="device-id">ID ${esc(r.id)}</div><small>${esc(r.hostname)}</small>
     <dl><dt>Gần nhất</dt><dd>${date(r.last_seen)}</dd><dt>Đầu tiên</dt><dd>${date(r.first_seen)}</dd></dl>`;
+   const btn=document.createElement('button');
+   btn.className='device-progress';
+   btn.textContent=r.user_id?'Xem tiến độ tài khoản':'Xem tiến độ khách';
+   btn.onclick=()=>r.user_id?adminProgress(r.user_id,0,'',back):adminGuestProgress(r.id,back);
+   card.append(btn);
    content.querySelector('.device-grid').append(card);
   }
-  if(!d.rows.length)content.insertAdjacentHTML('beforeend','<p>Chưa có thiết bị phù hợp.</p>');adminPager(offset,d.totals.total,n=>adminDevices(n,query));adminNav(2);
+  if(!d.rows.length)content.insertAdjacentHTML('beforeend','<p>Chưa có thiết bị phù hợp.</p>');adminPager(offset,guestsOnly?d.totals.guests:d.totals.total,n=>adminDevices(n,query,guestsOnly));adminNav(2);
  }catch(e){if(run===view)error(e);}
+}
+
+async function adminGuestProgress(id,back){
+ const run=show('Quản trị · Tiến độ khách');
+ if(!requireAdmin())return;
+ content.innerHTML='<button id="admin-return">← Danh sách thiết bị</button><div id="guest-details" role="status">Đang tải tiến độ…</div>';
+ content.querySelector('#admin-return').onclick=back;
+ adminNav(2);
+ const details=content.querySelector('#guest-details');
+ try{
+  const {device,subjects}=await apiRequest('admin/guest-progress?deviceId='+encodeURIComponent(id));
+  if(run!==view)return;
+  const all=subjects.flatMap(s=>s.questions);
+  const correct=all.filter(q=>q.correct).length;
+  const studied=subjects.filter(s=>s.questions.length);
+  details.innerHTML=`<section class="admin-detail">
+   <h3>${esc(device.kind)} · ${esc(device.browser)} · ${esc(device.os)}</h3>
+   <p class="device-id">ID ${esc(device.id)}</p>
+   <small>${esc(device.hostname)} · Truy cập gần nhất ${date(device.last_seen)}</small>
+   ${device.updated_at?`<small>Tiến độ cập nhật ${date(device.updated_at)}</small>`:''}
+   </section>`;
+  if(!all.length){
+   details.insertAdjacentHTML('beforeend',`<p class="admin-empty">${device.updated_at?'Chưa ghi nhận câu đã làm trong bộ đề của web.':'Thiết bị này chưa gửi tiến độ khách.'}</p>`);
+   return;
+  }
+  details.insertAdjacentHTML('beforeend',metrics([['Môn đã học',studied.length],['Câu đã làm',all.length],['Từng đúng',correct],['Chưa từng đúng',all.length-correct]])+
+   '<p class="mut">Mỗi câu tính một lần trên trình duyệt này. Từng đúng nghĩa là đã trả lời đúng ít nhất một lần. Chọn môn để xem từng câu.</p>');
+  subjects.sort((a,b)=>b.questions.length-a.questions.length);
+  for(const {subject,total,questions} of subjects){
+   const count=questions.length,ok=questions.filter(q=>q.correct).length;
+   const group=document.createElement(count?'details':'section');
+   group.className='guest-subject';
+   const tag=count?'summary':'div';
+   group.innerHTML=`<${tag}><b>${esc(subject)}</b>
+    <span>Đã làm ${count}/${total} câu · Từng đúng ${ok} · Chưa từng đúng ${count-ok}</span>
+    <div class="prog"><i style="width:${100*count/total}%"></i></div></${tag}>`;
+   if(count)group.ontoggle=()=>{
+    if(!group.open||group.querySelector('.guest-questions'))return;
+    const rows=questions.map(item=>({...item,q:questionLookup(item.id)}));
+    rows.sort((a,b)=>(a.q?.ch??0)-(b.q?.ch??0)||(a.q?.no??0)-(b.q?.no??0));
+    const list=document.createElement('div');list.className='guest-questions';
+    for(const {id,correct,q} of rows){
+     const row=document.createElement('div');
+     const label=q?q.sub.chs[q.ch].n.split(' – ')[0]+' · Câu '+q.no:id;
+     row.innerHTML=`<span>${esc(label)}</span><strong class="${correct?'ever':'never'}">${correct?'Từng đúng':'Chưa từng đúng'}</strong>`;
+     list.append(row);
+    }
+    group.append(list);
+   };
+   details.append(group);
+  }
+ }catch(e){if(run===view)details.textContent=e.message;}
 }

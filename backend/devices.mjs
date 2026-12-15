@@ -41,14 +41,15 @@ export async function listDevices(request,env,profile){
  const query=(url.searchParams.get('q')||'').trim().slice(0,36);
  if(query&&!/^[a-f0-9-]+$/i.test(query))return json({error:'ID thiết bị không hợp lệ.'},400);
  const filter=query.toLowerCase()+'%',now=Date.now();
+ const guestsOnly=url.searchParams.get('guests')==='1';
  const totals=await env.DB.prepare('SELECT COUNT(*) total,COALESCE(SUM(visits),0) visits,COALESCE(SUM(last_seen>=?),0) online,COALESCE(SUM(user_id IS NULL),0) guests FROM visitor_devices WHERE id LIKE ?').bind(now-180000,filter).first();
- const rows=(await env.DB.prepare('SELECT d.*,p.display_name,p.email FROM visitor_devices d LEFT JOIN profiles p ON p.user_id=d.user_id WHERE d.id LIKE ? ORDER BY d.last_seen DESC,d.id LIMIT 30 OFFSET ?').bind(filter,offset).all()).results;
+ const rows=(await env.DB.prepare('SELECT d.*,p.display_name,p.email FROM visitor_devices d LEFT JOIN profiles p ON p.user_id=d.user_id WHERE d.id LIKE ? AND (?=0 OR d.user_id IS NULL) ORDER BY d.last_seen DESC,d.id LIMIT 30 OFFSET ?').bind(filter,Number(guestsOnly),offset).all()).results;
  return json({rows,totals,offset,serverTime:now});
 }
 
 export async function visitorIdentity(request,db){
  const id=cookie(request,cookieName);if(!/^[a-f0-9-]{36}$/.test(id||''))return null;
- return db.prepare('SELECT id,rank_user_id FROM visitor_devices WHERE id=? AND hostname=?').bind(id,new URL(request.url).hostname).first();
+ return db.prepare('SELECT id,user_id,rank_user_id FROM visitor_devices WHERE id=? AND hostname=?').bind(id,new URL(request.url).hostname).first();
 }
 export async function visitorProfile(request,db){
  const id=await currentAccount(request,db,Date.now());return id?db.prepare('SELECT * FROM profiles WHERE user_id=?').bind(id).first():null;
