@@ -1,5 +1,7 @@
 {
-  "name": "goc-on-tap", "private": true, "type": "module",
+  "name": "goc-on-tap",
+  "private": true,
+  "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "pnpm build && wrangler dev",
@@ -7,6 +9,12 @@
     "deploy:pages": "pnpm build && wrangler pages deploy --cwd pages --project-name tronghieu --branch main",
     "test": "node --test tests/*.test.mjs"
   },
-  "dependencies": { "jose": "^6.1.3" },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "jose": "^6.1.3",
+    "lucide-static": "^1.91.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }

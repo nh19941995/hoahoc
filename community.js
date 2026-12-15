@@ -1,3 +1,4 @@
+import {icon} from './study.js';
 import {syncGuestRanking,registerVisit} from './devices.js';
 import {initFriends,openFriends} from './friends.js';
 import {initGame,openGame,coinLabel} from './game.js';
@@ -32,9 +33,26 @@ function pager(offset,count,limit,load){
  }content.append(row);
 }
 export function mountCommunity(){
+ const account=currentUser();
+ document.querySelectorAll('[data-account-icon]').forEach(el=>{
+   el.innerHTML=account?avatarMarkup(account.avatar,36):'';
+ });
+ document.querySelectorAll('[data-member]').forEach(el=>{
+   el.innerHTML=account
+     ?'<div class="member-info">'+avatarMarkup(account.avatar,60)+'<div><b>'+esc(account.displayName||'Người học')+'</b><div class="mut">'+(account.username?'@'+esc(account.username):'Tài khoản Google')+'</div></div></div>'
+     :'<div class="member-info">'+icon('users')+'<div><b>Đang học với tư cách khách</b><div class="mut">Đăng nhập để đặt tên, xem tên trên bảng xếp hạng, kết bạn và đấu PvP.</div></div></div>';
+ });
  document.querySelectorAll('[data-community-menu]').forEach(el=>{
-   const u=currentUser();el.innerHTML=`<button data-panel="ranking">🏆 Bảng xếp hạng${u?'':' · Xem thứ hạng'}</button><button data-panel="messages">Nhắn tin cho admin</button>${u?`<button data-panel="pvp">⚔ PvP 1v1</button><button data-panel="wallet">${coinLabel()}</button><button data-panel="friends">👥 Bạn bè</button><button data-panel="profile">Hồ sơ</button>`:''}${u?.isAdmin?'<button data-panel="admin">Quản trị</button>':''}`;
-   el.querySelectorAll('button').forEach(b=>b.onclick=()=>({friends:openFriends,ranking:ranking,messages:messages,profile:profile,admin:adminUsers,pvp:()=>openGame('pvp'),wallet:()=>openGame('wallet')})[b.dataset.panel]());
+   const u=account,scope=el.dataset.communityMenu;
+   const items=[['ranking','trophy','Bảng xếp hạng'],['messages','message-circle','Nhắn tin cho admin']];
+   if(!u&&scope==='social')items.push(['signin','user-round','Đăng nhập bằng Google']);
+   if(u&&scope!=='gate'){
+     if(scope==='personal')items.unshift(['profile','user-round','Hồ sơ'],['wallet','coins',coinLabel()]);
+     else items.unshift(['pvp','swords','PvP 1v1'],['friends','users','Bạn bè'],['wallet','coins',coinLabel()]);
+     if(u.isAdmin)items.push(['admin','shield-check','Quản trị']);
+   }
+   el.innerHTML=items.map(([key,image,label])=>'<button data-panel="'+key+'">'+icon(image)+'<span>'+esc(label)+'</span></button>').join('');
+   el.querySelectorAll('button').forEach(b=>b.onclick=()=>({signin:loginAction,friends:openFriends,ranking:ranking,messages:messages,profile:profile,admin:adminUsers,pvp:()=>openGame('pvp'),wallet:()=>openGame('wallet')})[b.dataset.panel]());
  });
 }
 export function initCommunity({login,lookup}){
@@ -48,7 +66,7 @@ export function initCommunity({login,lookup}){
 }
 async function profile(){
  show('Hồ sơ của bạn');if(!requireLogin())return;
- content.innerHTML=`${avatarMarkup(currentUser().avatar,80)}<p>Tên này xuất hiện trên bảng xếp hạng. Email không hiển thị cho người học khác.</p><form><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><label>Username để bạn bè tìm<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" autocomplete="username" placeholder="Ví dụ: trong_hieu" value="${esc(currentUser().username||'')}"></label><p class="mut">Username là duy nhất, gồm 3–24 chữ không dấu, số hoặc dấu gạch dưới. Không phân biệt chữ hoa/thường.</p><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
+ content.innerHTML=`<div class="member-info">${avatarMarkup(currentUser().avatar,74)}<div><b>${esc(currentUser().displayName||"Người học")}</b><p class="mut">Tên hiển thị trên bảng xếp hạng. Email được giữ riêng tư.</p></div></div><form class="profile-form"><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><label>Username để bạn bè tìm<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" autocomplete="username" placeholder="Ví dụ: trong_hieu" value="${esc(currentUser().username||'')}"></label><p class="mut">Username là duy nhất, gồm 3–24 chữ không dấu, số hoặc dấu gạch dưới. Không phân biệt chữ hoa/thường.</p><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
  const form=content.querySelector('form');form.onsubmit=async e=>{
    e.preventDefault();const b=form.querySelector('button');b.disabled=true;
    try{const u=await post('profile',{displayName:form.elements.displayName.value,...(form.elements.username.value.trim()?{username:form.elements.username.value}:{})},'PUT');updateProfile(u);dialog.close();}

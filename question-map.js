@@ -1,7 +1,7 @@
 import {selected} from './answers.js';
 
 // Navigation uses the order in this attempt, including shuffled exams and duels.
-export function questionMap(host, cards, answerAt, multipleAt) {
+export function questionMap(host, cards, answerAt, multipleAt, options={}) {
   const root=document.createElement('section');
   root.className='question-map';
   root.setAttribute('aria-label','Kiểm tra câu trả lời');
@@ -10,7 +10,7 @@ export function questionMap(host, cards, answerAt, multipleAt) {
   const panel=root.querySelector('.map-panel'),grid=root.querySelector('.map-grid');
   const [todo,all]=root.querySelectorAll('[data-filter]');
   const keys=root.querySelectorAll('.map-key span');
-  let filter='',states=[];
+  let filter=options.expanded?.()?'all':'',states=[];
   function render(){
     panel.hidden=!filter;
     for(const b of [todo,all])b.setAttribute('aria-expanded',String(b.dataset.filter===filter));
@@ -21,9 +21,13 @@ export function questionMap(host, cards, answerAt, multipleAt) {
       const button=document.createElement('button');
       button.type='button';button.className='map-cell state-'+state;
       button.textContent=i+1;
-      button.setAttribute('aria-label','Câu '+(i+1)+' · '+keys[state].textContent);
+      if(options.starred?.(i)){button.classList.add('flagged');button.title='Đã đánh dấu';}
+      if(options.active?.()===i)button.setAttribute('aria-current','step');
+      button.setAttribute('aria-label','Câu '+(i+1)+' · '+keys[state].textContent+(options.starred?.(i)?' · Đã đánh dấu':''));
       button.onclick=()=>{
-        filter='';render();
+        if(!options.expanded?.())filter='';
+        render();
+        if(options.jump){options.jump(i);return}
         const card=cards[i];card.tabIndex=-1;
         card.focus({preventScroll:true});card.scrollIntoView({block:'start'});
       };
@@ -40,7 +44,7 @@ export function questionMap(host, cards, answerAt, multipleAt) {
       return 1;
     });
     keys[2].hidden=!partial;
-    todo.textContent='Chưa làm · '+blank+(partial?'  |  Chọn thiếu · '+partial:'');
+    todo.textContent='Chưa làm · '+blank+(partial?' | Xem lại · '+partial:'');
     all.textContent='Tất cả · '+cards.length;
     todo.classList.toggle('complete',!blank&&!partial);
     render();
@@ -52,6 +56,7 @@ export function questionMap(host, cards, answerAt, multipleAt) {
   root.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&filter){e.preventDefault();e.stopPropagation();const b=filter==='all'?all:todo;filter='';render();b.focus();}
   });
+  update.layout=()=>{filter=options.expanded?.()?'all':'';render()};
   update();
   return update;
 }
