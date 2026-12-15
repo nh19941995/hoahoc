@@ -17,6 +17,7 @@ test('navigation selects exactly one destination and custom courses use a local 
   for(const tab of ['study','stats','social','account']){
     const html=navigation(tab);
     assert.equal(html.match(/aria-current=/g).length,1);
+    assert.match(html,/data-tab="ranking" aria-haspopup="dialog" aria-label="Bảng xếp hạng"/);
     assert.ok(html.includes(`data-tab="${tab}" aria-current="page"`));
   }
   assert.equal(subjectIcon('new-course'),subjectIcon(''));

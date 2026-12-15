@@ -109,7 +109,7 @@ import { answerIndices, selected, hasChoice, isCorrect, toggleChoice, answerLabe
 import { review, dueQuestions, masteryProgress } from './sm2.js';
 import { sm2State } from './progress.js';
 import { recordStudy } from './game.js';
-import { initCommunity, mountCommunity, reportQuestion } from './community.js';
+import { initCommunity, mountCommunity, reportQuestion, ranking } from './community.js';
 document.getElementById('guest-entry').onclick=()=>{
   const main=document.getElementById('app');main.dataset.guest='true';main.hidden=false;main.inert=false;
   document.getElementById('login-gate').hidden=true;
@@ -218,6 +218,7 @@ function loadText(t){
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 function openTab(next){
+  if(next==='ranking')return ranking();
   if(next==='account')settings();
   else{tab=next;home()}
   scrollTo(0,0);

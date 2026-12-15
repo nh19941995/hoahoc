@@ -86,7 +86,7 @@ function podium(rows){
     <span>${r.correct.toLocaleString('vi-VN')} câu đúng</span>
    </div>`).join('')}</section>`;
 }
-async function ranking(offset=0,subject=''){
+export async function ranking(offset=0,subject=''){
  const run=show('Bảng xếp hạng');
  try{
    await registerVisit(true);await syncGuestRanking();
