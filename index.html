@@ -109,8 +109,8 @@ import { answerIndices, selected, hasChoice, isCorrect, toggleChoice, answerLabe
 import { review, dueQuestions, masteryProgress } from './sm2.js';
 import { sm2State } from './progress.js';
 import { recordStudy } from './game.js';
-import { initCommunity, mountCommunity, reportQuestion, mountRanking } from './community.js';
-document.getElementById('guest-entry').onclick=enterApp;
+import { initCommunity, mountCommunity, reportQuestion, mountRanking, mountAdmin, adminSections } from './community.js';
+document.getElementById('guest-entry').onclick=()=>tab==='admin'?openTab('study'):enterApp();
 function enterApp(){
   const main=document.getElementById('app');main.dataset.guest='true';main.hidden=false;main.inert=false;
   document.getElementById('login-gate').hidden=true;
@@ -219,15 +219,20 @@ function loadText(t){
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 const rankingHash='#xep-hang';
-function openTab(next){
-  const ranking=location.hash===rankingHash;
-  if((next==='ranking')!==ranking){
-    if(!ranking){
+const adminSection=()=>adminSections.findIndex(item=>item.hash===location.hash);
+const adminTitle=()=>adminSections[adminSection()].label+' · Quản trị – Góc ôn tập';
+const pageFromHash=()=>location.hash===rankingHash?'ranking':adminSection()>=0?'admin':null;
+function openTab(next,hash=next==='ranking'?rankingHash:next==='admin'?adminSections[0].hash:''){
+  const page=pageFromHash();
+  if((hash||page)&&hash!==location.hash){
+    if(!page){
       const from=!document.getElementById('login-gate').hidden?'gate':screen==='set'?'account':tab;
       history.replaceState({page:from,tab},'');
     }
-    const url=location.pathname+location.search+(ranking?'':rankingHash);
-    history.pushState({page:next},'',url);
+    history.pushState({page:next,from:page},'',location.pathname+location.search+hash);
+  }else if(next==='admin'&&history.state?.detail){
+    history.back();
+    return;
   }
   renderTab(next);
 }
@@ -239,7 +244,7 @@ function renderTab(next){
       cloudModule?.mount(document.getElementById('login-content'));
     }
   }else{
-    if($.hidden)enterApp();
+    if($.hidden&&next!=='admin')enterApp();
     if(next==='account')settings();
     else{tab=next;home()}
   }
@@ -247,16 +252,29 @@ function renderTab(next){
 }
 window.addEventListener('popstate',event=>{
   if(!SUBJ.length)return;
-  if(location.hash===rankingHash){
-    if(attempt&&!attempt.sub&&!confirm('Thoát bài để xem bảng xếp hạng? Các câu trả lời chưa nộp sẽ mất.')){
+  const page=pageFromHash();
+  if(page){
+    if(attempt&&!attempt.sub&&!confirm('Thoát bài? Các câu trả lời chưa nộp sẽ mất.')){
       history.pushState({page:'study'},'',location.pathname+location.search);
       return;
     }
     closePrompt();
-    renderTab('ranking');
-  }else if(tab==='ranking'){
+    renderTab(page);
+  }else if(tab==='ranking'||tab==='admin'){
     tab=event.state?.tab||'study';
     renderTab(event.state?.page||'study');
+  }
+});
+let adminOwner=null;
+window.addEventListener('quiz-account-changed',({detail:user})=>{
+  const owner=user?.isAdmin?user.userId:null;
+  if(owner===adminOwner)return;
+  adminOwner=owner;
+  if(tab==='admin'&&screen==='home'){home();return}
+  const nav=$.querySelector('.site-nav');
+  if(nav){
+    nav.outerHTML=navigation(screen==='set'?'account':tab,!!adminOwner);
+    bindNav($,openTab);
   }
 });
 function displayOption(key,value){
@@ -265,7 +283,7 @@ function displayOption(key,value){
 }
 function dashboardStart(sn){
   return `<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span>Góc ôn tập</div><div class="header-tools"><span id="cloud-status" class="save-label">${esc(cloudModule?.syncStatus()||'Lưu trên thiết bị')}</span><span data-account-icon></span><span class="streak">${icon('flame')} ${sn} ngày</span><button id="gear" aria-label="Cài đặt">${icon('settings-2')}</button></div></header>
-  <div class="shell">${navigation(tab)}<div class="page-body">`;
+  <div class="shell">${navigation(tab,!!adminOwner)}<div class="page-body">`;
 }
 function mountDashboard(html){
   $.innerHTML=html;
@@ -279,6 +297,17 @@ function home(msg){
   $.className="dashboard";
   document.title=tab==="ranking"?"Bảng xếp hạng – Góc ôn tập":"Luyện trắc nghiệm – "+SUBJ[cur].title;
   const td=ymd(new Date()),yd=ymd(new Date(Date.now()-864e5)),sn=S.dy&&(S.dy.last===td||S.dy.last===yd)?S.dy.n:0;
+  if(tab==='admin'){
+    const section=adminSection();
+    document.title=adminTitle();
+    mountDashboard(dashboardStart(sn)+`
+      <section class="admin-shell" aria-labelledby="admin-title">
+        <h1 id="admin-title">${icon('shield-check')}Quản trị</h1>
+        <div id="admin-panel"></div>
+      </section></div></div>`);
+    mountAdmin($.querySelector('#admin-panel'),section);
+    return;
+  }
   if(tab==='ranking'){
     mountDashboard(dashboardStart(sn)+`
       <section class="rank-shell" aria-labelledby="ranking-title">
@@ -548,7 +577,7 @@ function settings(msg){
   document.title="Cá nhân – Góc ôn tập";
   attempt=null;screen="set";
   const c=cfg(),g=id=>document.getElementById(id);
-  let h=`<div class="shell">${navigation("account")}<div class="page-body"><div class="level-line"><h1>Cá nhân</h1><button id="sBack">Quay lại</button></div>`;
+  let h=`<div class="shell">${navigation("account",!!adminOwner)}<div class="page-body"><div class="level-line"><h1>Cá nhân</h1><button id="sBack">Quay lại</button></div>`;
   h+=`<div data-member></div><nav class="community-menu" data-community-menu="personal"></nav><section id="cloud-settings"></section>`;
   const subjectInfo=subjectNotes(SUBJ[cur].d,true);
   if(subjectInfo)h+=`<h2>Tài liệu · ${esc(SUBJ[cur].title)}</h2>`+subjectInfo;
@@ -568,7 +597,10 @@ function settings(msg){
   bindNav($,openTab);
   g("cloud-settings").after(appearancePanel(c,displayOption));
   cloudModule?.mount(g("cloud-settings"));
-  g("sBack").onclick=()=>openTab(tab);
+  g("sBack").onclick=()=>{
+    if(tab==='admin'&&history.state?.from==='admin')history.back();
+    else openTab(tab);
+  };
   g("snd").onchange=e=>{S.set=Object.assign(cfg(),{sound:e.target.checked});save()};
   g("fx").onchange=e=>{S.set=Object.assign(cfg(),{fx:e.target.checked});save()};
   g("vol").oninput=e=>{S.set=Object.assign(cfg(),{vol:e.target.value/100});g("vv").textContent=e.target.value+"%";save()};
@@ -604,10 +636,11 @@ async function boot(){
   document.getElementById('login-subjects').innerHTML=SUBJ.length?SUBJ.map(s=>`<li>${subjectIcon(s.id)}<b>${esc(s.title)}</b><span>${s.chs.reduce((n,c)=>n+c.q.length,0)} câu luyện tập</span></li>`).join(''):'<li>Chưa tải được môn học. Hãy kiểm tra kết nối.</li>';
   document.getElementById('guest-entry').disabled=false;
   const m=LOADERR.length?"Không nạp được: "+LOADERR.join(" | "):"";
-  if(location.hash===rankingHash&&SUBJ.length)renderTab('ranking');
+  const page=pageFromHash();
+  if(page&&SUBJ.length)renderTab(page);
   else SUBJ.length?home(m):empty(m);
 }
-initCommunity({login:()=>openTab('account'),showRanking:()=>openTab('ranking'),lookup:id=>BY[id]});
+initCommunity({login:()=>openTab('account'),navigate:openTab,lookup:id=>BY[id]});
 boot().then(async()=>{
   try {
     cloudModule=await import('./cloud.js');
@@ -616,6 +649,7 @@ boot().then(async()=>{
       const next={...data,set:S.set};
       localStorage.setItem(KEY,JSON.stringify(next));
       S=next;rebuild();
+      if(tab==="admin"&&screen==="home"){document.title=adminTitle();return}
       if(screen==="set")settings();else if(screen==="quiz"&&attempt)quiz();else home();
     }});
     if(screen==="set")cloudModule.mount(document.getElementById('cloud-settings'));

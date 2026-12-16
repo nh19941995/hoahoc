@@ -24,3 +24,11 @@ test('navigation selects exactly one destination and custom courses use a local 
   assert.equal(subjectIcon('new-course'),subjectIcon(''));
   assert.match(subjectIcon('new-course'),/icons.svg#book-open/);
 });
+
+test('only admins have a direct management destination in the main navigation',()=>{
+  assert.doesNotMatch(navigation('social'),/data-tab="admin"/);
+  const admin=navigation('admin',true);
+  assert.match(admin,/data-tab="admin" aria-current="page"[^>]*>.*Quản trị/);
+  assert.equal(admin.match(/aria-current=/g).length,1);
+  assert.equal(navigation('ranking',true).match(/aria-current=/g).length,1);
+});

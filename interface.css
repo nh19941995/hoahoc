@@ -107,13 +107,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .ranking-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0}.ranking-tabs button{flex:0 0 auto}.ranking-invite{padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--acbg);margin:16px 0}.ranking-invite h3{margin-top:0}
 
 /* Admin workspace */
-.community-dialog.admin-shell{width:min(1050px,96vw);max-width:96vw;padding:0;border-radius:22px;box-shadow:0 28px 90px #061f2e40;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
-.admin-shell>header{padding:20px 26px;background:linear-gradient(110deg,#103a36,#135b52);color:white}
-.admin-shell>header h2{font-size:1.25rem;color:white}
-.admin-shell>header h2:before{content:"GÓC ÔN TẬP";display:block;letter-spacing:.16em;font-size:10px;color:#aeedda;margin-bottom:4px}
-.admin-shell button{min-height:36px;padding:8px 13px;font-size:13px;font-weight:600;border-radius:9px}
-.admin-shell>header button{background:#ffffff14;color:white;border-color:#ffffff40}
-.admin-shell #community-content{padding:0 26px 24px}
+.admin-shell{font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+.admin-shell #admin-title{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+#admin-title .ui-icon{width:28px;height:28px;color:var(--ac)}
+.admin-shell small{display:block}
+.admin-shell button{min-height:40px;padding:8px 13px;font-size:13px;font-weight:600;border-radius:9px}
+.admin-shell :is(input,textarea){border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px}
+.admin-ticket label{display:block;margin:10px 0}
+.admin-ticket textarea{display:block;margin-top:8px;padding:12px;font:inherit;font-size:16px}
+.admin-ticket .message-body{white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-person>div{min-width:0;overflow-wrap:anywhere}
 .admin-nav{display:flex;gap:24px;margin-bottom:20px;border-bottom:1px solid var(--bd)}
 .admin-nav button{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:16px 4px 13px}
 .admin-nav button[aria-current]{color:var(--ac);border-bottom-color:var(--ac)}
@@ -126,10 +129,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .admin-metrics strong{font-size:26px;line-height:1.3;margin-top:5px;letter-spacing:-.6px}
 .admin-metrics>div:first-child strong,.admin-score b{color:var(--ac)}
 .admin-search,.admin-pages,.admin-actions,.admin-person,.device-title{display:flex;align-items:center;gap:10px}
-.admin-search{margin:0 0 16px;flex-wrap:wrap}
+.admin-search{margin:0 0 16px;flex-wrap:wrap;align-items:stretch}
 .admin-shell .admin-search input{flex:1 1 180px;min-width:0;margin:0;padding:10px 14px;font-size:14px}
 .admin-search button{min-height:40px}
-.admin-user{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(100px,.8fr) minmax(100px,.7fr) 178px;gap:18px;align-items:center;padding:16px 18px}
+.admin-user{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(100px,.8fr) minmax(100px,.7fr) 188px;gap:18px;align-items:center;padding:16px 18px}
 .admin-user+.admin-user{border-top:1px solid var(--bd)}
 .admin-columns{font-weight:600;background:var(--bg);padding-block:11px}
 .admin-score progress{display:block;width:100%;height:7px;accent-color:var(--ac);margin-top:5px}
@@ -138,7 +141,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .admin-state.blocked,.admin-shell .block-action{color:var(--bad);background:var(--badbg);border-color:transparent}
 .admin-state.pending{background:#fff0cd;color:#875010}
 .admin-state.offline{background:var(--bg);color:var(--mut)}
-.admin-actions{gap:6px}.admin-actions button{padding-inline:10px}.admin-actions button:first-child{color:var(--ac)}
+.admin-actions{gap:6px;flex-wrap:wrap}.admin-actions button{padding-inline:10px}.admin-actions button:first-child{color:var(--ac)}
 .admin-shell [role=status]:empty{display:none}.admin-user [role=status]{grid-column:1/-1}
 .admin-pages{margin-top:16px;flex-wrap:wrap}.admin-pages span{margin-right:auto}
 .admin-detail,.device-card,.admin-empty{padding:18px}.admin-detail{margin-top:14px}.admin-detail h3{margin:0}
@@ -153,10 +156,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .device-id code+small{margin-top:6px}
 .device-card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;border-top:1px solid var(--bd);padding-top:12px;margin:12px 0 0}.device-card dd{margin:0;text-align:right;font-size:13px}
 @media(max-width:800px){
- .admin-shell #community-content{padding:0 14px 16px}.admin-shell>header{padding:16px}.admin-nav{gap:4px;display:grid;grid-template-columns:repeat(3,1fr)}.admin-nav button{flex-direction:column;gap:4px;padding:12px 2px;font-size:12px}
+ .admin-shell #admin-title{font-size:20px}.admin-shell #admin-title .ui-icon{width:22px;height:22px}.admin-nav{gap:4px;display:grid;grid-template-columns:repeat(3,1fr)}.admin-nav button{flex-direction:column;gap:4px;padding:12px 2px;font-size:12px}
  .admin-user{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px}.admin-person{grid-column:1/-1}.admin-columns{display:none}.admin-score:before{content:"Đúng / Đã làm";display:block;color:var(--mut);font-size:12px}.admin-actions{grid-column:1/-1}.admin-actions button{flex:1}
  .admin-metrics{gap:8px}.admin-metrics>div{padding:12px}.admin-metrics strong{font-size:22px}.admin-metrics span{font-size:12px}.admin-metrics:has(>div:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
- .device-grid{grid-template-columns:1fr}.admin-shell .admin-search input{flex-basis:100%;font-size:16px}.admin-search button{flex:1}.admin-detail{padding:12px}
+ .device-grid{grid-template-columns:minmax(0,1fr)}.admin-shell .admin-search input{flex-basis:100%;font-size:16px}.admin-search button{flex:1}.admin-detail{padding:12px}
 }
 
 .admin-initial{display:grid;place-items:center;background:var(--acbg);color:var(--ac);width:38px;height:38px;border-radius:50%;font-size:13px;font-weight:700;flex-shrink:0}

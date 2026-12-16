@@ -29,10 +29,11 @@ export function appearancePanel(options,onChange){
   output.value=size+' px';
   return section;
 }
-export function navigation(current){
+export function navigation(current,isAdmin=false){
+  const items=[['study','book-open','Trang chủ'],['stats','chart-no-axes-column','Tiến độ'],['ranking','trophy','Xếp hạng'],['social','users','Cộng đồng'],['account','user-round','Cá nhân']];
+  if(isAdmin)items.push(['admin','shield-check','Quản trị']);
   return `<nav class="site-nav" aria-label="Điều hướng chính">`+
-    [['study','book-open','Trang chủ'],['stats','chart-no-axes-column','Tiến độ'],['ranking','trophy','Xếp hạng'],['social','users','Cộng đồng'],['account','user-round','Cá nhân']]
-      .map(([key,symbol,label])=>`<button data-tab="${key}"${key===current?' aria-current="page"':''}${key==="ranking"?' aria-label="Bảng xếp hạng"':''}>${icon(symbol)}${label}</button>`).join('')+'</nav>';
+    items.map(([key,symbol,label])=>`<button data-tab="${key}"${key===current?' aria-current="page"':''}${key==="ranking"?' aria-label="Bảng xếp hạng"':''}>${icon(symbol)}${label}</button>`).join('')+'</nav>';
 }
 export function bindNav(root,open){
   root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>open(b.dataset.tab));
