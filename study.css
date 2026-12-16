@@ -141,9 +141,9 @@ th{white-space:nowrap}
 }
 @media(max-width:939px){
   .shell{display:block;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
-  .site-nav{z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .site-nav{z-index:8;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
   .site-nav button{flex-direction:column;justify-content:center;gap:4px;padding:7px 2px;font-size:12px}
-  .site-nav:has([data-tab=admin]){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .site-nav:has([data-tab=admin]){grid-template-columns:repeat(7,minmax(0,1fr))}
   .save-label{display:none}
   .study-panels{grid-template-columns:minmax(0,1fr) 292px;gap:12px}
 }
@@ -179,7 +179,8 @@ th{white-space:nowrap}
   #subjects b{font-size:13px}
   .study-panels .exam-card .exam-badge{margin-left:0}
   .analytics .card.tw{padding:8px}
-  .site-nav:has([data-tab=admin]){grid-template-columns:1fr .9fr 1fr 1.15fr .98fr .97fr;padding-inline:2px;gap:0}
+  .site-nav{grid-template-columns:1fr .9fr 1fr .9fr 1.15fr .98fr;padding-inline:2px;gap:0}
+  .site-nav:has([data-tab=admin]){grid-template-columns:1.1fr .85fr 1.05fr .85fr 1.2fr .95fr .95fr}
   .site-nav:has([data-tab=admin]) button{font-size:clamp(10px,2.9vw,11px)}
   .site-nav button{font-size:clamp(10px,2.95vw,11px);padding-inline:0;letter-spacing:-.2px}
 }
@@ -393,3 +394,56 @@ sup{line-height:0}
 .guest-questions strong{font-size:12px;text-align:right;flex-shrink:0}
 .guest-questions .ever{color:var(--ok)}
 .guest-questions .never{color:var(--bad)}
+
+/* Question lookup */
+.lookup-heading,.lookup-field,.lookup-source,.lookup-source b,.lookup-answer{display:flex;align-items:center;gap:8px}
+.lookup-heading,.lookup-source{justify-content:space-between;flex-wrap:wrap}
+.lookup-heading{margin-bottom:18px}
+.lookup-heading h1{font-size:25px;margin:0}
+.lookup-heading span,.lookup-source,.lookup-status{color:var(--mut);font-size:14px}
+.lookup-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,31%);gap:12px}
+.lookup-field,.lookup-form select{background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);min-height:52px}
+.lookup-field{padding:0 6px 0 16px;color:var(--ac);gap:12px}
+.lookup-field:focus-within,.lookup-form select:focus-visible{border-color:var(--ac);box-shadow:0 0 0 3px var(--acbg);outline:none}
+.lookup-field input{font:inherit;background:transparent;color:var(--fg);width:100%;min-width:0;padding:12px 0;border:0;outline:none}
+.lookup-field input::-webkit-search-cancel-button{display:none}
+.lookup-field button{flex:none;border:0;background:transparent;color:var(--mut);min-height:40px;width:40px;padding:0}
+.lookup-form select{font-size:14px;font-weight:500;padding:0 12px;min-width:0;width:100%;text-overflow:ellipsis;color:var(--fg)}
+.lookup-status{margin:16px 0}
+.lookup-examples:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lookup-examples::before{content:"Thử tìm";color:var(--mut);font-size:13px;margin-right:4px}
+.lookup-examples button{font-size:13px;padding:8px 13px;min-height:38px;color:var(--ac);border-radius:20px}
+.lookup-results{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.lookup-result{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px 22px;overflow-wrap:anywhere}
+.lookup-source{font-size:13px;gap:4px 16px}
+.lookup-source b{color:var(--ac);font-weight:600}
+.lookup-source .ui-icon{width:18px;height:18px}
+.lookup-result h2,.lookup-result li span,.lookup-result details div{white-space:pre-line}
+.lookup-result h2{margin:12px 0 16px;font-weight:600;font-size:18px;line-height:1.6;letter-spacing:0}
+.lookup-variant{font-size:13px;font-weight:500;margin:0 0 10px;color:var(--mut)}
+.lookup-result mark{background:light-dark(#fff0bd,#67501d);color:inherit;border-radius:3px}
+.lookup-result ol{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.lookup-result li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:15px;padding:8px 12px;border:1px solid transparent;border-radius:10px}
+.lookup-result li b{color:var(--mut)}
+.lookup-result .lookup-correct{background:var(--okbg);color:var(--ok);font-weight:600;border-color:color-mix(in srgb,var(--ok) 26%,transparent)}
+.lookup-correct .ui-icon{align-self:center;stroke-width:2.5}
+.lookup-result .lookup-correct b,.lookup-answer strong{color:var(--ok)}
+.lookup-answer,.lookup-review{margin:12px 0 0;font-size:14px}
+.lookup-answer strong{font-size:16px}
+.lookup-review{font-weight:600;color:light-dark(#90500b,#ffd184)}
+.lookup-result details{margin-top:12px;border-top:1px solid var(--bd);font-size:15px}
+.lookup-result summary{font-size:14px;font-weight:600;color:var(--ac);padding-top:12px}
+.lookup-result details div{margin-top:9px}
+.lookup-more{width:100%;margin-top:16px;color:var(--ac)}
+@media(max-width:700px){
+  .lookup-heading{margin-bottom:14px;gap:4px}
+  .lookup-heading h1{font-size:21px}
+  .lookup-form{grid-template-columns:minmax(0,1fr);gap:10px}
+  .lookup-field{padding-left:12px;gap:8px;min-height:48px}
+  .lookup-form select{min-height:44px}
+  .lookup-heading span,.lookup-status,.lookup-source{font-size:13px}
+  .lookup-result{padding:14px}
+  .lookup-source{flex-direction:column;align-items:flex-start}
+  .lookup-result h2{font-size:16px;margin:10px 0}
+  .lookup-result li{grid-template-columns:18px minmax(0,1fr) auto;gap:6px;padding:7px 8px}
+}

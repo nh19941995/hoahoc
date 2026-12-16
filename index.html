@@ -104,6 +104,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <script type="module">
 import {icon, subjectIcon, navigation, bindNav, appearance, appearancePanel, activity} from './study.js';
 import {mountAttempt, mountReview, closePrompt} from './attempt.js';
+import {mountLookup} from './lookup.js';
 import {guestSubmitted} from './devices.js';
 import { answerIndices, selected, hasChoice, isCorrect, toggleChoice, answerLabel } from './answers.js';
 import { review, dueQuestions, masteryProgress } from './sm2.js';
@@ -218,11 +219,12 @@ function loadText(t){
 }
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-const rankingHash='#xep-hang';
+const pageHashes={ranking:'#xep-hang',lookup:'#tra-cuu',admin:adminSections[0].hash};
 const adminSection=()=>adminSections.findIndex(item=>item.hash===location.hash);
 const adminTitle=()=>adminSections[adminSection()].label+' · Quản trị – Góc ôn tập';
-const pageFromHash=()=>location.hash===rankingHash?'ranking':adminSection()>=0?'admin':null;
-function openTab(next,hash=next==='ranking'?rankingHash:next==='admin'?adminSections[0].hash:''){
+const pageFromHash=()=>adminSection()>=0?'admin':
+  Object.keys(pageHashes).find(page=>pageHashes[page]===location.hash);
+function openTab(next,hash=pageHashes[next]||''){
   const page=pageFromHash();
   if((hash||page)&&hash!==location.hash){
     if(!page){
@@ -260,7 +262,7 @@ window.addEventListener('popstate',event=>{
     }
     closePrompt();
     renderTab(page);
-  }else if(tab==='ranking'||tab==='admin'){
+  }else if(pageHashes[tab]){
     tab=event.state?.tab||'study';
     renderTab(event.state?.page||'study');
   }
@@ -306,6 +308,12 @@ function home(msg){
         <div id="admin-panel"></div>
       </section></div></div>`);
     mountAdmin($.querySelector('#admin-panel'),section);
+    return;
+  }
+  if(tab==='lookup'){
+    document.title='Tra cứu câu hỏi – Góc ôn tập';
+    mountDashboard(dashboardStart(sn)+'<section class="lookup" aria-labelledby="lookup-title"></section></div></div>');
+    mountLookup($.querySelector('.lookup'),SUBJ,{esc,formula});
     return;
   }
   if(tab==='ranking'){
@@ -598,7 +606,7 @@ function settings(msg){
   g("cloud-settings").after(appearancePanel(c,displayOption));
   cloudModule?.mount(g("cloud-settings"));
   g("sBack").onclick=()=>{
-    if(tab==='admin'&&history.state?.from==='admin')history.back();
+    if(pageHashes[tab]&&history.state?.from===tab)history.back();
     else openTab(tab);
   };
   g("snd").onchange=e=>{S.set=Object.assign(cfg(),{sound:e.target.checked});save()};

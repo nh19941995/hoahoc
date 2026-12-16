@@ -30,7 +30,7 @@ export function appearancePanel(options,onChange){
   return section;
 }
 export function navigation(current,isAdmin=false){
-  const items=[['study','book-open','Trang chủ'],['stats','chart-no-axes-column','Tiến độ'],['ranking','trophy','Xếp hạng'],['social','users','Cộng đồng'],['account','user-round','Cá nhân']];
+  const items=[['study','book-open','Trang chủ'],['stats','chart-no-axes-column','Tiến độ'],['ranking','trophy','Xếp hạng'],['lookup','search','Tra cứu'],['social','users','Cộng đồng'],['account','user-round','Cá nhân']];
   if(isAdmin)items.push(['admin','shield-check','Quản trị']);
   return `<nav class="site-nav" aria-label="Điều hướng chính">`+
     items.map(([key,symbol,label])=>`<button data-tab="${key}"${key===current?' aria-current="page"':''}${key==="ranking"?' aria-label="Bảng xếp hạng"':''}>${icon(symbol)}${label}</button>`).join('')+'</nav>';

@@ -14,10 +14,11 @@ test('study calendar counts local submission dates and excludes future and older
 });
 
 test('navigation selects exactly one destination and custom courses use a local icon',()=>{
-  for(const tab of ['study','stats','ranking','social','account']){
+  for(const tab of ['study','stats','ranking','lookup','social','account']){
     const html=navigation(tab);
     assert.equal(html.match(/aria-current=/g).length,1);
     assert.match(html,/data-tab="ranking"[^>]+aria-label="Bảng xếp hạng"/);
+    assert.match(html,/data-tab="lookup"[^>]*>.*#search.*Tra cứu/);
     assert.doesNotMatch(html,/aria-haspopup/);
     assert.ok(html.includes(`data-tab="${tab}" aria-current="page"`));
   }
