@@ -46,7 +46,7 @@ ul#login-subjects{gap:0;margin-bottom:0}
 .shell{display:grid;grid-template-columns:180px minmax(0,1fr);gap:26px;align-items:start}
 .site-nav{display:grid;gap:6px;position:sticky;top:22px}
 .site-nav button{border:0;padding:14px 16px;gap:13px;background:transparent;color:var(--mut);font-weight:600}
-@media(min-width:940px){.site-nav [data-tab=ranking]{display:none}}
+.site-nav [data-tab=ranking] .ui-icon{color:light-dark(#a76508,#f9c769);fill:#eeb64133}
 .site-nav button[aria-current]{color:var(--ac);background:var(--acbg)}
 .page-body{min-width:0}
 .page-body>section>h1{font-size:25px;margin:0 0 14px}
@@ -137,7 +137,6 @@ ul#login-subjects{gap:0;margin-bottom:0}
   .shell{display:block;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .site-nav{z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
   .site-nav button{flex-direction:column;justify-content:center;gap:4px;padding:7px 2px;font-size:12px}
-  .site-nav [data-tab=ranking] .ui-icon{color:light-dark(#a76508,#f9c769);fill:#eeb64133}
   .save-label{display:none}
   .study-panels{grid-template-columns:minmax(0,1fr) 292px;gap:12px}
 }
