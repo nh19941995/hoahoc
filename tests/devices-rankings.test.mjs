@@ -21,8 +21,11 @@ test('device IDs persist for guests, count sessions, link verified accounts and 
  assert.equal((await t.call('admin/devices','GET',d)).status,401);
  const member=await t.login('member'),admin=await t.login('admin');assert.equal((await t.call('admin/devices','GET',member)).status,403);
  await t.visit(d+'; '+member);row=t.sql.prepare('SELECT * FROM visitor_devices WHERE id=?').get(id);assert.equal(row.user_id,'member');assert.equal(row.rank_user_id,'member');
+ const signedIn=(await (await t.call('admin/devices?q='+id,'GET',admin)).json()).rows[0];
+ assert.equal(signedIn.user_id,'member');assert.match(signedIn.rankingName,/^Người học #[0-9A-F]{10}$/);
  await t.visit(d);row=t.sql.prepare('SELECT * FROM visitor_devices WHERE id=?').get(id);assert.equal(row.user_id,null);assert.equal(row.rank_user_id,'member');
  const list=await(await t.call('admin/devices?q='+id,'GET',admin)).json();assert.equal(list.rows.length,1);assert.equal(list.totals.total,1);assert.equal(list.rows[0].id,id);
+ assert.equal(list.rows[0].user_id,null);assert.equal(list.rows[0].rankingName,signedIn.rankingName);
  assert.equal('user_agent'in row,false);assert.equal('ip'in row,false);
 });
 test('guest rankings hide names server-side and use other subjects to break ties',async()=>{
@@ -35,6 +38,8 @@ test('guest rankings hide names server-side and use other subjects to break ties
  assert.equal((await t.call('visitor-progress','POST',g,{modifiedAt:Date.now(),stats:stats([p[0],...other,'fake|id'])})).status,200);
  const response=await t.call('leaderboard?subject='+encodeURIComponent('Chính trị'),'GET',g);const raw=await response.text(),board=JSON.parse(raw);
  assert.equal(board.namesVisible,false);assert(!raw.includes('Tên thật'));assert(!raw.includes('@gmail.com'));assert(!raw.includes(g.split('=')[1]));assert.equal(board.rows.length,3);assert(board.subjects.includes('Tiếng Anh 1'));
+ const admin=await t.login('admin'),devices=await (await t.call('admin/devices','GET',admin)).json();
+ assert.equal(devices.rows.find(row=>row.id===g.split('=')[1]).rankingName,board.mine.name);
  assert.equal(board.mine.correct,1);assert.equal(board.mine.otherCorrect,3);assert.equal(board.mine.rank,1);assert.deepEqual(board.rows.map(r=>r.rank),[1,2,3]);
  const signed=await(await t.call('leaderboard?subject='+encodeURIComponent('Chính trị'),'GET',a)).json();assert.equal(signed.namesVisible,true);assert.equal(signed.mine.rank,2);assert(signed.rows.some(r=>r.name==='Tên thật B'));
  const overall=await(await t.call('leaderboard','GET',g)).json();assert.equal(overall.mine.correct,4);assert.equal(overall.mine.otherCorrect,0);

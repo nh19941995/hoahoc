@@ -124,7 +124,13 @@ ul#login-subjects{gap:0;margin-bottom:0}
 .heatmap button[data-intensity="3"]{background:#258768}
 .heatmap button[data-intensity="4"]{background:#0b584c}
 .activity .mut{font-size:12px;min-height:38px}
-.analytics{grid-template-columns:1fr 1fr;gap:18px}
+/* Keep labels and scores readable. Wide tables scroll inside their own card. */
+.tw,.rank-table{max-width:100%;min-width:0;overflow-x:auto}
+table{overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+th{white-space:nowrap}
+.chapter-progress td:not(:first-child),.analytics td:last-child,.rank-table td:not(:nth-child(2)){white-space:nowrap}
+.chapter-progress :is(td,th):not(:first-child){text-align:right;width:1%;padding-inline:9px}
+.analytics{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .analytics .card{padding:12px}
 .analytics th,.analytics td{padding:10px 6px}
 @media(max-width:1060px){
@@ -153,7 +159,10 @@ ul#login-subjects{gap:0;margin-bottom:0}
   .card,.study-panels .practice-panel,.study-panels .exam-card{padding:14px}
   .analytics{gap:0}
   .welcome-list,.welcome{padding:18px}
-  .analytics table{font-size:12px}
+  .analytics table,.tw table{font-size:12px}
+  .tw :is(th,td),.analytics .chapter-progress :is(th,td){padding-inline:5px}
+  .rank-table th,.admin-detail th{white-space:normal}
+  .rank-table td:nth-child(2) span{min-width:7em}
 }
 @media(max-width:440px){
   main{padding:12px}
@@ -168,6 +177,7 @@ ul#login-subjects{gap:0;margin-bottom:0}
   #subjects span{font-size:11px}
   #subjects b{font-size:13px}
   .study-panels .exam-card .exam-badge{margin-left:0}
+  .analytics .card.tw{padding:8px}
   .site-nav button{font-size:clamp(10px,2.95vw,11px);padding-inline:0;letter-spacing:-.2px}
 }
 @media(max-width:365px){

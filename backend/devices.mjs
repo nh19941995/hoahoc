@@ -34,6 +34,10 @@ export async function recordVisit(request,env){
  response.headers.set('Set-Cookie',`${cookieName}=${id}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000`);
  return response;
 }
+export const rankingAlias=async(identity)=>{
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(identity));
+ return 'Người học #'+Array.from(new Uint8Array(digest).slice(0,5),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+};
 export async function listDevices(request,env,profile){
  if(!isAdmin(profile,env))return json({error:'Chỉ quản trị viên được truy cập.'},403);
  if(request.method!=='GET')return json({error:'Không hỗ trợ thao tác.'},405);
@@ -44,6 +48,10 @@ export async function listDevices(request,env,profile){
  const guestsOnly=url.searchParams.get('guests')==='1';
  const totals=await env.DB.prepare('SELECT COUNT(*) total,COALESCE(SUM(visits),0) visits,COALESCE(SUM(last_seen>=?),0) online,COALESCE(SUM(user_id IS NULL),0) guests FROM visitor_devices WHERE id LIKE ?').bind(now-180000,filter).first();
  const rows=(await env.DB.prepare('SELECT d.*,p.display_name,p.email FROM visitor_devices d LEFT JOIN profiles p ON p.user_id=d.user_id WHERE d.id LIKE ? AND (?=0 OR d.user_id IS NULL) ORDER BY d.last_seen DESC,d.id LIMIT 30 OFFSET ?').bind(filter,Number(guestsOnly),offset).all()).results;
+ await Promise.all(rows.map(async row=>{
+   const user=row.user_id||row.rank_user_id;
+   row.rankingName=await rankingAlias(user?'u:'+user:'d:'+row.id);
+ }));
  return json({rows,totals,offset,serverTime:now});
 }
 

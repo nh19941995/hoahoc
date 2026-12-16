@@ -1,5 +1,5 @@
 import {progress} from '../progress.js';
-import {visitorIdentity,visitorProfile} from './devices.mjs';
+import {visitorIdentity,visitorProfile,rankingAlias} from './devices.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export async function guestProgress(request,env,readBody){
  if(request.method!=='POST')return json({error:'Không hỗ trợ thao tác.'},405);
@@ -43,10 +43,6 @@ const rankingSQL=`WITH scope AS (SELECT ? subject), attempts AS (
  COALESCE(SUM(a.correct),0) overallCorrect
  FROM identities i CROSS JOIN scope LEFT JOIN attempts a ON a.identity=i.identity GROUP BY i.identity
 ), ranked AS (SELECT *,DENSE_RANK() OVER(ORDER BY correct DESC,overallCorrect DESC) rank FROM scores)`;
-const alias=async(identity)=>{
- const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(identity));
- return 'Người học #'+Array.from(new Uint8Array(digest).slice(0,5),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
-};
 export async function leaderboard(request,env){
  if(request.method!=='GET')return json({error:'Không hỗ trợ thao tác.'},405);
  const profile=await visitorProfile(request,env.DB),device=await visitorIdentity(request,env.DB),url=new URL(request.url);
@@ -57,6 +53,6 @@ export async function leaderboard(request,env){
  const args=[subject];
  const rows=(await env.DB.prepare(rankingSQL+' SELECT * FROM ranked ORDER BY correct DESC,overallCorrect DESC,identity LIMIT 30 OFFSET ?').bind(...args,offset).all()).results;
  const mine=await env.DB.prepare(rankingSQL+' SELECT * FROM ranked WHERE identity=?').bind(...args,mineId).first();
- const present=async r=>({name:profile&&r.name?r.name:await alias(r.identity),avatar:profile?r.avatar:'default',correct:r.correct,answered:r.answered,otherCorrect:r.overallCorrect-r.correct,overallCorrect:r.overallCorrect,rank:r.rank,me:r.identity===mineId});
+ const present=async r=>({name:profile&&r.name?r.name:await rankingAlias(r.identity),avatar:profile?r.avatar:'default',correct:r.correct,answered:r.answered,otherCorrect:r.overallCorrect-r.correct,overallCorrect:r.overallCorrect,rank:r.rank,me:r.identity===mineId});
  return json({rows:await Promise.all(rows.map(present)),mine:mine?await present(mine):null,offset,subjects,subject,namesVisible:!!profile});
 }
