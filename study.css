@@ -447,3 +447,36 @@ sup{line-height:0}
   .lookup-result h2{font-size:16px;margin:10px 0}
   .lookup-result li{grid-template-columns:18px minmax(0,1fr) auto;gap:6px;padding:7px 8px}
 }
+
+/* Public study totals on the signed-in leaderboard */
+.rank-hint{margin:0 0 10px;color:var(--mut);font-size:13px}
+.rank-clickable{cursor:pointer;scroll-margin-top:10px}
+.rank-shell .rank-open{display:block;min-width:0;max-width:100%;padding:0;min-height:0;background:none;border:none;box-shadow:none;border-radius:4px;font:inherit;text-align:inherit;color:inherit;transform:none}
+.rank-table .rank-open{color:var(--ac);font-weight:600}
+.rank-table .rank-clickable:hover,.rank-table .rank-clickable:has([aria-expanded=true]){background:var(--acbg)}
+.rank-clickable:is(:hover,:focus-within) .rank-open{text-decoration:underline;text-underline-offset:3px}
+.rank-podium .rank-open{margin:auto;width:100%}
+.rank-podium .rank-clickable{scroll-margin-top:60px}
+.rank-shell .rank-table td[colspan]{white-space:normal;text-align:left;padding:0;width:auto}
+.rank-progress{background:var(--card);padding:18px;border:1px solid var(--bd);border-radius:15px;font-size:14px;overflow-wrap:anywhere;text-align:left}
+.rank-table .rank-progress{border:none;border-radius:0;background:var(--bg);box-shadow:inset 3px 0 var(--ac)}
+.rank-progress-head,.rank-course>div{display:flex;align-items:center;gap:10px}
+.rank-progress-head h3{font-size:17px;margin:0}
+.rank-progress-head>div{min-width:0}
+.rank-progress-head img{flex:none}
+.rank-shell .rank-progress-head button{margin-left:auto;color:var(--mut);min-width:40px;padding:6px}
+.rank-progress-total{display:flex;flex-wrap:wrap;gap:3px 18px;margin:14px 0}
+.rank-progress-total b,.rank-course strong{color:var(--ac)}
+.rank-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rank-course{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:12px}
+.rank-course.current{background:var(--acbg);border-color:var(--ac)}
+.rank-course>div{justify-content:space-between}
+.rank-course progress{display:block;width:100%;height:7px;margin:8px 0;border:0;border-radius:6px;overflow:hidden;background:var(--bd);accent-color:var(--ac)}
+.rank-course progress::-webkit-progress-bar{background:var(--bd)}
+.rank-course progress::-webkit-progress-value{background:var(--ac);border-radius:6px}
+.rank-course progress::-moz-progress-bar{background:var(--ac);border-radius:6px}
+@media(max-width:680px){
+  .rank-progress{padding:12px;font-size:13px}
+  .rank-courses{grid-template-columns:minmax(0,1fr);gap:8px}
+  .rank-course{padding:10px}
+}

@@ -56,6 +56,7 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 
 ## Hồ sơ, xếp hạng và hỗ trợ
 
+- Sau khi đăng nhập, chọn một người trên bảng xếp hạng để xem tiến độ từng môn. Phần trăm tính theo số câu khác nhau đã làm trên tổng số câu được chấm điểm của môn. Số câu từng đúng hiển thị riêng. Khách vẫn dùng tên tạm và chỉ người xem đã đăng nhập mới nhận được các thống kê này.
 - Khi đăng nhập lần đầu, người học đặt tên hiển thị (2–40 ký tự); đổi tên trong menu Tên hiển thị. Bảng xếp hạng mở cho khách với tên tạm; chỉ đăng nhập mới thấy tên thật và được đặt tên. Có tab tổng hợp và từng môn; cùng điểm môn thì xét điểm các môn khác, vẫn bằng thì đồng hạng.
 - Xếp hạng theo số ID câu chính thức khác nhau có ít nhất một lần đúng trong bản sao lưu. Không dùng XP, không cộng nhiều lần cho một câu, không tính câu tự nhập. Đồng điểm cùng hạng. Đây là thành tích từ tiến độ đồng bộ, không phải hệ thống chống gian lận thi cử: dữ liệu học vẫn được lưu/chỉnh sửa ở máy.
 - Sau nộp bài, mỗi câu có nút Báo cáo đáp án sai. Nhắn tin cho admin hiển thị cả báo cáo, tin nhắn và phản hồi. Người học chỉ xem trao đổi của mình. Giới hạn 30 nội dung mới/24 giờ/tài khoản, mỗi nội dung tối đa 2.000 ký tự.

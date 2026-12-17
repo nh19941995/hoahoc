@@ -67,7 +67,7 @@ export function initCommunity({login,lookup,navigate}){
 }
 async function profile(){
  show('Hồ sơ của bạn');if(!requireLogin())return;
- content.innerHTML=`<div class="member-info">${avatarMarkup(currentUser().avatar,74)}<div><b>${esc(currentUser().displayName||"Người học")}</b><p class="mut">Tên hiển thị trên bảng xếp hạng. Email được giữ riêng tư.</p></div></div><form class="profile-form"><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><label>Username để bạn bè tìm<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" autocomplete="username" placeholder="Ví dụ: trong_hieu" value="${esc(currentUser().username||'')}"></label><p class="mut">Username là duy nhất, gồm 3–24 chữ không dấu, số hoặc dấu gạch dưới. Không phân biệt chữ hoa/thường.</p><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
+ content.innerHTML=`<div class="member-info">${avatarMarkup(currentUser().avatar,74)}<div><b>${esc(currentUser().displayName||"Người học")}</b><p class="mut">Người đã đăng nhập có thể xem tên và tiến độ từng môn của bạn trên bảng xếp hạng. Email được giữ riêng tư.</p></div></div><form class="profile-form"><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><label>Username để bạn bè tìm<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" autocomplete="username" placeholder="Ví dụ: trong_hieu" value="${esc(currentUser().username||'')}"></label><p class="mut">Username là duy nhất, gồm 3–24 chữ không dấu, số hoặc dấu gạch dưới. Không phân biệt chữ hoa/thường.</p><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
  const form=content.querySelector('form');form.onsubmit=async e=>{
    e.preventDefault();const b=form.querySelector('button');b.disabled=true;
    try{const u=await post('profile',{displayName:form.elements.displayName.value,...(form.elements.username.value.trim()?{username:form.elements.username.value}:{})},'PUT');updateProfile(u);dialog.close();}
@@ -81,6 +81,83 @@ function rankName(name){
  const match=/^Người học (#[A-F0-9]{10})$/.exec(name);
  return match?'Người học <bdi class="rank-code">'+match[1]+'</bdi>':esc(name);
 }
+function learnerProgress(person,subject){
+ const courses=[...person.progress].sort((a,b)=>Number(b.subject===subject)-Number(a.subject===subject)||b.answered-a.answered);
+ const total=courses.reduce((sum,c)=>sum+c.total,0);
+ const done=courses.reduce((sum,c)=>sum+c.answered,0);
+ const count=n=>n.toLocaleString('vi-VN');
+ const panel=document.createElement('section');
+ panel.className='rank-progress';
+ panel.id='rank-progress';
+ panel.setAttribute('aria-labelledby','rank-progress-title');
+ panel.innerHTML=`
+   <div class="rank-progress-head">
+     ${rankAvatar(person,42)}
+     <div><small>Tiến độ học tập</small><h3 id="rank-progress-title">${rankName(person.name)}</h3></div>
+     <button type="button" aria-label="Đóng tiến độ">${icon('x')}</button>
+   </div>
+   <p class="rank-progress-total"><span>Đã làm <b>${count(done)}/${count(total)}</b> câu</span> <span>Từng đúng <b>${count(person.overallCorrect)}</b> câu</span></p>
+   <div class="rank-courses">${courses.map(c=>{
+     const percent=(c.answered/c.total).toLocaleString('vi-VN',{style:'percent',maximumFractionDigits:1});
+     return `<div class="rank-course${c.subject===subject?' current':''}">
+       <div><b>${esc(c.subject)}</b><strong>${percent}</strong></div>
+       <progress aria-label="Tiến độ ${esc(c.subject)}" value="${c.answered}" max="${c.total}"></progress>
+       <small>Đã làm ${count(c.answered)}/${count(c.total)} câu · Từng đúng ${count(c.correct)}&nbsp;câu</small>
+     </div>`;
+   }).join('')}</div>`;
+ return panel;
+}
+
+function bindLearners(content,{rows,mine,subject}){
+ let opened;
+ function close(){
+   if(!opened)return;
+   opened.button.setAttribute('aria-expanded','false');
+   opened.button.removeAttribute('aria-controls');
+   opened.container.remove();
+   opened=null;
+ }
+ function bind(target,person,name){
+   if(!target||!person?.progress)return;
+   const button=document.createElement('button');
+   button.className='rank-open';
+   button.type='button';
+   button.setAttribute('aria-label','Xem tiến độ của '+person.name);
+   button.setAttribute('aria-expanded','false');
+   const label=target.querySelector(name);
+   label.replaceWith(button);
+   button.append(label);
+   target.classList.add('rank-clickable');
+   target.onclick=()=>{
+     const same=opened?.button===button;
+     close();
+     if(same||!currentUser())return;
+     const panel=learnerProgress(person,subject);
+     let container=panel;
+     if(target.matches('tr')){
+       container=document.createElement('tr');
+       const cell=container.insertCell();
+       cell.colSpan=target.cells.length;
+       cell.append(panel);
+     }
+     (target.closest('.rank-podium')||target).after(container);
+     button.setAttribute('aria-expanded','true');
+     button.setAttribute('aria-controls',panel.id);
+     opened={button,container};
+     const dismiss=()=>{close();button.focus({preventScroll:true});};
+     panel.querySelector('button').onclick=dismiss;
+     panel.onkeydown=e=>{if(e.key==='Escape')dismiss();};
+     panel.querySelector('button').focus({preventScroll:true});
+     if(target.getBoundingClientRect().top<0||panel.getBoundingClientRect().bottom>innerHeight-85){
+       target.scrollIntoView({block:'start'});
+     }
+   };
+ }
+ content.querySelectorAll('.rank-podium>div').forEach((el,i)=>bind(el,rows[i],'strong'));
+ bind(content.querySelector('.rank-summary'),mine,'span');
+ content.querySelectorAll('tbody tr').forEach((el,i)=>bind(el,rows[i],'td:nth-child(2) span'));
+}
+
 function podium(rows){
  const top=rows.slice(0,3);
  if(top.length<3||top.some((r,i)=>r.rank!==i+1||!r.correct)||rows[3]?.rank===3)return '';
@@ -112,10 +189,14 @@ export function mountRanking(host){
       <div class="ranking-tabs" role="tablist" aria-label="Môn xếp hạng">${['',...d.subjects].map(s=>`<button role="tab" aria-selected="${s===subject}" data-rank-subject="${esc(s)}">${esc(s||'Tổng hợp')}</button>`).join('')}</div>
       ${offset===0?podium(d.rows):''}
       ${mine?`<p class="rank-mine rank-summary"><strong>#${mine.rank}</strong><span>Hạng của bạn<small>${rankName(mine.name)}</small></span><b>${mine.correct} câu đúng<small>${subject?mine.otherCorrect+' câu đúng môn khác':mine.answered+' câu đã làm'}</small></b></p>`:'<p class="mut">Hoàn thành một bài để cập nhật thứ hạng.</p>'}
-      ${!d.namesVisible?'<section class="rank-join"><div><b>Bạn đang dùng tên tạm</b><small>Đăng nhập để đặt tên, xem tên mọi người và đồng bộ tiến độ.</small></div><button class="p" id="ranking-login">Đăng nhập</button></section>':''}
+      ${!d.namesVisible?'<section class="rank-join"><div><b>Bạn đang dùng tên tạm</b><small>Đăng nhập để đặt tên, xem tên và tiến độ từng môn của mọi người.</small></div><button class="p" id="ranking-login">Đăng nhập</button></section>':''}
       <div class="rank-caption"><h2>${esc(subject||'Tất cả môn học')}</h2><button aria-expanded="false" aria-controls="rank-rules" id="rank-info">Cách tính hạng</button></div>
       <p class="mut" id="rank-rules" hidden>Mỗi câu trả lời đúng chỉ cộng một lần. ${subject?'Nếu bằng điểm môn này, người có nhiều câu đúng hơn ở các môn khác sẽ xếp trên. ':''}Cùng điểm ở tất cả tiêu chí thì đồng hạng. Điểm dựa trên tiến độ học đã đồng bộ.</p>
       ${d.rows.length?`<div class="rank-table"><table><thead><tr><th>Hạng</th><th>Người học</th><th>Câu đúng</th>${subject?'<th>Môn khác</th>':''}<th>Đã làm</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td><b class="rank-num ${r.correct&&r.rank<4?'place-'+r.rank:''}">${r.rank}</b></td><td><div>${rankAvatar(r,34)}<span>${rankName(r.name)}${r.me?' (bạn)':''}</span></div></td><td>${r.correct}</td>${subject?`<td>${r.otherCorrect}</td>`:''}<td>${r.answered}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Chưa có người học trên trang này.</p>'}`;
+     if(d.namesVisible){
+       if(d.rows.length)content.querySelector('.rank-table').insertAdjacentHTML('beforebegin','<p class="rank-hint">Chọn người học để xem tiến độ từng môn.</p>');
+       bindLearners(content,d);
+     }
      const tabs=content.querySelector('.ranking-tabs');
      const active=tabs.querySelector('[aria-selected=true]');
      if(focusTab)active.focus({preventScroll:true});

@@ -28,6 +28,55 @@ test('device IDs persist for guests, count sessions, link verified accounts and 
  assert.equal(list.rows[0].user_id,null);assert.equal(list.rows[0].rankingName,signedIn.rankingName);
  assert.equal('user_agent'in row,false);assert.equal('ip'in row,false);
 });
+test('only signed-in viewers receive per-subject totals for ranked accounts and anonymous learners',async()=>{
+ const t=setup(),viewer=await t.login('viewer'),learner=await t.login('privateLearner'),guest=await t.visit();
+ await t.call('profile','PUT',viewer,{displayName:'Người xem'});
+ await t.call('profile','PUT',learner,{displayName:'Người học thử'});
+ const [a,b]=t.sql.prepare("SELECT id FROM question_catalog WHERE subject='Chính trị' LIMIT 2").all();
+ const c=t.sql.prepare("SELECT id FROM question_catalog WHERE subject='Hóa sinh' LIMIT 1").get();
+ const stats={[a.id]:{n:5,ok:2,last:0},[b.id]:{n:1,ok:0,last:0},[c.id]:{n:2,ok:1,last:1},'unofficial|x':{n:1,ok:1,last:1}};
+ const modifiedAt=Date.now();
+ assert.equal((await t.call('backup','PUT',learner,{schema:1,revision:0,modifiedAt,data:{stats,hist:[]}})).status,200);
+ assert.equal((await t.call('visitor-progress','POST',guest,{modifiedAt,stats})).status,200);
+ const path='leaderboard?subject='+encodeURIComponent('Chính trị');
+ const signed=await(await t.call(path,'GET',viewer)).json();
+ const account=signed.rows.find(r=>r.name==='Người học thử'),anonymous=signed.rows.find(r=>r.name.startsWith('Người học #'));
+ assert.equal(account.rank,anonymous.rank);
+ assert.deepEqual(account.progress,anonymous.progress);
+ assert.equal(account.progress.length,signed.subjects.length);
+ const course=account.progress.find(c=>c.subject==='Chính trị');
+ const {total}=t.sql.prepare("SELECT COUNT(*) total FROM question_catalog WHERE subject='Chính trị'").get();
+ assert.deepEqual(course,{subject:'Chính trị',total,answered:2,correct:1});
+ assert.equal(account.progress.reduce((n,item)=>n+item.answered,0),3);
+ assert.equal(account.progress.reduce((n,item)=>n+item.correct,0),account.overallCorrect);
+ assert(signed.mine.progress.every(item=>item.answered===0&&item.correct===0));
+ const raw=JSON.stringify(signed);
+ for(const secret of [a.id,'privateLearner','@gmail.com',guest.split('=')[1],'unofficial|x','"stats"','"hist"','"identity"'])assert(!raw.includes(secret));
+ t.sql.exec('UPDATE sessions SET expires_at=0');
+ for(const cookie of [guest,viewer,'']){
+   const board=await(await t.call(path+'&progress=1','GET',cookie)).json();
+   assert.equal(board.namesVisible,false);
+   for(const r of [...board.rows,board.mine].filter(Boolean)){
+     assert(!('progress' in r));assert(!('counts' in r));
+   }
+ }
+});
+
+test('off-page personal progress does not change the page size or break ties',async()=>{
+ const t=setup(),viewer=await t.login('zzz');
+ await t.call('profile','PUT',viewer,{displayName:'Người xem'});
+ const insert=t.sql.prepare('INSERT INTO profiles(user_id,email,display_name,created_at) VALUES(?,?,?,0)');
+ for(let i=0;i<31;i++)insert.run('a'+i,'user'+i+'@example.test','Học viên '+i);
+ const first=await(await t.call('leaderboard','GET',viewer)).json();
+ const last=await(await t.call('leaderboard?offset=30','GET',viewer)).json();
+ assert.equal(first.rows.length,30);
+ assert(!first.rows.some(r=>r.me));
+ assert.equal(last.rows.length,2);
+ assert.deepEqual(last.rows.find(r=>r.me),first.mine);
+ assert.equal(first.mine.rank,1);
+ assert.equal(first.mine.progress.length,first.subjects.length);
+});
+
 test('guest rankings hide names server-side and use other subjects to break ties',async()=>{
  const t=setup(),a=await t.login('a'),b=await t.login('b'),g=await t.visit();
  await t.call('profile','PUT',a,{displayName:'Tên thật A'});await t.call('profile','PUT',b,{displayName:'Tên thật B'});

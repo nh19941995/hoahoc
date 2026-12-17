@@ -267,9 +267,16 @@ window.addEventListener('popstate',event=>{
     renderTab(event.state?.page||'study');
   }
 });
-let adminOwner=null;
+let adminOwner=null,viewerId=null;
 window.addEventListener('quiz-account-changed',({detail:user})=>{
+  const previous=viewerId;
+  viewerId=user?.userId??null;
   const owner=user?.isAdmin?user.userId:null;
+  if(previous&&previous!==viewerId&&tab==='ranking'&&screen==='home'){
+    adminOwner=owner;
+    home();
+    return;
+  }
   if(owner===adminOwner)return;
   adminOwner=owner;
   if(tab==='admin'&&screen==='home'){home();return}
