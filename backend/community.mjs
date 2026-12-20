@@ -1,19 +1,57 @@
 import {normalizeUsername,validUsername} from './friends.mjs';
+import {guestAlias} from './identity.mjs';
 export const isAdmin = (profile,env) => !!env.ADMIN_EMAIL && profile.email_verified === 1 && profile.email.toLowerCase() === env.ADMIN_EMAIL.toLowerCase();
 export const publicSession = (profile,env) => ({userId:profile.user_id,email:profile.email,displayName:profile.display_name,username:profile.username||null,avatar:profile.avatar_id||'default',isAdmin:isAdmin(profile,env)});
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const fail=(message,status=400)=>json({error:message},status);
 const text=(v,min,max)=>typeof v==='string' && v.trim().length>=min && v.trim().length<=max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
 const rows=async stmt=>(await stmt.all()).results;
-// Derive the score from distinct official question IDs, never from uploaded XP or a claimed rank.
-const scores=`WITH scores AS (
- SELECT p.user_id,p.display_name,p.email,p.blocked,p.created_at,p.avatar_id,
- COUNT(CASE WHEN c.id IS NOT NULL AND json_extract(j.value,'$.n')>0 THEN 1 END) answered,
- COUNT(CASE WHEN c.id IS NOT NULL AND json_extract(j.value,'$.ok')>0 THEN 1 END) correct
- FROM profiles p LEFT JOIN backups b ON b.user_id=p.user_id
- LEFT JOIN json_each(COALESCE(b.payload,'{}'),'$.stats') j ON 1=1
- LEFT JOIN question_catalog c ON c.id=j.key GROUP BY p.user_id
+// A browser with a signed-in account already appears through its profile.
+const learners=`WITH people AS (
+ SELECT user_id,NULL device_id,display_name,email,blocked,created_at,avatar_id,
+        NULL browser,NULL os,NULL rank_user_id
+ FROM profiles WHERE instr(lower(display_name||' '||email||' '||user_id),lower(?))>0
+ UNION ALL
+ SELECT NULL,id,NULL,NULL,0,first_seen,'default',browser,os,rank_user_id
+ FROM visitor_devices WHERE user_id IS NULL AND
+   (instr(lower(id),lower(?))>0 OR id IN (SELECT value FROM json_each(?)))
 )`;
+
+async function adminLearners(db,url,offset){
+ const query=(url.searchParams.get('q')||'').trim().slice(0,100);
+ const scope=url.searchParams.get('scope')||'all';
+ const filters={all:'1',accounts:'user_id IS NOT NULL',guests:'device_id IS NOT NULL',blocked:'blocked=1'};
+ if(!Object.hasOwn(filters,scope))return fail('Bộ lọc người học không hợp lệ.');
+ const matches=[];
+ // Resolve a complete temporary name only on explicit alias searches.
+ const alias=/^(?:Người học\s*)?#?([0-9a-f]{10})$/i.exec(query);
+ if(alias){
+   const devices=await rows(db.prepare('SELECT id,rank_user_id FROM visitor_devices WHERE user_id IS NULL').bind());
+   await Promise.all(devices.map(async d=>{
+     if(await guestAlias(d.id,d.rank_user_id)==='Người học #'+alias[1].toUpperCase())matches.push(d.id);
+   }));
+ }
+ const args=[query,query,JSON.stringify(matches)];
+ const totals=await db.prepare(learners+` SELECT COUNT(*) total,COUNT(user_id) accounts,COUNT(device_id) guests,
+   COUNT(CASE WHEN blocked=1 THEN 1 END) blocked FROM people`).bind(...args).first();
+ // Page first so only 30 sets of answers are expanded, including empty progress.
+ const page=await rows(db.prepare(learners+`, page AS (
+   SELECT * FROM people WHERE ${filters[scope]} ORDER BY created_at DESC,user_id,device_id LIMIT 30 OFFSET ?
+ )
+ SELECT p.*,COUNT(c.id) answered,
+   COUNT(CASE WHEN c.id IS NOT NULL AND
+     (CASE WHEN p.device_id IS NOT NULL THEN j.value ELSE json_extract(j.value,'$.ok') END)>0 THEN 1 END) correct
+ FROM page p LEFT JOIN backups b ON b.user_id=p.user_id
+ LEFT JOIN visitor_scores s ON s.device_id=p.device_id
+ LEFT JOIN json_each(CASE WHEN p.device_id IS NOT NULL THEN s.answers ELSE json_extract(b.payload,'$.stats') END) j ON 1=1
+ LEFT JOIN question_catalog c ON c.id=j.key AND (p.device_id IS NOT NULL OR json_extract(j.value,'$.n')>0)
+ GROUP BY p.user_id,p.device_id ORDER BY p.created_at DESC,p.user_id,p.device_id`).bind(...args,offset));
+ const result=await Promise.all(page.map(async ({rank_user_id,...row})=>{
+   if(row.device_id)row.display_name=await guestAlias(row.device_id,rank_user_id);
+   return row;
+ }));
+ return json({rows:result,offset,totals,scope});
+}
 export async function community(request,env,profile,readBody) {
  const url=new URL(request.url),path=url.pathname,method=request.method,db=env.DB;
  const admin=isAdmin(profile,env),offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
@@ -41,20 +79,16 @@ export async function community(request,env,profile,readBody) {
    if(!result.meta.changes)return fail('Bạn đã gửi đủ 30 nội dung trong 24 giờ. Hãy thử lại sau.',429);
    return json({ok:true});
  }
- if(path==='/api/admin/users'&&method==='GET'){
-   const q=(url.searchParams.get('q')||'').trim().slice(0,100);
-   const filter=" WHERE instr(lower(display_name||' '||email),lower(?))>0";
-   const totals=await db.prepare('SELECT COUNT(*) total,COUNT(CASE WHEN blocked=1 THEN 1 END) blocked FROM profiles'+filter).bind(q).first();
-   return json({rows:await rows(db.prepare(scores+' SELECT * FROM scores'+filter+' ORDER BY created_at DESC,user_id LIMIT 30 OFFSET ?').bind(q,offset)),offset,totals});
- }
+ if(path==='/api/admin/users'&&method==='GET')return adminLearners(db,url,offset);
  if(path==='/api/admin/guest-progress'&&method==='GET'){
    const id=url.searchParams.get('deviceId')||'';
    if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id))return fail('ID thiết bị không hợp lệ.');
-   const device=await db.prepare(`SELECT d.id,d.kind,d.browser,d.os,d.hostname,d.last_seen,s.updated_at,s.answers
+   const device=await db.prepare(`SELECT d.id,d.kind,d.browser,d.os,d.hostname,d.last_seen,d.rank_user_id,s.updated_at,s.answers
      FROM visitor_devices d LEFT JOIN visitor_scores s ON d.id=s.device_id
      WHERE d.id=? AND d.user_id IS NULL`).bind(id).first();
    if(!device)return fail('Không tìm thấy thiết bị khách. Hãy làm mới danh sách.',404);
-   const {answers,...info}=device;
+   const {answers,rank_user_id,...info}=device;
+   info.rankingName=await guestAlias(info.id,rank_user_id);
    if(!answers)return json({device:info,subjects:[]});
    // Only official IDs and the ever-correct flag are available for guest progress.
    const counts=await rows(db.prepare('SELECT subject,COUNT(*) total FROM question_catalog GROUP BY subject').bind());

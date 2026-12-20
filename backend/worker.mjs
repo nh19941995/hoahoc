@@ -5,6 +5,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { progress, MAX_BYTES } from '../progress.js';
 import { community, publicSession } from './community.mjs';
 import { game } from './game.mjs';
+import { chat } from './chat.mjs';
 const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'}});
 const hash = async token => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -66,9 +67,11 @@ export async function api(request, env, authenticate = verify) {
   }
   try {
     const token = (request.headers.get('cookie') || '').split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
+    if (path==='/api/chat'&&!token)return await chat(request,env,null,body);
     if (!token || !/^[a-f0-9]{64}$/.test(token)) return json({error:'Hãy đăng nhập Google để sao lưu.'},401);
     const tokenHash = await hash(token);
     const session = await env.DB.prepare('SELECT user_id, email FROM sessions WHERE token_hash = ? AND expires_at > ?').bind(tokenHash,Date.now()).first();
+    if (!session && path==='/api/chat' && request.headers.get('X-Chat-Viewer')==='guest')return await chat(request,env,null,body);
     if (!session) return json({error:'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.'},401);
     const user = {sub:session.user_id,email:session.email};
     const profile=await env.DB.prepare('SELECT * FROM profiles WHERE user_id=?').bind(user.sub).first();
@@ -82,6 +85,7 @@ export async function api(request, env, authenticate = verify) {
       }
       return json({error:'Không hỗ trợ thao tác.'},405);
     }
+    if(path==='/api/chat')return await chat(request,env,profile,body);
     if(path==='/api/admin/devices')return await listDevices(request,env,profile);
     if(path==='/api/friends'||path.startsWith('/api/friends/'))return await friends(request,env,profile,body,tokenHash);
     if(path.startsWith('/api/game/'))return await game(request,env,profile,body);

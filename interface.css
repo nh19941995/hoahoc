@@ -128,6 +128,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .admin-metrics span,.admin-shell small,.admin-columns,.admin-pages,.admin-help,.device-card dt{color:var(--mut);font-size:13px}
 .admin-metrics strong{font-size:26px;line-height:1.3;margin-top:5px;letter-spacing:-.6px}
 .admin-metrics>div:first-child strong,.admin-score b{color:var(--ac)}
+.admin-shell .learner-filters button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:2px;padding:13px 17px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--fg);text-align:left}
+.learner-filters button[aria-pressed=true]{background:var(--acbg);border-color:var(--ac);color:var(--ac)}
+.learner-filters button[aria-pressed=true] span{color:inherit}
+.admin-state.guest{background:light-dark(#e8effd,#253552);color:light-dark(#37558c,#b9d2ff)}
 .admin-search,.admin-pages,.admin-actions,.admin-person,.device-title{display:flex;align-items:center;gap:10px}
 .admin-search{margin:0 0 16px;flex-wrap:wrap;align-items:stretch}
 .admin-shell .admin-search input{flex:1 1 180px;min-width:0;margin:0;padding:10px 14px;font-size:14px}
@@ -158,7 +162,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 @media(max-width:800px){
  .admin-shell #admin-title{font-size:20px}.admin-shell #admin-title .ui-icon{width:22px;height:22px}.admin-nav{gap:4px;display:grid;grid-template-columns:repeat(3,1fr)}.admin-nav button{flex-direction:column;gap:4px;padding:12px 2px;font-size:12px}
  .admin-user{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px}.admin-person{grid-column:1/-1}.admin-columns{display:none}.admin-score:before{content:"Đúng / Đã làm";display:block;color:var(--mut);font-size:12px}.admin-actions{grid-column:1/-1}.admin-actions button{flex:1}
- .admin-metrics{gap:8px}.admin-metrics>div{padding:12px}.admin-metrics strong{font-size:22px}.admin-metrics span{font-size:12px}.admin-metrics:has(>div:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+ .admin-metrics{gap:8px}.admin-metrics>div,.admin-shell .learner-filters button{padding:12px}.admin-metrics strong{font-size:22px}.admin-metrics span{font-size:12px}.admin-metrics:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
  .device-grid{grid-template-columns:minmax(0,1fr)}.admin-shell .admin-search input{flex-basis:100%;font-size:16px}.admin-search button{flex:1}.admin-detail{padding:12px}
 }
 

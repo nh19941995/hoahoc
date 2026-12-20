@@ -1,5 +1,6 @@
 import {progress} from '../progress.js';
-import {visitorIdentity,visitorProfile,rankingAlias} from './devices.mjs';
+import {visitorIdentity,visitorProfile} from './devices.mjs';
+import {rankingAlias} from './identity.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export async function guestProgress(request,env,readBody){
  if(request.method!=='POST')return json({error:'Không hỗ trợ thao tác.'},405);

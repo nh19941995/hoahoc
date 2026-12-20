@@ -59,7 +59,7 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 - Sau khi đăng nhập, chọn một người trên bảng xếp hạng để xem tiến độ từng môn. Phần trăm tính theo số câu khác nhau đã làm trên tổng số câu được chấm điểm của môn. Số câu từng đúng hiển thị riêng. Khách vẫn dùng tên tạm và chỉ người xem đã đăng nhập mới nhận được các thống kê này.
 - Khi đăng nhập lần đầu, người học đặt tên hiển thị (2–40 ký tự); đổi tên trong menu Tên hiển thị. Bảng xếp hạng mở cho khách với tên tạm; chỉ đăng nhập mới thấy tên thật và được đặt tên. Có tab tổng hợp và từng môn; cùng điểm môn thì xét điểm các môn khác, vẫn bằng thì đồng hạng.
 - Xếp hạng theo số ID câu chính thức khác nhau có ít nhất một lần đúng trong bản sao lưu. Không dùng XP, không cộng nhiều lần cho một câu, không tính câu tự nhập. Đồng điểm cùng hạng. Đây là thành tích từ tiến độ đồng bộ, không phải hệ thống chống gian lận thi cử: dữ liệu học vẫn được lưu/chỉnh sửa ở máy.
-- Sau nộp bài, mỗi câu có nút Báo cáo đáp án sai. Nhắn tin cho admin hiển thị cả báo cáo, tin nhắn và phản hồi. Người học chỉ xem trao đổi của mình. Giới hạn 30 nội dung mới/24 giờ/tài khoản, mỗi nội dung tối đa 2.000 ký tự.
+- Sau khi nộp bài, mỗi câu có nút Báo cáo đáp án sai. Mục **Báo cáo và tin nhắn cũ** giữ các báo cáo, tin nhắn trước đây và phản hồi. Giới hạn 30 nội dung mới/24 giờ/tài khoản, mỗi nội dung tối đa 2.000 ký tự.
 - Admin duy nhất được cấu hình bằng ADMIN_EMAIL ở cả hai cấu hình Cloudflare. Quyền được kiểm tra ở server từ email Google đã xác minh, không nhận vai trò từ trình duyệt. Admin có menu Quản trị: danh sách tài khoản, tiến độ từng môn/từng câu/lịch sử, chặn và bỏ chặn, hộp thư/báo cáo, phản hồi và trạng thái xử lý.
 - Tài khoản cũ cần đăng xuất rồi đăng nhập lại một lần để có cờ email Google đã xác minh và quyền admin. Chặn thu hồi tất cả phiên của tài khoản, cấm đăng nhập/đồng bộ/gửi báo cáo và ẩn khỏi xếp hạng; vẫn có thể học ở chế độ khách. Không xóa dữ liệu học khi chặn.
 - Migration 0002 thêm hồ sơ/hộp thư; 0003 đưa 1.331 câu chính thức vào danh mục để xếp hạng và báo cáo. Khi thay đổi ngân hàng câu hỏi, cập nhật danh mục bằng migration mới.
@@ -103,6 +103,16 @@ Trường `answer` hỗ trợ một chữ cái (`A`) hoặc nhiều chữ cái (
 Môn Chính trị có 694 câu, trong đó 24 câu nhiều đáp án; giữ nguyên file và đáp án người dùng cung cấp. Danh sách môn giữ tên file Tiếng Anh đang có (`tieng-anh.json`) để tránh mất môn do danh sách nguồn dùng tên khác.
 
 ## Thiết bị và xếp hạng khách
+
+Trong **Quản trị → Tài khoản và tiến độ**, lọc Tất cả, Tài khoản, Khách hoặc Đã chặn. Tìm khách bằng mã tạm đầy đủ hoặc một phần ID trình duyệt. Mỗi trình duyệt đang ở chế độ khách có một dòng, kể cả khi chưa làm bài. Khi đăng nhập, dòng khách của trình duyệt đó được ẩn. Chỉ tài khoản mới có thao tác đổi avatar và chặn.
+
+## Trò chuyện với người học
+
+Áp dụng migration `0013_chat.sql` trên D1 trước khi triển khai. Admin bấm **Nhắn tin** ở dòng người học hoặc mở bong bóng để xem hộp thư. Người học dùng bong bóng hoặc **Nhắn tin cho admin**, kể cả ở chế độ khách. Có thể kéo bong bóng sang vị trí khác. Bong bóng ẩn trên màn hình làm bài.
+
+API `/api/chat` kiểm tra phiên đăng nhập hoặc cookie thiết bị cùng tên miền. Chỉ admin đã xác minh được chọn người nhận. Tin khách theo từng trình duyệt, tách biệt với tin tài khoản. Trình duyệt dùng chung có thể xem lại tin khách. Máy chủ lưu nội dung, bên gửi, thời điểm gửi và đọc. Mỗi tin tối đa 2.000 ký tự, mỗi bên trong một cuộc trò chuyện gửi tối đa 20 tin/phút và 200 tin/24 giờ, toàn web tối đa 8.000 tin/ngày UTC. Trang kiểm tra tin mới sau 5 giây khi trò chuyện, 10 giây khi mở hộp thư và 30 giây khi thu nhỏ. Tạm dừng khi tab bị ẩn.
+
+## Điểm của khách
 
 Admin → Thiết bị truy cập: ID ngẫu nhiên bằng cookie HttpOnly riêng từng hostname, loại thiết bị/trình duyệt/hệ điều hành, lần đầu/gần nhất, phiên (ngắt 30 phút), tài khoản ở lần ghi nhận gần nhất. Không lưu IP hoặc fingerprint. ID đại diện trình duyệt, không bảo đảm nhận ra cùng máy sau khi xóa cookie/ẩn danh. Ghi nhận khi tab hiển thị mỗi 2 phút, hạn chế cập nhật tối đa mỗi phút, không dùng dịch vụ trả phí.
 

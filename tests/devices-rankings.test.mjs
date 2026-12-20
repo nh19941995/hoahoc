@@ -1,17 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DatabaseSync} from 'node:sqlite';
-import {readFileSync,readdirSync} from 'node:fs';
-import {api} from '../backend/worker.mjs';
-function setup(){
- const sql=new DatabaseSync(':memory:'),dir=new URL('../backend/migrations/',import.meta.url);
- for(const f of readdirSync(dir).filter(x=>x.endsWith('.sql')).sort())sql.exec(readFileSync(new URL(f,dir),'utf8'));
- const DB={prepare(q){return{bind(...args){return{first:async()=>sql.prepare(q).get(...args)||null,all:async()=>({results:sql.prepare(q).all(...args)}),run:async()=>({meta:sql.prepare(q).run(...args)})}}}},batch(s){return Promise.all(s.map(x=>x.run()))}};
- const call=(path,method='GET',cookie='',body,headers={})=>api(new Request('https://quiz.test/api/'+path,{method,headers:{Origin:'https://quiz.test','Content-Type':'application/json',Cookie:cookie,'User-Agent':'Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36',...headers},body:body===undefined?undefined:JSON.stringify(body)}),{DB,GOOGLE_CLIENT_ID:'test',ADMIN_EMAIL:'admin@gmail.com'},async token=>({sub:token,email:token+'@gmail.com',email_verified:true}));
- const login=async id=>(await call('session','POST','',undefined,{Authorization:'Bearer '+id})).headers.get('set-cookie').split(';')[0];
- const visit=async(cookie='')=>{const r=await call('visit','POST',cookie,{});assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0];};
- return{sql,call,login,visit};
-}
+import {setup} from './api-fixture.mjs';
 test('device IDs persist for guests, count sessions, link verified accounts and stay admin-only',async()=>{
  const t=setup(),d=await t.visit(),id=d.split('=')[1];assert.equal(await t.visit(d),d);
  let row=t.sql.prepare('SELECT * FROM visitor_devices WHERE id=?').get(id);assert.equal(row.visits,1);assert.equal(row.kind,'Điện thoại');assert.equal(row.os,'Android');assert.equal(row.user_id,null);
@@ -95,6 +84,61 @@ test('guest rankings hide names server-side and use other subjects to break ties
  assert.equal((await t.call('visitor-progress','POST','',{modifiedAt:Date.now(),stats:{}})).status,400);
  assert.equal((await t.call('profile','PUT',g,{displayName:'Guest name'})).status,401);
  await t.visit(g+'; '+a);const linked=await(await t.call('leaderboard','GET',g)).json();assert.equal(linked.rows.length,2,'claimed guest is not ranked twice');assert.equal(linked.mine.correct,3);assert.equal(linked.namesVisible,false);
+});
+
+test('admin learner list includes guests with official progress, filters and no signed-in duplicate',async()=>{
+ const t=setup(),admin=await t.login('admin'),member=await t.login('member');
+ const guest=await t.visit(),empty=await t.visit(),id=guest.split('=')[1];
+ const list=async(query='')=>await (await t.call('admin/users?'+query,'GET',admin)).json();
+ assert.equal((await t.call('admin/users','GET',guest)).status,401);
+ assert.equal((await t.call('admin/users','GET',member)).status,403);
+ assert.equal((await t.call('admin/users?scope=bad','GET',admin)).status,400);
+ const [a,b]=t.sql.prepare('SELECT id FROM question_catalog LIMIT 2').all();
+ const stats={[a.id]:{n:3,ok:2,last:0},[b.id]:{n:1,ok:0,last:0},'custom|x':{n:1,ok:1,last:1}};
+ const modifiedAt=Date.now();
+ await t.call('visitor-progress','POST',guest,{stats,modifiedAt});
+ await t.call('backup','PUT',member,{schema:1,revision:0,modifiedAt,data:{stats,hist:[]}});
+ const all=await list();
+ assert.deepEqual(all.totals,{total:4,accounts:2,guests:2,blocked:0});
+ const row=all.rows.find(r=>r.device_id===id),user=all.rows.find(r=>r.user_id==='member');
+ assert.deepEqual([row.correct,row.answered,user.correct,user.answered],[1,2,1,2]);
+ assert.equal(all.rows.find(r=>r.device_id===empty.split('=')[1]).answered,0);
+ assert.equal(row.user_id,null);
+ assert.equal(row.email,null);
+ assert(!('rank_user_id' in row||'answers' in row));
+ const board=await (await t.call('leaderboard','GET',guest)).json();
+ assert.equal(row.display_name,board.mine.name);
+ const detail=await (await t.call('admin/guest-progress?deviceId='+id,'GET',admin)).json();
+ assert.equal(detail.device.rankingName,row.display_name);
+ for(const q of [row.display_name,row.display_name.slice(-10).toLowerCase(),id.slice(0,8),id]){
+   assert.deepEqual((await list('q='+encodeURIComponent(q))).rows.map(r=>r.device_id),[id]);
+ }
+ assert.equal((await list('scope=guests')).rows.length,2);
+ assert.equal((await list('scope=accounts')).rows.length,2);
+ assert.equal((await list('q=member%40gmail.com')).rows[0].user_id,'member');
+ await t.visit(guest+'; '+member);
+ assert.equal((await list()).totals.guests,1);
+ assert(!(await list()).rows.some(r=>r.device_id===id));
+ await t.visit(guest);
+ const returned=(await list('scope=guests&q='+id)).rows[0];
+ assert.equal(returned.correct,1);
+ assert(!JSON.stringify(returned).includes('member'));
+ const devices=await (await t.call('admin/devices?q='+id,'GET',admin)).json();
+ assert.equal(returned.display_name,devices.rows[0].rankingName);
+ await t.call('admin/block','POST',admin,{userId:'member',blocked:true});
+ assert.deepEqual((await list('scope=blocked')).rows.map(r=>r.user_id),['member']);
+});
+
+test('admin learner pagination uses stable account and device keys even at identical timestamps',async()=>{
+ const t=setup(),admin=await t.login('admin');
+ for(let i=0;i<33;i++)await t.visit();
+ t.sql.exec('UPDATE visitor_devices SET first_seen=1');
+ const page=async offset=>await (await t.call('admin/users?scope=guests&offset='+offset,'GET',admin)).json();
+ const a=await page(0),b=await page(30);
+ assert.equal(a.totals.guests,33);
+ assert.equal(a.rows.length,30);
+ assert.equal(b.rows.length,3);
+ assert.equal(new Set([...a.rows,...b.rows].map(r=>r.device_id)).size,33);
 });
 
 test('only verified admin sees guest progress per browser and subject, without account or answer data',async()=>{

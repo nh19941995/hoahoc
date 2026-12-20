@@ -4,6 +4,7 @@ import {initFriends,openFriends} from './friends.js';
 import {initGame,openGame,coinLabel} from './game.js';
 import {avatars,avatarMarkup} from './avatars.js';
 import {currentUser,apiRequest,updateProfile} from './cloud.js';
+import {initChat,openChat} from './chat.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=t=>t?new Date(t).toLocaleString('vi-VN'):'Chưa có';
 let loginAction,openPage,dialog,content,questionLookup,view=0,prompted='';
@@ -44,19 +45,21 @@ export function mountCommunity(){
  });
  document.querySelectorAll('[data-community-menu]').forEach(el=>{
    const u=account,scope=el.dataset.communityMenu;
-   const items=[['ranking','trophy','Bảng xếp hạng'],['messages','message-circle','Nhắn tin cho admin']];
+   const items=[['ranking','trophy','Bảng xếp hạng'],['chat','message-circle',u?.isAdmin?'Trò chuyện':'Nhắn tin cho admin']];
    if(!u&&scope==='social')items.push(['signin','user-round','Đăng nhập bằng Google']);
    if(u&&scope!=='gate'){
+     items.push(['messages','history','Báo cáo và tin nhắn cũ']);
      if(scope==='personal')items.unshift(['profile','user-round','Hồ sơ'],['wallet','coins',coinLabel()]);
      else items.unshift(['pvp','swords','PvP 1v1'],['friends','users','Bạn bè'],['wallet','coins',coinLabel()]);
      if(u.isAdmin)items.push(['admin','shield-check','Quản trị']);
    }
    el.innerHTML=items.map(([key,image,label])=>'<button data-panel="'+key+'">'+icon(image)+'<span>'+esc(label)+'</span></button>').join('');
-   el.querySelectorAll('button').forEach(b=>b.onclick=()=>({signin:loginAction,friends:openFriends,ranking:()=>openPage('ranking'),messages:messages,profile:profile,admin:()=>openPage('admin'),pvp:()=>openGame('pvp'),wallet:()=>openGame('wallet')})[b.dataset.panel]());
+   el.querySelectorAll('button').forEach(b=>b.onclick=()=>({signin:loginAction,friends:openFriends,ranking:()=>openPage('ranking'),chat:openChat,messages:messages,profile:profile,admin:()=>openPage('admin'),pvp:()=>openGame('pvp'),wallet:()=>openGame('wallet')})[b.dataset.panel]());
  });
 }
 export function initCommunity({login,lookup,navigate}){
  openPage=navigate;
+ initChat(()=>openPage('admin','#quan-tri'));
  loginAction=login;questionLookup=lookup;initGame({login});initFriends({profile,login});
  window.addEventListener('quiz-account-changed',()=>{
    mountCommunity();const u=currentUser();
@@ -215,23 +218,22 @@ export function mountRanking(host){
  }
  void load();
 }
-function feedbackForm(kind,questionId){
- const form=document.createElement('form');form.innerHTML=`<label>${kind==='report'?'Nội dung sai và đáp án bạn đề xuất':'Tin nhắn gửi admin'}<textarea name="body" required minlength="3" maxlength="2000" rows="4" placeholder="Nhập nội dung…"></textarea></label><button class="p">${kind==='report'?'Gửi báo cáo':'Gửi tin nhắn'}</button><p role="status"></p>`;
+function feedbackForm(questionId){
+ const form=document.createElement('form');form.innerHTML=`<label>Nội dung sai và đáp án bạn đề xuất<textarea name="body" required minlength="3" maxlength="2000" rows="4" placeholder="Nhập nội dung…"></textarea></label><button class="p">Gửi báo cáo</button><p role="status"></p>`;
  form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;
-   try{await post(kind==='report'?'reports':'messages',{body:form.elements.body.value,questionId});form.reset();form.querySelector('[role=status]').textContent='Đã gửi. Bạn có thể xem phản hồi trong Nhắn tin cho admin.';}
+   try{await post('reports',{body:form.elements.body.value,questionId});form.reset();form.querySelector('[role=status]').textContent='Đã gửi. Xem phản hồi trong mục Báo cáo và tin nhắn cũ.';}
    catch(err){form.querySelector('[role=status]').textContent=err.message;}finally{b.disabled=false;}
  };return form;
 }
 export function reportQuestion(q){
  show('Báo cáo đáp án sai');if(!requireLogin())return;
- content.innerHTML=`<p><b>${esc(q.sub.title)} · Câu ${q.no}</b></p><p>${esc(q.t)}</p><p class="mut">Báo cáo sẽ được admin xem xét; đáp án chưa tự thay đổi.</p>`;content.append(feedbackForm('report',q.id));
+ content.innerHTML=`<p><b>${esc(q.sub.title)} · Câu ${q.no}</b></p><p>${esc(q.t)}</p><p class="mut">Báo cáo sẽ được admin xem xét; đáp án chưa tự thay đổi.</p>`;content.append(feedbackForm(q.id));
 }
 async function messages(offset=0){
- const run=show('Nhắn tin cho admin');if(!requireLogin())return;
+ const run=show('Báo cáo và tin nhắn cũ');if(!requireLogin())return;
  try{
    const d=await apiRequest('messages?offset='+offset);if(run!==view)return;
    content.innerHTML='<p>Tin nhắn và báo cáo chỉ bạn và admin xem được. Bạn có thể quay lại đây để xem phản hồi.</p>';
-   content.append(feedbackForm('message'));
    const list=document.createElement('section');list.innerHTML='<h3>Lịch sử trao đổi</h3>'+d.rows.map(r=>`<article class="card"><b>${r.kind==='reply'?'Admin phản hồi #'+r.parent_id:r.kind==='report'?'Báo cáo #'+r.id:'Bạn · Tin nhắn #'+r.id}</b><small>${date(r.created_at)}${r.kind==='reply'?'':r.status==='resolved'?' · Đã xử lý':' · Đang mở'}</small>${r.question_id?`<p class="mut">${esc(r.question_id)}</p>`:''}<p class="message-body">${esc(r.body)}</p></article>`).join('')+(d.rows.length?'':'<p>Chưa có tin nhắn.</p>');content.append(list);pager(offset,d.rows.length,50,messages);
  }catch(e){if(run===view)error(e);}
 }
@@ -290,7 +292,7 @@ export function mountAdmin(host,active){
      else adminProgress(detail.id);
    }else if(active===2)adminDevices(list.offset,list.query,list.guestsOnly);
    else if(active===1)adminInbox(list.offset);
-   else adminUsers(list.offset,list.query);
+   else adminUsers(list.offset,list.query,list.scope);
  }
  load();
 
@@ -358,32 +360,50 @@ export function mountAdmin(host,active){
     form.scrollIntoView({block:'nearest'});
   };
  }
- async function adminUsers(offset=0,query=''){
-  const current=start({offset,query});
+ async function adminUsers(offset=0,query='',scope='all'){
+  const current=start({offset,query,scope});
   try{
-   const d=await apiRequest('admin/users?offset='+offset+'&q='+encodeURIComponent(query));if(!current())return;
-   const {total,blocked}=d.totals;
-   content.innerHTML=metrics([[query?'Kết quả tìm kiếm':'Tổng tài khoản',total],['Đang hoạt động',total-blocked],['Đã chặn',blocked]])+
-    `<form class="admin-search"><input name="query" type="search" aria-label="Tìm tên hoặc email" placeholder="Tìm theo tên hoặc email" maxlength="100" value="${esc(query)}"><button class="p">Tìm kiếm</button><button type="button">${query?'Xóa lọc':'Làm mới'}</button></form>
+   const params=new URLSearchParams({offset,scope,q:query});
+   const d=await apiRequest('admin/users?'+params);if(!current())return;
+   const filters=[['all','Tất cả',d.totals.total],['accounts','Tài khoản',d.totals.accounts],['guests','Khách',d.totals.guests],['blocked','Đã chặn',d.totals.blocked]];
+   const total=scope==='all'?d.totals.total:d.totals[scope];
+   content.innerHTML=`<div class="admin-metrics learner-filters" role="group" aria-label="Lọc người học">
+     ${filters.map(([key,label,n])=>`<button data-scope="${key}" aria-pressed="${scope===key}"><span>${label}</span><strong>${n.toLocaleString('vi-VN')}</strong></button>`).join('')}
+    </div>
+    <form class="admin-search"><input name="query" type="search" aria-label="Tìm theo tên, email, mã khách hoặc ID thiết bị" placeholder="Tên, email, mã khách hoặc ID thiết bị" maxlength="100" value="${esc(query)}"><button class="p">Tìm kiếm</button><button type="button">${query?'Xóa lọc':'Làm mới'}</button></form>
      <div class="admin-list"><div class="admin-user admin-columns"><span>Người học</span><span>Đúng / Đã làm</span><span>Trạng thái</span><span>Thao tác</span></div></div>`;
-   const form=content.querySelector('form');form.onsubmit=e=>{e.preventDefault();adminUsers(0,form.elements.query.value.trim())};form.lastElementChild.onclick=()=>adminUsers(query?0:offset);
+   const form=content.querySelector('form');
+   form.onsubmit=e=>{e.preventDefault();adminUsers(0,form.elements.query.value.trim(),scope)};
+   form.lastElementChild.onclick=()=>adminUsers(query?0:offset,'',scope);
+   content.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>adminUsers(0,form.elements.query.value.trim(),b.dataset.scope));
    const list=content.querySelector('.admin-list');
    for(const r of d.rows){
     const card=document.createElement('article');card.className='admin-user';
-    card.innerHTML=`<div class="admin-person">${avatarMarkup(r.avatar_id,42)}<div><b>${esc(r.display_name||'Chưa đặt tên')}</b><small>${esc(r.email)}</small></div></div>
+    const guest=!!r.device_id;
+    const subtitle=guest?`${r.browser} · ${r.os} · ID ${r.device_id.slice(0,8)}`:r.email;
+    card.innerHTML=`<div class="admin-person">${avatarMarkup(r.avatar_id,42)}<div><b>${esc(r.display_name||'Chưa đặt tên')}</b><small>${esc(subtitle)}</small></div></div>
      <div class="admin-score"><b>${r.correct}</b> / ${r.answered}<progress value="${r.correct}" max="${r.answered||1}" aria-label="Số câu từng đúng trên số câu đã làm"></progress></div>
-     <div><span class="admin-state ${r.blocked?'blocked':''}">${r.blocked?'Đã chặn':'Hoạt động'}</span></div>
-     <div class="admin-actions"><button class="admin-progress">Xem tiến độ</button><button class="admin-avatar-toggle" aria-expanded="false">Đổi avatar</button><button class="block-action" ${r.user_id===currentUser().userId?'disabled':''}>${r.blocked?'Bỏ chặn':'Chặn'}</button></div><p role="status"></p>`;
-    card.querySelector('.admin-progress').onclick=()=>showDetail(r.user_id);
+     <div><span class="admin-state ${guest?'guest':r.blocked?'blocked':''}">${guest?'Khách':r.blocked?'Đã chặn':'Hoạt động'}</span></div>
+     <div class="admin-actions"><button class="admin-progress">Xem tiến độ</button>${guest?'':`<button class="admin-avatar-toggle" aria-expanded="false">Đổi avatar</button><button class="block-action" ${r.user_id===currentUser().userId?'disabled':''}>${r.blocked?'Bỏ chặn':'Chặn'}</button>`}</div><p role="status"></p>`;
+    card.querySelector('.admin-progress').onclick=()=>showDetail(guest?r.device_id:r.user_id,guest);
+    if(!r.blocked&&r.user_id!==currentUser().userId){
+      const button=document.createElement('button');
+      button.className='admin-chat';button.innerHTML=icon('message-circle')+'Nhắn tin';
+      button.onclick=()=>openChat(guest?'d:'+r.device_id:'u:'+r.user_id);
+      card.querySelector('.admin-progress').after(button);
+    }
+    list.append(card);
+    if(guest)continue;
     bindAvatarPicker(card,r,current);
     const block=card.querySelector('.block-action');
     block.onclick=async()=>{
      if(!confirm(`${r.blocked?'Bỏ chặn':'Chặn'} tài khoản ${r.display_name||r.email}?${r.blocked?'':' Người này sẽ bị đăng xuất, ẩn khỏi bảng xếp hạng và mất quyền đồng bộ. Họ vẫn có thể học ở chế độ khách.'}`))return;
-     block.disabled=true;try{await post('admin/block',{userId:r.user_id,blocked:!r.blocked});if(current())await adminUsers(offset,query);}catch(e){card.querySelector('[role=status]').textContent=e.message;block.disabled=false;}
-    };list.append(card);
+     block.disabled=true;try{await post('admin/block',{userId:r.user_id,blocked:!r.blocked});if(current())await adminUsers(offset,query,scope);}catch(e){card.querySelector('[role=status]').textContent=e.message;block.disabled=false;}
+    };
    }
-   if(!d.rows.length)list.innerHTML='<p class="admin-empty">Không tìm thấy tài khoản phù hợp.</p>';
-   adminPager(offset,total,n=>adminUsers(n,query));
+   if(!d.rows.length&&offset&&offset>=total)return adminUsers(Math.max(0,Math.floor((total-1)/30)*30),query,scope);
+   if(!d.rows.length)list.innerHTML='<p class="admin-empty">Không tìm thấy người học phù hợp.</p>';
+   adminPager(offset,total,n=>adminUsers(n,query,scope));
   }catch(e){if(current())error(e);}
  }
  async function adminProgress(id){
@@ -446,7 +466,7 @@ export function mountAdmin(host,active){
 
  async function adminGuestProgress(id){
   const current=start();
-  content.innerHTML='<button id="admin-return">← Danh sách thiết bị</button><div id="guest-details" role="status">Đang tải tiến độ…</div>';
+  content.innerHTML=`<button id="admin-return">← ${active===2?'Danh sách thiết bị':'Danh sách người học'}</button><div id="guest-details" role="status">Đang tải tiến độ…</div>`;
   content.querySelector('#admin-return').onclick=()=>history.back();
 
   const details=content.querySelector('#guest-details');
@@ -457,7 +477,8 @@ export function mountAdmin(host,active){
    const correct=all.filter(q=>q.correct).length;
    const studied=subjects.filter(s=>s.questions.length);
    details.innerHTML=`<section class="admin-detail">
-    <h3>${esc(device.kind)} · ${esc(device.browser)} · ${esc(device.os)}</h3>
+    <h3>${esc(device.rankingName)} · Khách</h3>
+    <small>${esc(device.kind)} · ${esc(device.browser)} · ${esc(device.os)}</small>
     <p class="device-id">ID thiết bị ${esc(device.id)}</p>
     <small>${esc(device.hostname)} · Truy cập gần nhất ${date(device.last_seen)}</small>
     ${device.updated_at?`<small>Tiến độ cập nhật ${date(device.updated_at)}</small>`:''}
