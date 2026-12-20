@@ -42,6 +42,43 @@ test('profiles, private ranking, distinct official scores, admin progress and bl
  assert.equal((await call('admin/block','POST',admin,{userId:'a',blocked:false})).status,200);
  assert.equal((await login('a')).r.status,200);
 });
+test('only verified admins can set a catalog avatar without charging coins or changing ownership',async()=>{
+ const {call,login,sql}=setup();
+ const admin=(await login('admin')).cookie,member=(await login('member')).cookie;
+ const unverified=(await login('unverified')).cookie;
+ const assign=(cookie,avatar,userId='member')=>call('admin/avatar','POST',cookie,{userId,avatar});
+ const session=async cookie=>(await (await call('session','GET',cookie)).json());
+ const wallet=async()=>(await (await call('game/wallet','GET',member)).json());
+ await call('profile','PUT',member,{displayName:'Người học mẫu'});
+ await wallet();
+ sql.prepare("INSERT INTO coin_ledger VALUES ('fund','member',50,'test',?)").run(Date.now());
+ assert.equal((await call('game/avatar/buy','POST',member,{avatar:'sprout'})).status,200);
+ const before=await wallet();
+ assert.deepEqual(before.owned,['sprout']);
+ assert.equal((await assign('','dragon')).status,401);
+ assert.equal((await assign(member,'dragon')).status,403);
+ assert.equal((await assign(unverified,'dragon')).status,403);
+ for(const invalid of ['','not-in-catalog','../dragon.svg',['dragon'],null]){
+   assert.equal((await assign(admin,invalid)).status,400);
+ }
+ assert.equal((await assign(admin,'dragon','missing')).status,404);
+ assert.equal((await session(member)).avatar,'default');
+ assert.equal((await assign(admin,'dragon')).status,200);
+ assert.equal((await session(member)).avatar,'dragon');
+ assert.equal((await session(admin)).avatar,'default');
+ assert.equal((await (await call('backup','GET',member)).json()).avatar,'dragon');
+ const ranked=await (await call('leaderboard','GET',admin)).json();
+ assert.equal(ranked.rows.find(r=>r.name==='Người học mẫu').avatar,'dragon');
+ const after=await wallet();
+ assert.equal(after.avatar,'dragon');
+ assert.equal(after.coins,before.coins);
+ assert.deepEqual(after.owned,before.owned);
+ assert.deepEqual(after.history,before.history);
+ assert.equal((await assign(admin,'default')).status,200);
+ assert.equal((await session(member)).avatar,'default');
+ assert.equal((await call('game/avatar/equip','POST',member,{avatar:'dragon'})).status,403);
+ assert.equal((await call('game/avatar/equip','POST',member,{avatar:'sprout'})).status,200);
+});
 test('reports and messages stay private, admin replies/status and rate limit',async()=>{
  const {sql,call,login}=setup();const a=(await login('a')).cookie,b=(await login('b')).cookie,admin=(await login('admin')).cookie;
  const questionId=sql.prepare('SELECT id FROM question_catalog LIMIT 1').get().id;

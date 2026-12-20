@@ -91,7 +91,9 @@ async function sync() {
   busy=true;const run=generation;status='Đang đồng bộ tiến độ…';render();
   try {
     for(let attempt=0;attempt<3;attempt++) {
+      const previousAvatar=user.avatar;
       const remote=await request('backup');if(run!==generation)return;
+      if(remote.avatar&&user?.avatar===previousAvatar&&remote.avatar!==previousAvatar)user={...user,avatar:remote.avatar};
       const local=progress(app.snapshot());
       if(!remote.data && remote.modifiedAt && modified<=remote.modifiedAt) {
         status='Bản cloud đã được xóa. Tiến độ trên máy vẫn giữ nguyên.';return;

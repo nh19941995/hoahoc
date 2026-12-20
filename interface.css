@@ -132,7 +132,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .admin-search{margin:0 0 16px;flex-wrap:wrap;align-items:stretch}
 .admin-shell .admin-search input{flex:1 1 180px;min-width:0;margin:0;padding:10px 14px;font-size:14px}
 .admin-search button{min-height:40px}
-.admin-user{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(100px,.8fr) minmax(100px,.7fr) 188px;gap:18px;align-items:center;padding:16px 18px}
+.admin-user{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(98px,.8fr) minmax(100px,.7fr) 278px;gap:14px;align-items:center;padding:16px}
 .admin-user+.admin-user{border-top:1px solid var(--bd)}
 .admin-columns{font-weight:600;background:var(--bg);padding-block:11px}
 .admin-score progress{display:block;width:100%;height:7px;accent-color:var(--ac);margin-top:5px}
@@ -141,7 +141,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .admin-state.blocked,.admin-shell .block-action{color:var(--bad);background:var(--badbg);border-color:transparent}
 .admin-state.pending{background:#fff0cd;color:#875010}
 .admin-state.offline{background:var(--bg);color:var(--mut)}
-.admin-actions{gap:6px;flex-wrap:wrap}.admin-actions button{padding-inline:10px}.admin-actions button:first-child{color:var(--ac)}
+.admin-actions{gap:6px;flex-wrap:wrap}.admin-actions button{padding-inline:9px}.admin-actions button:first-child,.admin-avatar-toggle{color:var(--ac)}
 .admin-shell [role=status]:empty{display:none}.admin-user [role=status]{grid-column:1/-1}
 .admin-pages{margin-top:16px;flex-wrap:wrap}.admin-pages span{margin-right:auto}
 .admin-detail,.device-card,.admin-empty{padding:18px}.admin-detail{margin-top:14px}.admin-detail h3{margin:0}
@@ -162,7 +162,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
  .device-grid{grid-template-columns:minmax(0,1fr)}.admin-shell .admin-search input{flex-basis:100%;font-size:16px}.admin-search button{flex:1}.admin-detail{padding:12px}
 }
 
-.admin-initial{display:grid;place-items:center;background:var(--acbg);color:var(--ac);width:38px;height:38px;border-radius:50%;font-size:13px;font-weight:700;flex-shrink:0}
+.admin-avatar-toggle[aria-expanded=true]{background:var(--acbg);border-color:var(--ac)}
+.admin-avatar-editor{grid-column:1/-1;border-top:1px solid var(--bd);padding-top:14px;scroll-margin-bottom:95px}
+.admin-avatar-editor fieldset{margin:0;padding:0;border:0;min-width:0}
+.admin-avatar-editor legend{font-size:15px;font-weight:600;padding:0;margin-bottom:4px;max-width:100%;overflow-wrap:anywhere}
+.admin-avatar-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.admin-avatar-options label{display:flex;position:relative;align-items:center;flex-direction:column;gap:8px;cursor:pointer;border:1px solid var(--bd);border-radius:12px;padding:16px 6px 10px;font-size:13px;text-align:center;font-weight:500}
+.admin-avatar-options label:has(:checked){background:var(--acbg);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);color:var(--ac)}
+.admin-avatar-options label:has(:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.admin-avatar-options input{position:absolute;top:7px;right:7px;margin:0;width:16px;height:16px;accent-color:var(--ac);cursor:pointer}
+.admin-avatar-actions{display:flex;justify-content:flex-end;gap:8px}
+.admin-user>p[role=status]{margin:0;font-size:13px}
+@media(min-width:801px) and (max-width:1080px){
+ .admin-user{grid-template-columns:minmax(0,1fr) 98px 100px 252px;gap:8px;padding-inline:10px}
+ .admin-actions button{font-size:12px;padding-inline:7px}
+}
+@media(max-width:640px){
+ .admin-avatar-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .admin-avatar-options label{padding:20px 4px 8px;font-size:12px}
+ .admin-avatar-options img{width:54px;height:54px}
+ .admin-avatar-actions button{flex:1}
+ .admin-actions button{font-size:12px;padding-inline:4px;flex:auto}
+}
 .admin-score progress{appearance:none;border:0;border-radius:8px;background:var(--bd);overflow:hidden}
 .admin-score progress::-webkit-progress-bar{background:var(--bd)}
 .admin-score progress::-webkit-progress-value{background:var(--ac);border-radius:8px}

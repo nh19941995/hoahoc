@@ -2,7 +2,7 @@ import {icon} from './study.js';
 import {syncGuestRanking,registerVisit} from './devices.js';
 import {initFriends,openFriends} from './friends.js';
 import {initGame,openGame,coinLabel} from './game.js';
-import {avatarMarkup} from './avatars.js';
+import {avatars,avatarMarkup} from './avatars.js';
 import {currentUser,apiRequest,updateProfile} from './cloud.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=t=>t?new Date(t).toLocaleString('vi-VN'):'Chưa có';
@@ -303,6 +303,61 @@ export function mountAdmin(host,active){
   footer.innerHTML=`<span>${offset+1}–${Math.min(total,offset+30)} / ${total}</span><button ${!offset?'disabled':''}>← Trang trước</button><button ${offset+30>=total?'disabled':''}>Trang sau →</button>`;
   footer.children[1].onclick=()=>load(offset-30);footer.children[2].onclick=()=>load(offset+30);content.append(footer);
  }
+ function bindAvatarPicker(card,person,current){
+  const toggle=card.querySelector('.admin-avatar-toggle'),status=card.querySelector('[role=status]');
+  let form;
+  function close(){
+    form.remove();
+    form=null;
+    toggle.setAttribute('aria-expanded','false');
+    toggle.focus({preventScroll:true});
+  }
+  toggle.onclick=()=>{
+    if(form){close();return;}
+    status.textContent='';
+    form=document.createElement('form');
+    form.className='admin-avatar-editor';
+    form.innerHTML=`<fieldset>
+      <legend>Chọn avatar cho ${esc(person.display_name||person.email)}</legend>
+      <small>Chỉ đổi ảnh hiển thị. Số coin và bộ sưu tập của người học vẫn giữ nguyên.</small>
+      <div class="admin-avatar-options">${avatars.map(a=>`
+        <label>
+          <input type="radio" name="avatar" value="${a.id}" ${a.id===person.avatar_id?'checked':''}>
+          ${avatarMarkup(a.id,72).replace(/alt="[^"]*"/,'alt=""')}
+          <span>${a.id==='default'?'Mặc định':esc(a.name)}</span>
+        </label>`).join('')}</div>
+      <div class="admin-avatar-actions"><button type="button">Hủy</button><button class="p" type="submit" disabled>Lưu avatar</button></div>
+    </fieldset>`;
+    status.before(form);
+    toggle.setAttribute('aria-expanded','true');
+    const fieldset=form.querySelector('fieldset'),save=form.querySelector('[type=submit]');
+    form.querySelector('[type=button]').onclick=close;
+    form.onkeydown=e=>{if(e.key==='Escape'&&!fieldset.disabled)close();};
+    form.onchange=()=>{save.disabled=form.elements.avatar.value===person.avatar_id;};
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      if(!current()||save.disabled||fieldset.disabled)return;
+      const avatar=form.elements.avatar.value;
+      toggle.disabled=fieldset.disabled=true;
+      status.textContent='Đang lưu avatar…';
+      try{
+        await post('admin/avatar',{userId:person.user_id,avatar});
+        if(currentUser()?.userId===person.user_id)updateProfile({...currentUser(),avatar});
+        if(!current())return;
+        person.avatar_id=avatar;
+        card.querySelector('.admin-person .game-avatar').outerHTML=avatarMarkup(avatar,42);
+        status.textContent='Đã cập nhật avatar.';
+        toggle.disabled=false;
+        close();
+      }catch(err){
+        status.textContent=err.message;
+        toggle.disabled=fieldset.disabled=false;
+      }
+    };
+    form.querySelector('input:checked')?.focus({preventScroll:true});
+    form.scrollIntoView({block:'nearest'});
+  };
+ }
  async function adminUsers(offset=0,query=''){
   const current=start({offset,query});
   try{
@@ -315,14 +370,16 @@ export function mountAdmin(host,active){
    const list=content.querySelector('.admin-list');
    for(const r of d.rows){
     const card=document.createElement('article');card.className='admin-user';
-    card.innerHTML=`<div class="admin-person"><span class="admin-initial" aria-hidden="true">${esc((r.display_name||r.email||'?').trim().split(/\s+/).slice(-2).map(word=>word[0]).join('').toUpperCase())}</span><div><b>${esc(r.display_name||'Chưa đặt tên')}</b><small>${esc(r.email)}</small></div></div>
+    card.innerHTML=`<div class="admin-person">${avatarMarkup(r.avatar_id,42)}<div><b>${esc(r.display_name||'Chưa đặt tên')}</b><small>${esc(r.email)}</small></div></div>
      <div class="admin-score"><b>${r.correct}</b> / ${r.answered}<progress value="${r.correct}" max="${r.answered||1}" aria-label="Số câu từng đúng trên số câu đã làm"></progress></div>
      <div><span class="admin-state ${r.blocked?'blocked':''}">${r.blocked?'Đã chặn':'Hoạt động'}</span></div>
-     <div class="admin-actions"><button>Xem tiến độ</button><button class="block-action" ${r.user_id===currentUser().userId?'disabled':''}>${r.blocked?'Bỏ chặn':'Chặn'}</button></div><p role="status"></p>`;
-    const buttons=card.querySelectorAll('button');buttons[0].onclick=()=>showDetail(r.user_id);
-    buttons[1].onclick=async()=>{
+     <div class="admin-actions"><button class="admin-progress">Xem tiến độ</button><button class="admin-avatar-toggle" aria-expanded="false">Đổi avatar</button><button class="block-action" ${r.user_id===currentUser().userId?'disabled':''}>${r.blocked?'Bỏ chặn':'Chặn'}</button></div><p role="status"></p>`;
+    card.querySelector('.admin-progress').onclick=()=>showDetail(r.user_id);
+    bindAvatarPicker(card,r,current);
+    const block=card.querySelector('.block-action');
+    block.onclick=async()=>{
      if(!confirm(`${r.blocked?'Bỏ chặn':'Chặn'} tài khoản ${r.display_name||r.email}?${r.blocked?'':' Người này sẽ bị đăng xuất, ẩn khỏi bảng xếp hạng và mất quyền đồng bộ. Họ vẫn có thể học ở chế độ khách.'}`))return;
-     buttons[1].disabled=true;try{await post('admin/block',{userId:r.user_id,blocked:!r.blocked});if(current())await adminUsers(offset,query);}catch(e){card.querySelector('[role=status]').textContent=e.message;buttons[1].disabled=false;}
+     block.disabled=true;try{await post('admin/block',{userId:r.user_id,blocked:!r.blocked});if(current())await adminUsers(offset,query);}catch(e){card.querySelector('[role=status]').textContent=e.message;block.disabled=false;}
     };list.append(card);
    }
    if(!d.rows.length)list.innerHTML='<p class="admin-empty">Không tìm thấy tài khoản phù hợp.</p>';

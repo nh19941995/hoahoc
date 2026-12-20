@@ -71,6 +71,15 @@ export async function community(request,env,profile,readBody) {
    const backup=await db.prepare('SELECT payload,updated_at FROM backups WHERE user_id=?').bind(id).first();
    return json({person,updatedAt:backup?.updated_at||null,data:backup?.payload?JSON.parse(backup.payload):null});
  }
+ if(path==='/api/admin/avatar'&&method==='POST'){
+   if(!text(input?.userId,1,255)||!text(input?.avatar,1,64))return fail('Thiếu tài khoản hoặc avatar hợp lệ.');
+   const {userId,avatar}=input;
+   if(avatar!=='default'&&!await db.prepare('SELECT id FROM avatar_catalog WHERE id=?').bind(avatar).first())return fail('Avatar không tồn tại.');
+   // Assign the displayed avatar only. Adding ownership would trigger a coin purchase.
+   const result=await db.prepare('UPDATE profiles SET avatar_id=? WHERE user_id=?').bind(avatar,userId).run();
+   if(!result.meta.changes)return fail('Không tìm thấy tài khoản.',404);
+   return json({ok:true,avatar});
+ }
  if(path==='/api/admin/block'&&method==='POST'){
    if(typeof input?.blocked!=='boolean'||!text(input.userId,1,255))return fail('Yêu cầu không hợp lệ.');
    const person=await db.prepare('SELECT * FROM profiles WHERE user_id=?').bind(input.userId).first();

@@ -16,8 +16,9 @@ function show(title){
 function signed(){if(currentUser())return true;content.innerHTML='<p>Đăng nhập để chơi PvP, nhận coin mỗi ngày và sưu tập avatar.</p><button class="p">Đăng nhập bằng Google</button>';content.querySelector('button').onclick=()=>{dialog.close();loginAction();};return false;}
 const error=e=>{content.innerHTML=`<p role="alert">${esc(e.message)}</p><button id="game-retry">Thử lại</button>`;content.querySelector('button').onclick=()=>openGame('pvp');};
 async function refreshWallet(){
- const uid=currentUser()?.userId;if(!uid)return null;
+ const {userId:uid,avatar}=currentUser()||{};if(!uid)return null;
  const w=await apiRequest('game/wallet');if(currentUser()?.userId!==uid)return null;
+ if(w.avatar&&currentUser().avatar===avatar&&w.avatar!==avatar)updateProfile({...currentUser(),avatar:w.avatar});
  wallet=w;document.querySelectorAll('[data-panel="wallet"] span').forEach(b=>b.textContent=coinLabel());return w;
 }
 export function initGame({login}){
@@ -92,6 +93,9 @@ function bindRoomForm(id,path,data){const form=content.querySelector('#'+id);for
 function renderShop(w){
  const days=Array.from({length:7},(_,i)=>`<span class="${i<(w.streak%7|| (w.streak?7:0))?'earned':''}">${i+1}</span>`).join('');
  content.innerHTML=`<div class="game-banner"><strong>${w.coins} coin</strong><b>🔥 ${w.streak} ngày liên tiếp</b></div><div class="card"><h3>Học mỗi ngày, nhận coin</h3><div class="streak-days">${days}</div><p>Hoàn thành ít nhất một bài luyện tập có chọn đáp án: +2 coin/ngày. Mỗi 7 ngày liên tiếp thưởng thêm 5 coin. Ngày tính theo giờ Việt Nam.</p><p><b>${w.claimedToday?'Đã nhận thưởng hôm nay ✓':'Hôm nay chưa nhận thưởng'}</b></p><button id="retry-study">Kiểm tra thưởng bài vừa làm</button><p class="mut">Coin chỉ dùng trong web, không mua bằng tiền và không quy đổi thành tiền.</p></div><h3>Bộ sưu tập avatar</h3><p>Mua một lần, sử dụng trên hồ sơ, bảng xếp hạng và phòng PvP.</p><div class="avatar-shop">${avatars.map(a=>{const owned=a.id==='default'||w.owned.includes(a.id),equipped=w.avatar===a.id,price=w.shop.find(x=>x.id===a.id)?.price||a.price;return `<article class="avatar-card tier-${a.id}">${avatarMarkup(a.id,148)}<h3>${a.name}</h3><p>${a.detail}</p><b>${a.price?price.toLocaleString('vi-VN')+' coin':'Miễn phí'}</b><button data-avatar="${a.id}" data-owned="${owned}" ${equipped||(!owned&&w.coins<price)?'disabled':''}>${equipped?'Đang dùng':owned?'Sử dụng':'Mua avatar'}</button><p role="status"></p></article>`;}).join('')}</div><h3>Lịch sử coin</h3><div class="tw"><table><tr><th>Nội dung</th><th>Coin</th><th>Thời gian</th></tr>${w.history.map(r=>`<tr><td>${{welcome:'Quà khởi đầu',study:'Thưởng streak',entry:'Coin vào PvP',win:'Nhận coin thắng PvP',refund:'Hoàn coin PvP',avatar:'Mua avatar'}[r.reason]||'Thay đổi'}</td><td>${r.delta>0?'+':''}${r.delta}</td><td>${new Date(r.created_at).toLocaleString('vi-VN')}</td></tr>`).join('')}</table></div>`;
+ if(w.avatar!=='default'&&!w.owned.includes(w.avatar)){
+   content.querySelector('.avatar-shop').insertAdjacentHTML('beforebegin','<p class="mut">Avatar hiện tại do quản trị viên đặt. Nếu đổi sang mẫu khác, bạn cần sở hữu mẫu này để tự chọn lại.</p>');
+ }
  content.querySelector('#retry-study').onclick=async()=>{await retryStudy(true);openGame('wallet');};
  content.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=async()=>{
   const avatar=b.dataset.avatar,owned=b.dataset.owned==='true',run=token;b.disabled=true;
