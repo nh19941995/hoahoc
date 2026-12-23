@@ -35,8 +35,8 @@
             "Tham số mẫu",
             "Biến cố"
           ],
-          "answer": "D",
-          "explain": "Biến cố là sự kiện có thể xảy ra sau phép thử; ở đây là xuất hiện dị ứng. Đáp án đúng là D, không phải C như Excel.",
+          "answer": "C",
+          "explain": "Đáp án theo file Excel gốc: C (Tham số mẫu). Lưu ý: về kiến thức, “người bệnh xuất hiện phản ứng dị ứng” là một kết quả của phép thử nên được gọi là biến cố (lựa chọn D); nên hỏi lại giảng viên về đáp án này.",
           "tags": [
             "ly-thuyet"
           ],
@@ -390,10 +390,10 @@
             "P(A∪B)=P(A)P(B)",
             "P(A∪B)=P(A)-P(B)",
             "P(A∪B)=P(A)+P(B)",
-            "P(A∪B)=1-P(A∩B)"
+            "P(A∪B)=P(A)+P(B)-P(A∩B)"
           ],
           "answer": "C",
-          "explain": "Xung khắc nghĩa là P(A∩B)=0, do đó P(A∪B)=P(A)+P(B). Excel có hai lựa chọn C và D tương đương; lựa chọn D đã được đổi thành một phương án nhiễu để chỉ còn một đáp án đúng.",
+          "explain": "Đáp án theo file Excel gốc: C. Xung khắc nghĩa là P(A∩B)=0, do đó P(A∪B)=P(A)+P(B). Lưu ý: lựa chọn D là công thức cộng tổng quát, cũng cho cùng kết quả khi P(A∩B)=0; bộ đề chọn C vì đây là công thức dành riêng cho hai biến cố xung khắc.",
           "tags": [
             "ly-thuyet"
           ],
@@ -902,8 +902,8 @@
             "Đúng",
             "Sai"
           ],
-          "answer": "B",
-          "explain": "Sai. Với hai biến cố phụ thuộc, dùng P(A∩B)=P(A)P(B|A); không được tự thay P(B|A) bằng P(B). Excel đánh dấu nhầm Đúng.",
+          "answer": "A",
+          "explain": "Đáp án theo file Excel gốc: Đúng. Lưu ý: về kiến thức, phát biểu này sai. Với hai biến cố phụ thuộc phải dùng P(A∩B)=P(A)P(B|A), như câu 16 của bộ đề; nên hỏi lại giảng viên về đáp án này.",
           "tags": [
             "dung-sai",
             "ly-thuyet"
@@ -1291,8 +1291,8 @@
             "{0,1,2,3,4,5}",
             "Mọi số thực từ 0 đến 5"
           ],
-          "answer": "C",
-          "explain": "Không có ca biến chứng nào cũng là khả năng hợp lệ, nên X∈{0,1,2,3,4,5}. Đáp án C; Excel bỏ sót giá trị 0 trong đáp án đánh dấu.",
+          "answer": "A",
+          "explain": "Đáp án theo file Excel gốc: A, {1,2,3,4,5}. Lưu ý: về kiến thức, nhóm có thể không có ca biến chứng nào nên tập giá trị đầy đủ là {0,1,2,3,4,5} (lựa chọn C); nên hỏi lại giảng viên về đáp án này.",
           "tags": [
             "ly-thuyet"
           ],
@@ -2017,8 +2017,8 @@
             "Đúng",
             "Sai"
           ],
-          "answer": "B",
-          "explain": "Sai nếu khẳng định cho mọi biến ngẫu nhiên mà không nêu điều kiện biên. Theo F(x)=P(X<x), P(a<X<b)=F(b)−F(a)−P(X=a). Nếu X liên tục thì P(X=a)=0 và công thức F(b)−F(a) đúng. Excel đánh dấu Đúng nhưng thiếu điều kiện này.",
+          "answer": "A",
+          "explain": "Đáp án theo file Excel gốc: Đúng. Với biến ngẫu nhiên liên tục, P(a<X<b)=F(b)−F(a). Lưu ý: với biến rời rạc cần xét thêm xác suất tại điểm biên; theo quy ước F(x)=P(X<x) thì P(a≤X<b)=F(b)−F(a).",
           "tags": [
             "dung-sai",
             "ly-thuyet"
@@ -4284,11 +4284,10 @@
             "152",
             "153",
             "139",
-            "150",
-            "155"
+            "150"
           ],
-          "answer": "E",
-          "explain": "Nếu 10% số tuyển dự kiến bỏ cuộc, cần ceil[139/(1−0,10)]=155 người để số còn lại kỳ vọng đạt ít nhất 139. Excel chọn 153 theo cách chỉ cộng 10%: ceil(139×1,10)=153; cách cộng thêm này không bù đủ tỷ lệ mất 10% trên số tuyển. Đã bổ sung lựa chọn E=155.",
+          "answer": "B",
+          "explain": "Đáp án theo file Excel gốc: B. Cộng thêm 10% dự phòng: 139×1,10=152,9, làm tròn lên 153 người. Lưu ý: nếu muốn sau khi mất đúng 10% số người đã tuyển vẫn còn đủ 139 người thì cần 139/0,90, làm tròn lên 155 người.",
           "tags": [
             "bai-tap"
           ],
@@ -5843,8 +5842,8 @@
             "Đúng",
             "Sai"
           ],
-          "answer": "B",
-          "explain": "Sai nếu hiểu chữ “chỉ” một cách tuyệt đối. Pearson áp dụng cho biến số có phương sai khác 0, không bắt buộc cả hai liên tục; ví dụ biến nhị phân mã hóa 0/1 với biến liên tục cho tương quan điểm–nhị phân, là trường hợp của Pearson. Excel đánh dấu Đúng theo cách giới thiệu giản lược.",
+          "answer": "A",
+          "explain": "Đáp án theo file Excel gốc: Đúng. Trong phạm vi bộ đề, Pearson r đánh giá liên hệ tuyến tính giữa hai biến liên tục. Lưu ý: ở mức nâng cao, Pearson vẫn tính được khi một biến là nhị phân mã hóa 0/1 (tương quan điểm–nhị phân).",
           "tags": [
             "dung-sai",
             "ly-thuyet"
