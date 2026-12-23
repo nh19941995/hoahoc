@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Góc ôn tập</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b3b34">
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--fg:#1d2330;--mut:#5b6475;--bd:#dde1e8;--ac:#2563eb;--acbg:#e8efff;--ok:#16794a;--okbg:#e3f6ec;--bad:#b42318;--badbg:#fdeaea}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b2030;--fg:#e8ebf2;--mut:#9aa3b5;--bd:#2c3347;--ac:#6ea0ff;--acbg:#22305a;--ok:#5ad39a;--okbg:#123626;--bad:#ff8a80;--badbg:#401c1c}}
@@ -86,17 +88,18 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <link rel="stylesheet" href="interface.css">
 <link rel="stylesheet" href="study.css">
 <link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <main id="login-gate">
  <div class="welcome">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span>Góc ôn tập</div>
-  <h1>Chào bạn!</h1>
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ui-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="icons.svg#book-open"/></svg></span>Góc ôn tập</div>
+  <h1>Chào bạn, hôm&nbsp;nay ôn&nbsp;môn&nbsp;nào?</h1>
   <p>Đăng nhập để đồng bộ tiến độ, đặt tên và xem thứ hạng của bạn bè.</p>
-  <p class="mut visitor-notice">Web ghi nhận ID trình duyệt, loại thiết bị và tiến độ để thống kê, xếp hạng. Khi học không đăng nhập, admin có thể xem các câu đã làm và từng trả lời đúng theo ID này. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
   <div id="login-content">Đang kiểm tra đăng nhập…</div>
   <button id="guest-entry" disabled>Vào học không đăng nhập</button>
   <p class="mut">Khi học với tư cách khách, tiến độ và lịch ôn được lưu trên trình duyệt này.</p>
+  <p class="mut visitor-notice">Web ghi nhận ID trình duyệt, loại thiết bị và tiến độ để thống kê, xếp hạng. Khi học không đăng nhập, admin có thể xem các câu đã làm và từng trả lời đúng theo ID này. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
   <nav class="community-menu" data-community-menu="gate"></nav>
  </div>
  <section class="welcome-list"><h2>Môn học hiện có</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul></section>
@@ -291,9 +294,13 @@ function displayOption(key,value){
   S.set=Object.assign(cfg(),{[key]:value});
   appearance(S.set);save();
 }
-function dashboardStart(sn){
-  return `<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">✳</span>Góc ôn tập</div><div class="header-tools"><span id="cloud-status" class="save-label">${esc(cloudModule?.syncStatus()||'Lưu trên thiết bị')}</span><span data-account-icon></span><span class="streak">${icon('flame')} ${sn} ngày</span><button id="gear" aria-label="Cài đặt">${icon('settings-2')}</button></div></header>
-  <div class="shell">${navigation(tab,!!adminOwner)}<div class="page-body">`;
+function streakDays(){
+  const today=ymd(new Date()),yesterday=ymd(new Date(Date.now()-864e5));
+  return S.dy&&(S.dy.last===today||S.dy.last===yesterday)?S.dy.n:0;
+}
+function dashboardStart(sn,page=tab){
+  return `<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">${icon('book-open')}</span>Góc ôn tập</div><div class="header-tools"><span id="cloud-status" class="save-label">${esc(cloudModule?.syncStatus()||'Lưu trên thiết bị')}</span><span data-account-icon></span><span class="streak">${icon('flame')} ${sn} ngày</span><button id="gear" aria-label="Cài đặt">${icon('settings-2')}</button></div></header>
+  <div class="shell">${navigation(page,!!adminOwner)}<div class="page-body">`;
 }
 function mountDashboard(html){
   $.innerHTML=html;
@@ -306,7 +313,7 @@ function home(msg){
   attempt=null;screen="home";
   $.className="dashboard";
   document.title=tab==="ranking"?"Bảng xếp hạng – Góc ôn tập":"Luyện trắc nghiệm – "+SUBJ[cur].title;
-  const td=ymd(new Date()),yd=ymd(new Date(Date.now()-864e5)),sn=S.dy&&(S.dy.last===td||S.dy.last===yd)?S.dy.n:0;
+  const sn=streakDays();
   if(tab==='admin'){
     const section=adminSection();
     document.title=adminTitle();
@@ -358,15 +365,15 @@ function home(msg){
   h+=`<div id="subjects" class="modes subjects" hidden>`+SUBJ.map((s,i)=>{const m=masteryProgress(s.chs.flatMap(c=>c.q),S.stats);return `<button class="${i===cur?"p":""}" data-s="${i}" aria-pressed="${i===cur}" style="--mastery:${m.percent}%" aria-label="${esc(s.title)} · Đã thuộc ${m.percent}%, ${m.learned}/${m.total} câu" title="Đã thuộc: lần trả lời gần nhất đúng và đánh giá SM-2 từ 4/5">${subjectIcon(s.id)}<b>${esc(s.title)}</b><span>${m.total} câu · ${s.chs.length} bài</span><span class="subject-mastery">Đã thuộc ${m.percent}% · ${m.learned}/${m.total} câu</span></button>`}).join("")+`</div>`;
   h+=subjectNotes(SUBJ[cur].d);
   h+=`<details class="chapters"><summary>${icon("layers")}<b>${sel.length===CH.length?"Tất cả "+CH.length+" bài":"Đã chọn "+sel.length+"/"+CH.length+" bài"}</b><span>${pool.length} câu</span></summary><div class="chapter-list">`+CH.map((c,i)=>`<label class="chk"><input type="checkbox" data-c="${i}" ${sel.includes(i)?"checked":""}><span>${esc(c.n)} <span class="mut">(${c.q.filter(q=>isT(q,ty)).length} câu)</span></span></label>`).join("")+`</div>`;
-  h+=`</details><div class="study-panels"><section class="practice-panel" aria-labelledby="practice-title"><h2 id="practice-title">${icon("pencil-line")} Luyện tập<button id="to-exam">${icon("timer")} Thi thử</button></h2><div class="card"><div class="types">`+TYPES.map(([k,l])=>{const n=ALL.filter(q=>sel.includes(q.ch)&&isT(q,k)).length;return `<button class="${k===ty?"p":""}" data-t="${k}" aria-pressed="${k===ty}" ${n||k===ty?"":"disabled"}>${l} <span style="opacity:.8">(${n})</span></button>`}).join("")+`</div><div class="mut" style="margin-top:8px">Một câu có thể thuộc nhiều dạng, ví dụ câu đúng sai về lý thuyết.</div></div>`;
+  h+=`</details><div class="study-panels"><section class="practice-panel" aria-labelledby="practice-title"><h2 id="practice-title">${icon("pencil-line")} Luyện tập<button id="to-exam">${icon("timer")} Thi thử</button></h2><div class="card"><p class="field-label">Dạng câu hỏi</p><div class="types">`+TYPES.map(([k,l])=>{const n=ALL.filter(q=>sel.includes(q.ch)&&isT(q,k)).length;return `<button class="${k===ty?"p":""}" data-t="${k}" aria-pressed="${k===ty}" ${n||k===ty?"":"disabled"}>${l} <span style="opacity:.8">(${n})</span></button>`}).join("")+`</div><div class="mut" style="margin-top:8px">Một câu có thể thuộc nhiều dạng, ví dụ câu đúng sai về lý thuyết.</div></div>`;
   h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>Số câu muốn làm</span><b id="nv" style="font-size:1.3rem">${nv}</b></div>
   <input type="range" id="nRng" aria-label="Số câu muốn làm" min="1" max="${nmax}" value="${nv}" step="1">
   <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="mut">1</span><span class="mut">${nmax}</span></div>
   <div class="row" style="margin-top:8px">`+[10,20,50].filter(n=>n<nmax).map(n=>`<button style="flex:1 1 60px" data-n="${n}">${n}</button>`).join("")+`<button style="flex:1 1 60px" data-n="${nmax}">Tất cả</button></div></div>
-  <div class="modes">
-  <button id="mDue" ${due.length?"":"disabled"}><b>Ôn đến hạn · SM-2</b><span>${due.length} câu cần ôn trong nội dung đã chọn</span></button>
+  <p class="field-label">Chọn cách luyện để bắt đầu</p><div class="modes">
   <button class="p" id="mAll"><b id="tAll">Làm toàn bộ</b><span id="sAll"></span></button>
   <button id="mRnd"><b>Làm ngẫu nhiên</b><span id="sRnd"></span></button>
+  <button id="mDue" ${due.length?"":"disabled"}><b>Ôn đến hạn · SM-2</b><span>${due.length} câu cần ôn trong nội dung đã chọn</span></button>
   <button id="mWrong" ${wrong.length?"":"disabled"}><b>Làm lại câu sai</b><span id="sWr"></span></button>
   <button id="mNew" ${nw.length?"":"disabled"}><b>Làm câu chưa làm</b><span id="sNw"></span></button>
   <button id="mStar" ${stars.length?"":"disabled"}><b>Câu đã đánh dấu sao</b><span id="sSt"></span></button></div></section><section class="card exam-card" aria-labelledby="exam-title"><div class="exam-heading"><span class="exam-icon" aria-hidden="true">${icon("timer")}</span><div><h2 id="exam-title">Thi thử</h2><p>Thử sức như một bài thi thật</p></div><span class="exam-badge">TÍNH GIỜ</span></div><p class="exam-description">Câu hỏi ngẫu nhiên từ nội dung bạn đã chọn. Xem điểm và đáp án sau khi nộp bài.</p><form id="exam-form"><div class="exam-fields"><label for="exam-count">Số câu hỏi<div class="exam-input-wrap"><input id="exam-count" type="number" min="1" max="${nmax}" value="${Math.min(40,nmax)}" required><span>câu</span></div></label><label for="exam-minutes">Thời gian<div class="exam-input-wrap"><input id="exam-minutes" type="number" min="1" max="1440" value="30" required><span>phút</span></div></label></div><p class="exam-hint"><span aria-hidden="true">✓</span> Hết giờ tự động nộp và chấm điểm</p><button class="p exam-start" ${pool.length?'':'disabled'}><span>Bắt đầu thi thử</span><span aria-hidden="true">→</span></button><p role="status"></p></form></section></div>`;
@@ -589,11 +596,11 @@ function play(n,f){const c=cfg();if(!c.sound&&!f)return;try{let a=AUD[n];if(!a)a
 document.addEventListener("pointerdown",()=>{["chon","bat-dau","nop","dat","chua-dat","diem-cao","tuyet-doi","ky-luc"].forEach(n=>{try{const x=AUD[n]||(AUD[n]=new Audio("am-thanh/"+n+".wav"));x.volume=0;const p=x.play();if(p&&p.then)p.then(()=>{x.pause();x.currentTime=0}).catch(()=>{})}catch(e){}})},{once:true});
 const tier=p=>p>=1?"Tuyệt đối điện ảnh!":p>=.9?"Rất tốt!":p>=.5?"Đạt yêu cầu.":"Cần cố gắng thêm.";
 function settings(msg){
-  $.className="settings-screen";
+  $.className="dashboard settings-screen";
   document.title="Cá nhân – Góc ôn tập";
   attempt=null;screen="set";
   const c=cfg(),g=id=>document.getElementById(id);
-  let h=`<div class="shell">${navigation("account",!!adminOwner)}<div class="page-body"><div class="level-line"><h1>Cá nhân</h1><button id="sBack">Quay lại</button></div>`;
+  let h=dashboardStart(streakDays(),"account")+`<div class="level-line"><h1>Cá nhân</h1><button id="sBack">Quay lại</button></div>`;
   h+=`<div data-member></div><nav class="community-menu" data-community-menu="personal"></nav><section id="cloud-settings"></section>`;
   const subjectInfo=subjectNotes(SUBJ[cur].d,true);
   if(subjectInfo)h+=`<h2>Tài liệu · ${esc(SUBJ[cur].title)}</h2>`+subjectInfo;
@@ -609,8 +616,7 @@ function settings(msg){
   <textarea id="qd" placeholder="Hoặc dán nội dung JSON của một môn vào đây"></textarea>
   <div class="row" style="margin-top:8px"><button id="qLoad">Nạp từ ô dán</button><button id="qOut">Xuất JSON môn đang chọn</button></div></div>`;
   h+=`<h2>Sao lưu tiến độ</h2><div class="card"><div class="mut">Muốn dùng ở thiết bị khác: Xuất dữ liệu, sao chép, rồi dán vào thiết bị kia và bấm Nhập dữ liệu.</div><textarea id="bk" placeholder="Dán dữ liệu tiến độ vào đây để nhập"></textarea><div class="row" style="margin-top:8px"><button id="ex">Xuất dữ liệu</button><button id="im">Nhập dữ liệu</button><button id="rs">Xóa toàn bộ tiến độ</button></div></div>`;
-  $.innerHTML=h+"</div></div>";mountCommunity();
-  bindNav($,openTab);
+  mountDashboard(h+"</div></div>");
   g("cloud-settings").after(appearancePanel(c,displayOption));
   cloudModule?.mount(g("cloud-settings"));
   g("sBack").onclick=()=>{

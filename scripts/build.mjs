@@ -1,7 +1,7 @@
 import { mkdir, cp, copyFile, readFile, writeFile } from 'node:fs/promises';
 // Explicit allowlist: never publish backend source, credentials, or dependencies.
 await mkdir('dist', { recursive: true });
-for (const file of ['index.html', 'interface.css', 'study.css', 'study.js', 'lookup.js', 'attempt.js', 'book.svg', 'cloud.js', 'progress.js', 'sm2.js', 'answers.js', 'question-map.js', 'devices.js', 'community.js', 'chat.js', 'chat.css', 'friends.js', 'game.js', 'avatars.js', 'privacy.html', '_headers']) {
+for (const file of ['index.html', 'interface.css', 'study.css', 'study.js', 'lookup.js', 'attempt.js', 'book.svg', 'cloud.js', 'progress.js', 'sm2.js', 'answers.js', 'question-map.js', 'devices.js', 'community.js', 'chat.js', 'chat.css', 'theme.css', 'icon.svg', 'friends.js', 'game.js', 'avatars.js', 'privacy.html', '_headers']) {
   await copyFile(file, `dist/${file}`);
 }
 for (const dir of ['mon-hoc', 'am-thanh', 'avatars']) await cp(dir, `dist/${dir}`, { recursive: true });
