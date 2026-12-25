@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><radialGradient id="bg"><stop stop-color="#123e4b"/><stop offset="1" stop-color="#091728"/></radialGradient><linearGradient id="gold" x2=".7" y2="1"><stop stop-color="#fff4b0"/><stop offset=".45" stop-color="#ffd16a"/><stop offset="1" stop-color="#ac5b24"/></linearGradient><linearGradient id="jade" x2=".8" y2="1"><stop stop-color="#d9fff0"/><stop offset=".5" stop-color="#6ee7cf"/><stop offset="1" stop-color="#167f92"/></linearGradient><linearGradient id="fire" x2=".7" y2="1"><stop stop-color="#ffeeb1"/><stop offset=".5" stop-color="#fca352"/><stop offset="1" stop-color="#b22f77"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="2"/></filter><clipPath id="clip"><circle cx="128" cy="128" r="117"/></clipPath></defs><circle cx="128" cy="128" r="125" fill="#071422"/><circle cx="128" cy="128" r="120" fill="url(#bg)" stroke="#6ee7cf" stroke-width="3"/><g clip-path="url(#clip)"><circle cx="128" cy="100" r="35" fill="url(#jade)"/><path d="M61 207Q61 147 128 147Q195 147 195 207" fill="url(#jade)"/><circle cx="117" cy="99" r="3" fill="#17606a"/><circle cx="139" cy="99" r="3" fill="#17606a"/><path d="M118 114Q128 123 138 114" fill="none" stroke="#17606a" stroke-width="3" stroke-linecap="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath><g clip-path="url(#c)"><path fill="#bfe3d6" d="M0 0h128v128H0z"/><path fill="#0f6b5c" d="M16 132c0-26 20-37 48-37s48 11 48 37z"/>
+<path fill="#e5a47c" d="M52 80h24v17c0 7-5 12-12 12s-12-5-12-12z"/>
+<path fill="#23302d" d="M37 48h54v24c0 5-3 9-7 10H44c-4-1-7-5-7-10z"/>
+<path fill="#f6c39c" d="M42 50h44v18c0 14-9 24-22 24s-22-10-22-24z"/>
+<path fill="#23302d" d="M40 46h48v11c-10 2-19-1-25-6-5 5-13 8-23 7z"/>
+<g fill="#23302d"><circle cx="55" cy="68" r="3"/><circle cx="73" cy="68" r="3"/></g>
+<path d="M57 78c4 4 10 4 14 0" fill="none" stroke="#23302d" stroke-width="3" stroke-linecap="round"/>
+<path fill="#0b3b34" d="M39 34h50v16c-15-5-35-5-50 0z"/>
+<path fill="#14584c" d="M64 14 108 32 64 50 20 32z"/>
+<path d="M64 32 99 37v20" fill="none" stroke="#ffc75f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#ffc75f" d="M95 55h8l2 14H93z"/></g></svg>
