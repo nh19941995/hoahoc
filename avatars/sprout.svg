@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath><g clip-path="url(#c)"><path fill="#ffdf94" d="M0 0h128v128H0z"/><path d="M64 74V44" stroke="#17734a" stroke-width="6" stroke-linecap="round"/>
-<path fill="#2f9e67" d="M64 50C36 54 20 40 18 16c26-2 45 10 46 34z"/>
-<path fill="#57c184" d="M64 46c0-22 17-35 44-33 0 24-18 37-44 33z"/>
-<path d="M31 26c12 5 22 12 33 24M96 23C83 28 73 35 64 46" fill="none" stroke="#17734a" stroke-width="3" stroke-linecap="round"/>
-<path fill="#d9693f" d="M32 74h64l-7 40c-1 5-5 8-10 8H49c-5 0-9-3-10-8z"/>
-<rect width="76" height="17" x="26" y="64" rx="6" fill="#ef8657"/>
-<g fill="#4a2114"><circle cx="52" cy="94" r="3.8"/><circle cx="76" cy="94" r="3.8"/></g>
-<path d="M58 102c4 4 8 4 12 0" fill="none" stroke="#4a2114" stroke-width="3.5" stroke-linecap="round"/>
-<g fill="#ffb08a"><circle cx="45" cy="102" r="4"/><circle cx="83" cy="102" r="4"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath><g clip-path="url(#c)"><path fill="#8fd0ee" d="M0 0h128v128H0z"/><path fill="#ff8a3c" d="M64 36c22 0 35 14 35 36v30H29V72c0-22 13-36 35-36z"/>
+<path fill="#e5483b" d="M65 40C50 38 44 28 49 17c3 3 5 5 7 8 0-9 3-15 10-20 1 8 4 11 6 17 3-2 4-4 5-7 8 11 4 24-12 25z"/>
+<path fill="#ffc75f" d="M64 40c-7-1-10-7-6-14 2 2 3 3 4 5 1-4 2-6 4-9 6 6 7 17-2 18z"/>
+<path fill="#ffd9a0" d="M64 60c6-8 26-8 27 9 0 14-12 21-27 21s-27-7-27-21c1-17 21-17 27-9z"/>
+<g fill="#4a1029"><circle cx="49" cy="69" r="5"/><circle cx="79" cy="69" r="5"/></g>
+<g fill="#fff"><circle cx="51" cy="67" r="1.800"/><circle cx="81" cy="67" r="1.800"/></g>
+<path fill="#c9402f" d="m64 70 9 6-9 8-9-8z"/>
+<path fill="#e5483b" d="m25 84 13 8 12-10 14 10 14-10 12 10 13-8c1 22-14 38-39 38S24 106 25 84z"/>
+<path fill="#c9402f" d="M103 84c1 22-14 38-39 38-8 0-15-2-21-5 27 1 45-10 48-26z"/>
+<path fill="#ffc75f" d="M58 98c1 5 6 7 6 12 0 4-3 6-6 6s-6-2-6-6c0-5 5-7 6-12z"/></g></svg>

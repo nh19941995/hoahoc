@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath><g clip-path="url(#c)"><path fill="#33296b" d="M0 0h128v128H0z"/><path fill="#ffd978" transform="translate(-41 -5)" d="M103 14a15 15 0 1 0 11 24 16 16 0 0 1-11-24z"/>
-<path fill="#fff" d="m18 34 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
-<path fill="#8d78dc" d="M27 26c13 1 23 5 28 10h18c5-5 15-9 28-10-1 10-4 17-6 22 8 13 11 28 11 44v40H22V92c0-16 3-31 11-44-2-5-5-12-6-22z"/>
-<path fill="#6d58bf" d="M22 88c11 7 17 22 17 44H18zM106 88c-11 7-17 22-17 44h21z"/>
-<path fill="#d8cdfb" d="M64 92c15 0 23 14 23 40H41c0-26 8-40 23-40z"/>
-<path d="m52 108 6 5 6-5 6 5 6-5M52 119l6 5 6-5 6 5 6-5" fill="none" stroke="#8d78dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#f4f0ff"><circle cx="46" cy="65" r="21"/><circle cx="82" cy="65" r="21"/></g>
-<g fill="#231b52"><circle cx="48" cy="65" r="12"/><circle cx="80" cy="65" r="12"/></g>
-<g fill="#fff"><circle cx="52" cy="60" r="4"/><circle cx="84" cy="60" r="4"/></g>
-<path fill="#ffb84d" d="M64 70c5 0 8 3 8 6 0 5-5 10-8 14-3-4-8-9-8-14 0-3 3-6 8-6z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath><g clip-path="url(#c)"><path fill="#24766f" d="M0 0h128v128H0z"/><path fill="#349487" d="M0 108c30-9 98-9 128 0v20H0z"/>
+<path fill="#c9402f" d="M44 96C30 98 18 94 12 84c7 0 11-1 14-3-6-2-9-6-11-12 12-1 24 4 32 12zM84 96c14 2 26-2 32-12-7 0-11-1-14-3 6-2 9-6 11-12-12-1-24 4-32 12z"/>
+<path d="M53 106v10m-7 2 7-4 7 4M75 106v10m-7 2 7-4 7 4" fill="none" stroke="#ffc75f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#e5483b" d="M65 34C50 34 42 24 46 11c4 3 6 6 8 9 0-8 3-14 11-18 0 8 3 12 6 18 3-2 5-5 6-8 8 12 2 22-12 22z"/>
+<path fill="#ffc75f" d="M64 34c-7-1-9-7-5-14 2 2 3 3 4 5 1-3 2-5 4-8 5 6 6 16-3 17z"/>
+<path fill="#ff8a3c" d="M64 26c17 0 28 11 28 26 0 5-1 9-3 13 6 6 8 12 8 19 0 16-13 26-33 26S31 100 31 84c0-7 2-13 8-19-2-4-3-8-3-13 0-15 11-26 28-26z"/>
+<path fill="#ffd9a0" d="M64 44c5-7 21-6 21 7 0 11-9 16-21 16s-21-5-21-16c0-13 16-14 21-7z"/>
+<path fill="#ffc75f" d="m64 72 7 5 8-3c3 4 4 8 4 12 0 11-8 18-19 18s-19-7-19-18c0-4 1-8 4-12l8 3z"/>
+<path fill="#e5483b" d="M37 68c-10 2-17 9-18 20 5-1 8-1 10-3 0 4 1 7 3 10 9-4 12-16 5-27zM91 68c10 2 17 9 18 20-5-1-8-1-10-3 0 4-1 7-3 10-9-4-12-16-5-27z"/>
+<g fill="#4a1029"><circle cx="52" cy="51" r="5"/><circle cx="76" cy="51" r="5"/></g>
+<g fill="#fff"><circle cx="54" cy="49" r="1.800"/><circle cx="78" cy="49" r="1.800"/></g>
+<path fill="#c9402f" d="m64 53 8 5-8 8-8-8z"/></g></svg>

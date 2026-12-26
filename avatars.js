@@ -1,8 +1,8 @@
 export const avatars=[
- {id:'default',name:'Người học',price:0,detail:'Khởi đầu hành trình'},
- {id:'sprout',name:'Mầm tri thức',price:50,detail:'Chậu cây nhỏ · lớn lên mỗi ngày'},
- {id:'nebula',name:'Cú tinh vân',price:100,detail:'Mắt tròn thức khuya · bạn đồng hành ôn đêm'},
- {id:'phoenix',name:'Phượng hoàng',price:1000,detail:'Bờm lửa rực rỡ · vấp ngã rồi bay lên'},
- {id:'dragon',name:'Long vương ngân hà',price:5000,detail:'Sừng vàng · vảy ngọc · viền vàng độc quyền'}
+ {id:'default',name:'Trứng lửa',price:0,detail:'Ngủ yên trong tổ than hồng'},
+ {id:'sprout',name:'Phượng mới nở',price:50,detail:'Phá vỏ chào ngày học đầu tiên'},
+ {id:'nebula',name:'Phượng non',price:100,detail:'Đủ lông đủ cánh · tập bay'},
+ {id:'phoenix',name:'Phượng hoàng',price:1000,detail:'Trưởng thành · bờm lửa rực rỡ'},
+ {id:'dragon',name:'Phượng hoàng tái sinh',price:5000,detail:'Vươn cánh từ tro tàn · viền vàng'}
 ];
 export function avatarMarkup(id,size=48){const a=avatars.find(a=>a.id===id)||avatars[0];return `<img class="game-avatar" src="avatars/${a.id}.svg" width="${size}" height="${size}" alt="${a.name}">`;}
