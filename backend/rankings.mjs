@@ -38,7 +38,8 @@ const rankingSQL=`WITH scope AS (SELECT ? subject), attempts AS (
  SELECT identity,subject,COUNT(*) answered,SUM(correct) correct
  FROM attempts GROUP BY identity,subject
 ), identities AS (
- SELECT 'u:'||user_id identity,display_name name,avatar_id avatar FROM profiles WHERE blocked=0 AND display_name<>''
+ SELECT 'u:'||user_id identity,display_name name,avatar_id avatar FROM profiles p
+ WHERE blocked=0 AND (display_name<>'' OR EXISTS(SELECT 1 FROM per_subject s WHERE s.identity='u:'||p.user_id))
  UNION ALL SELECT 'd:'||d.id,'','default' FROM visitor_devices d JOIN visitor_scores s ON s.device_id=d.id WHERE d.rank_user_id IS NULL
 ), scores AS (
  SELECT i.identity,i.name,i.avatar,

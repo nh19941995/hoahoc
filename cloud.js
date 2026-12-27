@@ -1,17 +1,24 @@
 import { progress } from './progress.js';
+import {mergeProgress} from './sync-progress.js';
 const META='quiz-cloud-modified-v1', UNDO='quiz-cloud-before-restore-v1';
 let app, host, config, user, busy=false, generation=0, timer, status='Chưa đăng nhập · tiến độ lưu trên máy', lastAt=null;
 let offset=0, modified=0;
-let lastSnapshot='';
+let lastSnapshot='',inFlight,queued=false;
 try {const m=JSON.parse(localStorage.getItem(META)); modified=m?.modified || 0; offset=m?.offset || 0;} catch {}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function stamp(value) {
   modified=value;
   try {localStorage.setItem(META,JSON.stringify({modified,offset}));} catch {}
 }
-function changed() {
+export function studyTime(){return Math.max(Date.now()+offset,modified+1);}
+function changed(event) {
+  if(event?.detail==='course'){if(user)void sync();return;}
   const current=JSON.stringify(app.snapshot());if(current===lastSnapshot)return;
-  lastSnapshot=current;stamp(Math.max(Date.now()+offset,modified+1)); schedule();
+  lastSnapshot=current;stamp(studyTime());
+  if(['submit','reset','recover'].includes(event?.detail)){
+    clearTimeout(timer);
+    if(busy)queued=true;else void sync();
+  }else schedule();
 }
 function schedule(delay=15000) {clearTimeout(timer); if(user) timer=setTimeout(sync,delay);}
 async function request(path, options={}) {
@@ -36,30 +43,40 @@ function render() {
   if(badge) badge.textContent=status;
   if(!host?.isConnected) return;
   host.innerHTML=`<h2>Đăng nhập và sao lưu tự động</h2><div class="card cloud-card">
-  <p>Đăng nhập Google để tự động sao lưu tiến độ và lịch ôn. Bản thay đổi mới hơn sẽ được dùng trên các thiết bị.</p>
+  <p>Kết quả được gộp theo từng câu giữa các thiết bị. Lần trả lời gần nhất quyết định trạng thái đúng, sai.</p>
   ${!user?'<details class="login-benefits"><summary>Quyền lợi khi đăng nhập</summary><ul><li><b>Đồng bộ mọi thiết bị:</b> tự lưu kết quả đã nộp và lịch ôn SM-2.</li><li><b>Bảng xếp hạng:</b> đặt tên riêng và chọn người học để xem tiến độ từng môn.</li><li><b>Kết bạn:</b> đặt username, tìm bạn, gửi lời mời và xem bạn bè đang online.</li><li><b>PvP 1v1:</b> tạo phòng có mật khẩu, vào sảnh chờ và đấu cùng bạn bè bằng coin.</li><li><b>Streak và avatar:</b> hoàn thành bài mỗi ngày để nhận coin, dùng coin mua avatar. Tài khoản mới nhận 10 coin.</li><li><b>Góp ý và hỗ trợ:</b> báo cáo đáp án sai, nhắn tin cho admin và xem phản hồi.</li></ul><p class="mut">Không đăng nhập vẫn luyện tập, thi thử và ôn SM-2 được; tiến độ lưu trên trình duyệt đang dùng.</p></details>':''}
   <p role="status" aria-live="polite">${esc(status)}</p>
   ${user?`<p><b>${esc(user.email || 'Tài khoản Google')}</b></p><div class="row"><button id="cloud-sync" ${busy?'disabled':''}>Đồng bộ ngay</button><button id="cloud-logout" ${busy?'disabled':''}>Đăng xuất</button><button id="cloud-delete" ${busy?'disabled':''}>Xóa bản cloud và đăng xuất</button></div>`:
   `<div id="google-signin"></div><button id="cloud-login" ${!config?.enabled?'disabled':''}>Đăng nhập bằng Google</button>`}
-  ${user?'<div class="row" style="margin-top:12px"><button id="cloud-undo">Khôi phục bản trước lần tải cloud gần nhất</button></div>':''}
+  ${user?'<div class="row" style="margin-top:12px"><button id="cloud-undo">Gộp tiến độ từ bản dự phòng trên máy</button><button hidden id="cloud-legacy">Gộp bản dự phòng từ phiên bản cũ</button></div>':''}
   ${!user && !config?.enabled?'<button id="cloud-retry">Thử lại kết nối</button>':''}
-  <p class="mut">Tự lưu sau khoảng 15 giây khi có thay đổi. Khi mất mạng, bạn vẫn học và lưu trên máy; web sẽ thử lại khi có mạng. Môn tự nhập chỉ có trên thiết bị đã nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`;
+  <p class="mut">Tự đồng bộ ngay khi nộp bài. Các thay đổi khác được lưu sau khoảng 15 giây. Khi mất mạng, bạn vẫn học và lưu trên máy; web sẽ thử lại khi có mạng. Môn tự nhập chỉ có trên thiết bị đã nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`;
   host.querySelector('#cloud-sync')?.addEventListener('click',()=>sync());
   host.querySelector('#cloud-logout')?.addEventListener('click',()=>logout());
   host.querySelector('#cloud-delete')?.addEventListener('click',async()=>{
     if(!confirm('Xóa bản tiến độ trên cloud và đăng xuất? Tiến độ trên máy vẫn được giữ.')) return;
     busy=true;clearTimeout(timer);render();
-    try {const remote=await request('backup');if(remote.revision)await request('backup',{method:'DELETE',body:JSON.stringify({revision:remote.revision})});await logout();}
+    try {const remote=await request('backup');if(remote.revision)await request('backup',{method:'DELETE',body:JSON.stringify({revision:remote.revision,userId:user.userId})});await logout();}
     catch(e){status=e.message;}finally{busy=false;render();}
   });
   host.querySelector('#cloud-login')?.addEventListener('click',login);
   host.querySelector('#cloud-retry')?.addEventListener('click',()=>location.reload());
-  host.querySelector('#cloud-undo')?.addEventListener('click',()=>{
+  const legacy=host.querySelector('#cloud-legacy');
+  try{if(legacy)legacy.hidden=!localStorage.getItem(UNDO);}catch{}
+  legacy?.addEventListener('click',()=>recover(true));
+  host.querySelector('#cloud-undo')?.addEventListener('click',()=>recover(false));
+}
+function recover(legacy){
     try {
-      const old=JSON.parse(localStorage.getItem(UNDO)); if(!old)throw new Error('Chưa có bản dự phòng trên máy.');
-      app.restore(progress(old));changed();status='Đã khôi phục bản dự phòng; sẽ tự lưu lên cloud.';render();
+      const old=JSON.parse(localStorage.getItem(legacy?UNDO:UNDO+':'+user.userId));
+      if(!old)throw new Error('Chưa có bản dự phòng trên máy.');
+      const local=progress(app.snapshot()),previous=progress(old);
+      if(legacy&&!confirm('Bản cũ chưa ghi tên tài khoản. Chỉ tiếp tục nếu đây là tiến độ của bạn trên trình duyệt này.'))return;
+      const data=mergeProgress({...previous,resetAt:local.resetAt},local,{importStars:true});
+      if(same(data,local))throw new Error('Bản dự phòng không có thêm tiến độ.');
+      const edits=app.edits();
+      app.restore(data,user.userId,{...edits,stars:{...previous.star,...edits.stars}});changed({detail:'recover'});
     }catch(e){status=e.message;render();}
-  });
 }
 async function logout() {
   try {await request('session',{method:'DELETE'});generation++;user=null;clearTimeout(timer);window.google?.accounts.id.disableAutoSelect();status='Đã đăng xuất · tiến độ vẫn lưu trên máy';}
@@ -86,37 +103,83 @@ async function login() {
     host.querySelector('[role="status"]').textContent=status;
   }catch(e){status=e.message;render();}
 }
-async function sync() {
-  if(!user || busy || !navigator.onLine)return;
-  busy=true;const run=generation;status='Đang đồng bộ tiến độ…';render();
+const same=(a,b)=>JSON.stringify({...a,cur:null})===JSON.stringify({...b,cur:null});
+
+// Keep a different account's offline work out of this session, including any
+// unacknowledged submissions. Never send this local envelope to the server.
+function activateAccount(id){
+  const edits=app.edits();
+  if(!edits.owner||edits.owner===id)return;
+  const key=owner=>'quiz-cloud-offline:'+owner;
+  localStorage.setItem(key(edits.owner),JSON.stringify({data:app.snapshot(),edits,modified}));
+  const cached=JSON.parse(localStorage.getItem(key(id)));
+  app.restore(progress(cached?.data||{stats:{},hist:[]}),id,cached?.edits);
+  lastSnapshot=JSON.stringify(app.snapshot());
+  stamp(cached?.modified||0);
+  localStorage.removeItem(key(id));
+}
+
+export function waitForSubmission(){
+  return inFlight||Promise.resolve();
+}
+function sync(){
+  if(!user||busy)return inFlight;
+  if(!navigator.onLine){status='Đã lưu trên máy · Chờ có mạng';render();return;}
+  busy=true;
+  inFlight=runSync(generation,user.userId).finally(()=>{
+    busy=false;inFlight=null;render();
+    if(queued){queued=false;return sync();}
+  });
+  return inFlight;
+}
+async function runSync(run,id){
+  const active=()=>run===generation&&user?.userId===id;
   try {
-    for(let attempt=0;attempt<3;attempt++) {
+    activateAccount(id);
+    status='Đang đồng bộ tiến độ…';render();
+    for(let attempt=0;attempt<4;attempt++){
       const previousAvatar=user.avatar;
-      const remote=await request('backup');if(run!==generation)return;
-      if(remote.avatar&&user?.avatar===previousAvatar&&remote.avatar!==previousAvatar)user={...user,avatar:remote.avatar};
-      const local=progress(app.snapshot());
-      if(!remote.data && remote.modifiedAt && modified<=remote.modifiedAt) {
+      const remote=await request('backup');if(!active())return;
+      if(remote.userId!==id)throw new Error('Tài khoản đã thay đổi. Hãy tải lại trang.');
+      if(remote.avatar&&user.avatar===previousAvatar&&remote.avatar!==previousAvatar)user={...user,avatar:remote.avatar};
+      const local=progress(app.snapshot()),edits=app.edits();
+      const before=modified;
+      if(!remote.data&&remote.modifiedAt&&before<=remote.modifiedAt){
         status='Bản cloud đã được xóa. Tiến độ trên máy vẫn giữ nguyên.';return;
       }
-      if(remote.data && (remote.modifiedAt>modified ||
-        (remote.modifiedAt===modified && JSON.stringify(progress(remote.data))!==JSON.stringify(local)))) {
-        // Retain a local recovery copy before automatic last-write-wins replacement.
-        localStorage.setItem(UNDO,JSON.stringify(local));
-        app.restore(progress(remote.data));lastSnapshot=JSON.stringify(app.snapshot());stamp(remote.modifiedAt);
-      }else if(modified>remote.modifiedAt || !remote.data) {
-        const uploading=modified || Math.max(1,Date.now()+offset);
-        try {await request('backup',{method:'PUT',body:JSON.stringify({schema:1,revision:remote.revision,modifiedAt:uploading,data:local})});}
-        catch(e){if(e.status===409)continue;throw e;}
-        if(!modified)stamp(uploading);
-        if(modified!==uploading){schedule();}
+      const cloud=remote.data?progress(remote.data):remote.modifiedAt?
+        progress({stats:{},hist:[],resetAt:remote.modifiedAt}):null;
+      const combined=mergeProgress(local,cloud,{...edits,preferLocal:before>remote.modifiedAt,importStars:!edits.owner});
+      if(!remote.data&&cloud&&same(combined,cloud)){
+        status='Bản cloud đã được xóa. Tiến độ trên máy vẫn giữ nguyên.';return;
       }
+      let syncedAt=remote.modifiedAt;
+      if(!cloud||!same(cloud,combined)){
+        syncedAt=Math.max(studyTime(),remote.modifiedAt+1,combined.resetAt||0);
+        try {
+          await request('backup',{method:'PUT',body:JSON.stringify({
+            schema:2,userId:id,revision:remote.revision,modifiedAt:syncedAt,data:combined
+          })});
+        }catch(e){if(e.status===409)continue;throw e;}
+        if(!active())return;
+        // A submission during the PUT must survive its acknowledgement.
+        if(before!==modified)continue;
+      }
+      if(!same(combined,local)){
+        if(Object.keys(local.stats).length){
+          try{localStorage.setItem(UNDO+':'+id,JSON.stringify(local));}catch{}
+        }
+        app.restore(combined,id);
+      }else app.acknowledge(id);
+      lastSnapshot=JSON.stringify(app.snapshot());stamp(syncedAt);
       lastAt=new Date();status='Đã đồng bộ lúc '+lastAt.toLocaleTimeString('vi-VN');return;
     }
     status='Đang chờ đồng bộ với thiết bị khác…';schedule(30000);
   }catch(e){
-    if(e.status===401 || e.code==='BLOCKED'){user=null;status=e.code==='BLOCKED'?e.message:'Phiên đăng nhập hết hạn. Vào Cài đặt để đăng nhập lại; tiến độ vẫn lưu trên máy.';}
+    if(!active())return;
+    if(e.status===401||e.code==='BLOCKED'){user=null;status=e.code==='BLOCKED'?e.message:'Phiên đăng nhập hết hạn. Vào Cài đặt để đăng nhập lại; tiến độ vẫn lưu trên máy.';}
     else {status='Chưa đồng bộ · '+e.message;schedule(60000);}
-  }finally{busy=false;render();}
+  }
 }
 export function mount(element) {host=element;render();}
 export function syncStatus(){return status;}

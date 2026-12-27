@@ -3,6 +3,7 @@ import {recordVisit,listDevices} from './devices.mjs';
 import { friends } from './friends.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { progress, MAX_BYTES } from '../progress.js';
+import { mergeProgress } from '../sync-progress.js';
 import { community, publicSession } from './community.mjs';
 import { game } from './game.mjs';
 import { chat } from './chat.mjs';
@@ -92,23 +93,39 @@ export async function api(request, env, authenticate = verify) {
     if(path!=='/api/backup')return await community(request,env,profile,body);
     if (request.method === 'GET') {
       const row = await env.DB.prepare('SELECT payload, revision, updated_at, modified_at FROM backups WHERE user_id = ?').bind(user.sub).first();
-      return json({email:typeof user.email === 'string' ? user.email : '', avatar:profile.avatar_id, revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? progress(JSON.parse(row.payload)) : null});
+      return json({userId:user.sub,email:typeof user.email === 'string' ? user.email : '', avatar:profile.avatar_id, revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? progress(JSON.parse(row.payload)) : null});
     }
     if (!['PUT','DELETE'].includes(request.method)) return json({error:'Không hỗ trợ thao tác.'},405);
     let input, payload = null;
     try {
       input = await body(request);
+      if((input.schema===2||input.userId!==undefined)&&input.userId!==user.sub)return json({error:'Tài khoản đã thay đổi. Hãy tải lại trang.'},403);
       if (!Number.isSafeInteger(input.revision) || input.revision < 0) throw new Error();
       if (request.method === 'PUT') {
-        if (input.schema !== 1) throw new Error();
+        if (![1,2].includes(input.schema)) throw new Error();
+        if(input.schema===1&&new TextEncoder().encode(JSON.stringify(input.data)).length>512*1024)
+          return json({error:'Bản sao lưu phiên bản cũ vượt 512 KB. Hãy tải lại trang.'},400);
         if (!Number.isSafeInteger(input.modifiedAt) || input.modifiedAt < 1 || input.modifiedAt > Date.now() + 300000) throw new Error();
-        payload = JSON.stringify(progress(input.data));
+        let incoming=progress(input.data);
+        if((incoming.resetAt||0)>input.modifiedAt)throw new Error();
+        // Old tabs still send whole snapshots. Never let those erase answers
+        // written by a newer client, or resurrect a deleted backup.
+        if(input.schema===1){
+          const prior=await env.DB.prepare('SELECT payload,revision FROM backups WHERE user_id=?').bind(user.sub).first();
+          if(prior&&!prior.payload)return json({error:'Bản sao lưu đã xóa. Hãy tải lại trang.'},409);
+          input.revision=prior?.revision||0;
+          if(prior)incoming=mergeProgress(incoming,progress(JSON.parse(prior.payload)),{preferLocal:true});
+        }
+        payload = JSON.stringify(incoming);
+        if(new TextEncoder().encode(payload).length>MAX_BYTES)throw new Error();
       }
-    } catch {return json({error:'Dữ liệu sao lưu không hợp lệ hoặc lớn hơn 512 KB.'},400);}
+    } catch {return json({error:'Dữ liệu sao lưu không hợp lệ hoặc lớn hơn 1 MB.'},400);}
     const now = new Date().toISOString();
-    // Atomic last-write-wins by EDIT time, not upload time (offline uploads may be old).
+    // Compare-and-swap. A concurrent writer forces the client to fetch and merge again.
     const statement = request.method === 'PUT'
-      ? env.DB.prepare('INSERT INTO backups (user_id,payload,revision,updated_at,modified_at) VALUES (?,?,1,?,?) ON CONFLICT(user_id) DO UPDATE SET payload=excluded.payload, revision=backups.revision+1, updated_at=excluded.updated_at, modified_at=excluded.modified_at WHERE excluded.modified_at > backups.modified_at').bind(user.sub,payload,now,input.modifiedAt)
+      ? input.revision===0
+        ? env.DB.prepare('INSERT OR IGNORE INTO backups (user_id,payload,revision,updated_at,modified_at) VALUES (?,?,1,?,?)').bind(user.sub,payload,now,input.modifiedAt)
+        : env.DB.prepare('UPDATE backups SET payload=?,revision=revision+1,updated_at=?,modified_at=? WHERE user_id=? AND revision=? AND modified_at<?').bind(payload,now,input.modifiedAt,user.sub,input.revision,input.modifiedAt)
       : env.DB.prepare('UPDATE backups SET payload=NULL, revision=revision+1, updated_at=?, modified_at=? WHERE user_id=? AND revision=?').bind(now,Date.now(),user.sub,input.revision);
     const result = await statement.run();
     if (!result.meta.changes) return json({error:'Cloud có bản mới hơn.'},409);

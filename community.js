@@ -3,7 +3,7 @@ import {syncGuestRanking,registerVisit} from './devices.js';
 import {initFriends,openFriends} from './friends.js';
 import {initGame,openGame,coinLabel} from './game.js';
 import {avatars,avatarMarkup} from './avatars.js';
-import {currentUser,apiRequest,updateProfile} from './cloud.js';
+import {currentUser,apiRequest,updateProfile,waitForSubmission} from './cloud.js';
 import {initChat,openChat} from './chat.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=t=>t?new Date(t).toLocaleString('vi-VN'):'Chưa có';
@@ -181,7 +181,7 @@ export function mountRanking(host){
    refresh.disabled=true;
    content.setAttribute('aria-busy','true');
    try{
-     await registerVisit(true);await syncGuestRanking();
+     await registerVisit(true);await syncGuestRanking();await waitForSubmission();
      if(!current())return;
      const d=await apiRequest('leaderboard?offset='+start+'&subject='+encodeURIComponent(course));
      if(!current())return;

@@ -8,10 +8,11 @@ Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa s
 
 Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google được yêu cầu hiển thị tiếng Việt; màn hình chọn tài khoản do Google quản lý có thể theo ngôn ngữ tài khoản/trình duyệt.
 
-- Sau khi đăng nhập, tự lưu sau 15 giây không có thay đổi mới; kiểm tra bản cloud khi mở lại tab, có mạng trở lại và mỗi 60 giây khi tab đang mở. Chờ trạng thái “Đã đồng bộ” trước khi đóng trang nếu cần bản cloud cập nhật ngay.
-- Không hỏi chọn bản: so thời điểm **sửa tiến độ**, bản mới hơn thắng và thay thế toàn bộ tiến độ. Không gộp từng câu. Dùng giờ máy chủ để hiệu chỉnh đồng hồ; thời gian khi ngoại tuyến vẫn dựa vào đồng hồ thiết bị. Tiến độ từ phiên bản cũ chưa có mốc thời gian được coi là bản cục bộ tại lần mở đầu tiên.
+- Khi đăng nhập, web gửi kết quả ngay sau khi nộp bài và lưu các thay đổi khác sau khoảng 15 giây. Web kiểm tra cloud khi mở lại tab, khi có mạng và mỗi 60 giây trong tab đang mở. Đổi môn chỉ cập nhật lựa chọn tại máy rồi kiểm tra dữ liệu mới.
+- Tiến độ tự gộp theo ID câu. Trạng thái đúng sai theo lần trả lời mới nhất, lịch SM-2 theo lần đánh giá mới nhất. Mỗi lần nộp có mã riêng trong 200 bài gần đây để tránh cộng lại khi gửi lại. Các lượt chưa đồng bộ được giữ ở trình duyệt. Với bản cũ chỉ có tổng số, giữ giá trị lớn hơn của số lượt đúng và số lượt sai theo từng câu để tránh cộng trùng.
+- Khi hai thiết bị gửi cùng lúc, máy chủ kiểm tra phiên bản D1. Nếu có xung đột, trình duyệt lấy bản mới và gộp lại. Xóa toàn bộ hoặc nhập bản thay thế tạo mốc mới để ngăn máy khác khôi phục nhầm kết quả cũ.
 - Lưu kết quả đã nộp, lịch sử, câu đánh dấu và XP. Thoát bài hoặc tải lại trang sẽ mất các lựa chọn chưa nộp. Môn tự nhập và tùy chọn âm thanh vẫn ở máy.
-- Trước khi tự tải bản cloud về, giữ một bản dự phòng trên máy để hoàn tác trong Cài đặt.
+- Để tìm lại kết quả bị ghi đè, mở Cài đặt trên trình duyệt từng làm bài, chọn Gộp tiến độ từ bản dự phòng trên máy. Bản dự phòng cũ chưa gắn tài khoản có nút riêng nếu còn trên máy. Chỉ gộp bản của chính mình.
 - Phiên đăng nhập tối đa 30 ngày, cookie Secure/HttpOnly/SameSite. Google ID token được xác minh chữ ký, audience, issuer, thời hạn; chủ sở hữu dữ liệu lấy từ `sub` đã xác minh. Không có Client Secret ở phía trình duyệt.
 - Khi cloud lỗi/hết hạn mức hoặc chưa cấu hình, phần học và lưu trên máy vẫn hoạt động. Màn hình đầu có nút Vào học không đăng nhập và danh sách các môn; cần Cloudflare Pages Functions hoặc Worker để có `/api/*`. GitHub Pages riêng lẻ không hỗ trợ luồng này.
 
@@ -50,7 +51,7 @@ Mục câu cần đối chiếu và nguồn tham khảo nằm trong **Cài đặ
 
 Sau khi nộp bài, đánh giá mức nhớ từng câu: 0–2 cho câu sai, 3–5 cho câu đúng. Điểm bài vẫn là số câu đúng; SM-2 dùng điểm nhớ để lên lịch. Hệ số ban đầu 2,5, tối thiểu 1,3; các lượt nhớ đạt bắt đầu ở 1 ngày, 6 ngày, sau đó nhân hệ số và làm tròn lên. Điểm dưới 3 đặt lại chuỗi ôn. Có nút ôn lại trong ngày cho điểm dưới 4 và nút Ôn đến hạn trên trang chính.
 
-Lịch ôn và điểm nhớ được lưu trong stats, đồng bộ D1 và xuất/nhập dữ liệu. Câu cũ chưa đánh giá không tự suy ra mức nhớ; chỉ bắt đầu có lịch sau khi đánh giá. Bài đã chấm nhưng chưa đánh giá hết có thể mở lại bằng Tiếp tục (trước khi bắt đầu bài mới).
+Đã thuộc được tính tự động cho câu có lần trả lời gần nhất đúng. Nếu tự đánh giá cho lần làm đó, cần đạt từ 4/5. Đánh giá cũ không làm giảm kết quả của lần trả lời mới. Lịch ôn SM-2 chỉ bắt đầu khi người học tự đánh giá. Đã làm chỉ tính câu có ít nhất một lượt trả lời.
 
 Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài kiểm thử backend/SM-2 và mô phỏng trình duyệt cho đánh giá, sao lưu, hàng đợi đến hạn.
 
@@ -58,7 +59,7 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 
 - Sau khi đăng nhập, chọn một người trên bảng xếp hạng để xem tiến độ từng môn. Phần trăm tính theo số câu khác nhau đã làm trên tổng số câu được chấm điểm của môn. Số câu từng đúng hiển thị riêng. Khách vẫn dùng tên tạm và chỉ người xem đã đăng nhập mới nhận được các thống kê này.
 - Khi đăng nhập lần đầu, người học đặt tên hiển thị (2–40 ký tự); đổi tên trong menu Tên hiển thị. Bảng xếp hạng mở cho khách với tên tạm; chỉ đăng nhập mới thấy tên thật và được đặt tên. Có tab tổng hợp và từng môn; cùng điểm môn thì xét điểm các môn khác, vẫn bằng thì đồng hạng.
-- Xếp hạng theo số ID câu chính thức khác nhau có ít nhất một lần đúng trong bản sao lưu. Không dùng XP, không cộng nhiều lần cho một câu, không tính câu tự nhập. Đồng điểm cùng hạng. Đây là thành tích từ tiến độ đồng bộ, không phải hệ thống chống gian lận thi cử: dữ liệu học vẫn được lưu/chỉnh sửa ở máy.
+- Tài khoản đã làm bài nhưng chưa đặt tên dùng tên tạm. Xếp hạng theo số ID câu chính thức khác nhau có ít nhất một lần đúng trong bản sao lưu. Không dùng XP, không cộng nhiều lần cho một câu, không tính câu tự nhập. Đồng điểm cùng hạng. Đây là thành tích từ tiến độ đồng bộ, không phải hệ thống chống gian lận thi cử: dữ liệu học vẫn được lưu/chỉnh sửa ở máy.
 - Sau khi nộp bài, mỗi câu có nút Báo cáo đáp án sai. Mục **Báo cáo và tin nhắn cũ** giữ các báo cáo, tin nhắn trước đây và phản hồi. Giới hạn 30 nội dung mới/24 giờ/tài khoản, mỗi nội dung tối đa 2.000 ký tự.
 - Admin duy nhất được cấu hình bằng ADMIN_EMAIL ở cả hai cấu hình Cloudflare. Quyền được kiểm tra ở server từ email Google đã xác minh, không nhận vai trò từ trình duyệt. Admin có menu Quản trị: danh sách tài khoản, tiến độ từng môn/từng câu/lịch sử, chặn và bỏ chặn, hộp thư/báo cáo, phản hồi và trạng thái xử lý.
 - Tài khoản cũ cần đăng xuất rồi đăng nhập lại một lần để có cờ email Google đã xác minh và quyền admin. Chặn thu hồi tất cả phiên của tài khoản, cấm đăng nhập/đồng bộ/gửi báo cáo và ẩn khỏi xếp hạng; vẫn có thể học ở chế độ khách. Không xóa dữ liệu học khi chặn.

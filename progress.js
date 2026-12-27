@@ -1,5 +1,6 @@
 // Shared validation for untrusted cloud data. Only known fields survive a restore.
-export const MAX_BYTES = 512 * 1024;
+// Allow timestamps, ratings and bookmarks for the full official catalogue.
+export const MAX_BYTES = 1024 * 1024;
 const object = x => x && typeof x === 'object' && !Array.isArray(x);
 const num = (x, max = 1e9) => Number.isSafeInteger(x) && x >= 0 && x <= max;
 const str = (x, n = 200) => typeof x === 'string' && x.length <= n;
@@ -22,7 +23,8 @@ export function progress(input) {
   const out = {
     stats: map(input.stats, v => {
       requireValue(object(v) && num(v.n) && num(v.ok) && v.ok <= v.n && [0, 1].includes(v.last));
-      return { n: v.n, ok: v.ok, last: v.last, ...(v.sm2 ? {sm2:sm2State(v.sm2)} : {}) };
+      requireValue(v.at===undefined || num(v.at,1e15));
+      return { n: v.n, ok: v.ok, last: v.last, ...(v.at?{at:v.at}:{}), ...(v.sm2 ? {sm2:sm2State(v.sm2)} : {}) };
     }),
     star: map(input.star || {}, v => { requireValue(v === 1); return 1; }),
     pf: map(input.pf || {}, v => { requireValue(v === 1); return 1; }),
@@ -31,8 +33,14 @@ export function progress(input) {
   requireValue(num(out.xp) && (out.cur === null || str(out.cur)) && Array.isArray(input.hist) && input.hist.length <= 200);
   out.hist = input.hist.map(v => {
     requireValue(object(v) && num(v.t, 1e15) && str(v.mode) && num(v.tot, 10000) && num(v.ok, v.tot) && str(v.sub || ''));
-    return {t:v.t, mode:v.mode, tot:v.tot, ok:v.ok, sub:v.sub || ''};
+    requireValue(v.id===undefined || (str(v.id,64)&&!!v.id));
+    requireValue(v.xp===undefined || num(v.xp));
+    return {t:v.t, mode:v.mode, tot:v.tot, ok:v.ok, sub:v.sub || '',...(v.id?{id:v.id,xp:v.xp||0}:{})};
   });
+  if(input.resetAt!==undefined){
+    requireValue(num(input.resetAt,1e15));
+    if(input.resetAt)out.resetAt=input.resetAt;
+  }
   if (input.dy) {
     requireValue(object(input.dy) && str(input.dy.last, 30) && num(input.dy.n));
     out.dy = {last:input.dy.last, n:input.dy.n};

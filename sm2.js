@@ -13,9 +13,14 @@ export function dueQuestions(questions, stats, now = Date.now()) {
     .sort((a,b) => stats[a.id].sm2.dueAt - stats[b.id].sm2.dueAt);
 }
 
-// Mastery follows the latest answer and latest memory rating; overdue reviews stay visible separately.
+// A manual rating applies to the answer it followed. Old backups lack "at".
+export function isLearned(stat) {
+ if(stat?.last!==1)return false;
+ if(stat.sm2 && (!stat.at || stat.sm2.reviewedAt>=stat.at))return stat.sm2.quality>=4;
+ return stat.n>0 && stat.ok>0;
+}
 export function masteryProgress(questions, stats) {
  const ids=[...new Set(questions.map(q=>q.id))];
- const learned=ids.filter(id=>stats[id]?.last===1 && stats[id]?.sm2?.quality>=4).length;
+ const learned=ids.filter(id=>isLearned(stats[id])).length;
  return {learned,total:ids.length,percent:ids.length?Math.round(learned/ids.length*100):0};
 }

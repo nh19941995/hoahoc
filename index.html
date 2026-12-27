@@ -153,7 +153,11 @@ const curType=()=>{const t=(S.set&&S.set.type)||"all";return TYPES.some(x=>x[0]=
 const fresh=()=>({stats:{},hist:[],cur:null});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 if(!S.stats)S.stats={};if(!S.hist)S.hist=[];if(!S.star||typeof S.star!=="object")S.star={};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.dispatchEvent(new Event("quiz-progress-changed"))};
+const persist=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const save=(reason='edit')=>{
+  try{persist()}catch{toast('Máy đã hết chỗ lưu. Hãy kiểm tra trạng thái đồng bộ.')}
+  window.dispatchEvent(new CustomEvent('quiz-progress-changed',{detail:reason}));
+};
 let cloudModule,attempt=null,tab="study";
 appearance(S.set||{});
 try{
@@ -343,12 +347,12 @@ function home(msg){
     return;
   }
   const ty=curType(),pool=ALL.filter(q=>sel.includes(q.ch)&&isT(q,ty));
-  const wrong=pool.filter(q=>S.stats[q.id]&&S.stats[q.id].last===0);
-  const nw=pool.filter(q=>!S.stats[q.id]);
+  const wrong=pool.filter(q=>S.stats[q.id]?.n>0&&S.stats[q.id].last===0);
+  const nw=pool.filter(q=>!S.stats[q.id]?.n);
   const stars=pool.filter(q=>S.star[q.id]);
   const due=dueQuestions(pool,S.stats);
   const au=SUBJ[cur].d.author||AUTHOR;
-  const done=ALL.filter(q=>S.stats[q.id]).length;
+  const done=ALL.filter(q=>S.stats[q.id]?.n>0).length;
   const current=SUBJ[cur],mastery=masteryProgress(ALL,S.stats);
   const xp=S.xp||0;
   const summary=`<div class="card level-card"><div class="level-line"><b>Cấp ${Math.floor(xp/300)+1}</b><span>${icon('flame')} ${sn} ngày liên tiếp</span></div><div class="prog"><i style="width:${(xp%300)/3}%"></i></div><div class="mut">${xp%300}/300 XP đến cấp tiếp theo</div></div>`;
@@ -362,7 +366,7 @@ function home(msg){
   if(msg)h+=`<div class="card">${esc(msg)}</div>`;
   const nmax=Math.max(1,pool.length),nv=Math.min(Math.max(1,(S.set&&S.set.n)||nmax),nmax);
   if(ALL.length&&ALL.every(q=>S.stats[q.id]&&S.stats[q.id].ok>0))h+=`<div class="card" style="border-left:5px solid #ff6b9d"><b>💖 Vợ iu đã làm đúng mọi câu hỏi ít nhất 1 lần của môn học ${esc(SUBJ[cur].title)}.</b></div>`;
-  h+=`<div id="subjects" class="modes subjects" hidden>`+SUBJ.map((s,i)=>{const m=masteryProgress(s.chs.flatMap(c=>c.q),S.stats);return `<button class="${i===cur?"p":""}" data-s="${i}" aria-pressed="${i===cur}" style="--mastery:${m.percent}%" aria-label="${esc(s.title)} · Đã thuộc ${m.percent}%, ${m.learned}/${m.total} câu" title="Đã thuộc: lần trả lời gần nhất đúng và đánh giá SM-2 từ 4/5">${subjectIcon(s.id)}<b>${esc(s.title)}</b><span>${m.total} câu · ${s.chs.length} bài</span><span class="subject-mastery">Đã thuộc ${m.percent}% · ${m.learned}/${m.total} câu</span></button>`}).join("")+`</div>`;
+  h+=`<div id="subjects" class="modes subjects" hidden>`+SUBJ.map((s,i)=>{const m=masteryProgress(s.chs.flatMap(c=>c.q),S.stats);return `<button class="${i===cur?"p":""}" data-s="${i}" aria-pressed="${i===cur}" style="--mastery:${m.percent}%" aria-label="${esc(s.title)} · Đã thuộc ${m.percent}%, ${m.learned}/${m.total} câu" title="Lần gần nhất trả lời đúng. Nếu tự đánh giá SM-2, cần từ 4/5.">${subjectIcon(s.id)}<b>${esc(s.title)}</b><span>${m.total} câu · ${s.chs.length} bài</span><span class="subject-mastery">Đã thuộc ${m.percent}% · ${m.learned}/${m.total} câu</span></button>`}).join("")+`</div>`;
   h+=subjectNotes(SUBJ[cur].d);
   h+=`<details class="chapters"><summary>${icon("layers")}<b>${sel.length===CH.length?"Tất cả "+CH.length+" bài":"Đã chọn "+sel.length+"/"+CH.length+" bài"}</b><span>${pool.length} câu</span></summary><div class="chapter-list">`+CH.map((c,i)=>`<label class="chk"><input type="checkbox" data-c="${i}" ${sel.includes(i)?"checked":""}><span>${esc(c.n)} <span class="mut">(${c.q.filter(q=>isT(q,ty)).length} câu)</span></span></label>`).join("")+`</div>`;
   h+=`</details><div class="study-panels"><section class="practice-panel" aria-labelledby="practice-title"><h2 id="practice-title">${icon("pencil-line")} Luyện tập<button id="to-exam">${icon("timer")} Thi thử</button></h2><div class="card"><p class="field-label">Dạng câu hỏi</p><div class="types">`+TYPES.map(([k,l])=>{const n=ALL.filter(q=>sel.includes(q.ch)&&isT(q,k)).length;return `<button class="${k===ty?"p":""}" data-t="${k}" aria-pressed="${k===ty}" ${n||k===ty?"":"disabled"}>${l} <span style="opacity:.8">(${n})</span></button>`}).join("")+`</div><div class="mut" style="margin-top:8px">Một câu có thể thuộc nhiều dạng, ví dụ câu đúng sai về lý thuyết.</div></div>`;
@@ -377,7 +381,7 @@ function home(msg){
   <button id="mWrong" ${wrong.length?"":"disabled"}><b>Làm lại câu sai</b><span id="sWr"></span></button>
   <button id="mNew" ${nw.length?"":"disabled"}><b>Làm câu chưa làm</b><span id="sNw"></span></button>
   <button id="mStar" ${stars.length?"":"disabled"}><b>Câu đã đánh dấu sao</b><span id="sSt"></span></button></div></section><section class="card exam-card" aria-labelledby="exam-title"><div class="exam-heading"><span class="exam-icon" aria-hidden="true">${icon("timer")}</span><div><h2 id="exam-title">Thi thử</h2><p>Thử sức như một bài thi thật</p></div><span class="exam-badge">TÍNH GIỜ</span></div><p class="exam-description">Câu hỏi ngẫu nhiên từ nội dung bạn đã chọn. Xem điểm và đáp án sau khi nộp bài.</p><form id="exam-form"><div class="exam-fields"><label for="exam-count">Số câu hỏi<div class="exam-input-wrap"><input id="exam-count" type="number" min="1" max="${nmax}" value="${Math.min(40,nmax)}" required><span>câu</span></div></label><label for="exam-minutes">Thời gian<div class="exam-input-wrap"><input id="exam-minutes" type="number" min="1" max="1440" value="30" required><span>phút</span></div></label></div><p class="exam-hint"><span aria-hidden="true">✓</span> Hết giờ tự động nộp và chấm điểm</p><button class="p exam-start" ${pool.length?'':'disabled'}><span>Bắt đầu thi thử</span><span aria-hidden="true">→</span></button><p role="status"></p></form></section></div>`;
-  h+=`</section><section ${tab==="stats"?"":"hidden"}><h1>Tiến độ</h1><div class="stats-top"><div>${summary}<div class="card stats-counts"><b>${esc(current.title)}</b><p>${done}/${ALL.length} câu đã làm · ${ALL.filter(q=>S.star[q.id]).length} câu có sao</p><span>${dueQuestions(ALL,S.stats).length} câu đến hạn SM-2</span></div></div>${activity(S.hist)}</div><div class="analytics"><section><h2>Tiến độ · ${esc(SUBJ[cur].title)}</h2><div class="card tw"><table class="chapter-progress"><tr><th>Bài</th><th>Đã làm</th><th>Đúng</th><th>Sai</th></tr>`+CH.map(c=>{const d=c.q.filter(q=>S.stats[q.id]);const ok=d.filter(q=>S.stats[q.id].last===1).length;return `<tr><td>${esc(short(c))}</td><td>${d.length}/${c.q.length}</td><td>${ok}</td><td>${d.length-ok}</td></tr>`}).join("")+`</table><div class="mut" style="margin-top:6px">Đúng, Sai tính theo lần làm gần nhất của từng câu.</div></div>`;
+  h+=`</section><section ${tab==="stats"?"":"hidden"}><h1>Tiến độ</h1><div class="stats-top"><div>${summary}<div class="card stats-counts"><b>${esc(current.title)}</b><p>${done}/${ALL.length} câu đã làm · ${ALL.filter(q=>S.star[q.id]).length} câu có sao</p><span>${dueQuestions(ALL,S.stats).length} câu đến hạn SM-2</span></div></div>${activity(S.hist)}</div><div class="analytics"><section><h2>Tiến độ · ${esc(SUBJ[cur].title)}</h2><div class="card tw"><table class="chapter-progress"><tr><th>Bài</th><th>Đã làm</th><th>Đúng</th><th>Sai</th></tr>`+CH.map(c=>{const d=c.q.filter(q=>S.stats[q.id]?.n>0);const ok=d.filter(q=>S.stats[q.id].last===1).length;return `<tr><td>${esc(short(c))}</td><td>${d.length}/${c.q.length}</td><td>${ok}</td><td>${d.length-ok}</td></tr>`}).join("")+`</table><div class="mut" style="margin-top:6px">Đúng, Sai tính theo lần làm gần nhất của từng câu. Câu đúng được tính là đã thuộc. Nếu tự đánh giá lần đó, cần đạt SM-2 từ 4/5.</div></div>`;
   h+=`</section><section><h2>Lịch sử luyện tập</h2><div class="card tw">`+(S.hist.length?`<table><tr><th>Thời gian</th><th>Chế độ</th><th>Kết quả</th></tr>`+S.hist.slice(-10).reverse().map(x=>`<tr><td>${new Date(x.t).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replaceAll("-","\u2011")}</td><td>${esc(x.mode)}<div class="mut">${esc(SUBJ.find(s=>s.id===x.sub)?.title||x.sub||"")}</div></td><td>${x.ok}/${x.tot} (${Math.round(100*x.ok/x.tot)}%)</td></tr>`).join("")+`</table>`:`<div class="empty-history"><b>Một khởi đầu mới</b><span>Hoàn thành bài đầu tiên để thấy kết quả tại đây.</span></div>`)+`</div>`;
   h+=`</section></div></section><section ${tab==="social"?"":"hidden"}><h1>Cộng đồng</h1><div data-member></div><nav class="community-menu" data-community-menu="social"></nav></section><div class="foot">Tác giả: <b>${esc(au.name||"")}</b><div class="mut" style="margin-top:10px">Liên hệ nếu bạn muốn làm bài học tương tự cho môn học của mình:<br><a href="https://www.facebook.com/profile.php?id=61593373552027" target="_blank" rel="noopener noreferrer">Facebook của tác giả</a></div></div></div></div>`;
   mountDashboard(h);
@@ -392,7 +396,7 @@ function home(msg){
   }
   for(const [id,sym] of Object.entries({mAll:'list-ordered',mDue:'calendar-check',mRnd:'shuffle',mWrong:'rotate-ccw',mNew:'circle-dashed',mStar:'star'}))
     g(id).insertAdjacentHTML('afterbegin',icon(sym));
-  $.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{cur=+b.dataset.s;S.cur=SUBJ[cur].id;save();pick();home();scrollTo(0,0)});
+  $.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{cur=+b.dataset.s;S.cur=SUBJ[cur].id;save("course");pick();home();scrollTo(0,0)});
   $.querySelectorAll("[data-c]").forEach(e=>e.onchange=()=>{sel=[...$.querySelectorAll("[data-c]")].filter(x=>x.checked).map(x=>+x.dataset.c);if(!sel.length)sel=CH.map((_,i)=>i);home();$.querySelector(".chapters").open=true;$.querySelectorAll("[data-c]")[+e.dataset.c].focus({preventScroll:true})});
   $.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.set=Object.assign(cfg(),{type:b.dataset.t});save();play("chon");home()});
   const go=(qs,mode)=>{if(!qs.length){home("Không có câu nào phù hợp.");return}play("bat-dau");attempt={mode:mode+(ty!=="all"?" · "+TLAB[ty]:""),ids:qs.map(q=>q.id),ans:{},sub:false};quiz();scrollTo(0,0)};
@@ -460,7 +464,7 @@ function quiz(){
     $.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
       const id=b.dataset.id;if(ss.rated?.[id]!==undefined)return;
       const q=+b.dataset.rate,s=S.stats[id]||(S.stats[id]={n:0,ok:0,last:0});
-      s.sm2=review(s.sm2,q);(ss.rated??={})[id]=q;save();quiz();
+      s.sm2=review(s.sm2,q,Math.max(s.at||0,cloudModule?.studyTime()||Date.now()));(ss.rated??={})[id]=q;save();quiz();
     });
   }
   const exit=()=>openTab("study");
@@ -475,7 +479,7 @@ function quiz(){
     updateMap();mile(ss,Object.keys(ss.ans).length,tot)});
   $.querySelectorAll(".star").forEach(b=>b.onclick=()=>{
     const id=b.dataset.star,on=!S.star[id];
-    if(on)S.star[id]=1;else delete S.star[id];
+    if(on)S.star[id]=1;else delete S.star[id];(S.starEdits??={})[id]=on;
     save();b.classList.toggle("on",on);b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);
     updateMap();if(on)pop(b);toast(on?"⭐ Đã đánh dấu sao":"Đã bỏ dấu sao")});
   if(!sub)return;
@@ -485,14 +489,24 @@ function quiz(){
 function submitQuiz(){
  const ss=attempt;if(!ss||ss.sub||!ss.ids.every(id=>BY[id]))return;const tot=ss.ids.length;
 
-    ss.ids.forEach(id=>{const a=ss.ans[id];if(a===undefined)return;const s=S.stats[id]||(S.stats[id]={n:0,ok:0,last:0});s.n++;if(isCorrect(a,BY[id].a)){s.ok++;s.last=1}else s.last=0});
-    let c=0;ss.ids.forEach(id=>{if(isCorrect(ss.ans[id],BY[id].a))c++});
-    const sb=BY[ss.ids[0]].sub.id;const pv=S.hist.filter(x=>x.sub===sb&&x.tot>=10).map(x=>x.ok/x.tot);const rec=tot>=10&&c>0&&(!pv.length||c/tot>Math.max(...pv));S.hist.push({t:Date.now(),mode:ss.mode,tot:tot,ok:c,sub:sb});if(S.hist.length>200)S.hist=S.hist.slice(-200);
+    const t=cloudModule?.studyTime()||Date.now(),batch={id:crypto.randomUUID(),results:[]};
+    let c=0;
+    for(const id of ss.ids){
+      const a=ss.ans[id];if(a===undefined)continue;
+      const s=S.stats[id]||(S.stats[id]={n:0,ok:0,last:0});
+      s.at=t;s.n++;s.last=Number(isCorrect(a,BY[id].a));s.ok+=s.last;c+=s.last;
+      batch.results.push([id,s.last]);
+    }
+    const sb=BY[ss.ids[0]].sub.id;const pv=S.hist.filter(x=>x.sub===sb&&x.tot>=10).map(x=>x.ok/x.tot);const rec=tot>=10&&c>0&&(!pv.length||c/tot>Math.max(...pv));
     const sj=BY[ss.ids[0]].sub,allq=[].concat(...sj.chs.map(x=>x.q));
     const full=allq.every(q=>S.stats[q.id]&&S.stats[q.id].ok>0);
     const love=full&&!(S.pf&&S.pf[sb])?"Vợ iu đã làm đúng mọi câu hỏi ít nhất 1 lần của môn học "+sj.title:"";
     if(love){S.pf=S.pf||{};S.pf[sb]=1}
-    const rw=reward(c,tot,rec);ss.sub=true;ss.rec=rec;ss.love=love;save();quiz();scrollTo(0,0);showResult(c,tot,rec,rw,love);void recordStudy(ss);
+    const rw=reward(c,tot,rec);
+    S.hist.push({id:batch.id,t,mode:ss.mode,tot,ok:c,sub:sb,xp:rw.xp});
+    S.hist=S.hist.slice(-200);
+    if(cloudModule?.currentUser()||S.owner)S.pending=[...(S.pending||[]),batch].slice(-200);
+    ss.sub=true;ss.rec=rec;ss.love=love;save("submit");quiz();scrollTo(0,0);showResult(c,tot,rec,rw,love);void recordStudy(ss);
     if($.dataset.guest==='true')guestSubmitted(ss.ids.filter(id=>ss.ans[id]!==undefined).map(id=>[id,isCorrect(ss.ans[id],BY[id].a)]));
 }
 function examTick(){
@@ -634,8 +648,8 @@ function settings(msg){
   g("qOut").onclick=()=>{g("qd").value=JSON.stringify(SUBJ[cur].d,null,1);g("qd").select()};
   g("useBase").onclick=()=>{try{localStorage.removeItem(DKEY)}catch(e){}rebuild();save();settings("Đã bỏ các file nạp tay.")};
   g("ex").onclick=()=>{g("bk").value=JSON.stringify({stats:S.stats,hist:S.hist,xp:S.xp||0,dy:S.dy||null,pf:S.pf||{},star:S.star||{}});g("bk").select()};
-  g("im").onclick=()=>{try{const d=JSON.parse(g("bk").value);if(!d||typeof d.stats!=="object")throw 0;const st={};for(const k in d.stats){const v=d.stats[k];st[mig(k)]={n:+v.n||0,ok:+v.ok||0,last:v.last===1?1:0,...(v.sm2?{sm2:sm2State(v.sm2)}:{})}}S.stats=st;S.hist=Array.isArray(d.hist)?d.hist.slice(-200).map(x=>({t:+x.t||0,mode:String(x.mode||"").slice(0,30),tot:+x.tot||1,ok:+x.ok||0,sub:String(x.sub||"")})):[];S.xp=+d.xp||0;S.pf=d.pf&&typeof d.pf==="object"?d.pf:{};if(d.star&&typeof d.star==="object"){const sr={};for(const k in d.star)if(d.star[k])sr[mig(k)]=1;S.star=sr}S.dy=d.dy&&typeof d.dy==="object"?{last:String(d.dy.last||""),n:+d.dy.n||0}:null;save();settings("Đã nhập dữ liệu tiến độ.")}catch(e){settings("Dữ liệu tiến độ không hợp lệ.")}};
-  let armed=false;g("rs").onclick=()=>{if(armed){const c=S.cur,st=S.set;S=fresh();S.cur=c;S.set=st;S.star={};save();settings("Đã xóa toàn bộ tiến độ.")}else{armed=true;g("rs").textContent="Bấm lần nữa để xác nhận"}};
+  g("im").onclick=()=>{try{const d=JSON.parse(g("bk").value);if(!d||typeof d.stats!=="object")throw 0;const st={};for(const k in d.stats){const v=d.stats[k];st[mig(k)]={n:+v.n||0,ok:+v.ok||0,last:v.last===1?1:0,...(Number.isSafeInteger(v.at)&&v.at>0?{at:v.at}:{}),...(v.sm2?{sm2:sm2State(v.sm2)}:{})}}S.stats=st;S.hist=Array.isArray(d.hist)?d.hist.slice(-200).map(x=>({...((typeof x.id==="string"&&x.id&&x.id.length<=64)?{id:x.id,xp:+x.xp||0}:{}),t:+x.t||0,mode:String(x.mode||"").slice(0,30),tot:+x.tot||1,ok:+x.ok||0,sub:String(x.sub||"")})):[];S.xp=+d.xp||0;S.pf=d.pf&&typeof d.pf==="object"?d.pf:{};if(d.star&&typeof d.star==="object"){const sr={};for(const k in d.star)if(d.star[k])sr[mig(k)]=1;S.star=sr}S.dy=d.dy&&typeof d.dy==="object"?{last:String(d.dy.last||""),n:+d.dy.n||0}:null;S.pending=[];S.starEdits={};S.resetAt=cloudModule?.studyTime()||Date.now();save("reset");settings("Đã nhập dữ liệu tiến độ.")}catch(e){settings("Dữ liệu tiến độ không hợp lệ.")}};
+  let armed=false;g("rs").onclick=()=>{if(armed){const c=S.cur,st=S.set,owner=S.owner;S=fresh();S.cur=c;S.set=st;S.owner=owner;S.star={};S.resetAt=cloudModule?.studyTime()||Date.now();save("reset");settings("Đã xóa toàn bộ tiến độ.")}else{armed=true;g("rs").textContent="Bấm lần nữa để xác nhận"}};
 }
 function empty(msg){
   $.innerHTML='<h1>Luyện trắc nghiệm</h1>'+(msg?'<div class="card">'+esc(msg)+'</div>':'')+
@@ -666,9 +680,15 @@ initCommunity({login:()=>openTab('account'),navigate:openTab,lookup:id=>BY[id]})
 boot().then(async()=>{
   try {
     cloudModule=await import('./cloud.js');
-    const snapshot=()=>{const {stats,hist,star,pf,xp,dy,cur}=S;return {stats,hist,star,pf,xp,dy,cur}};
-    await cloudModule.init({snapshot,restore:data=>{
-      const next={...data,set:S.set};
+    const snapshot=()=>{const {stats,hist,star,pf,xp,dy,resetAt}=S;return {stats,hist,star,pf,xp,dy,resetAt}};
+    await cloudModule.init({snapshot,
+      edits:()=>({owner:S.owner,pending:S.pending||[],stars:S.starEdits||{}}),
+      acknowledge:owner=>{
+        if(S.owner===owner&&!S.pending&&!S.starEdits)return;
+        S.owner=owner;delete S.pending;delete S.starEdits;persist();
+      },
+      restore:(data,owner,edits={})=>{
+      const next={...data,set:S.set,cur:S.cur||data.cur,owner,pending:edits.pending,starEdits:edits.stars};
       localStorage.setItem(KEY,JSON.stringify(next));
       S=next;rebuild();
       if(tab==="admin"&&screen==="home"){document.title=adminTitle();return}
