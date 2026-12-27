@@ -1,4 +1,17 @@
 .admin-actions:has(.admin-chat){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-shell .admin-nav{flex-wrap:wrap;gap:0 14px}
+.admin-shell .admin-conversations button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;align-items:center;padding:16px;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0}
+.admin-conversations button>span:last-child{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.admin-shell :is(.admin-conversations,.admin-transcript h3) small{display:inline;color:var(--mut);font-weight:400}
+.admin-shell .admin-transcript h3{font-size:16px;overflow-wrap:anywhere;margin:0 0 12px}
+.admin-transcript .older{display:block;margin:8px auto}
+.admin-history{overflow-y:auto;max-height:56dvh;overscroll-behavior:contain;background:var(--bg);border-radius:16px;padding:12px;overflow-anchor:none}
+.admin-history b{font-size:12px}
+@media(max-width:850px){
+ .admin-shell .admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .admin-shell .admin-nav button{flex-direction:row;justify-content:center;gap:4px;font-size:12px}
+ .admin-shell .admin-conversations button{grid-template-columns:minmax(0,1fr)}
+}
 .admin-shell .admin-chat{display:flex;align-items:center;justify-content:center;gap:5px;background:var(--acbg);color:var(--ac);border-color:transparent;white-space:nowrap}
 .admin-chat svg{width:17px;height:17px}
 

@@ -1,3 +1,4 @@
+import {checkRetention} from './retention.js';
 import { progress } from './progress.js';
 import {mergeProgress} from './sync-progress.js';
 const META='quiz-cloud-modified-v1', UNDO='quiz-cloud-before-restore-v1';
@@ -44,13 +45,13 @@ function render() {
   if(!host?.isConnected) return;
   host.innerHTML=`<h2>Đăng nhập và sao lưu tự động</h2><div class="card cloud-card">
   <p>Kết quả được gộp theo từng câu giữa các thiết bị. Lần trả lời gần nhất quyết định trạng thái đúng, sai.</p>
-  ${!user?'<details class="login-benefits"><summary>Quyền lợi khi đăng nhập</summary><ul><li><b>Đồng bộ mọi thiết bị:</b> tự lưu kết quả đã nộp và lịch ôn SM-2.</li><li><b>Bảng xếp hạng:</b> đặt tên riêng và chọn người học để xem tiến độ từng môn.</li><li><b>Kết bạn:</b> đặt username, tìm bạn, gửi lời mời và xem bạn bè đang online.</li><li><b>PvP 1v1:</b> tạo phòng có mật khẩu, vào sảnh chờ và đấu cùng bạn bè bằng coin.</li><li><b>Streak và avatar:</b> hoàn thành bài mỗi ngày để nhận coin, dùng coin mua avatar. Tài khoản mới nhận 10 coin.</li><li><b>Góp ý và hỗ trợ:</b> báo cáo đáp án sai, nhắn tin cho admin và xem phản hồi.</li></ul><p class="mut">Không đăng nhập vẫn luyện tập, thi thử và ôn SM-2 được; tiến độ lưu trên trình duyệt đang dùng.</p></details>':''}
+  ${!user?'<details class="login-benefits"><summary>Quyền lợi khi đăng nhập</summary><ul><li><b>Đồng bộ mọi thiết bị:</b> tự lưu kết quả đã nộp và lịch ôn SM-2.</li><li><b>Bảng xếp hạng:</b> đặt tên riêng và chọn người học để xem tiến độ từng môn.</li><li><b>Kết bạn:</b> gửi lời mời ngay trên bảng xếp hạng hoặc tìm bạn theo username.</li><li><b>Nhắn tin:</b> gửi tin cho tài khoản khác kể cả khi họ ngoại tuyến.</li><li><b>PvP 1v1:</b> tạo phòng có mật khẩu, vào sảnh chờ và đấu cùng bạn bè bằng coin.</li><li><b>Streak và avatar:</b> hoàn thành bài mỗi ngày để nhận coin, dùng coin mua avatar. Tài khoản mới nhận 10 coin.</li><li><b>Góp ý và hỗ trợ:</b> báo cáo đáp án sai, nhắn tin cho admin và xem phản hồi.</li></ul><p class="mut">Không đăng nhập vẫn luyện tập, thi thử và ôn SM-2 được; tiến độ lưu trên trình duyệt đang dùng.</p></details>':''}
   <p role="status" aria-live="polite">${esc(status)}</p>
   ${user?`<p><b>${esc(user.email || 'Tài khoản Google')}</b></p><div class="row"><button id="cloud-sync" ${busy?'disabled':''}>Đồng bộ ngay</button><button id="cloud-logout" ${busy?'disabled':''}>Đăng xuất</button><button id="cloud-delete" ${busy?'disabled':''}>Xóa bản cloud và đăng xuất</button></div>`:
   `<div id="google-signin"></div><button id="cloud-login" ${!config?.enabled?'disabled':''}>Đăng nhập bằng Google</button>`}
   ${user?'<div class="row" style="margin-top:12px"><button id="cloud-undo">Gộp tiến độ từ bản dự phòng trên máy</button><button hidden id="cloud-legacy">Gộp bản dự phòng từ phiên bản cũ</button></div>':''}
   ${!user && !config?.enabled?'<button id="cloud-retry">Thử lại kết nối</button>':''}
-  <p class="mut">Tự đồng bộ ngay khi nộp bài. Các thay đổi khác được lưu sau khoảng 15 giây. Khi mất mạng, bạn vẫn học và lưu trên máy; web sẽ thử lại khi có mạng. Môn tự nhập chỉ có trên thiết bị đã nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`;
+  <p class="mut">Tự đồng bộ ngay khi nộp bài. Các thay đổi khác được lưu sau khoảng 15 giây. Khi mất mạng, bạn vẫn học và lưu trên máy; web sẽ thử lại khi có mạng. Sau 3 tháng không nộp bài, tiến độ của môn đó sẽ bị xóa. Môn tự nhập chỉ có trên thiết bị đã nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`;
   host.querySelector('#cloud-sync')?.addEventListener('click',()=>sync());
   host.querySelector('#cloud-logout')?.addEventListener('click',()=>logout());
   host.querySelector('#cloud-delete')?.addEventListener('click',async()=>{
@@ -149,7 +150,7 @@ async function runSync(run,id){
       }
       const cloud=remote.data?progress(remote.data):remote.modifiedAt?
         progress({stats:{},hist:[],resetAt:remote.modifiedAt}):null;
-      const combined=mergeProgress(local,cloud,{...edits,preferLocal:before>remote.modifiedAt,importStars:!edits.owner});
+      const combined=mergeProgress(checkRetention(local,studyTime()).data,cloud,{...edits,preferLocal:before>remote.modifiedAt,importStars:!edits.owner});
       if(!remote.data&&cloud&&same(combined,cloud)){
         status='Bản cloud đã được xóa. Tiến độ trên máy vẫn giữ nguyên.';return;
       }

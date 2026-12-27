@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hoahoc",
   "main": "backend/worker.mjs",
+  "triggers": {"crons":["*/15 * * * *"]},
   "compatibility_date": "2026-12-02",
   "assets": {
     "directory": "./dist",

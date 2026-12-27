@@ -16,6 +16,117 @@ function chat(t,cookie,viewer,thread=''){
  };
 }
 
+const board=async(t,c)=> (await t.call('leaderboard','GET',c)).json();
+async function rankGuest(t){
+ const cookie=await t.visit();
+ await t.call('visitor-progress','POST',cookie,{modifiedAt:Date.now(),stats:{}});
+ return {cookie,contact:(await board(t,cookie)).mine.contact};
+}
+test('online guests can message one another and accounts, without credentials, names or offline sends',async ctx=>{
+ const t=setup();ctx.after(()=>t.sql.close());
+ const a=await rankGuest(t),b=await rankGuest(t);
+ const member=await t.login('private-id'),admin=await t.login('admin');
+ await t.call('profile','PUT',member,{displayName:'Tên cá nhân'});
+ const c=(await board(t,member)).mine.contact;
+ const guest=chat(t,a.cookie,'guest','c:'+b.contact),reply=chat(t,b.cookie,'guest','c:'+a.contact);
+ const memberChat=chat(t,member,'u:private-id','c:'+a.contact),fromGuest=chat(t,a.cookie,'guest','c:'+c);
+ assert.equal((await guest.post({body:'Từ khách A'})).status,200);
+ assert.equal((await reply.data('?summary')).unread,1);
+ assert.equal((await reply.data('?inbox')).rows[0].thread,'c:'+a.contact);
+ const first=(await reply.data()).messages[0];
+ assert.equal(first.body,'Từ khách A');assert.equal(first.mine,0);
+ await reply.post({readThrough:first.id});
+ assert.ok((await guest.data()).messages[0].read_at);
+ assert.equal((await reply.post({body:'Từ khách B'})).status,200);
+ assert.equal((await memberChat.post({body:'Học chung nhé'})).status,200);
+ assert.equal((await fromGuest.post({body:'Đồng ý'})).status,200);
+ const inbox=await guest.data('?inbox');
+ assert.equal(inbox.rows.length,2);
+ const raw=JSON.stringify([inbox,await board(t,a.cookie),await fromGuest.data()]);
+ for(const secret of ['private-id','Tên cá nhân',a.cookie.split('=')[1],b.cookie.split('=')[1],'gmail.com'])assert(!raw.includes(secret));
+ assert.deepEqual((await chat(t,admin,'u:admin').data()).rows,[]);
+ assert.equal((await chat(t,a.cookie,'guest','c:'+a.contact).get()).status,403);
+ t.sql.prepare('UPDATE visitor_devices SET last_seen=? WHERE id=?').run(Date.now()-181000,a.cookie.split('=')[1]);
+ assert.equal((await reply.data()).person.canMessage,false);
+ assert.equal((await guest.post({body:'Chặn gửi'})).status,403);
+ assert.equal((await reply.post({body:'Chặn trả lời'})).status,403);
+ assert.equal((await memberChat.post({body:'Chặn tài khoản gửi cho khách offline'})).status,403);
+ const status=await(await t.call('leaderboard?presence='+a.contact,'GET',b.cookie)).json();
+ assert.deepEqual(status.rows,[{contact:a.contact,online:false,canMessage:false}]);
+ await t.visit(a.cookie);
+ assert.equal((await reply.post({body:'Online lại'})).status,200);
+ await t.visit(a.cookie+'; '+member);
+ assert.equal((await guest.get()).status,409);
+ assert.equal((await reply.post({body:'Không gửi cho thiết bị đã đăng nhập'})).status,403);
+});
+
+test('account chat works offline, scopes histories to two peers and uses the original support inbox for admin',async ctx=>{
+ const t=setup();ctx.after(()=>t.sql.close());
+ const a=await t.login('alice'),b=await t.login('bob'),third=await t.login('third'),admin=await t.login('admin');
+ for(const [cookie,displayName] of [[a,'An'],[b,'Bình'],[admin,'Hỗ trợ']])await t.call('profile','PUT',cookie,{displayName});
+ const code=async cookie=>(await board(t,cookie)).mine.contact;
+ const ca=await code(a),cb=await code(b),support=await code(admin);
+ await t.call('session','DELETE',b);
+ const target=(await board(t,a)).rows.find(r=>r.contact===cb);
+ assert.equal(target.online,false);assert.equal(target.canMessage,true);
+ const sender=chat(t,a,'u:alice','c:'+cb);
+ assert.equal((await sender.post({body:'Hẹn gặp lại'})).status,200);
+ assert.deepEqual((await chat(t,third,'u:third','c:'+cb).data()).messages,[]);
+ const receiver=chat(t,await t.login('bob'),'u:bob','c:'+ca);
+ assert.equal((await receiver.data('?summary')).unread,1);
+ assert.equal((await receiver.data()).messages[0].body,'Hẹn gặp lại');
+ const supportChat=chat(t,a,'u:alice','c:'+support);
+ assert.equal((await supportChat.post({body:'Hỗ trợ nhé'})).status,200);
+ assert.deepEqual((await chat(t,admin,'u:admin').data()).rows.map(x=>x.body),['Hỗ trợ nhé']);
+ assert.equal((await chat(t,admin,'u:admin','c:'+ca).post({body:'Chào bạn'})).status,200);
+ assert.equal((await sender.data('?inbox')).supportUnread,1);
+ t.sql.exec("UPDATE profiles SET blocked=1 WHERE user_id='bob'");
+ assert.equal((await sender.get()).status,403);
+ assert.equal((await sender.post({body:'Đã chặn'})).status,403);
+ assert.deepEqual((await sender.data('?inbox')).rows,[]);
+});
+
+test('ranking friend actions work before choosing a username, only between authenticated accounts',async ctx=>{
+ const t=setup();ctx.after(()=>t.sql.close());
+ const a=await t.login('alice'),b=await t.login('bob'),guest=await rankGuest(t);
+ await t.call('profile','PUT',a,{displayName:'An'});
+ await t.call('profile','PUT',b,{displayName:'Bình'});
+ const ca=(await board(t,a)).mine.contact,cb=(await board(t,b)).mine.contact;
+ const action=async(cookie,contact,action)=> (await t.call('friends/action','POST',cookie,{contact,action})).status;
+ assert.equal(await action(a,guest.contact,'request'),404);
+ assert.equal(await action(guest.cookie,ca,'request'),401);
+ assert.equal(await action(a,ca,'request'),400);
+ assert.equal(await action(a,cb,'request'),200);
+ assert.equal((await board(t,b)).rows.find(r=>r.contact===ca).relation,'incoming');
+ assert.equal((await board(t,a)).rows.find(r=>r.contact===cb).relation,'outgoing');
+ assert.equal(await action(b,ca,'accept'),200);
+ assert.equal((await board(t,a)).rows.find(r=>r.contact===cb).relation,'accepted');
+ assert.equal((await (await t.call('friends','GET',a)).json()).rows[0].contact,cb);
+ assert.equal(await action(a,cb,'remove'),200);
+});
+
+test('only the verified admin can review complete pairs without sending or marking messages as read',async ctx=>{
+ const t=setup();ctx.after(()=>t.sql.close());
+ const a=await rankGuest(t),b=await rankGuest(t),user=await t.login('member'),admin=await t.login('admin');
+ const conversation=chat(t,a.cookie,'guest','c:'+b.contact);
+ await conversation.post({body:'Thử A'});
+ await chat(t,b.cookie,'guest','c:'+a.contact).post({body:'Thử B'});
+ await chat(t,user,'u:member','c:'+a.contact).post({body:'Cuộc khác'});
+ const path='admin/chats';
+ for(const cookie of [a.cookie,user]){
+   for(const url of [path,path+'?message=1'])assert.equal((await t.call(url,'GET',cookie)).status,cookie===user?403:401);
+ }
+ assert.equal((await t.call(path,'POST',admin,{})).status,405);
+ const get=async suffix=>(await t.call(path+suffix,'GET',admin)).json();
+ const inbox=await get('');
+ assert.deepEqual(inbox.rows.map(x=>x.total),[1,2]);
+ const detail=await get('?message='+inbox.rows[1].message);
+ assert.deepEqual(detail.messages.map(x=>x.body),['Thử A','Thử B']);
+ assert.equal((await get('?message=2&before=2')).messages.length,1);
+ assert.equal((await conversation.data('?summary')).unread,2);
+ assert(!JSON.stringify(inbox).includes(a.cookie.split('=')[1]));
+});
+
 test('admin starts separate guest and account chats, replies and unread receipts are scoped',async ctx=>{
  const t=setup();ctx.after(()=>t.sql.close());
  const d=await t.visit(),member=await t.login('member'),admin=await t.login('admin');

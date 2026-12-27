@@ -1,3 +1,4 @@
+import {activity,courseOf,checkRetention} from './retention.js';
 // The server sets a random first-party HttpOnly cookie; never fingerprint the device.
 let pending,last=0,loggedIn=false,scorePending,lastScores='',timer;
 export async function registerVisit(force=false){
@@ -21,12 +22,14 @@ export async function syncGuestRanking(){
  scorePending=(async()=>{
   try{
    await registerVisit();
-   const local=JSON.parse(localStorage.getItem('hoa-dai-cuong-quiz-v1')||'{}').stats||{};
+   const saved=JSON.parse(localStorage.getItem('hoa-dai-cuong-quiz-v1')||'{}');
+   const local=checkRetention({stats:saved.stats||{},hist:saved.hist||[]}).data.stats;
+   const last=activity({stats:local,hist:saved.hist||[]});
    const stats=Object.fromEntries(Object.entries(local).filter(([,s])=>s?.n>0)
-     .map(([id,s])=>[id,{n:1,ok:s.ok>0?1:0,last:0}]));
+     .map(([id,s])=>[id,{n:1,ok:s.ok>0?1:0,last:0,at:s.at||last[courseOf(id)]||undefined}]));
    const encoded=JSON.stringify(stats);if(encoded===lastScores&&!submitted.size)return;
    const batch=submitted;
-   const recent=batch.size?Object.fromEntries([...batch].map(([id,ok])=>[id,{n:1,ok:Number(ok),last:0}])):undefined;
+   const recent=batch.size?Object.fromEntries([...batch].map(([id,ok])=>[id,{n:1,ok:Number(ok),last:0,at:local[id]?.at}])):undefined;
    submitted=new Map();
    let response;
    try{response=await fetch('/api/visitor-progress',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({stats,submitted:recent,modifiedAt:Date.now()}),signal:AbortSignal.timeout(10000)});

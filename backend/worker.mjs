@@ -6,7 +6,9 @@ import { progress, MAX_BYTES } from '../progress.js';
 import { mergeProgress } from '../sync-progress.js';
 import { community, publicSession } from './community.mjs';
 import { game } from './game.mjs';
-import { chat } from './chat.mjs';
+import { chat,adminChats } from './chat.mjs';
+import {checkRetention} from '../retention.js';
+import {sweep} from './retention.mjs';
 const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'}});
 const hash = async token => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -60,7 +62,7 @@ export async function api(request, env, authenticate = verify) {
       const expires = Date.now() + 30 * 86400000;
       await env.DB.batch([
         env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND expires_at < ?').bind(user.sub,Date.now()),
-        env.DB.prepare('INSERT INTO sessions (token_hash,user_id,email,expires_at) VALUES (?,?,?,?)').bind(await hash(token),user.sub,String(user.email || '').slice(0,320),expires)
+        env.DB.prepare('INSERT INTO sessions (token_hash,user_id,email,expires_at,last_seen) VALUES (?,?,?,?,?)').bind(await hash(token),user.sub,String(user.email || '').slice(0,320),expires,Date.now())
       ]);
       const response = json(publicSession(profile,env));
       response.headers.set('Set-Cookie',sessionCookie(token,30*86400)); return response;
@@ -87,16 +89,17 @@ export async function api(request, env, authenticate = verify) {
       return json({error:'Không hỗ trợ thao tác.'},405);
     }
     if(path==='/api/chat')return await chat(request,env,profile,body);
+    if(path==='/api/admin/chats')return await adminChats(request,env,profile);
     if(path==='/api/admin/devices')return await listDevices(request,env,profile);
     if(path==='/api/friends'||path.startsWith('/api/friends/'))return await friends(request,env,profile,body,tokenHash);
     if(path.startsWith('/api/game/'))return await game(request,env,profile,body);
     if(path!=='/api/backup')return await community(request,env,profile,body);
     if (request.method === 'GET') {
       const row = await env.DB.prepare('SELECT payload, revision, updated_at, modified_at FROM backups WHERE user_id = ?').bind(user.sub).first();
-      return json({userId:user.sub,email:typeof user.email === 'string' ? user.email : '', avatar:profile.avatar_id, revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? progress(JSON.parse(row.payload)) : null});
+      return json({userId:user.sub,email:typeof user.email === 'string' ? user.email : '', avatar:profile.avatar_id, revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? checkRetention(progress(JSON.parse(row.payload))).data : null});
     }
     if (!['PUT','DELETE'].includes(request.method)) return json({error:'Không hỗ trợ thao tác.'},405);
-    let input, payload = null;
+    let input, payload = null, nextExpiry=null;
     try {
       input = await body(request);
       if((input.schema===2||input.userId!==undefined)&&input.userId!==user.sub)return json({error:'Tài khoản đã thay đổi. Hãy tải lại trang.'},403);
@@ -114,9 +117,11 @@ export async function api(request, env, authenticate = verify) {
           const prior=await env.DB.prepare('SELECT payload,revision FROM backups WHERE user_id=?').bind(user.sub).first();
           if(prior&&!prior.payload)return json({error:'Bản sao lưu đã xóa. Hãy tải lại trang.'},409);
           input.revision=prior?.revision||0;
-          if(prior)incoming=mergeProgress(incoming,progress(JSON.parse(prior.payload)),{preferLocal:true});
+          if(prior)incoming=mergeProgress(checkRetention(incoming).data,checkRetention(progress(JSON.parse(prior.payload))).data,{preferLocal:true});
         }
-        payload = JSON.stringify(incoming);
+        const checked=checkRetention(incoming);
+        payload = JSON.stringify(checked.data);
+        nextExpiry=checked.next;
         if(new TextEncoder().encode(payload).length>MAX_BYTES)throw new Error();
       }
     } catch {return json({error:'Dữ liệu sao lưu không hợp lệ hoặc lớn hơn 1 MB.'},400);}
@@ -124,14 +129,14 @@ export async function api(request, env, authenticate = verify) {
     // Compare-and-swap. A concurrent writer forces the client to fetch and merge again.
     const statement = request.method === 'PUT'
       ? input.revision===0
-        ? env.DB.prepare('INSERT OR IGNORE INTO backups (user_id,payload,revision,updated_at,modified_at) VALUES (?,?,1,?,?)').bind(user.sub,payload,now,input.modifiedAt)
-        : env.DB.prepare('UPDATE backups SET payload=?,revision=revision+1,updated_at=?,modified_at=? WHERE user_id=? AND revision=? AND modified_at<?').bind(payload,now,input.modifiedAt,user.sub,input.revision,input.modifiedAt)
+        ? env.DB.prepare('INSERT OR IGNORE INTO backups (user_id,payload,revision,updated_at,modified_at,next_expiry) VALUES (?,?,1,?,?,?)').bind(user.sub,payload,now,input.modifiedAt,nextExpiry)
+        : env.DB.prepare('UPDATE backups SET payload=?,revision=revision+1,updated_at=?,modified_at=?,next_expiry=? WHERE user_id=? AND revision=? AND modified_at<?').bind(payload,now,input.modifiedAt,nextExpiry,user.sub,input.revision,input.modifiedAt)
       : env.DB.prepare('UPDATE backups SET payload=NULL, revision=revision+1, updated_at=?, modified_at=? WHERE user_id=? AND revision=?').bind(now,Date.now(),user.sub,input.revision);
     const result = await statement.run();
     if (!result.meta.changes) return json({error:'Cloud có bản mới hơn.'},409);
     return json({updatedAt:now});
   } catch { return json({error:'Cloud tạm thời không khả dụng hoặc đã hết hạn mức miễn phí. Tiến độ trên máy vẫn được giữ.'},503); }
 }
-export default {fetch(request,env) {
+export default {async scheduled(event,env){await sweep(env.DB);},fetch(request,env) {
   return new URL(request.url).pathname.startsWith('/api/') ? api(request,env) : env.ASSETS.fetch(request);
 }};

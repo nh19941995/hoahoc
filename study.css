@@ -450,6 +450,55 @@ sup{line-height:0}
 
 /* Public study totals on the signed-in leaderboard */
 .rank-hint{margin:0 0 10px;color:var(--mut);font-size:13px}
+.rank-shell .rank-presence{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.55;white-space:nowrap;margin-top:2px}
+.rank-presence::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#909ca6}
+.rank-shell .rank-presence.online{color:light-dark(#08734c,#61ddac);font-weight:600}
+.rank-presence.online::before{background:#16b878;box-shadow:0 0 0 3px #13b8781c}
+.rank-podium .rank-presence{justify-content:center;margin:4px 0}
+.rank-shell .rank-table{container-type:inline-size}
+.rank-shell .rank-table td:nth-child(2) span{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.rank-identity{min-width:0}
+.rank-shell .rank-table :is(td,th):nth-child(2){width:auto}
+.rank-shell .rank-tools{width:1%;white-space:nowrap}
+.rank-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.rank-shell .rank-actions button{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;
+  padding:6px 9px;border:1px solid var(--bd);border-radius:10px;font-size:12px;
+  background:var(--card);color:var(--fg);box-shadow:none;white-space:nowrap
+}
+.rank-shell .rank-actions button[hidden]{display:none}
+.rank-actions .ui-icon{width:16px;height:16px;flex:none}
+.rank-shell .rank-actions .rank-chat,.rank-shell .rank-actions [data-relation=incoming]{background:var(--acbg);border-color:transparent;color:var(--ac)}
+.rank-shell .rank-actions button:disabled{opacity:1;color:var(--mut);background:transparent;border-color:transparent}
+.rank-shell .rank-actions button:is(:hover,:focus-visible,[aria-expanded=true]):not(:disabled){color:var(--on-ac,#fff);background:var(--ac);border-color:var(--ac)}
+.rank-tools [role=alert]{white-space:normal;color:var(--fg)}
+@container (max-width:820px){
+ .rank-shell .rank-table :is(table,thead,tbody){display:block}
+ .rank-shell .rank-table tr{display:grid;grid-template-columns:42px minmax(0,1fr) 15% 14%;align-items:center;border-bottom:1px solid var(--bd)}
+ .rank-shell .rank-table .by-subject tr{grid-template-columns:42px minmax(0,1fr) repeat(3,14%)}
+ .rank-shell .rank-table :is(th,td):nth-child(n){width:auto;min-width:0;padding:10px 5px;border:none;line-height:1.4}
+ .rank-shell .rank-table th{white-space:normal;word-break:normal;overflow-wrap:normal}
+ .rank-shell .rank-table tr:has([colspan]){display:block}
+ .rank-shell .rank-table td[colspan]:first-child{padding:0}
+ .rank-shell .rank-table th.rank-tools,.rank-shell .rank-table td.rank-tools:not(:has(button:not([hidden]))){display:none}
+ .rank-shell .rank-table td.rank-tools:last-child{grid-column:2/-1;padding:0 9px 10px 4px}
+ .rank-actions{justify-content:start;flex-wrap:wrap}
+}
+@container (max-width:440px){
+ .rank-shell .rank-table tr{grid-template-columns:37px minmax(0,1fr) 47px 42px}
+ .rank-shell .rank-table .by-subject tr{grid-template-columns:37px minmax(0,1fr) 43px 42px 38px}
+ .rank-shell .rank-table :is(th,td):nth-child(n){padding-inline:3px;font-size:12px}
+ .rank-shell .rank-table td.rank-tools:last-child{grid-column:1/-1;padding-inline:6px}
+ .rank-actions{justify-content:flex-end;gap:4px}
+ .rank-shell .rank-actions button{padding-inline:6px;gap:3px}
+ .rank-identity .rank-code{font-size:11px}
+ .rank-podium .rank-presence,.rank-identity .rank-presence{font-size:11px;gap:4px}
+}
+@container (max-width:335px){
+ .rank-shell .rank-actions button{font-size:11px;padding-inline:5px}
+ .rank-shell .rank-actions .ui-icon{width:14px;height:14px}
+ .rank-table td:nth-child(2) .game-avatar{display:none}
+}
 .rank-clickable{cursor:pointer;scroll-margin-top:10px}
 .rank-shell .rank-open{display:block;min-width:0;max-width:100%;padding:0;min-height:0;background:none;border:none;box-shadow:none;border-radius:4px;font:inherit;text-align:inherit;color:inherit;transform:none}
 .rank-table .rank-open{color:var(--ac);font-weight:600}

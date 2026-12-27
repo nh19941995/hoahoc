@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Góc ôn tập</title>
+<title>Góc ôn tập Cao đẳng Y tế Hà Tĩnh</title>
+<meta name="description" content="Luyện trắc nghiệm và thi thử miễn phí cho sinh viên Cao đẳng Y tế Hà Tĩnh. Ôn Hóa sinh, Lý sinh, Sinh học, Hóa đại cương và các môn khác theo từng bài.">
+<link rel="canonical" href="https://tronghieu.pages.dev/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Góc ôn tập Cao đẳng Y tế Hà Tĩnh">
+<meta property="og:title" content="Góc ôn tập Cao đẳng Y tế Hà Tĩnh">
+<meta property="og:description" content="Ôn trắc nghiệm theo bài, thi thử có hẹn giờ và tra cứu lời giải miễn phí.">
+<meta property="og:url" content="https://tronghieu.pages.dev/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Góc ôn tập Cao đẳng Y tế Hà Tĩnh","url":"https://tronghieu.pages.dev/","inLanguage":"vi"}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b3b34">
 <style>
@@ -93,16 +102,16 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <body>
 <main id="login-gate">
  <div class="welcome">
-  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ui-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="icons.svg#book-open"/></svg></span>Góc ôn tập</div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ui-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="icons.svg#book-open"/></svg></span><span>Góc ôn tập <small>Cao đẳng Y tế Hà Tĩnh</small></span></div>
   <h1>Chào bạn, hôm&nbsp;nay ôn&nbsp;môn&nbsp;nào?</h1>
-  <p>Đăng nhập để đồng bộ tiến độ, đặt tên và xem thứ hạng của bạn bè.</p>
+  <p>Luyện trắc nghiệm và thi thử miễn phí cho sinh viên Cao đẳng Y tế Hà Tĩnh. Đăng nhập để đồng bộ tiến độ và xem thứ hạng của bạn bè.</p>
   <div id="login-content">Đang kiểm tra đăng nhập…</div>
   <button id="guest-entry" disabled>Vào học không đăng nhập</button>
-  <p class="mut">Khi học với tư cách khách, tiến độ và lịch ôn được lưu trên trình duyệt này.</p>
+  <p class="mut">Khách lưu tiến độ trên trình duyệt này. Sau 3 tháng không nộp bài một môn, tiến độ môn đó sẽ bị xóa cho cả khách và tài khoản.</p>
   <p class="mut visitor-notice">Web ghi nhận ID trình duyệt, loại thiết bị và tiến độ để thống kê, xếp hạng. Khi học không đăng nhập, admin có thể xem các câu đã làm và từng trả lời đúng theo ID này. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
   <nav class="community-menu" data-community-menu="gate"></nav>
  </div>
- <section class="welcome-list"><h2>Môn học hiện có</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul></section>
+ <section class="welcome-list"><h2>Môn học hiện có</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul><p class="independent">Trang ôn tập độc lập, không phải website chính thức của trường.</p></section>
 </main>
 <main id="app" hidden inert></main>
 <script type="module">
@@ -112,6 +121,7 @@ import {mountLookup} from './lookup.js';
 import {guestSubmitted} from './devices.js';
 import { answerIndices, selected, hasChoice, isCorrect, toggleChoice, answerLabel } from './answers.js';
 import { review, dueQuestions, masteryProgress } from './sm2.js';
+import {checkRetention} from './retention.js';
 import { sm2State } from './progress.js';
 import { recordStudy } from './game.js';
 import { initCommunity, mountCommunity, reportQuestion, mountRanking, mountAdmin, adminSections } from './community.js';
@@ -168,6 +178,14 @@ const mig=k=>String(k).includes("|")?k:"hoa-dai-cuong|"+k;
 (()=>{const ns={};for(const k in S.stats)ns[mig(k)]=S.stats[k];S.stats=ns;
 })();
 
+function pruneProgress(now){
+  const {data}=checkRetention(S,now);
+  if(data===S)return;
+  S=data;
+  const ids=new Set(S.hist.map(h=>h.id));
+  if(S.pending)S.pending=S.pending.filter(batch=>ids.has(batch.id));
+  try{persist()}catch{}
+}
 function check(d){
   if(!d||typeof d!=="object"||Array.isArray(d))throw "phải là một đối tượng { } cho một môn";
   if(!d.title)throw "thiếu title (tên môn)";
@@ -202,7 +220,7 @@ function rebuild(){
   if(!SUBJ.length){CH=[];ALL=[];return}
   const i=SUBJ.findIndex(s=>s.id===S.cur);cur=i<0?0:i;pick();
 }
-function pick(){const s=SUBJ[cur];CH=s.chs;ALL=[].concat(...CH.map(c=>c.q));sel=CH.map((_,i)=>i);document.title="Luyện trắc nghiệm – "+s.title}
+function pick(){const s=SUBJ[cur];CH=s.chs;ALL=[].concat(...CH.map(c=>c.q));sel=CH.map((_,i)=>i);if(document.getElementById("login-gate").hidden)document.title=s.title+" – Góc ôn tập Cao đẳng Y tế Hà Tĩnh"}
 function applyCustom(ok,bad){
   if(ok.length){const m=new Map();CUS.forEach(d=>m.set(sid(d),d));ok.forEach(d=>m.set(sid(d),d));
     try{localStorage.setItem(DKEY,JSON.stringify([...m.values()]))}catch(e){}
@@ -229,7 +247,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 
 const pageHashes={ranking:'#xep-hang',lookup:'#tra-cuu',admin:adminSections[0].hash};
 const adminSection=()=>adminSections.findIndex(item=>item.hash===location.hash);
-const adminTitle=()=>adminSections[adminSection()].label+' · Quản trị – Góc ôn tập';
+const adminTitle=()=>adminSections[adminSection()].label+' · Quản trị – Góc ôn tập Cao đẳng Y tế Hà Tĩnh';
 const pageFromHash=()=>adminSection()>=0?'admin':
   Object.keys(pageHashes).find(page=>pageHashes[page]===location.hash);
 function openTab(next,hash=pageHashes[next]||''){
@@ -303,7 +321,7 @@ function streakDays(){
   return S.dy&&(S.dy.last===today||S.dy.last===yesterday)?S.dy.n:0;
 }
 function dashboardStart(sn,page=tab){
-  return `<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">${icon('book-open')}</span>Góc ôn tập</div><div class="header-tools"><span id="cloud-status" class="save-label">${esc(cloudModule?.syncStatus()||'Lưu trên thiết bị')}</span><span data-account-icon></span><span class="streak">${icon('flame')} ${sn} ngày</span><button id="gear" aria-label="Cài đặt">${icon('settings-2')}</button></div></header>
+  return `<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true">${icon('book-open')}</span><span>Góc ôn tập <small>Cao đẳng Y tế Hà Tĩnh</small></span></div><div class="header-tools"><span id="cloud-status" class="save-label">${esc(cloudModule?.syncStatus()||'Lưu trên thiết bị')}</span><span data-account-icon></span><span class="streak">${icon('flame')} ${sn} ngày</span><button id="gear" aria-label="Cài đặt">${icon('settings-2')}</button></div></header>
   <div class="shell">${navigation(page,!!adminOwner)}<div class="page-body">`;
 }
 function mountDashboard(html){
@@ -316,7 +334,7 @@ function home(msg){
   if(!SUBJ.length){empty(msg);return}
   attempt=null;screen="home";
   $.className="dashboard";
-  document.title=tab==="ranking"?"Bảng xếp hạng – Góc ôn tập":"Luyện trắc nghiệm – "+SUBJ[cur].title;
+  if(document.getElementById("login-gate").hidden)document.title=tab==="ranking"?"Bảng xếp hạng – Góc ôn tập Cao đẳng Y tế Hà Tĩnh":SUBJ[cur].title+" – Góc ôn tập Cao đẳng Y tế Hà Tĩnh";
   const sn=streakDays();
   if(tab==='admin'){
     const section=adminSection();
@@ -330,7 +348,7 @@ function home(msg){
     return;
   }
   if(tab==='lookup'){
-    document.title='Tra cứu câu hỏi – Góc ôn tập';
+    document.title='Tra cứu câu hỏi – Góc ôn tập Cao đẳng Y tế Hà Tĩnh';
     mountDashboard(dashboardStart(sn)+'<section class="lookup" aria-labelledby="lookup-title"></section></div></div>');
     mountLookup($.querySelector('.lookup'),SUBJ,{esc,formula});
     return;
@@ -490,6 +508,7 @@ function submitQuiz(){
  const ss=attempt;if(!ss||ss.sub||!ss.ids.every(id=>BY[id]))return;const tot=ss.ids.length;
 
     const t=cloudModule?.studyTime()||Date.now(),batch={id:crypto.randomUUID(),results:[]};
+    pruneProgress(t);
     let c=0;
     for(const id of ss.ids){
       const a=ss.ans[id];if(a===undefined)continue;
@@ -611,7 +630,7 @@ document.addEventListener("pointerdown",()=>{["chon","bat-dau","nop","dat","chua
 const tier=p=>p>=1?"Tuyệt đối điện ảnh!":p>=.9?"Rất tốt!":p>=.5?"Đạt yêu cầu.":"Cần cố gắng thêm.";
 function settings(msg){
   $.className="dashboard settings-screen";
-  document.title="Cá nhân – Góc ôn tập";
+  document.title="Cá nhân – Góc ôn tập Cao đẳng Y tế Hà Tĩnh";
   attempt=null;screen="set";
   const c=cfg(),g=id=>document.getElementById(id);
   let h=dashboardStart(streakDays(),"account")+`<div class="level-line"><h1>Cá nhân</h1><button id="sBack">Quay lại</button></div>`;
@@ -648,7 +667,7 @@ function settings(msg){
   g("qOut").onclick=()=>{g("qd").value=JSON.stringify(SUBJ[cur].d,null,1);g("qd").select()};
   g("useBase").onclick=()=>{try{localStorage.removeItem(DKEY)}catch(e){}rebuild();save();settings("Đã bỏ các file nạp tay.")};
   g("ex").onclick=()=>{g("bk").value=JSON.stringify({stats:S.stats,hist:S.hist,xp:S.xp||0,dy:S.dy||null,pf:S.pf||{},star:S.star||{}});g("bk").select()};
-  g("im").onclick=()=>{try{const d=JSON.parse(g("bk").value);if(!d||typeof d.stats!=="object")throw 0;const st={};for(const k in d.stats){const v=d.stats[k];st[mig(k)]={n:+v.n||0,ok:+v.ok||0,last:v.last===1?1:0,...(Number.isSafeInteger(v.at)&&v.at>0?{at:v.at}:{}),...(v.sm2?{sm2:sm2State(v.sm2)}:{})}}S.stats=st;S.hist=Array.isArray(d.hist)?d.hist.slice(-200).map(x=>({...((typeof x.id==="string"&&x.id&&x.id.length<=64)?{id:x.id,xp:+x.xp||0}:{}),t:+x.t||0,mode:String(x.mode||"").slice(0,30),tot:+x.tot||1,ok:+x.ok||0,sub:String(x.sub||"")})):[];S.xp=+d.xp||0;S.pf=d.pf&&typeof d.pf==="object"?d.pf:{};if(d.star&&typeof d.star==="object"){const sr={};for(const k in d.star)if(d.star[k])sr[mig(k)]=1;S.star=sr}S.dy=d.dy&&typeof d.dy==="object"?{last:String(d.dy.last||""),n:+d.dy.n||0}:null;S.pending=[];S.starEdits={};S.resetAt=cloudModule?.studyTime()||Date.now();save("reset");settings("Đã nhập dữ liệu tiến độ.")}catch(e){settings("Dữ liệu tiến độ không hợp lệ.")}};
+  g("im").onclick=()=>{try{const d=JSON.parse(g("bk").value);if(!d||typeof d.stats!=="object")throw 0;const st={};for(const k in d.stats){const v=d.stats[k];st[mig(k)]={n:+v.n||0,ok:+v.ok||0,last:v.last===1?1:0,...(Number.isSafeInteger(v.at)&&v.at>0?{at:v.at}:{}),...(v.sm2?{sm2:sm2State(v.sm2)}:{})}}S.stats=st;S.hist=Array.isArray(d.hist)?d.hist.slice(-200).map(x=>({...((typeof x.id==="string"&&x.id&&x.id.length<=64)?{id:x.id,xp:+x.xp||0}:{}),t:+x.t||0,mode:String(x.mode||"").slice(0,30),tot:+x.tot||1,ok:+x.ok||0,sub:String(x.sub||"")})):[];S.xp=+d.xp||0;S.pf=d.pf&&typeof d.pf==="object"?d.pf:{};if(d.star&&typeof d.star==="object"){const sr={};for(const k in d.star)if(d.star[k])sr[mig(k)]=1;S.star=sr}S.dy=d.dy&&typeof d.dy==="object"?{last:String(d.dy.last||""),n:+d.dy.n||0}:null;S.pending=[];S.starEdits={};S.resetAt=cloudModule?.studyTime()||Date.now();pruneProgress(S.resetAt);save("reset");settings("Đã nhập dữ liệu tiến độ.")}catch(e){settings("Dữ liệu tiến độ không hợp lệ.")}};
   let armed=false;g("rs").onclick=()=>{if(armed){const c=S.cur,st=S.set,owner=S.owner;S=fresh();S.cur=c;S.set=st;S.owner=owner;S.star={};S.resetAt=cloudModule?.studyTime()||Date.now();save("reset");settings("Đã xóa toàn bộ tiến độ.")}else{armed=true;g("rs").textContent="Bấm lần nữa để xác nhận"}};
 }
 function empty(msg){
@@ -667,9 +686,15 @@ async function boot(){
   const res=await Promise.all(names.map(async n=>{
     try{const r=await fetch("mon-hoc/"+encodeURIComponent(n),{cache:"no-store"});if(!r.ok)throw "không tìm thấy file";const d=await r.json();check(d);return d}
     catch(e){LOADERR.push(n+": "+(typeof e==="string"?e:"sai định dạng JSON"));return null}}));
+  pruneProgress(Date.now());
   BASEL=res.filter(Boolean);
+  const course=new URLSearchParams(location.search).get("mon");
+  if(course&&BASEL.some(d=>sid(d)===course)){
+    S.cur=course;
+    document.querySelector("#login-gate h1").textContent="Ôn "+BASEL.find(d=>sid(d)===course).title;
+  }
   rebuild();
-  document.getElementById('login-subjects').innerHTML=SUBJ.length?SUBJ.map(s=>`<li>${subjectIcon(s.id)}<b>${esc(s.title)}</b><span>${s.chs.reduce((n,c)=>n+c.q.length,0)} câu luyện tập</span></li>`).join(''):'<li>Chưa tải được môn học. Hãy kiểm tra kết nối.</li>';
+  document.getElementById('login-subjects').innerHTML=SUBJ.length?SUBJ.map(s=>`<li>${subjectIcon(s.id)}<b>${BASEL.some(d=>sid(d)===s.id)?`<a href="/on-tap/${s.id}/">${esc(s.title)}</a>`:esc(s.title)}</b><span>${s.chs.reduce((n,c)=>n+c.q.length,0)} câu luyện tập</span></li>`).join(''):'<li>Chưa tải được môn học. Hãy kiểm tra kết nối.</li>';
   document.getElementById('guest-entry').disabled=false;
   const m=LOADERR.length?"Không nạp được: "+LOADERR.join(" | "):"";
   const page=pageFromHash();
@@ -680,7 +705,7 @@ initCommunity({login:()=>openTab('account'),navigate:openTab,lookup:id=>BY[id]})
 boot().then(async()=>{
   try {
     cloudModule=await import('./cloud.js');
-    const snapshot=()=>{const {stats,hist,star,pf,xp,dy,resetAt}=S;return {stats,hist,star,pf,xp,dy,resetAt}};
+    const snapshot=()=>{const {stats,hist,star,pf,xp,dy,resetAt,expired}=S;return {stats,hist,star,pf,xp,dy,resetAt,expired}};
     await cloudModule.init({snapshot,
       edits:()=>({owner:S.owner,pending:S.pending||[],stars:S.starEdits||{}}),
       acknowledge:owner=>{

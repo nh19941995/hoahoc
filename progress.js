@@ -37,6 +37,7 @@ export function progress(input) {
     requireValue(v.xp===undefined || num(v.xp));
     return {t:v.t, mode:v.mode, tot:v.tot, ok:v.ok, sub:v.sub || '',...(v.id?{id:v.id,xp:v.xp||0}:{})};
   });
+  if(input.expired)out.expired=map(input.expired,v=>{requireValue(num(v,1e15)&&v>0);return v;});
   if(input.resetAt!==undefined){
     requireValue(num(input.resetAt,1e15));
     if(input.resetAt)out.resetAt=input.resetAt;

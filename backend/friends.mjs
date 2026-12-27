@@ -11,7 +11,7 @@ export async function friends(request,env,profile,readBody,tokenHash){
  }
  const presence=`EXISTS(SELECT 1 FROM sessions s WHERE s.user_id=p.user_id AND s.expires_at>? AND s.last_seen>?)`;
  const relationJoin='LEFT JOIN friendships f ON (f.user_low=? AND f.user_high=p.user_id) OR (f.user_high=? AND f.user_low=p.user_id)';
- const fields=`p.username,p.display_name AS name,p.avatar_id AS avatar,CASE WHEN f.status='accepted' THEN 'accepted' WHEN f.requested_by=? THEN 'outgoing' WHEN f.status='pending' THEN 'incoming' ELSE 'none' END AS relation,CASE WHEN f.status='accepted' THEN ${presence} ELSE 0 END AS online`;
+ const fields=`(SELECT code FROM chat_contacts WHERE identity='u:'||p.user_id) contact,p.username,p.display_name AS name,p.avatar_id AS avatar,CASE WHEN f.status='accepted' THEN 'accepted' WHEN f.requested_by=? THEN 'outgoing' WHEN f.status='pending' THEN 'incoming' ELSE 'none' END AS relation,CASE WHEN f.status='accepted' THEN ${presence} ELSE 0 END AS online`;
  if(path==='/api/friends/search'&&method==='GET'){
   const q=normalizeUsername(url.searchParams.get('q'));
   if(!validUsername(q))return fail('Nhập ít nhất 3 ký tự: chữ không dấu, số hoặc dấu gạch dưới.');
@@ -29,9 +29,15 @@ export async function friends(request,env,profile,readBody,tokenHash){
  if(path!=='/api/friends/action'||method!=='POST')return fail('Không tìm thấy chức năng.',404);
  let input;try{input=await readBody(request)}catch{return fail('Dữ liệu không hợp lệ.')}
  if(!['request','accept','decline','cancel','remove'].includes(input?.action))return fail('Thao tác không hợp lệ.');
- const username=normalizeUsername(input.username);if(!validUsername(username))return fail('Username không hợp lệ.');
- if(!profile.username)return fail('Hãy đặt username trong Hồ sơ trước khi kết bạn.');
- const target=await db.prepare('SELECT user_id FROM profiles WHERE username=? AND blocked=0').bind(username).first();
+ let target;
+ if(input.contact!==undefined){
+  if(typeof input.contact!=='string'||!/^[a-f0-9]{32}$/.test(input.contact))return fail('Mã liên hệ không hợp lệ.');
+  target=await db.prepare(`SELECT p.user_id FROM chat_contacts c JOIN profiles p ON p.user_id=substr(c.identity,3)
+    WHERE c.code=? AND c.identity LIKE 'u:%' AND p.blocked=0`).bind(input.contact).first();
+ }else{
+  const username=normalizeUsername(input.username);if(!validUsername(username))return fail('Username không hợp lệ.');
+  target=await db.prepare('SELECT user_id FROM profiles WHERE username=? AND blocked=0').bind(username).first();
+ }
  if(!target)return fail('Không tìm thấy tài khoản.',404);if(target.user_id===id)return fail('Không thể kết bạn với chính mình.');
  const [low,high]=[id,target.user_id].sort();
  if(input.action==='request'){

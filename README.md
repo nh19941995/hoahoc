@@ -1,4 +1,4 @@
-# Góc ôn tập
+# Góc ôn tập Cao đẳng Y tế Hà Tĩnh
 
 Địa chỉ chính: **https://tronghieu.pages.dev** (Cloudflare Pages + Functions + D1). Triển khai cập nhật bằng `pnpm deploy:pages`. Link Workers cũ vẫn hoạt động và dùng chung bản sao lưu D1. Khi chuyển sang link mới, đăng nhập lại cùng tài khoản Google để tải tiến độ đã đồng bộ; dữ liệu chỉ lưu trên máy ở link cũ cần xuất/nhập trong Cài đặt.
 
@@ -95,7 +95,7 @@ Danh mục backend được bổ sung bởi migration 0006_biology_catalog.sql �
 
 ## Bạn bè và online
 
-Đăng nhập rồi mở Hồ sơ để đặt username duy nhất (3–24 chữ ASCII, số hoặc dấu gạch dưới, không phân biệt hoa/thường). Menu Bạn bè hỗ trợ tìm theo tiền tố username, gửi/chấp nhận/từ chối/thu hồi lời mời và hủy kết bạn. Email không xuất hiện trong tìm kiếm. Trạng thái online chỉ cho bạn bè đã chấp nhận, dựa trên phiên kết nối trong 3 phút gần nhất. Tab hiển thị gửi tín hiệu mỗi 2 phút, server chỉ cập nhật khi cách lần trước ít nhất 100 giây; đóng tab tự hết online, đăng xuất xóa phiên đó, thiết bị khác không bị ảnh hưởng. Danh sách làm mới mỗi 30 giây khi hộp thoại hiển thị. Không dùng dịch vụ trả phí hay WebSocket. Giới hạn 30 lời mời mỗi ngày và 500 quan hệ gồm cả lời mời; tài khoản admin chặn không xuất hiện. Migration: 0008_friends.sql. Màn hình đăng nhập mô tả đồng bộ, xếp hạng, bạn bè, PvP, streak/coin/avatar và gửi góp ý.
+Đăng nhập rồi mở Hồ sơ để đặt username duy nhất (3–24 chữ ASCII, số hoặc dấu gạch dưới, không phân biệt hoa/thường). Menu Bạn bè hỗ trợ tìm theo tiền tố username, gửi/chấp nhận/từ chối/thu hồi lời mời và hủy kết bạn. Email không xuất hiện trong tìm kiếm. Trạng thái online hiển thị cho bạn bè, trên bảng xếp hạng và trong trò chuyện, dựa trên phiên kết nối trong 3 phút gần nhất. Tab hiển thị gửi tín hiệu mỗi 2 phút, server chỉ cập nhật khi cách lần trước ít nhất 100 giây; đóng tab tự hết online, đăng xuất xóa phiên đó, thiết bị khác không bị ảnh hưởng. Danh sách làm mới mỗi 30 giây khi hộp thoại hiển thị. Không dùng dịch vụ trả phí hay WebSocket. Giới hạn 30 lời mời mỗi ngày và 500 quan hệ gồm cả lời mời; tài khoản admin chặn không xuất hiện. Migration: 0008_friends.sql. Màn hình đăng nhập mô tả đồng bộ, xếp hạng, bạn bè, PvP, streak/coin/avatar và gửi góp ý.
 
 ### Câu có nhiều đáp án đúng
 
@@ -111,10 +111,16 @@ Trong **Quản trị → Tài khoản và tiến độ**, lọc Tất cả, Tài
 
 Áp dụng migration `0013_chat.sql` trên D1 trước khi triển khai. Admin bấm **Nhắn tin** ở dòng người học hoặc mở bong bóng để xem hộp thư. Người học dùng bong bóng hoặc **Nhắn tin cho admin**, kể cả ở chế độ khách. Có thể kéo bong bóng sang vị trí khác. Bong bóng ẩn trên màn hình làm bài.
 
-API `/api/chat` kiểm tra phiên đăng nhập hoặc cookie thiết bị cùng tên miền. Chỉ admin đã xác minh được chọn người nhận. Tin khách theo từng trình duyệt, tách biệt với tin tài khoản. Trình duyệt dùng chung có thể xem lại tin khách. Máy chủ lưu nội dung, bên gửi, thời điểm gửi và đọc. Mỗi tin tối đa 2.000 ký tự, mỗi bên trong một cuộc trò chuyện gửi tối đa 20 tin/phút và 200 tin/24 giờ, toàn web tối đa 8.000 tin/ngày UTC. Trang kiểm tra tin mới sau 5 giây khi trò chuyện, 10 giây khi mở hộp thư và 30 giây khi thu nhỏ. Tạm dừng khi tab bị ẩn.
+API `/api/chat` kiểm tra phiên đăng nhập hoặc cookie thiết bị cùng tên miền. Người học chọn người nhận trên bảng xếp hạng qua mã liên hệ ngẫu nhiên. Có khách trong cuộc trò chuyện thì cả hai phải đang online, trừ kênh hỗ trợ. Hai tài khoản có thể nhắn cả khi người nhận ngoại tuyến. Tin khách theo từng trình duyệt, tách biệt với tin tài khoản. Trình duyệt dùng chung có thể xem lại tin khách. Máy chủ lưu nội dung, bên gửi, thời điểm gửi và đọc. Mỗi tin tối đa 2.000 ký tự, giới hạn 20 tin/phút và 200 tin/24 giờ cho mỗi người gửi ở kênh người học hoặc mỗi bên trong từng cuộc trò chuyện hỗ trợ. Mỗi kênh giới hạn 8.000 tin/ngày UTC. Trang kiểm tra tin mới sau 5 giây khi trò chuyện, 10 giây khi mở hộp thư và 30 giây khi thu nhỏ. Tạm dừng khi tab bị ẩn.
 
 ## Điểm của khách
 
 Admin → Thiết bị truy cập: ID ngẫu nhiên bằng cookie HttpOnly riêng từng hostname, loại thiết bị/trình duyệt/hệ điều hành, lần đầu/gần nhất, phiên (ngắt 30 phút), tài khoản ở lần ghi nhận gần nhất. Không lưu IP hoặc fingerprint. ID đại diện trình duyệt, không bảo đảm nhận ra cùng máy sau khi xóa cookie/ẩn danh. Ghi nhận khi tab hiển thị mỗi 2 phút, hạn chế cập nhật tối đa mỗi phút, không dùng dịch vụ trả phí.
 
 Khách được xếp hạng qua mã câu đã làm và trạng thái từng đúng; không cho tự đặt tên, tên thật của người khác được loại ở API. Khi đăng nhập, ẩn hàng khách đã liên kết để không tính trùng; điểm tài khoản do đồng bộ sao lưu quyết định. Chính trị gộp thành 10 chương/bài và giữ nguyên ID cũ cùng đáp án. Migration 0010–0012 bổ sung thiết bị, điểm khách và danh mục Tiếng Anh.
+
+## Bảng xếp hạng, thời hạn và trang môn học
+
+Chạy migration 0015 và 0016 trước khi triển khai Worker và Pages. Hai bản dùng chung D1. Worker kiểm tra các bản ghi đến hạn mỗi 15 phút, theo lô. Mỗi môn tính 3 tháng theo lịch Việt Nam từ lần nộp gần nhất. Dữ liệu không có thời gian dùng mốc START trong retention.js, giữ cố định qua các lần triển khai. Khi hết hạn, xóa lịch sử, điểm câu hỏi, SM-2 và cờ hoàn thành môn, giữ dấu sao, XP và coin.
+
+Lệnh build tạo các trang /on-tap/ theo mon-hoc/danh-sach.json, cùng robots.txt và sitemap.xml. Địa chỉ chính là https://tronghieu.pages.dev/.

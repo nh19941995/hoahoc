@@ -9,5 +9,5 @@ export function setup(){
  const call=(path,method='GET',cookie='',body,headers={})=>api(new Request('https://quiz.test/api/'+path,{method,headers:{Origin:'https://quiz.test','Content-Type':'application/json',Cookie:cookie,'User-Agent':'Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36',...headers},body:body===undefined?undefined:JSON.stringify(body)}),{DB,GOOGLE_CLIENT_ID:'test',ADMIN_EMAIL:'admin@gmail.com'},async token=>({sub:token,email:token+'@gmail.com',email_verified:true}));
  const login=async id=>(await call('session','POST','',undefined,{Authorization:'Bearer '+id})).headers.get('set-cookie').split(';')[0];
  const visit=async(cookie='')=>{const r=await call('visit','POST',cookie,{});assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0];};
- return{sql,call,login,visit};
+ return{sql,DB,call,login,visit};
 }

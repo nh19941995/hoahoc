@@ -12,7 +12,7 @@ let root,panel,toggle,count,chooseLearner,viewer,admin,state,timer;
 
 async function request(s,query='',data){
  const headers={'Content-Type':'application/json','X-Chat-Viewer':s.viewer};
- if(s.thread)headers['X-Chat-Thread']=s.thread;
+ if(s.thread&&!s.closed)headers['X-Chat-Thread']=s.thread;
  const r=await fetch('/api/chat'+query,{headers,credentials:'same-origin',cache:'no-store',
    method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(15000)});
  const result=await r.json();
@@ -28,7 +28,7 @@ export function initChat(choose){
  document.body.append(root);
  panel=root.querySelector('section');toggle=root.querySelector('button');count=toggle.querySelector('span');
  draggable(toggle);
- toggle.onclick=()=>openChat(admin&&!count.hidden?'':state?.thread);
+ toggle.onclick=()=>openChat(count.hidden&&state?.thread?state.thread:'inbox');
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();minimize();toggle.focus();}});
  window.addEventListener('quiz-account-changed',resetIdentity);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else refresh(state);});
@@ -69,7 +69,7 @@ function resetIdentity(){
 }
 function setCount(n){
  count.hidden=!n;count.textContent=badge(n);
- const label=(admin?'Hộp thư trò chuyện':'Nhắn tin cho admin')+(n?' · '+n+' tin chưa đọc':'');
+ const label='Hộp thư trò chuyện'+(n?' · '+n+' tin chưa đọc':'');
  toggle.setAttribute('aria-label',label);toggle.title=label;
 }
 function minimize(thread=state?.thread){
@@ -97,21 +97,23 @@ function failure(s,e){
 export function openChat(thread='',offset=0){
  if(!viewer)resetIdentity();
  clearTimeout(timer);
- const inbox=admin&&!thread;
+ const inbox=thread==='inbox'||(admin&&!thread);
+ if(inbox)thread='';
+ const contact=admin||thread.startsWith('c:');
  const s=state={viewer,thread,inbox,offset,last:0,first:0,read:0};
  panel.hidden=false;toggle.hidden=true;toggle.setAttribute('aria-expanded','true');
  panel.innerHTML=`<header>
-   ${admin&&thread?`<button class="chat-back" aria-label="Về hộp thư">${icon('chevron-left')}</button>`:''}
-   <span class="chat-face">${icon(inbox?'messages-square':'shield-check')}</span>
-   <div><b id="chat-title">${inbox?'Trò chuyện':admin?'Người học':'Quản trị viên'}</b>
-     <small>${inbox?'Hộp thư quản trị':admin?'Đang tải…':'Góc ôn tập'}</small></div>
-   <button class="chat-min" aria-label="Thu nhỏ">${icon('minus')}</button></header>
+   ${inbox?'':`<button class="chat-back" aria-label="Về hộp thư">${icon('chevron-left')}</button>`}
+   <span class="chat-face">${icon(inbox||contact?'messages-square':'shield-check')}</span>
+   <div><b id="chat-title">${inbox?'Trò chuyện':contact?'Người học':'Quản trị viên'}</b>
+     <small>${inbox?(admin?'Hộp thư quản trị':'Hộp thư của bạn'):contact?'Đang tải…':'Góc ôn tập Cao đẳng Y tế Hà Tĩnh'}</small></div>
+   <button class="chat-min" aria-label="Đóng cửa sổ trò chuyện" title="Đóng cửa sổ trò chuyện">${icon('x')}</button></header>
    <div class="chat-stream" tabindex="0" aria-label="${inbox?'Danh sách trò chuyện':'Tin nhắn'}"></div>
    <p class="chat-status" role="status">Đang tải…</p>
    <form hidden><textarea maxlength="2000" rows="1" aria-label="Nội dung tin nhắn" placeholder="Nhập tin nhắn…"></textarea>
      <button aria-label="Gửi tin nhắn" disabled>${icon('send-horizontal')}</button></form>`;
  panel.querySelector('.chat-min').onclick=()=>{minimize();toggle.focus({preventScroll:true});};
- if(admin&&thread)panel.querySelector('.chat-back').onclick=()=>openChat('',offset);
+ if(!inbox)panel.querySelector('.chat-back').onclick=()=>openChat('inbox',offset);
  s.list=panel.querySelector('.chat-stream');s.status=panel.querySelector('.chat-status');
  s.form=panel.querySelector('form');s.input=s.form.querySelector('textarea');
  if(!inbox){
@@ -138,7 +140,7 @@ async function refresh(s){
  try{
    if(s.viewer==='guest'&&!s.ready)await registerVisit();
    if(s!==state)return;
-   const query=s.closed?'?summary':s.inbox?'?offset='+s.offset+'&latest='+(s.latest||0):s.last?'?since='+s.last:'';
+   const query=s.closed?'?summary':s.inbox?'?inbox=1&offset='+s.offset+'&latest='+(s.latest||0):s.last?'?since='+s.last:'';
    const data=await request(s,query);
    if(s!==state)return;
    if(s.closed)setCount(data.unread);
@@ -155,45 +157,56 @@ async function refresh(s){
  }
 }
 
-function showInbox(s,{rows,more,latest}){
+function showInbox(s,{rows,more,latest,supportUnread}){
  s.latest=latest;
- const html=`<button class="chat-new">${icon('users')}Chọn người học để nhắn tin</button>`+rows.map((r,i)=>!r.person?'':`
+ const action=admin?icon('users')+'Chọn người học để nhắn tin':
+   icon('shield-check')+'Nhắn tin cho admin'+(supportUnread?' ('+badge(supportUnread)+' chưa đọc)':'');
+ const html=`<button class="chat-new">${action}</button>`+rows.map((r,i)=>!r.person?'':`
    <button class="chat-contact" data-index="${i}">
      ${avatarMarkup(r.person.avatar,42)}
      <span><b>${esc(r.person.name)}</b><small>${esc(r.person.detail)}</small>
-     <span>${r.from_admin?'Bạn: ':''}${esc(r.body)}</span></span>
+     <span>${(admin?r.from_admin:r.mine)?'Bạn: ':''}${esc(r.body)}</span></span>
      <span><small>${stamp(r.created_at)}</small>${r.unread?`<strong>${badge(r.unread)}</strong>`:''}</span>
-   </button>`).join('')+(!rows.length?'<p class="chat-empty">Chưa có cuộc trò chuyện nào.</p>':'')+
+   </button>`).join('')+(!rows.length?`<p class="chat-empty">Chưa có cuộc trò chuyện nào.${admin?'':'<br>Chọn người học trên bảng xếp hạng để nhắn tin.'}</p>`:'')+
    (s.offset||more?`<footer><button ${s.offset?'':'disabled'}>Trang trước</button><button ${more?'':'disabled'}>Trang sau</button></footer>`:'');
  if(html===s.html)return;
  s.html=html;s.list.innerHTML=html;
- s.list.querySelector('.chat-new').onclick=()=>{minimize('');chooseLearner();};
+ s.list.querySelector('.chat-new').onclick=()=>{if(!admin)return openChat('',s.offset);minimize('');chooseLearner();};
  s.list.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>openChat(rows[b.dataset.index].thread,s.offset));
- s.list.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>openChat('',s.offset+(i?20:-20)));
+ s.list.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>openChat('inbox',s.offset+(i?20:-20)));
 }
 
+const isMine=m=>m.mine!=null?!!m.mine:!!m.from_admin===admin;
 function message(m){
- const mine=!!m.from_admin===admin;
+ const mine=isMine(m);
  const el=document.createElement('div');el.className='chat-line'+(mine?' mine':'');
  el.innerHTML=`<p dir="auto">${esc(m.body)}</p><small title="${day(m.created_at)}">${stamp(m.created_at)}${mine&&m.read_at?' · Đã xem':''}</small>`;
  return el;
 }
 const nearBottom=s=>s.list.scrollHeight-s.list.scrollTop-s.list.clientHeight<45;
-function showThread(s,{person,messages,more}){
+function showThread(s,{person,messages,more,direct}){
  if(person){
    panel.querySelector('header b').textContent=person.name;
    panel.querySelector('header small').textContent=person.detail;
    if(!s.ready)panel.querySelector('.chat-face').innerHTML=avatarMarkup(person.avatar,38);
+ }else if(!s.ready){
+   panel.querySelector('header b').textContent='Quản trị viên';
+   panel.querySelector('header small').textContent='Góc ôn tập Cao đẳng Y tế Hà Tĩnh';
+   panel.querySelector('.chat-face').innerHTML=icon('shield-check');
  }
- s.form.hidden=!!person?.blocked;
+ s.form.hidden=!!person?.blocked||person?.canMessage===false;
  if(person?.blocked)s.status.textContent='Tài khoản đã bị chặn.';
+ else if(person?.canMessage===false){
+   s.sendError=false;
+   s.status.textContent='Khi trò chuyện với khách, cả hai cần đang online để gửi tin nhắn.';
+ }
  else if(person?.away)s.status.textContent='Khách sẽ nhận tin khi dùng lại chế độ khách.';
  const scroll=!s.ready||s.sent||nearBottom(s);
  if(!s.ready){
    const note=viewer==='guest'||person?.guest?'Tin nhắn khách gắn với trình duyệt. Người dùng chung trình duyệt có thể xem lại.':
-     'Cuộc trò chuyện riêng giữa người học và quản trị viên.';
+     direct?'Không gửi mật khẩu hoặc thông tin nhạy cảm.':'Trò chuyện với quản trị viên.';
    s.list.innerHTML=`<p class="chat-note">${note}</p><button hidden class="chat-older">Xem tin trước</button>
-     <p class="chat-empty">${icon('messages-square')}${admin?'Gửi lời nhắn đầu tiên':'Bạn cần hỗ trợ gì?'}</p>`;
+     <p class="chat-empty">${icon('messages-square')}${admin||direct?'Gửi lời nhắn đầu tiên':'Bạn cần hỗ trợ gì?'}</p>`;
    s.older=s.list.querySelector('.chat-older');s.older.onclick=()=>older(s);
  }
  if(!s.last)s.older.hidden=!more;
@@ -205,7 +218,7 @@ function showThread(s,{person,messages,more}){
      s.list.append(message(m));s.first||=m.id;s.last=m.id;
    }
    s.receipt=m.read_at;
-   if(!!m.from_admin!==admin&&!m.read_at)s.unread=m.id;
+   if(!isMine(m)&&!m.read_at)s.unread=m.id;
  }
  if(scroll)s.list.scrollTop=s.list.scrollHeight;
  s.sent=false;

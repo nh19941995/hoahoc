@@ -1,4 +1,5 @@
 import {progress} from './progress.js';
+import {removeExpired} from './retention.js';
 
 const historyKey=h=>h.id || JSON.stringify([h.t,h.sub,h.mode,h.tot,h.ok]);
 const missed=s=>s.n-s.ok;
@@ -32,6 +33,8 @@ export function mergeProgress(local,remote,{pending=[],stars={},preferLocal=fals
  if((remote.resetAt||0)!==(local.resetAt||0)){
    return (remote.resetAt||0)>(local.resetAt||0)?afterReset(local,remote,pending):local;
  }
+ local=removeExpired(local,remote.expired);
+ // A stale device cannot expire a course another device kept active.
  const history=new Map(remote.hist.map(h=>[historyKey(h),h]));
  const attempts=new Map(local.hist.filter(h=>h.id).map(h=>[h.id,h]));
  const changes=new Map();
@@ -70,5 +73,5 @@ export function mergeProgress(local,remote,{pending=[],stars={},preferLocal=fals
    local.dy.last===remote.dy.last?(local.dy.n>remote.dy.n?local.dy:remote.dy):
    (local.hist.at(-1)?.t||0)>(remote.hist.at(-1)?.t||0)?local.dy:remote.dy;
  return progress({stats,hist,star,pf:{...remote.pf,...local.pf},xp:Math.max(local.xp,remote.xp+newXP),
-   dy,cur:remote.cur,resetAt:remote.resetAt});
+   dy,cur:remote.cur,resetAt:remote.resetAt,expired:remote.expired});
 }

@@ -31,8 +31,8 @@ Lưu URL HTTPS `https://hoahoc.<ten-tai-khoan>.workers.dev` do lệnh deploy tr�
 
 ## 2. Google đăng nhập
 
-1. Vào [Google Cloud Console](https://console.cloud.google.com/), tạo/chọn dự án cho “Góc ôn tập”. Không bật thanh toán hay dùng thử trả phí cho tính năng này.
-2. Trong **Google Auth Platform → Branding**, đặt tên “Góc ôn tập”, chọn email hỗ trợ của chủ tài khoản. Khai báo trang chủ và trang quyền riêng tư tại `<URL-web>/privacy.html` theo yêu cầu Google.
+1. Vào [Google Cloud Console](https://console.cloud.google.com/), tạo/chọn dự án cho “Góc ôn tập Cao đẳng Y tế Hà Tĩnh”. Không bật thanh toán hay dùng thử trả phí cho tính năng này.
+2. Trong **Google Auth Platform → Branding**, đặt tên “Góc ôn tập Cao đẳng Y tế Hà Tĩnh”, chọn email hỗ trợ của chủ tài khoản. Khai báo trang chủ và trang quyền riêng tư tại `<URL-web>/privacy.html` theo yêu cầu Google.
 3. Chọn **Audience → External**. Khi còn Testing, thêm email tài khoản thử nghiệm; chuyển Production khi đã kiểm tra để người dùng khác có thể đăng nhập.
 4. **Clients → Create client → Web application**. Thêm đúng URL gốc HTTPS của web vào **Authorized JavaScript origins**, không thêm đường dẫn hay dấu `/` cuối. Luồng JavaScript callback này không yêu cầu redirect URI.
 5. Copy **Client ID** (đuôi `.apps.googleusercontent.com`) vào `GOOGLE_CLIENT_ID` trong `wrangler.jsonc`. Không đưa Client Secret vào repo.

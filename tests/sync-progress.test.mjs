@@ -97,7 +97,7 @@ test('unnamed learners get a stable alias and their exact progress without expos
  const t=setup();ctx.after(()=>t.sql.close());
  const cookie=await t.login('privateStudent'),admin=await t.login('admin');
  const ids=t.sql.prepare("SELECT id FROM question_catalog WHERE subject='Chính trị' LIMIT 120").all();
- const stats=Object.fromEntries(ids.map(({id},i)=>[id,stat(i%2,100)]));
+ const stats=Object.fromEntries(ids.map(({id},i)=>[id,stat(i%2,Date.now())]));
  await t.call('backup','PUT',cookie,{userId:'privateStudent',revision:0,modifiedAt:Date.now(),schema:2,data:state(stats)});
  const view=async c=>(await t.call('leaderboard','GET',c)).json();
  const mine=(await view(cookie)).mine;

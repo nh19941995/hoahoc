@@ -111,6 +111,76 @@ function learnerProgress(person,subject){
  return panel;
 }
 
+function presence(r){
+ return `<small class="rank-presence${r.online?' online':''}" data-presence="${esc(r.contact)}">${r.online?'Đang online':'Ngoại tuyến'}</small>`;
+}
+const friendLabels={
+ none:['user-plus','Kết bạn','request'],incoming:['user-check','Chấp nhận','accept'],
+ outgoing:['clock','Đã gửi','cancel'],accepted:['check','Bạn bè']
+};
+function friendButton(b,r){
+ const [symbol,label,action]=friendLabels[r.relation];
+ b.innerHTML=icon(symbol)+label;b.disabled=!action;b.dataset.relation=r.relation;
+ b.title=(action==='cancel'?'Thu hồi lời mời':label)+' · '+r.name;
+ b.setAttribute('aria-label',b.title);
+}
+function rankActions(r){
+ const name=esc(r.name);
+ return `<div class="rank-actions">
+   ${!r.me?`<button class="rank-chat" ${r.canMessage?'':'hidden'} aria-label="Nhắn tin cho ${name}" title="Nhắn tin">${icon('message-circle')}Nhắn tin</button>`:''}
+   ${r.relation?'<button class="rank-friend"></button>':''}
+   ${r.progress?`<button class="rank-details" aria-label="Xem tiến độ của ${name}" aria-expanded="false">${icon('chart-no-axes-column')}Xem tiến độ</button>`:''}
+ </div>`;
+}
+function bindActions(content,{rows,mine},current){
+ const buttons=new Map();
+ content.querySelectorAll('tbody tr').forEach((tr,i)=>{
+   const r=rows[i],chat=tr.querySelector('.rank-chat'),friend=tr.querySelector('.rank-friend');
+   buttons.set(r.contact,{chat,friend});
+   if(chat)chat.onclick=e=>{e.stopPropagation();openChat('c:'+r.contact);};
+   if(!friend)return;
+   friendButton(friend,r);
+   friend.onclick=async e=>{
+     e.stopPropagation();
+     const action=friendLabels[r.relation][2];
+     if(!action||friend.disabled)return;
+     friend.disabled=true;
+     tr.querySelector('[role=alert]')?.remove();
+     try{
+       await post('friends/action',{contact:r.contact,action});
+       r.relation={request:'outgoing',cancel:'none',accept:'accepted'}[action];
+     }catch(err){
+       const note=document.createElement('small');note.setAttribute('role','alert');
+       note.textContent=err.message;friend.parentElement.after(note);
+     }finally{friendButton(friend,r);}
+   };
+ });
+ const codes=[...new Set([...buttons.keys(),mine?.contact].filter(Boolean))];
+ async function poll(){
+   if(!current())return;
+   try{
+     if(document.hidden)return;
+     const data=await apiRequest('leaderboard?presence='+codes.join(','));
+     if(!current())return;
+     const states=new Map(data.rows.map(r=>[r.contact,r]));
+     for(const el of content.querySelectorAll('[data-presence]')){
+       const online=!!states.get(el.dataset.presence)?.online;
+       el.classList.toggle('online',online);
+       el.textContent=online?'Đang online':'Ngoại tuyến';
+     }
+     for(const r of rows){
+       const {chat,friend}=buttons.get(r.contact),status=states.get(r.contact);
+       if(chat)chat.hidden=!status?.canMessage;
+       if(friend&&status?.relation&&r.relation!==status.relation&&(!friend.disabled||r.relation==='accepted')){
+         r.relation=status.relation;friendButton(friend,r);
+       }
+     }
+   }catch{/* Leave the last known status until the next refresh. */}
+   finally{if(current())setTimeout(poll,30000);}
+ }
+ if(codes.length)setTimeout(poll,30000);
+}
+
 function bindLearners(content,{rows,mine,subject}){
  let opened;
  function close(){
@@ -122,16 +192,20 @@ function bindLearners(content,{rows,mine,subject}){
  }
  function bind(target,person,name){
    if(!target||!person?.progress)return;
-   const button=document.createElement('button');
-   button.className='rank-open';
-   button.type='button';
-   button.setAttribute('aria-label','Xem tiến độ của '+person.name);
-   button.setAttribute('aria-expanded','false');
-   const label=target.querySelector(name);
-   label.replaceWith(button);
-   button.append(label);
+   let button=target.querySelector('.rank-details');
+   if(!button){
+     button=document.createElement('button');
+     button.className='rank-open';
+     button.type='button';
+     button.setAttribute('aria-label','Xem tiến độ của '+person.name);
+     button.setAttribute('aria-expanded','false');
+     const label=target.querySelector(name);
+     label.replaceWith(button);
+     button.append(label);
+   }
    target.classList.add('rank-clickable');
-   target.onclick=()=>{
+   target.onclick=e=>{
+     if(e.target.closest('.rank-chat,.rank-friend'))return;
      const same=opened?.button===button;
      close();
      if(same||!currentUser())return;
@@ -158,7 +232,7 @@ function bindLearners(content,{rows,mine,subject}){
  }
  content.querySelectorAll('.rank-podium>div').forEach((el,i)=>bind(el,rows[i],'strong'));
  bind(content.querySelector('.rank-summary'),mine,'span');
- content.querySelectorAll('tbody tr').forEach((el,i)=>bind(el,rows[i],'td:nth-child(2) span'));
+ content.querySelectorAll('tbody tr').forEach((el,i)=>bind(el,rows[i]));
 }
 
 function podium(rows){
@@ -168,7 +242,7 @@ function podium(rows){
    <div class="place-${r.rank}">
     <div class="rank-portrait">${r.rank===1?'<svg aria-hidden="true" viewBox="0 0 36 24"><path fill="#edb345" d="M4 19 1 4l10 7 7-10 7 10 10-7-3 15zM4 21h28v3H4z"/></svg>':''}${rankAvatar(r,60)}<b>${r.rank}</b></div>
     <strong title="${esc(r.name)}">${r.me?'Bạn':esc(r.name.replace(/^Người học #([A-F0-9]{10})$/, '#$1'))}</strong>
-    <span>${r.correct.toLocaleString('vi-VN')} câu đúng</span>
+    ${presence(r)}<span>${r.correct.toLocaleString('vi-VN')} câu đúng</span>
    </div>`).join('')}</section>`;
 }
 export function mountRanking(host){
@@ -191,13 +265,13 @@ export function mountRanking(host){
      content.innerHTML=`
       <div class="ranking-tabs" role="tablist" aria-label="Môn xếp hạng">${['',...d.subjects].map(s=>`<button role="tab" aria-selected="${s===subject}" data-rank-subject="${esc(s)}">${esc(s||'Tổng hợp')}</button>`).join('')}</div>
       ${offset===0?podium(d.rows):''}
-      ${mine?`<p class="rank-mine rank-summary"><strong>#${mine.rank}</strong><span>Hạng của bạn<small>${rankName(mine.name)}</small></span><b>${mine.correct} câu đúng<small>${subject?mine.otherCorrect+' câu đúng môn khác':mine.answered+' câu đã làm'}</small></b></p>`:'<p class="mut">Hoàn thành một bài để cập nhật thứ hạng.</p>'}
-      ${!d.namesVisible?'<section class="rank-join"><div><b>Bạn đang dùng tên tạm</b><small>Đăng nhập để đặt tên, xem tên và tiến độ từng môn của mọi người.</small></div><button class="p" id="ranking-login">Đăng nhập</button></section>':''}
+      ${mine?`<p class="rank-mine rank-summary"><strong>#${mine.rank}</strong><span>Hạng của bạn<small>${rankName(mine.name)}</small>${presence(mine)}</span><b>${mine.correct} câu đúng<small>${subject?mine.otherCorrect+' câu đúng môn khác':mine.answered+' câu đã làm'}</small></b></p>`:'<p class="mut">Hoàn thành một bài để cập nhật thứ hạng.</p>'}
+      ${!d.namesVisible?'<section class="rank-join"><div><b>Bạn đang dùng tên tạm</b><small>Bạn có thể nhắn cho người đang online. Đăng nhập để kết bạn, xem tên và tiến độ từng môn.</small></div><button class="p" id="ranking-login">Đăng nhập</button></section>':''}
       <div class="rank-caption"><h2>${esc(subject||'Tất cả môn học')}</h2><button aria-expanded="false" aria-controls="rank-rules" id="rank-info">Cách tính hạng</button></div>
-      <p class="mut" id="rank-rules" hidden>Mỗi câu trả lời đúng chỉ cộng một lần. ${subject?'Nếu bằng điểm môn này, người có nhiều câu đúng hơn ở các môn khác sẽ xếp trên. ':''}Cùng điểm ở tất cả tiêu chí thì đồng hạng. Điểm dựa trên tiến độ học đã đồng bộ.</p>
-      ${d.rows.length?`<div class="rank-table"><table><thead><tr><th>Hạng</th><th>Người học</th><th>Câu đúng</th>${subject?'<th>Môn khác</th>':''}<th>Đã làm</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td><b class="rank-num ${r.correct&&r.rank<4?'place-'+r.rank:''}">${r.rank}</b></td><td><div>${rankAvatar(r,34)}<span>${rankName(r.name)}${r.me?' (bạn)':''}</span></div></td><td>${r.correct}</td>${subject?`<td>${r.otherCorrect}</td>`:''}<td>${r.answered}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Chưa có người học trên trang này.</p>'}`;
+      <p class="mut" id="rank-rules" hidden>Mỗi câu trả lời đúng chỉ cộng một lần. ${subject?'Nếu bằng điểm môn này, người có nhiều câu đúng hơn ở các môn khác sẽ xếp trên. ':''}Cùng điểm ở tất cả tiêu chí thì đồng hạng. Điểm dựa trên tiến độ học đã đồng bộ. Trạng thái online tính trong 3 phút gần nhất. Sau 3 tháng không nộp bài một môn, tiến độ môn đó bị xóa và bạn rời bảng xếp hạng môn đó.</p>
+      ${d.rows.length?`<div class="rank-table"><table class="${subject?'by-subject':''}"><thead><tr><th>Hạng</th><th>Người học</th><th>Câu đúng</th>${subject?'<th>Môn khác</th>':''}<th>Đã làm</th><th class="rank-tools">Thao tác</th></tr></thead><tbody>${d.rows.map(r=>`<tr class="${r.me?'rank-mine':''}"><td><b class="rank-num ${r.correct&&r.rank<4?'place-'+r.rank:''}">${r.rank}</b></td><td><div>${rankAvatar(r,34)}<div class="rank-identity"><span>${rankName(r.name)}${r.me?' (bạn)':''}</span>${presence(r)}</div></div></td><td>${r.correct}</td>${subject?`<td>${r.otherCorrect}</td>`:''}<td>${r.answered}</td><td class="rank-tools">${rankActions(r)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Chưa có người học trên trang này.</p>'}`;
+     bindActions(content,d,current);
      if(d.namesVisible){
-       if(d.rows.length)content.querySelector('.rank-table').insertAdjacentHTML('beforebegin','<p class="rank-hint">Chọn người học để xem tiến độ từng môn.</p>');
        bindLearners(content,d);
      }
      const tabs=content.querySelector('.ranking-tabs');
@@ -240,13 +314,15 @@ async function messages(offset=0){
 const adminIcons=[
  'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-4',
  'M3 5h18v14H3z M3 6l9 7 9-7',
- 'M12 17H2V4h20v5 M5 21h7 M9 17v4 M16 11h6v11h-6z'
+ 'M12 17H2V4h20v5 M5 21h7 M9 17v4 M16 11h6v11h-6z',
+ 'M3 3h18v14H9l-6 4z M8 8h8 M8 12h5'
 ];
 
 export const adminSections=[
  {hash:'#quan-tri',label:'Tài khoản và tiến độ'},
  {hash:'#quan-tri/hop-thu',label:'Hộp thư / Báo cáo'},
- {hash:'#quan-tri/thiet-bi',label:'Thiết bị truy cập'}
+ {hash:'#quan-tri/thiet-bi',label:'Thiết bị truy cập'},
+ {hash:'#quan-tri/tin-nhan',label:'Tin nhắn người học'}
 ];
 export function mountAdmin(host,active){
  const owner=currentUser();
@@ -287,7 +363,8 @@ export function mountAdmin(host,active){
  }
  function load(){
    const {list={},detail}=history.state||{};
-   if(detail){
+   if(active===3)adminConversations(list.offset,detail?.message);
+   else if(detail){
      if(detail.guest)adminGuestProgress(detail.id);
      else adminProgress(detail.id);
    }else if(active===2)adminDevices(list.offset,list.query,list.guestsOnly);
@@ -295,6 +372,59 @@ export function mountAdmin(host,active){
    else adminUsers(list.offset,list.query,list.scope);
  }
  load();
+
+ async function adminConversations(offset=0,message){
+   const current=start(message?null:{offset});
+   const person=p=>`<strong>${esc(p.name)}</strong> <small>${esc(p.detail)}</small>`;
+   try{
+     if(!message){
+       const data=await apiRequest('admin/chats?offset='+offset);if(!current())return;
+       content.innerHTML=`<div class="admin-search">
+         <button id="support-inbox">${icon('messages-square')} Tin nhắn với admin</button>
+         <button id="refresh-chats">Làm mới</button>
+       </div><div class="admin-list admin-conversations">${data.rows.map((r,i)=>`
+         <button data-pair="${i}"><span>${person(r.people[0])} ↔ ${person(r.people[1])}</span>
+         <small>${date(r.time)} · ${r.total} tin</small><span>${esc(r.last)}</span></button>`).join('')||
+         '<p class="admin-empty">Chưa có tin nhắn giữa người học.</p>'}</div>`;
+       content.querySelector('#support-inbox').onclick=()=>openChat('inbox');
+       content.querySelector('#refresh-chats').onclick=load;
+       content.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>{
+         history.pushState({...history.state,detail:{message:data.rows[b.dataset.pair].message}},'');
+         load();
+       });
+       if(offset||data.more)pager(offset,data.more?30:0,30,n=>adminConversations(n),content);
+       return;
+     }
+     content.innerHTML=`<div class="admin-search"><button id="back-chats">← Danh sách trò chuyện</button>
+       <button id="refresh-chats">Làm mới</button></div>
+       <section class="admin-detail admin-transcript">
+         <h3></h3><button class="older" hidden>Xem tin trước</button>
+         <div class="admin-history"></div><p role="status">Đang tải…</p>
+       </section>`;
+     content.querySelector('#back-chats').onclick=()=>history.back();
+     content.querySelector('#refresh-chats').onclick=load;
+     const older=content.querySelector('.older'),log=content.querySelector('.admin-history'),status=content.querySelector('[role=status]');
+     let before=0;
+     async function read(){
+       older.disabled=true;
+       try{
+         const data=await apiRequest('admin/chats?message='+message+'&before='+before);if(!current())return;
+         content.querySelector('h3').innerHTML=data.people.map(person).join(' ↔ ');
+         const oldHeight=log.scrollHeight;
+         log.insertAdjacentHTML('afterbegin',data.messages.map(m=>`
+           <article class="chat-line${m.firstSender?'':' mine'}">
+             <b>${esc(data.people[m.firstSender?0:1].name)}</b>
+             <p dir="auto">${esc(m.body)}</p><small>${date(m.created_at)} · ${m.read_at?'Đã xem':'Chưa xem'}</small>
+           </article>`).join(''));
+         if(before)log.scrollTop+=log.scrollHeight-oldHeight;
+         else log.scrollTop=log.scrollHeight;
+         before=data.messages[0]?.id||0;older.hidden=!data.more;status.textContent='';
+       }catch(err){if(current())status.textContent=err.message;}
+       finally{older.disabled=false;}
+     }
+     older.onclick=read;await read();
+   }catch(err){if(current())error(err);}
+ }
 
  function metrics(items){
   return `<div class="admin-metrics">${items.map(([label,value])=>`<div><span>${label}</span><strong>${Number(value).toLocaleString('vi-VN')}</strong></div>`).join('')}</div>`;
