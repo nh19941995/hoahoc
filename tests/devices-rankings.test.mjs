@@ -66,6 +66,22 @@ test('off-page personal progress does not change the page size or break ties',as
  assert.equal(first.mine.progress.length,first.subjects.length);
 });
 
+test('leaderboard counts tied learners, paginates by position, and recovers if the last page disappears',async ctx=>{
+ const t=setup();ctx.after(()=>t.sql.close());
+ const get=async offset=>(await t.call('leaderboard?limit=10&subject='+encodeURIComponent('Hóa sinh')+'&offset='+offset)).json();
+ assert.equal((await get(0)).total,0);
+ const insert=t.sql.prepare('INSERT INTO profiles(user_id,email,display_name,created_at) VALUES(?,?,?,0)');
+ for(let i=0;i<21;i++)insert.run('id'+i,i+'@example.com','Học viên '+i);
+ const pages=await Promise.all([0,10,20].map(get));
+ assert.deepEqual(pages.map(p=>[p.offset,p.limit,p.total,p.rows.length]),[[0,10,21,10],[10,10,21,10],[20,10,21,1]]);
+ assert.equal(new Set(pages.flatMap(p=>p.rows.map(r=>r.contact))).size,21);
+ assert(pages.every(p=>p.rows.every(r=>r.rank===1)));
+ t.sql.exec("UPDATE profiles SET blocked=1 WHERE user_id='id9'");
+ const last=await get(10),stale=await get(20);
+ assert.equal(last.total,20);assert.equal(last.rows.length,10);
+ assert.equal(stale.offset,0);assert.deepEqual(stale.rows,(await get(0)).rows);
+});
+
 test('guest rankings hide names server-side and use other subjects to break ties',async()=>{
  const t=setup(),a=await t.login('a'),b=await t.login('b'),g=await t.visit();
  await t.call('profile','PUT',a,{displayName:'Tên thật A'});await t.call('profile','PUT',b,{displayName:'Tên thật B'});

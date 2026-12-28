@@ -450,6 +450,17 @@ sup{line-height:0}
 
 /* Public study totals on the signed-in leaderboard */
 .rank-hint{margin:0 0 10px;color:var(--mut);font-size:13px}
+.rank-pages,.rank-pages>div{display:flex;align-items:center;gap:6px}
+.rank-pages{justify-content:space-between;flex-wrap:wrap;margin:12px 0;color:var(--mut);font-size:13px}
+.rank-shell .rank-pages button{display:grid;place-items:center;min-width:36px;min-height:36px;padding:4px 6px;border-radius:10px;font-variant-numeric:tabular-nums}
+.rank-shell .rank-pages button[aria-current=page]{background:var(--ac);color:var(--on-ac,#fff);border-color:var(--ac);cursor:default}
+.rank-pages .ui-icon{width:17px;height:17px}
+.rank-caption{scroll-margin-top:14px}
+@media(max-width:600px){
+ .rank-pages{flex-direction:column;gap:8px;margin:14px 0}
+ .rank-pages>div{gap:4px}
+ .rank-shell .rank-pages button{min-width:clamp(32px,11vw,40px);min-height:40px}
+}
 .rank-shell .rank-presence{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.55;white-space:nowrap;margin-top:2px}
 .rank-presence::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#909ca6}
 .rank-shell .rank-presence.online{color:light-dark(#08734c,#61ddac);font-weight:600}

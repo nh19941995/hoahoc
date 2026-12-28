@@ -245,11 +245,36 @@ function podium(rows){
     ${presence(r)}<span>${r.correct.toLocaleString('vi-VN')} câu đúng</span>
    </div>`).join('')}</section>`;
 }
+function rankPager({offset,total,limit},go,placement){
+ const page=1+Math.floor(offset/limit),pages=Math.ceil(total/limit);
+ const nav=document.createElement('nav');
+ nav.className='rank-pages';
+ nav.setAttribute('aria-label','Phân trang '+placement+' bảng xếp hạng');
+ const summary=document.createElement('span');
+ summary.textContent=`Trang ${page}/${pages} · ${total.toLocaleString('vi-VN')} người học`;
+ const controls=document.createElement('div');
+ nav.append(summary,controls);
+ function add(n,label,symbol){
+   const b=document.createElement('button');
+   b.type='button';b.setAttribute('aria-label',label);
+   if(symbol)b.innerHTML=icon(symbol);
+   else b.textContent=n;
+   b.disabled=n<1||n>pages;
+   if(n===page)b.setAttribute('aria-current','page');
+   else b.onclick=()=>go((n-1)*limit);
+   controls.append(b);
+ }
+ add(page-1,'Trang trước','chevron-left');
+ const start=Math.max(1,Math.min(page-2,pages-4));
+ for(let n=start;n<=Math.min(pages,start+4);n++)add(n,'Trang '+n);
+ add(page+1,'Trang sau','chevron-right');
+ return nav;
+}
 export function mountRanking(host){
  let request=0;
  const refresh=host.querySelector('#rank-refresh'),content=host.querySelector('#ranking-content');
  refresh.onclick=()=>load();
- async function load(start=history.state?.ranking?.offset||0,course=history.state?.ranking?.subject||''){
+ async function load(start=0,course=history.state?.ranking?.subject||'',turnPage=false){
    const run=++request;
    const current=()=>host.isConnected&&run===request;
    refresh.disabled=true;
@@ -257,10 +282,10 @@ export function mountRanking(host){
    try{
      await registerVisit(true);await syncGuestRanking();await waitForSubmission();
      if(!current())return;
-     const d=await apiRequest('leaderboard?offset='+start+'&subject='+encodeURIComponent(course));
+     const d=await apiRequest('leaderboard?limit=10&offset='+start+'&subject='+encodeURIComponent(course));
      if(!current())return;
      const {subject,offset,mine}=d;
-     history.replaceState({...history.state,ranking:{offset,subject}},'');
+     history.replaceState({...history.state,ranking:{subject}},'');
      const focusTab=content.contains(document.activeElement)&&document.activeElement.matches('[role=tab]');
      content.innerHTML=`
       <div class="ranking-tabs" role="tablist" aria-label="Môn xếp hạng">${['',...d.subjects].map(s=>`<button role="tab" aria-selected="${s===subject}" data-rank-subject="${esc(s)}">${esc(s||'Tổng hợp')}</button>`).join('')}</div>
@@ -281,7 +306,16 @@ export function mountRanking(host){
      tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>load(0,b.dataset.rankSubject));
      content.querySelector('#rank-info').onclick=e=>{const p=content.querySelector('#rank-rules');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',String(!p.hidden));};
      content.querySelector('#ranking-login')?.addEventListener('click',loginAction);
-     if(offset||d.rows.length===30)pager(offset,d.rows.length,30,n=>{scrollTo(0,0);load(n,subject)},content);
+     if(d.total){
+       const table=content.querySelector('.rank-table'),go=n=>load(n,subject,true);
+       const top=rankPager(d,go,'trên');
+       table.before(top);
+       if(d.total>d.limit)table.after(rankPager(d,go,'dưới'));
+       if(turnPage){
+         top.querySelector('[aria-current]').focus({preventScroll:true});
+         content.querySelector('.rank-caption').scrollIntoView({block:'start'});
+       }
+     }
    }catch(e){
      if(!current())return;
      content.innerHTML=`<p role="alert">Chưa tải được bảng xếp hạng. ${esc(e.message)}</p><button>Thử lại</button>`;

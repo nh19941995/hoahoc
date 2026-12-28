@@ -61,10 +61,10 @@ const rankingSQL=`WITH scope AS (SELECT ? subject,? slug), attempts AS (
    OR (COUNT(a.subject)>0 AND NOT EXISTS(SELECT 1 FROM json_each(i.expired) WHERE key=scope.slug))
    OR NOT EXISTS(SELECT 1 FROM json_each(i.expired))
 ), ranked AS (
- SELECT *,DENSE_RANK() OVER(ORDER BY correct DESC,overallCorrect DESC) rank,
+ SELECT *,COUNT(*) OVER() total,DENSE_RANK() OVER(ORDER BY correct DESC,overallCorrect DESC) rank,
  ROW_NUMBER() OVER(ORDER BY correct DESC,overallCorrect DESC,identity) position FROM scores
 )
-SELECT * FROM ranked WHERE (position>? AND position<=?) OR identity=? ORDER BY position`;
+SELECT * FROM ranked WHERE (position>? AND position<=?) OR (total<=? AND position<=?) OR identity=? ORDER BY position`;
 export async function leaderboard(request,env){
  if(request.method!=='GET')return json({error:'Không hỗ trợ thao tác.'},405);
  const profile=await visitorProfile(request,env.DB),device=await visitorIdentity(request,env.DB),url=new URL(request.url);
@@ -82,12 +82,15 @@ export async function leaderboard(request,env){
    const people=await contacts(env.DB,{codes,identities:[viewer],friendOf:profile?.user_id});
    return json({rows:[...people.values()].filter(p=>codes.includes(p.code)).map(p=>state(people,p))});
  }
- const subject=(url.searchParams.get('subject')||'').slice(0,200),offset=Math.max(0,Math.min(100000,parseInt(url.searchParams.get('offset')||'0',10)||0));
+ const subject=(url.searchParams.get('subject')||'').slice(0,200);
+ const start=Math.max(0,Math.min(100000,parseInt(url.searchParams.get('offset'),10)||0));
+ const limit=Math.max(1,Math.min(30,parseInt(url.searchParams.get('limit'),10)||30));
  const catalog=(await env.DB.prepare("SELECT subject,COUNT(*) total,MIN(substr(id,1,instr(id,'|')-1)) slug FROM question_catalog GROUP BY subject ORDER BY subject").bind().all()).results;
  const subjects=catalog.map(r=>r.subject);
  if(subject&&!subjects.includes(subject))return json({error:'Môn học không hợp lệ.'},400);
  // Get the page and the viewer's rank in one pass, including when the viewer is off-page.
- const ranked=(await env.DB.prepare(rankingSQL).bind(subject,catalog.find(c=>c.subject===subject)?.slug||'',offset,offset+30,mineId).all()).results;
+ const ranked=(await env.DB.prepare(rankingSQL).bind(subject,catalog.find(c=>c.subject===subject)?.slug||'',start,start+limit,start,limit,mineId).all()).results;
+ const total=ranked[0]?.total||0,offset=start<total?start:0;
  const people=await contacts(env.DB,{identities:[viewer,...ranked.map(r=>r.identity)],friendOf:profile?.user_id});
  const entries=await Promise.all(ranked.map(async r=>{
    const row={name:profile&&r.name?r.name:await rankingAlias(r.identity),avatar:profile?r.avatar:'default',correct:r.correct,answered:r.answered,otherCorrect:r.overallCorrect-r.correct,overallCorrect:r.overallCorrect,rank:r.rank,me:r.identity===mineId};
@@ -102,6 +105,6 @@ export async function leaderboard(request,env){
    }
    return row;
  }));
- const rows=entries.filter((_,i)=>ranked[i].position>offset&&ranked[i].position<=offset+30);
- return json({rows,mine:entries.find(r=>r.me)||null,offset,subjects,subject,namesVisible:!!profile});
+ const rows=entries.filter((_,i)=>ranked[i].position>offset&&ranked[i].position<=offset+limit);
+ return json({rows,mine:entries.find(r=>r.me)||null,offset,limit,total,subjects,subject,namesVisible:!!profile});
 }
