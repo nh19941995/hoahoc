@@ -3,6 +3,7 @@ import {visitorIdentity,visitorProfile} from './devices.mjs';
 import {rankingAlias} from './identity.mjs';
 import {contacts,availability} from './contacts.mjs';
 import {guestRetention} from './retention.mjs';
+import {withScores,subjectTotals} from './scores.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export async function guestProgress(request,env,readBody){
  if(request.method!=='POST')return json({error:'Không hỗ trợ thao tác.'},405);
@@ -35,30 +36,22 @@ export async function guestProgress(request,env,readBody){
    .bind(device.id,checked.answers,input.modifiedAt,now,checked.retention,checked.next,device.id,device.rank_user_id).run();
  return json({ok:true});
 }
-const rankingSQL=`WITH scope AS (SELECT ? subject,? slug), attempts AS (
- SELECT 'u:'||p.user_id identity,j.key qid,c.subject,CASE WHEN json_extract(j.value,'$.ok')>0 THEN 1 ELSE 0 END correct
- FROM profiles p JOIN backups b ON b.user_id=p.user_id JOIN json_each(COALESCE(b.payload,'{}'),'$.stats') j
- JOIN question_catalog c ON c.id=j.key WHERE p.blocked=0 AND json_extract(j.value,'$.n')>0
+export const rankingSQL=`WITH scope AS (SELECT ? subject,? slug), identities AS (
+ SELECT 'u:'||p.user_id identity,p.display_name name,p.avatar_id avatar,s.counts,s.answered allAnswered,s.correct allCorrect,s.expired
+ FROM profiles p LEFT JOIN learner_scores s ON s.identity='u:'||p.user_id
+ WHERE p.blocked=0 AND (p.display_name<>'' OR s.answered>0)
  UNION ALL
- SELECT 'd:'||d.id,j.key,c.subject,j.value FROM visitor_devices d JOIN visitor_scores s ON s.device_id=d.id JOIN json_each(s.answers) j
- JOIN question_catalog c ON c.id=j.key WHERE d.rank_user_id IS NULL
-), per_subject AS (
- SELECT identity,subject,COUNT(*) answered,SUM(correct) correct
- FROM attempts GROUP BY identity,subject
-), identities AS (
- SELECT 'u:'||p.user_id identity,display_name name,avatar_id avatar,json_extract(b.payload,'$.expired') expired
- FROM profiles p LEFT JOIN backups b ON b.user_id=p.user_id
- WHERE blocked=0 AND (display_name<>'' OR EXISTS(SELECT 1 FROM per_subject s WHERE s.identity='u:'||p.user_id))
- UNION ALL SELECT 'd:'||d.id,'','default',json_extract(s.retention,'$.expired') FROM visitor_devices d JOIN visitor_scores s ON s.device_id=d.id WHERE d.rank_user_id IS NULL
+ SELECT s.identity,'','default',s.counts,s.answered,s.correct,s.expired
+ FROM learner_scores s JOIN visitor_devices d ON d.id=substr(s.identity,3)
+ WHERE s.identity>='d:' AND s.identity<'d;' AND d.rank_user_id IS NULL
 ), scores AS (
  SELECT i.identity,i.name,i.avatar,
- COALESCE(SUM(CASE WHEN scope.subject='' OR a.subject=scope.subject THEN a.answered ELSE 0 END),0) answered,
- COALESCE(SUM(CASE WHEN scope.subject='' OR a.subject=scope.subject THEN a.correct ELSE 0 END),0) correct,
- COALESCE(SUM(a.correct),0) overallCorrect,
- json_group_object(a.subject,json_array(a.answered,a.correct)) FILTER (WHERE a.subject IS NOT NULL) counts
- FROM identities i CROSS JOIN scope LEFT JOIN per_subject a ON a.identity=i.identity GROUP BY i.identity
- HAVING COUNT(CASE WHEN scope.subject='' OR a.subject=scope.subject THEN a.subject END)>0
-   OR (COUNT(a.subject)>0 AND NOT EXISTS(SELECT 1 FROM json_each(i.expired) WHERE key=scope.slug))
+ COALESCE(CASE WHEN scope.subject='' THEN i.allAnswered ELSE i.counts->scope.subject->>0 END,0) answered,
+ COALESCE(CASE WHEN scope.subject='' THEN i.allCorrect ELSE i.counts->scope.subject->>1 END,0) correct,
+ COALESCE(i.allCorrect,0) overallCorrect,COALESCE(i.counts,'{}') counts
+ FROM identities i CROSS JOIN scope
+ WHERE CASE WHEN scope.subject='' THEN i.allAnswered>0 ELSE i.counts->scope.subject IS NOT NULL END
+   OR (i.allAnswered>0 AND NOT EXISTS(SELECT 1 FROM json_each(i.expired) WHERE key=scope.slug))
    OR NOT EXISTS(SELECT 1 FROM json_each(i.expired))
 ), ranked AS (
  SELECT *,COUNT(*) OVER() total,DENSE_RANK() OVER(ORDER BY correct DESC,overallCorrect DESC) rank,
@@ -85,11 +78,11 @@ export async function leaderboard(request,env){
  const subject=(url.searchParams.get('subject')||'').slice(0,200);
  const start=Math.max(0,Math.min(100000,parseInt(url.searchParams.get('offset'),10)||0));
  const limit=Math.max(1,Math.min(30,parseInt(url.searchParams.get('limit'),10)||30));
- const catalog=(await env.DB.prepare("SELECT subject,COUNT(*) total,MIN(substr(id,1,instr(id,'|')-1)) slug FROM question_catalog GROUP BY subject ORDER BY subject").bind().all()).results;
+ const catalog=await subjectTotals(env.DB);
  const subjects=catalog.map(r=>r.subject);
  if(subject&&!subjects.includes(subject))return json({error:'Môn học không hợp lệ.'},400);
  // Get the page and the viewer's rank in one pass, including when the viewer is off-page.
- const ranked=(await env.DB.prepare(rankingSQL).bind(subject,catalog.find(c=>c.subject===subject)?.slug||'',start,start+limit,start,limit,mineId).all()).results;
+ const ranked=await withScores(env.DB,env.DB.prepare(rankingSQL).bind(subject,catalog.find(c=>c.subject===subject)?.slug||'',start,start+limit,start,limit,mineId));
  const total=ranked[0]?.total||0,offset=start<total?start:0;
  const people=await contacts(env.DB,{identities:[viewer,...ranked.map(r=>r.identity)],friendOf:profile?.user_id});
  const entries=await Promise.all(ranked.map(async r=>{

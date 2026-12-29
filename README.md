@@ -143,4 +143,6 @@ Khách được xếp hạng qua mã câu đã làm và trạng thái từng đ�
 
 Chạy migration 0015 và 0016 trước khi triển khai Worker và Pages. Hai bản dùng chung D1. Worker kiểm tra các bản ghi đến hạn mỗi 15 phút, theo lô. Mỗi môn tính 3 tháng theo lịch Việt Nam từ lần nộp gần nhất. Dữ liệu không có thời gian dùng mốc START trong retention.js, giữ cố định qua các lần triển khai. Khi hết hạn, xóa lịch sử, điểm câu hỏi, SM-2 và cờ hoàn thành môn, giữ dấu sao, XP và coin.
 
+Tổng điểm từng người và số câu từng môn được lưu sẵn trong `learner_scores` và `subject_totals` để bảng xếp hạng đọc ít dòng D1. Trigger xóa dòng đã lưu khi bài làm hoặc danh mục câu hỏi thay đổi, lần xem xếp hạng kế tiếp chỉ tính lại dòng còn thiếu. Áp dụng migration `0018_saved_scores.sql` trước khi triển khai; bản máy chủ cũ vẫn chạy được sau migration này.
+
 Lệnh build tạo các trang /on-tap/ theo mon-hoc/danh-sach.json, cùng robots.txt và sitemap.xml. Địa chỉ chính là https://tronghieu.pages.dev/.
