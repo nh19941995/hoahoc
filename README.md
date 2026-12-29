@@ -22,6 +22,8 @@ Worker và Pages dùng chung Durable Object SQLite `DailyUsage`. Khi cài lần 
 
 Admin mở **Quản trị → Chế độ khẩn cấp** để dành phần hạn mức còn lại cho admin và các tài khoản ngoại lệ. Có thể chọn sẵn danh sách ngoại lệ trước khi bật. Mọi người khác, kể cả khách, bị chặn ở máy chủ và thấy thông báo offline. Trang đang mở vẫn học được và lưu trên máy. Trình duyệt ngừng gửi yêu cầu định kỳ, rồi tự kết nối lại trong khoảng 5 phút sau khi chế độ hết hạn. Nút **Thử kết nối** dùng được mỗi phút một lần, để người vừa được thêm vào ngoại lệ quay lại ngay.
 
+Chế độ tự bật khi số lượt gọi, dòng D1 đọc hoặc dòng D1 ghi do `DailyUsage` đếm chạm 85% hạn mức ngày (`AUTO` trong `backend/quota.mjs`). Bộ đếm kiểm tra ngay ở từng lượt gọi API, không cần khóa Cloudflare. Mỗi ngày chỉ tự bật một lần: khi admin tắt sau khi đã chạm ngưỡng, chế độ không tự bật lại trong ngày. Tắt trước khi chạm ngưỡng thì phần tự động vẫn hoạt động. Trang quản trị hiện mức sử dụng trong ngày. Áp dụng migration `0019_emergency_auto.sql`, triển khai Worker trước rồi đến Pages.
+
 Chế độ tự tắt lúc 00:00 UTC (07:00 giờ Việt Nam), khi Cloudflare đặt lại hạn mức. Đổi giờ bằng `RESET_HOUR_UTC` trong `backend/emergency.mjs`. Mỗi phiên bản máy chủ đọc trạng thái từ D1 tối đa 30 giây một lần, nên việc bật, tắt hoặc sửa ngoại lệ có độ trễ khoảng 30 giây. Áp dụng migration `0017_emergency_mode.sql` trước khi triển khai.
 
 ## Đăng nhập và sao lưu tự động

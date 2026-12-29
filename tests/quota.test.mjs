@@ -4,13 +4,14 @@ import {DatabaseSync} from 'node:sqlite';
 import {api,DailyUsage} from '../backend/worker.mjs';
 import {countRows} from '../backend/quota.mjs';
 import {setup} from './api-fixture.mjs';
+import {forgetEmergency} from '../backend/emergency.mjs';
 
 const today = () => new Date().toISOString().slice(0,10);
-function counter(t, seed) {
+function counter(t, seed, DB) {
   const storage = new DatabaseSync(':memory:');
   t.after(()=>storage.close());
   const sql = {exec:(query,...args)=>storage.prepare(query).all(...args)};
-  const restart = () => new DailyUsage({storage:{sql}},{USAGE_START:seed});
+  const restart = () => new DailyUsage({storage:{sql}},{USAGE_START:seed,DB});
   const meter = restart();
   const send = (data={},instance=meter) => instance.fetch(new Request('https://usage.internal/',{
     method:'POST',body:JSON.stringify({day:today(),rowsRead:0,rowsWritten:0,...data})
@@ -37,6 +38,55 @@ test('counters reset at UTC midnight and discard a late previous-day request',as
   assert.equal((await send({day,rowsRead:5_000_000})).status,204);
   const [row]=sql.exec('SELECT * FROM usage');
   assert.deepEqual({...row},{id:1,day:today(),requests:1,reads:0,writes:0});
+});
+
+test('85% of any allowance turns emergency mode on once a day, and the admin can overrule it',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-29T10:00:00Z')});
+  for(const seed of ['84999,0,0','0,4249999,0','0,0,84999']){
+    forgetEmergency();
+    const {sql,DB,call,login}=setup();
+    const admin=await login('admin'),mode=()=>({...sql.prepare('SELECT active_until,auto_at FROM emergency_mode').get()});
+    const {send,restart,meter}=counter(t,today()+','+seed,DB);
+    await send({rowsRead:-1,rowsWritten:-1});
+    if(seed.startsWith('0'))assert.equal(mode().auto_at,0);
+    assert.equal((await send({rowsRead:2,rowsWritten:2})).status,204);
+    assert.deepEqual(mode(),{active_until:Date.parse('2026-12-30T00:00:00Z'),auto_at:Date.now()});
+    const usage=await (await meter.fetch(new Request('https://usage.internal/'))).json();
+    assert(Math.max(...Object.values(usage))>=.85);
+    // Turning it off holds for the day, also after the meter restarts.
+    await call('admin/emergency','POST',admin,{active:false});
+    t.mock.timers.tick(60000);
+    await send();await send({},restart());
+    assert.equal(mode().active_until,0);
+    t.mock.timers.tick(86400000);
+    await send();
+    assert.equal(mode().active_until,0);
+    await send({rowsRead:4_300_000});
+    assert.equal(mode().active_until,Date.parse('2026-12-31T00:00:00Z'));
+    t.mock.timers.setTime(Date.parse('2026-12-29T10:00:00Z'));
+    sql.close();
+  }
+});
+
+test('turning the mode off below the threshold keeps the automatic switch armed',async t=>{
+  forgetEmergency();
+  const {sql,DB,call,login}=setup();t.after(()=>sql.close());
+  const admin=await login('admin'),{send}=counter(t,undefined,DB);
+  await call('admin/emergency','POST',admin,{active:true});
+  await call('admin/emergency','POST',admin,{active:false});
+  await send({rowsRead:4_250_000});
+  assert(sql.prepare('SELECT active_until FROM emergency_mode').get().active_until>Date.now());
+});
+
+test('a failed automatic switch is retried, even past the 90% warning',async t=>{
+  let broken=true,writes=0;
+  const DB={prepare:()=>({bind:()=>({run:async()=>{writes++;if(broken)throw Error('D1');}})})};
+  const {send}=counter(t,undefined,DB);
+  assert.equal((await send({rowsRead:4_600_000})).status,204);
+  broken=false;
+  assert.equal((await send()).status,200);
+  await send();
+  assert.equal(writes,2);
 });
 
 test('D1 metadata is counted once for first, all, run and batch, including index writes',async()=>{

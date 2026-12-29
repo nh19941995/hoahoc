@@ -417,14 +417,22 @@ export function mountAdmin(host,active){
      if(!current())return;
      const row=(p,exempt)=>`<div class="emergency-person"><div class="admin-person">${avatarMarkup(p.avatar_id,42)}<div><b>${esc(p.display_name||'Chưa đặt tên')}</b><small>${esc(p.email)}</small></div></div>
        <button data-user="${esc(p.user_id)}" data-exempt="${exempt}">${exempt?'Thêm':'Bỏ'}</button></div>`;
+     const percent=n=>(n*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
+     const usage=()=>d.usage?`<div class="admin-metrics">${[['Lượt gọi máy chủ','requests'],['Lượt đọc dữ liệu','reads'],['Lượt ghi dữ liệu','writes']].map(([label,key])=>
+       `<div><span>${label}</span><strong>${d.usage[key]>=.9?'Trên 90%':percent(d.usage[key])}</strong></div>`).join('')}</div>`:'<p class="mut">Chưa đọc được mức sử dụng hôm nay.</p>';
+     const automatic=()=>d.autoAt?`Đã chạm ngưỡng tự động ${percent(d.autoShare)} lúc <b>${date(d.autoAt)}</b>. ${d.active?'Nếu bạn tắt, chế độ sẽ không tự bật lại cho đến khi hạn mức được đặt lại.':'Chế độ sẽ không tự bật lại cho đến khi hạn mức được đặt lại. Bạn vẫn bật bằng tay được.'}`:
+       `Tự động bật khi một trong ba mức sử dụng chạm <b>${percent(d.autoShare)}</b> hạn mức ngày.`;
      function paint(message=''){
        content.innerHTML=`<section class="admin-detail emergency-switch">
          <span class="admin-state ${d.active?'blocked':'offline'}">${d.active?'Đang bật':'Đang tắt'}</span>
          <p>${d.active?'Chỉ admin và các tài khoản ngoại lệ dùng được máy chủ. Những người khác, kể cả khách, đang ở chế độ offline.':'Bật khi Cloudflare sắp hết hạn mức miễn phí. Mọi người, kể cả khách, sẽ chuyển sang chế độ offline, trừ admin và các tài khoản ngoại lệ.'}</p>
          <p>${d.active?'Tự tắt':'Nếu bật bây giờ, chế độ sẽ tự tắt'} lúc <b>${date(d.until)}</b>, khi hạn mức được đặt lại.</p>
+         <p>${automatic()}</p>
          <button id="emergency-toggle" class="${d.active?'p':'block-action'}">${d.active?'Tắt chế độ khẩn cấp':'Bật chế độ khẩn cấp'}</button>
        </section>
        <p role="status">${esc(message)}</p>
+       <h3>Đã dùng hôm nay</h3>
+       ${usage()}
        <h3>Tài khoản ngoại lệ (${d.exempt.length})</h3>
        <div class="admin-list">${d.exempt.map(p=>row(p,false)).join('')||'<p class="admin-empty">Chưa có tài khoản ngoại lệ. Tài khoản admin luôn dùng được.</p>'}</div>
        <h3>Thêm ngoại lệ</h3>
