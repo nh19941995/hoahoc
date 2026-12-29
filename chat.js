@@ -2,6 +2,7 @@ import {icon} from './study.js';
 import {avatarMarkup} from './avatars.js';
 import {currentUser} from './cloud.js';
 import {registerVisit} from './devices.js';
+import {apiFetch,isOffline,offlineMessage} from './offline.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const time=t=>new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
@@ -13,7 +14,7 @@ let root,panel,toggle,count,chooseLearner,viewer,admin,state,timer;
 async function request(s,query='',data){
  const headers={'Content-Type':'application/json','X-Chat-Viewer':s.viewer};
  if(s.thread&&!s.closed)headers['X-Chat-Thread']=s.thread;
- const r=await fetch('/api/chat'+query,{headers,credentials:'same-origin',cache:'no-store',
+ const r=await apiFetch('/api/chat'+query,{headers,credentials:'same-origin',cache:'no-store',
    method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(15000)});
  const result=await r.json();
  if(!r.ok)throw Object.assign(new Error(result.error),{status:r.status});
@@ -32,7 +33,11 @@ export function initChat(choose){
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();minimize();toggle.focus();}});
  window.addEventListener('quiz-account-changed',resetIdentity);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else refresh(state);});
- window.addEventListener('online',()=>refresh(state));
+ window.addEventListener('quiz-offline',()=>{
+   clearTimeout(timer);
+   if(state?.status&&!state.closed)state.status.textContent='Trò chuyện cần kết nối mạng.';
+ });
+ window.addEventListener('quiz-reconnected',()=>refresh(state));
  // Wait for the initial session lookup before checking the guest inbox.
  root.hidden=true;
 }
@@ -91,7 +96,7 @@ function failure(s,e){
    panel.querySelector('header small').textContent='';
    s.last=0;s.ready=false;s.html=null;
  }
- s.status.textContent=e.status?e.message:'Chưa kết nối được. Đang thử lại…';
+ s.status.textContent=isOffline()?offlineMessage:e.status?e.message:'Chưa kết nối được. Đang thử lại…';
 }
 
 export function openChat(thread='',offset=0){
@@ -134,6 +139,7 @@ export function openChat(thread='',offset=0){
 
 async function refresh(s){
  if(!s||s!==state||document.hidden)return;
+ if(isOffline()){if(!s.closed)s.status.textContent='Trò chuyện cần kết nối mạng.';return;}
  if(getComputedStyle(root).display==='none'){schedule(s,5000);return;}
  if(s.loading){s.again=true;return;}
  s.loading=true;

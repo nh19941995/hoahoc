@@ -4,6 +4,14 @@
 
 Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh, Vật lý đại cương – Lý sinh và Sinh học đại cương và Di truyền. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ luôn được lưu trong trình duyệt bằng localStorage. Có thể vào học không đăng nhập; đăng nhập Google để tự động đồng bộ qua Cloudflare Workers + D1.
 
+## Học ngoại tuyến
+
+Mở trang một lần khi có mạng bằng trình duyệt hỗ trợ Service Worker. Trong **Cá nhân**, đợi thông báo đã tải các môn học. Khi mất mạng hoặc Cloudflare tạm hết hạn mức, mở lại đúng địa chỉ trong cùng trình duyệt. Bạn vẫn luyện tập, thi thử, tra cứu và xem tiến độ trên máy được. Xóa dữ liệu trang web có thể làm mất bản ngoại tuyến và tiến độ chưa đồng bộ.
+
+Khi dịch vụ trở lại, web kiểm tra lại phiên trước khi đồng bộ. Nếu phiên đã hết hạn, đăng nhập lại đúng tài khoản. Có thể dùng **Thử kết nối** để kiểm tra ngay. Đăng nhập, bảng xếp hạng, PvP, tin nhắn và các chức năng quản trị cần có mạng và máy chủ hoạt động.
+
+Lệnh `pnpm build` tạo `dist/sw.js` từ danh sách tài nguyên công khai. Khi tệp thay đổi, trình duyệt tải bản mới vào bộ nhớ đệm riêng. Nếu một tệp bị thiếu hoặc sai phiên bản, bản cũ vẫn hoạt động. Service Worker không lưu phản hồi API.
+
 ## Đăng nhập và sao lưu tự động
 
 Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google được yêu cầu hiển thị tiếng Việt; màn hình chọn tài khoản do Google quản lý có thể theo ngôn ngữ tài khoản/trình duyệt.

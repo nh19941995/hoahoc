@@ -1,7 +1,9 @@
-import { mkdir, cp, copyFile, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, cp, copyFile, readFile, writeFile, readdir } from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 // Explicit allowlist: never publish backend source, credentials, or dependencies.
 await mkdir('dist', { recursive: true });
-for (const file of ['index.html', 'interface.css', 'study.css', 'study.js', 'lookup.js', 'attempt.js', 'book.svg', 'cloud.js', 'progress.js', 'sync-progress.js', 'retention.js', 'sm2.js', 'answers.js', 'question-map.js', 'devices.js', 'community.js', 'chat.js', 'chat.css', 'theme.css', 'icon.svg', 'friends.js', 'game.js', 'avatars.js', 'privacy.html', '_headers']) {
+const files=['index.html', 'interface.css', 'study.css', 'study.js', 'lookup.js', 'attempt.js', 'book.svg', 'cloud.js', 'offline.js', 'progress.js', 'sync-progress.js', 'retention.js', 'sm2.js', 'answers.js', 'question-map.js', 'devices.js', 'community.js', 'chat.js', 'chat.css', 'theme.css', 'icon.svg', 'friends.js', 'game.js', 'avatars.js', 'privacy.html', '_headers'];
+for (const file of files) {
   await copyFile(file, `dist/${file}`);
 }
 for (const dir of ['mon-hoc', 'am-thanh', 'avatars']) await cp(dir, `dist/${dir}`, { recursive: true });
@@ -29,3 +31,28 @@ for(const name of names){
 }
 await writeFile('dist/icons.svg','<svg xmlns="http://www.w3.org/2000/svg">'+symbols+'</svg>');
 await import('./subject-pages.mjs');
+
+// Build a version for the exact public files, including question-only updates.
+const template=await readFile('scripts/offline-worker.js','utf8');
+const hash=createHash('sha256').update(template);
+const assets=files.filter(file=>file!=='_headers').concat('icons.svg','fonts/type.css','mon-hoc/danh-sach.json');
+for(const name of JSON.parse(await readFile('dist/mon-hoc/danh-sach.json','utf8')))assets.push('mon-hoc/'+name);
+for(const dir of ['avatars','am-thanh','fonts/files']){
+  for(const name of await readdir(dir==='fonts/files'?'dist/'+dir:dir)){
+    if(/\.(svg|wav|woff2)$/.test(name))assets.push(dir+'/'+name);
+  }
+}
+for(const [,path] of (await readFile('dist/sitemap.xml','utf8')).matchAll(/<loc>https:\/\/[^/]+\/(on-tap\/[^/]+\/)<\/loc>/g)){
+  assets.push(path+'index.html');
+}
+const manifest={};
+for(const file of assets.sort()){
+  const data=await readFile('dist/'+file);
+  const url=('/'+file).replace(/\/index\.html$/,'/').replace(/^\/privacy\.html$/,'/privacy');
+  hash.update(url).update(data);
+  // Cloudflare may insert analytics in HTML. Verify the other assets byte for byte.
+  manifest[encodeURI(url)]=file.endsWith('.html')?null:createHash('sha256').update(data).digest('hex');
+}
+await writeFile('dist/sw.js',`const version=${JSON.stringify(hash.digest('hex').slice(0,20))};
+const manifest=${JSON.stringify(manifest)};
+${template}`);

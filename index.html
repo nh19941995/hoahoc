@@ -100,6 +100,10 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
+<aside id="offline-bar" hidden>
+ <span role="status"><b>Đang học ngoại tuyến</b> Lưu tiến độ trên máy</span>
+ <button type="button" id="offline-retry">Thử kết nối</button>
+</aside>
 <main id="login-gate">
  <div class="welcome">
   <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ui-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="icons.svg#book-open"/></svg></span><span>Góc ôn tập <small>Cao đẳng Y tế Hà Tĩnh</small></span></div>
@@ -115,6 +119,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 </main>
 <main id="app" hidden inert></main>
 <script type="module">
+import {prepareOffline,showCacheStatus} from './offline.js';
 import {icon, subjectIcon, navigation, bindNav, appearance, appearancePanel, activity} from './study.js';
 import {mountAttempt, mountReview, closePrompt} from './attempt.js';
 import {mountLookup} from './lookup.js';
@@ -634,7 +639,7 @@ function settings(msg){
   attempt=null;screen="set";
   const c=cfg(),g=id=>document.getElementById(id);
   let h=dashboardStart(streakDays(),"account")+`<div class="level-line"><h1>Cá nhân</h1><button id="sBack">Quay lại</button></div>`;
-  h+=`<div data-member></div><nav class="community-menu" data-community-menu="personal"></nav><section id="cloud-settings"></section>`;
+  h+=`<div data-member></div><nav class="community-menu" data-community-menu="personal"></nav><section id="cloud-settings"></section><p class="mut" id="offline-ready" role="status"></p>`;
   const subjectInfo=subjectNotes(SUBJ[cur].d,true);
   if(subjectInfo)h+=`<h2>Tài liệu · ${esc(SUBJ[cur].title)}</h2>`+subjectInfo;
   if(msg)h+=`<div class="card">${esc(msg)}</div>`;
@@ -651,6 +656,7 @@ function settings(msg){
   h+=`<h2>Sao lưu tiến độ</h2><div class="card"><div class="mut">Muốn dùng ở thiết bị khác: Xuất dữ liệu, sao chép, rồi dán vào thiết bị kia và bấm Nhập dữ liệu.</div><textarea id="bk" placeholder="Dán dữ liệu tiến độ vào đây để nhập"></textarea><div class="row" style="margin-top:8px"><button id="ex">Xuất dữ liệu</button><button id="im">Nhập dữ liệu</button><button id="rs">Xóa toàn bộ tiến độ</button></div></div>`;
   mountDashboard(h+"</div></div>");
   g("cloud-settings").after(appearancePanel(c,displayOption));
+  showCacheStatus();
   cloudModule?.mount(g("cloud-settings"));
   g("sBack").onclick=()=>{
     if(pageHashes[tab]&&history.state?.from===tab)history.back();
@@ -681,7 +687,7 @@ async function boot(){
   $.innerHTML='<div class="card">Đang nạp dữ liệu các môn...</div>';
   let names=[];
   try{const r=await fetch("mon-hoc/danh-sach.json",{cache:"no-store"});if(r.ok){const l=await r.json();if(Array.isArray(l))names=l.map(String)}}catch(e){}
-  try{const r=await fetch("mon-hoc/",{cache:"no-store"});if(r.ok){const t=await r.text();[...t.matchAll(/href="([^"?#]+\.json)"/gi)].forEach(m=>names.push(decodeURIComponent(m[1]).split("/").pop()))}}catch(e){}
+  if(!names.length)try{const r=await fetch("mon-hoc/",{cache:"no-store"});if(r.ok){const t=await r.text();[...t.matchAll(/href="([^"?#]+\.json)"/gi)].forEach(m=>names.push(decodeURIComponent(m[1]).split("/").pop()))}}catch(e){}
   names=[...new Set(names)].filter(n=>n&&n!=="danh-sach.json");
   const res=await Promise.all(names.map(async n=>{
     try{const r=await fetch("mon-hoc/"+encodeURIComponent(n),{cache:"no-store"});if(!r.ok)throw "không tìm thấy file";const d=await r.json();check(d);return d}
@@ -702,6 +708,7 @@ async function boot(){
   else SUBJ.length?home(m):empty(m);
 }
 initCommunity({login:()=>openTab('account'),navigate:openTab,lookup:id=>BY[id]});
+void prepareOffline();
 boot().then(async()=>{
   try {
     cloudModule=await import('./cloud.js');

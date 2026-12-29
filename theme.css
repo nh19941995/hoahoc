@@ -344,6 +344,21 @@ main.quiz-screen.in-progress{padding-bottom:32px}
 
 .dashboard .site-header .brand small{color:inherit;opacity:.88}
 .header-tools .streak{white-space:nowrap}
+#offline-bar:not([hidden]){
+ display:flex;gap:12px;justify-content:center;align-items:center;
+ padding:9px 14px;background:light-dark(#fff2cf,#45381c);color:light-dark(#684507,#ffe9b3);
+ font-size:13px;line-height:1.5
+}
+#offline-bar button{background:transparent;color:inherit;white-space:nowrap;border:1px solid currentColor;
+ min-height:34px;font-size:13px;padding:5px 10px;border-radius:10px}
+#offline-bar b{margin-right:8px}
+@media(max-width:600px){
+ #offline-bar:not([hidden]){justify-content:space-between}
+ #offline-bar b{display:block;margin:0}
+}
+@media(min-width:940px){#offline-bar:has(~.dashboard:not([hidden])){margin-left:236px}}
+[data-offline] .chat-ball,[data-offline] .save-label{display:none!important}
+#offline-ready{font-size:13px;margin:10px 0}
 @media(max-width:360px){
  .site-header .streak{padding:6px 8px}
  .site-header .streak .ui-icon{display:none}

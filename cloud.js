@@ -1,6 +1,7 @@
 import {checkRetention} from './retention.js';
 import { progress } from './progress.js';
 import {mergeProgress} from './sync-progress.js';
+import {apiFetch,isOffline,setOffline,offlineMessage} from './offline.js';
 const META='quiz-cloud-modified-v1', UNDO='quiz-cloud-before-restore-v1';
 let app, host, config, user, busy=false, generation=0, timer, status='Chưa đăng nhập · tiến độ lưu trên máy', lastAt=null;
 let offset=0, modified=0;
@@ -22,8 +23,8 @@ function changed(event) {
   }else schedule();
 }
 function schedule(delay=15000) {clearTimeout(timer); if(user) timer=setTimeout(sync,delay);}
-async function request(path, options={}) {
-  const r=await fetch('/api/'+path,{...options,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json',...options.headers}});
+async function request(path, options={},probe=false) {
+  const r=await apiFetch('/api/'+path,{...options,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json',...options.headers}},probe);
   const data=await r.json();
   if(!r.ok) {const e=new Error(data.error || 'Không kết nối được cloud.');e.status=r.status;e.code=data.code;throw e;}
   return data;
@@ -33,6 +34,7 @@ function render() {
   const gate=document.getElementById('login-gate'), main=document.getElementById('app');
   if(gate && main) {
     if(user)delete main.dataset.guest;
+    else if(isOffline())main.dataset.guest='true';
     const allowed=!!user || main.dataset.guest==='true';
     if(gate.hidden!==allowed)scrollTo(0,0);
     gate.hidden=allowed; main.hidden=!allowed; main.inert=!allowed;
@@ -52,7 +54,7 @@ function render() {
   ${user?'<div class="row" style="margin-top:12px"><button id="cloud-undo">Gộp tiến độ từ bản dự phòng trên máy</button><button hidden id="cloud-legacy">Gộp bản dự phòng từ phiên bản cũ</button></div>':''}
   ${!user && !config?.enabled?'<button id="cloud-retry">Thử lại kết nối</button>':''}
   <p class="mut">Tự đồng bộ ngay khi nộp bài. Các thay đổi khác được lưu sau khoảng 15 giây. Khi mất mạng, bạn vẫn học và lưu trên máy; web sẽ thử lại khi có mạng. Sau 3 tháng không nộp bài, tiến độ của môn đó sẽ bị xóa. Môn tự nhập chỉ có trên thiết bị đã nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`;
-  host.querySelector('#cloud-sync')?.addEventListener('click',()=>sync());
+  host.querySelector('#cloud-sync')?.addEventListener('click',()=>resume());
   host.querySelector('#cloud-logout')?.addEventListener('click',()=>logout());
   host.querySelector('#cloud-delete')?.addEventListener('click',async()=>{
     if(!confirm('Xóa bản tiến độ trên cloud và đăng xuất? Tiến độ trên máy vẫn được giữ.')) return;
@@ -61,7 +63,7 @@ function render() {
     catch(e){status=e.message;}finally{busy=false;render();}
   });
   host.querySelector('#cloud-login')?.addEventListener('click',login);
-  host.querySelector('#cloud-retry')?.addEventListener('click',()=>location.reload());
+  host.querySelector('#cloud-retry')?.addEventListener('click',()=>connect());
   const legacy=host.querySelector('#cloud-legacy');
   try{if(legacy)legacy.hidden=!localStorage.getItem(UNDO);}catch{}
   legacy?.addEventListener('click',()=>recover(true));
@@ -125,7 +127,7 @@ export function waitForSubmission(){
 }
 function sync(){
   if(!user||busy)return inFlight;
-  if(!navigator.onLine){status='Đã lưu trên máy · Chờ có mạng';render();return;}
+  if(isOffline()||!navigator.onLine){status=offlineMessage;render();return;}
   busy=true;
   inFlight=runSync(generation,user.userId).finally(()=>{
     busy=false;inFlight=null;render();
@@ -179,6 +181,7 @@ async function runSync(run,id){
   }catch(e){
     if(!active())return;
     if(e.status===401||e.code==='BLOCKED'){user=null;status=e.code==='BLOCKED'?e.message:'Phiên đăng nhập hết hạn. Vào Cài đặt để đăng nhập lại; tiến độ vẫn lưu trên máy.';}
+    else if(isOffline())status=offlineMessage;
     else {status='Chưa đồng bộ · '+e.message;schedule(60000);}
   }
 }
@@ -192,20 +195,60 @@ export async function apiRequest(path,options={}){
   }
 }
 export function updateProfile(profile){user=profile;render();}
+let connecting=false,delay=60000,retryAt=0;
+function resume(){
+  return isOffline()?connect():sync();
+}
+async function connect(){
+  if(connecting||busy)return;
+  if(!navigator.onLine){setOffline(true);status=offlineMessage;render();return;}
+  connecting=true;
+  const retry=document.getElementById('offline-retry');
+  retry.disabled=true;retry.textContent='Đang thử…';
+  const recovering=isOffline();
+  try{
+    const started=Date.now();config=await request('config',{},true);
+    offset=Math.round(config.serverTime-(started+Date.now())/2);if(!Number.isFinite(offset))offset=0;
+    if(!config.enabled){status='Sao lưu cloud đang chờ cấu hình. Tiến độ vẫn lưu trên máy.';return;}
+    // Revalidate the cookie before any work saved offline can be uploaded.
+    let verified=null;
+    try{verified=await request('session',{},true);}
+    catch(e){if(e.status!==401)throw e;}
+    if(recovering){
+      // Config can still succeed when D1 is out of quota, even for guests.
+      await request('visit',{method:'POST',body:'{}'},true);
+    }
+    if(user?.userId!==verified?.userId)generation++;
+    user=verified;setOffline(false);
+    if(user)await sync();
+    else status='Chưa đăng nhập · tiến độ lưu trên máy';
+    if(!isOffline()&&recovering)window.dispatchEvent(new Event('quiz-reconnected'));
+  }catch(e){
+    if(e.code==='BLOCKED'){user=null;status=e.message;setOffline(false);}
+    else {setOffline(true);status=offlineMessage;}
+  }finally{
+    if(isOffline()){
+      retryAt=Date.now()+delay;delay=Math.min(delay*2,15*60000);
+    }else{delay=60000;retryAt=0;}
+    connecting=false;
+    retry.disabled=false;retry.textContent='Thử kết nối';
+    render();
+  }
+}
 export async function init(adapter) {
   app=adapter;
   window.addEventListener('quiz-progress-changed',changed);
   // Old installations have no edit timestamp. Preserve progress as the initial local version.
   if(!modified && Object.keys(app.snapshot().stats || {}).length)changed();
   lastSnapshot=JSON.stringify(app.snapshot());
-  try {
-    const started=Date.now();config=await request('config');
-    offset=Math.round(config.serverTime-(started+Date.now())/2);if(!Number.isFinite(offset))offset=0;
-    if(!config.enabled){status='Sao lưu cloud đang chờ cấu hình. Tiến độ vẫn lưu trên máy.';render();return;}
-    try {user=await request('session');await sync();}catch(e){if(e.status!==401)status=e.message;}
-  }catch{status='Chưa kết nối cloud · tiến độ vẫn lưu trên máy';}
-  render();
-  window.addEventListener('online',()=>sync());
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();});
-  setInterval(()=>{if(document.visibilityState==='visible')sync();},60000);
+  window.addEventListener('quiz-offline',()=>{status=offlineMessage;render();});
+  window.addEventListener('offline',()=>setOffline(true));
+  window.addEventListener('online',resume);
+  document.getElementById('offline-retry').onclick=connect;
+  const whenVisible=()=>{
+    if(!document.hidden&&navigator.onLine&&Date.now()>=retryAt)void resume();
+  };
+  document.addEventListener('visibilitychange',whenVisible);
+  setInterval(whenVisible,60000);
+  await connect();
 }

@@ -12,7 +12,7 @@ export function initFriends({profile,login}){
  editProfile=profile;loginAction=login;
  window.addEventListener('quiz-account-changed',()=>{const uid=currentUser()?.userId||'';if(uid!==beatUser){lastBeat=0;beatUser=uid;dialog?.close()}void heartbeat()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void heartbeat()});
- window.addEventListener('online',()=>void heartbeat());setInterval(heartbeat,120000);void heartbeat();
+ window.addEventListener('quiz-reconnected',()=>void heartbeat());setInterval(heartbeat,120000);void heartbeat();
 }
 export async function openFriends(){
  if(!dialog){dialog=document.createElement('dialog');dialog.className='community-dialog friends-dialog';dialog.setAttribute('aria-labelledby','friends-title');dialog.innerHTML='<header><h2 id="friends-title">Bạn bè</h2><button aria-label="Đóng bạn bè">✕</button></header><div id="friends-content"></div>';document.body.append(dialog);content=dialog.querySelector('#friends-content');dialog.querySelector('header button').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{version++;clearTimeout(pollTimer)})}

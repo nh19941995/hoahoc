@@ -1,4 +1,5 @@
 import {questionMap} from './question-map.js';
+import {isOffline} from './offline.js';
 import { validSelection, selected, hasChoice, toggleChoice, answerLabel } from './answers.js';
 import {currentUser,apiRequest,updateProfile} from './cloud.js';
 import {avatars,avatarMarkup} from './avatars.js';
@@ -28,7 +29,7 @@ export function initGame({login}){
    accountId=uid;wallet=null;if(dialog?.open)dialog.close();stop();
    if(uid)refreshWallet().then(()=>retryStudy(false)).catch(()=>{});
  });
- window.addEventListener('online',()=>retryStudy(false));
+ window.addEventListener('quiz-reconnected',()=>retryStudy(false));
 }
 function pendingKey(){return 'quiz-study-pending:'+currentUser()?.userId;}
 export async function recordStudy(session){
@@ -37,7 +38,7 @@ export async function recordStudy(session){
  if(!answers.length){notify('Chọn đáp án và hoàn thành một bài để nhận coin streak.');return;}
  const input={day:day(),answers};
  try{localStorage.setItem(pendingKey(),JSON.stringify(input));}catch{}
- await retryStudy(true);
+ if(!isOffline())await retryStudy(true);
 }
 async function retryStudy(showError){
  if(!currentUser())return;
