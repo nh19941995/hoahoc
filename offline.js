@@ -33,6 +33,7 @@ function showEmergency(on){
   offlineMessage=on?'Đang ở chế độ offline vì hết hạn mức. Tiến độ được lưu trên máy.':defaultMessage;
   bar.innerHTML=on?'<b>Đang offline vì hết hạn mức</b> Vui lòng đừng tải lại trang':'<b>Đang học ngoại tuyến</b> Lưu tiến độ trên máy';
   notice.hidden=!on;
+  window.dispatchEvent(new Event('quiz-emergency'));
   if(!on)return;
   document.getElementById('quota-warning').hidden=true;
   const end=new Date(emergencyEnd);
