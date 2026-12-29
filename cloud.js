@@ -1,7 +1,7 @@
 import {checkRetention} from './retention.js';
 import { progress } from './progress.js';
 import {mergeProgress} from './sync-progress.js';
-import {apiFetch,isOffline,setOffline,offlineMessage} from './offline.js';
+import {apiFetch,isOffline,setOffline,offlineMessage,enterEmergency,emergencyUntil} from './offline.js';
 const META='quiz-cloud-modified-v1', UNDO='quiz-cloud-before-restore-v1';
 let app, host, config, user, busy=false, generation=0, timer, status='Chưa đăng nhập · tiến độ lưu trên máy', lastAt=null;
 let offset=0, modified=0;
@@ -97,7 +97,14 @@ async function login() {
     await gis;
     if(!host?.isConnected)return;
     google.accounts.id.initialize({client_id:config.clientId,auto_select:false,callback:async result=>{
-      try {user=await request('session',{method:'POST',headers:{Authorization:'Bearer '+result.credential}});generation++;await sync();}
+      try {
+        // An admin or exempt account can sign in while this tab is offline.
+        const recovering=isOffline();
+        user=await request('session',{method:'POST',headers:{Authorization:'Bearer '+result.credential}},true);
+        generation++;setOffline(false);delay=60000;retryAt=0;
+        await sync();
+        if(recovering&&!isOffline())window.dispatchEvent(new Event('quiz-reconnected'));
+      }
       catch(e){user=null;status=e.message;render();}
     }});
     host.querySelector('#cloud-login').hidden=true;
@@ -201,6 +208,7 @@ function resume(){
 }
 async function connect(){
   if(connecting||busy)return;
+  if(emergencyUntil()&&document.getElementById('offline-retry').disabled)return;
   if(!navigator.onLine){setOffline(true);status=offlineMessage;render();return;}
   connecting=true;
   const retry=document.getElementById('offline-retry');
@@ -209,6 +217,7 @@ async function connect(){
   try{
     const started=Date.now();config=await request('config',{},true);
     offset=Math.round(config.serverTime-(started+Date.now())/2);if(!Number.isFinite(offset))offset=0;
+    if(config.emergency){enterEmergency(config.emergency);throw new Error(offlineMessage);}
     if(!config.enabled){status='Sao lưu cloud đang chờ cấu hình. Tiến độ vẫn lưu trên máy.';return;}
     // Revalidate the cookie before any work saved offline can be uploaded.
     let verified=null;
@@ -227,11 +236,15 @@ async function connect(){
     if(e.code==='BLOCKED'){user=null;status=e.message;setOffline(false);}
     else {setOffline(true);status=offlineMessage;}
   }finally{
-    if(isOffline()){
+    const emergency=emergencyUntil();
+    if(emergency){/* The quiz-offline handler has set the next attempt. */}
+    else if(isOffline()){
       retryAt=Date.now()+delay;delay=Math.min(delay*2,15*60000);
     }else{delay=60000;retryAt=0;}
     connecting=false;
-    retry.disabled=false;retry.textContent='Thử kết nối';
+    // Repeated presses would spend the quota this mode is meant to save.
+    retry.disabled=!!emergency;retry.textContent='Thử kết nối';
+    if(emergency)setTimeout(()=>{retry.disabled=false;},60000);
     render();
   }
 }
@@ -241,9 +254,14 @@ export async function init(adapter) {
   // Old installations have no edit timestamp. Preserve progress as the initial local version.
   if(!modified && Object.keys(app.snapshot().stats || {}).length)changed();
   lastSnapshot=JSON.stringify(app.snapshot());
-  window.addEventListener('quiz-offline',()=>{status=offlineMessage;render();});
+  window.addEventListener('quiz-offline',()=>{
+    const until=emergencyUntil();
+    // Spread the reconnects so every open tab does not return at once.
+    if(until){delay=60000;retryAt=until+Math.random()*300000;}
+    status=offlineMessage;render();
+  });
   window.addEventListener('offline',()=>setOffline(true));
-  window.addEventListener('online',resume);
+  window.addEventListener('online',()=>{if(!emergencyUntil())void resume();});
   document.getElementById('offline-retry').onclick=connect;
   const whenVisible=()=>{
     if(!document.hidden&&navigator.onLine&&Date.now()>=retryAt)void resume();

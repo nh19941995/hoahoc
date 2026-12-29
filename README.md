@@ -18,6 +18,12 @@ Khi web dùng đến 90% của một trong ba hạn mức miễn phí hằng ng�
 
 Worker và Pages dùng chung Durable Object SQLite `DailyUsage`. Khi cài lần đầu, triển khai `pnpm deploy` trước `pnpm deploy:pages`. Bộ đếm chỉ lưu số tổng của ngày, tính lượt gọi API và tác vụ định kỳ, cộng số dòng do D1 trả về rồi dừng cộng khi chạm ngưỡng. Số liệu có thể lệch so với toàn tài khoản nếu có dự án khác, thao tác D1 ngoài web hoặc lỗi đo lường. Có thể khởi tạo ngày đầu qua biến Worker `USAGE_START` dạng `YYYY-MM-DD,lượt_gọi,dòng_đọc,dòng_ghi`, chỉ áp dụng khi chưa có dữ liệu.
 
+### Chế độ khẩn cấp
+
+Admin mở **Quản trị → Chế độ khẩn cấp** để dành phần hạn mức còn lại cho admin và các tài khoản ngoại lệ. Có thể chọn sẵn danh sách ngoại lệ trước khi bật. Mọi người khác, kể cả khách, bị chặn ở máy chủ và thấy thông báo offline. Trang đang mở vẫn học được và lưu trên máy. Trình duyệt ngừng gửi yêu cầu định kỳ, rồi tự kết nối lại trong khoảng 5 phút sau khi chế độ hết hạn. Nút **Thử kết nối** dùng được mỗi phút một lần, để người vừa được thêm vào ngoại lệ quay lại ngay.
+
+Chế độ tự tắt lúc 00:00 UTC (07:00 giờ Việt Nam), khi Cloudflare đặt lại hạn mức. Đổi giờ bằng `RESET_HOUR_UTC` trong `backend/emergency.mjs`. Mỗi phiên bản máy chủ đọc trạng thái từ D1 tối đa 30 giây một lần, nên việc bật, tắt hoặc sửa ngoại lệ có độ trễ khoảng 30 giây. Áp dụng migration `0017_emergency_mode.sql` trước khi triển khai.
+
 ## Đăng nhập và sao lưu tự động
 
 Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google được yêu cầu hiển thị tiếng Việt; màn hình chọn tài khoản do Google quản lý có thể theo ngôn ngữ tài khoản/trình duyệt.

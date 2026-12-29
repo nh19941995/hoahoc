@@ -4,17 +4,19 @@ import { friends } from './friends.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { progress, MAX_BYTES } from '../progress.js';
 import { mergeProgress } from '../sync-progress.js';
-import { community, publicSession } from './community.mjs';
+import { community, publicSession, isAdmin } from './community.mjs';
 import { game } from './game.mjs';
 import { chat,adminChats } from './chat.mjs';
 import {checkRetention} from '../retention.js';
 import {sweep} from './retention.mjs';
 import {withUsage} from './quota.mjs';
+import {emergencyState,emergencyAccess,emergencyDetails,emergencyResponse,adminEmergency} from './emergency.mjs';
 export {DailyUsage} from './quota.mjs';
 const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'}});
 const hash = async token => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
 const cookieName = '__Host-quiz-session';
+const sessionToken = request => (request.headers.get('cookie') || '').split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
 function sessionCookie(value, age) {return `${cookieName}=${value}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${age}`;}
 export async function verify(token, clientId, jwks = keys) {
   const {payload} = await jwtVerify(token, jwks, {
@@ -49,8 +51,19 @@ async function handleApi(request, env, authenticate) {
   const origin = request.headers.get('origin');
   if ((origin && origin !== url.origin) || request.headers.get('sec-fetch-site') === 'cross-site') return json({error:'Nguồn yêu cầu không hợp lệ.'},403);
   if (!['GET','HEAD'].includes(request.method) && origin !== url.origin) return json({error:'Nguồn yêu cầu không hợp lệ.'},403);
-  if (path === '/api/config' && request.method === 'GET') return json({clientId:env.GOOGLE_CLIENT_ID || '', enabled:!!(env.GOOGLE_CLIENT_ID && env.DB), serverTime:Date.now()});
+  const emergency = await emergencyState(env.DB);
+  // Guests learn about emergency mode here and need no second request.
+  // Accounts continue to /api/session, which knows who is exempt.
+  if (path === '/api/config' && request.method === 'GET') return json({clientId:env.GOOGLE_CLIENT_ID || '', enabled:!!(env.GOOGLE_CLIENT_ID && env.DB), serverTime:Date.now(),
+    ...(emergency.active && !sessionToken(request) ? {emergency:emergencyDetails(emergency)} : {})});
   if (!env.GOOGLE_CLIENT_ID || !env.DB) return json({error:'Sao lưu cloud chưa được cấu hình.'},503);
+  if (emergency.active && !(path === '/api/session' && request.method === 'POST')) {
+    const token = sessionToken(request);
+    let allowed;
+    try { allowed = await emergencyAccess(env, emergency, /^[a-f0-9]{64}$/.test(token || '') ? await hash(token) : null); }
+    catch { return json({error:'Cloud tạm thời không khả dụng hoặc đã hết hạn mức miễn phí. Tiến độ trên máy vẫn được giữ.'},503); }
+    if (!allowed) return emergencyResponse(emergency);
+  }
   if(path==='/api/leaderboard'||path==='/api/visitor-progress'){try{return path==='/api/leaderboard'?await leaderboard(request,env):await guestProgress(request,env,body)}catch{return json({error:'Bảng xếp hạng tạm thời không khả dụng.'},503)}}
   if(path==='/api/visit'){try{return await recordVisit(request,env)}catch{return json({error:'Thống kê tạm thời không khả dụng.'},503)}}
   if (path === '/api/session' && request.method === 'POST') {
@@ -59,6 +72,9 @@ async function handleApi(request, env, authenticate) {
   let user;
   try { user = await authenticate(bearer.slice(7),env.GOOGLE_CLIENT_ID); }
   catch {return json({error:'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Hãy đăng nhập lại.'},401);}
+  // The admin can always sign in, including on a new browser, to turn this off.
+  const admin = isAdmin({email:String(user.email || ''),email_verified:user.email_verified === true ? 1 : 0},env);
+  if (emergency.active && !admin && !emergency.exempt.has(user.sub)) return emergencyResponse(emergency);
     try {
       await env.DB.prepare('INSERT INTO profiles(user_id,email,email_verified,created_at) VALUES (?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET email=excluded.email,email_verified=excluded.email_verified').bind(user.sub,String(user.email||'').slice(0,320),user.email_verified===true?1:0,Date.now()).run();
       const profile=await env.DB.prepare('SELECT * FROM profiles WHERE user_id=?').bind(user.sub).first();
@@ -74,7 +90,7 @@ async function handleApi(request, env, authenticate) {
     } catch {return json({error:'Chưa thể đăng nhập. Hãy thử lại sau.'},503);}
   }
   try {
-    const token = (request.headers.get('cookie') || '').split(';').map(v=>v.trim()).find(v=>v.startsWith(cookieName+'='))?.slice(cookieName.length+1);
+    const token = sessionToken(request);
     if (path==='/api/chat'&&!token)return await chat(request,env,null,body);
     if (!token || !/^[a-f0-9]{64}$/.test(token)) return json({error:'Hãy đăng nhập Google để sao lưu.'},401);
     const tokenHash = await hash(token);
@@ -95,6 +111,7 @@ async function handleApi(request, env, authenticate) {
     }
     if(path==='/api/chat')return await chat(request,env,profile,body);
     if(path==='/api/admin/chats')return await adminChats(request,env,profile);
+    if(path==='/api/admin/emergency')return await adminEmergency(request,env,profile,body);
     if(path==='/api/admin/devices')return await listDevices(request,env,profile);
     if(path==='/api/friends'||path.startsWith('/api/friends/'))return await friends(request,env,profile,body,tokenHash);
     if(path.startsWith('/api/game/'))return await game(request,env,profile,body);

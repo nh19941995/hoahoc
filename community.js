@@ -349,14 +349,16 @@ const adminIcons=[
  'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-4',
  'M3 5h18v14H3z M3 6l9 7 9-7',
  'M12 17H2V4h20v5 M5 21h7 M9 17v4 M16 11h6v11h-6z',
- 'M3 3h18v14H9l-6 4z M8 8h8 M8 12h5'
+ 'M3 3h18v14H9l-6 4z M8 8h8 M8 12h5',
+ 'M12 3 2 20h20z M12 10v4 M12 17h.01'
 ];
 
 export const adminSections=[
  {hash:'#quan-tri',label:'Tài khoản và tiến độ'},
  {hash:'#quan-tri/hop-thu',label:'Hộp thư / Báo cáo'},
  {hash:'#quan-tri/thiet-bi',label:'Thiết bị truy cập'},
- {hash:'#quan-tri/tin-nhan',label:'Tin nhắn người học'}
+ {hash:'#quan-tri/tin-nhan',label:'Tin nhắn người học'},
+ {hash:'#quan-tri/khan-cap',label:'Chế độ khẩn cấp'}
 ];
 export function mountAdmin(host,active){
  const owner=currentUser();
@@ -397,7 +399,8 @@ export function mountAdmin(host,active){
  }
  function load(){
    const {list={},detail}=history.state||{};
-   if(active===3)adminConversations(list.offset,detail?.message);
+   if(active===4)adminEmergency();
+   else if(active===3)adminConversations(list.offset,detail?.message);
    else if(detail){
      if(detail.guest)adminGuestProgress(detail.id);
      else adminProgress(detail.id);
@@ -406,6 +409,45 @@ export function mountAdmin(host,active){
    else adminUsers(list.offset,list.query,list.scope);
  }
  load();
+
+ async function adminEmergency(){
+   const current=start();
+   try{
+     let d=await apiRequest('admin/emergency'),query='';
+     if(!current())return;
+     const row=(p,exempt)=>`<div class="emergency-person"><div class="admin-person">${avatarMarkup(p.avatar_id,42)}<div><b>${esc(p.display_name||'Chưa đặt tên')}</b><small>${esc(p.email)}</small></div></div>
+       <button data-user="${esc(p.user_id)}" data-exempt="${exempt}">${exempt?'Thêm':'Bỏ'}</button></div>`;
+     function paint(message=''){
+       content.innerHTML=`<section class="admin-detail emergency-switch">
+         <span class="admin-state ${d.active?'blocked':'offline'}">${d.active?'Đang bật':'Đang tắt'}</span>
+         <p>${d.active?'Chỉ admin và các tài khoản ngoại lệ dùng được máy chủ. Những người khác, kể cả khách, đang ở chế độ offline.':'Bật khi Cloudflare sắp hết hạn mức miễn phí. Mọi người, kể cả khách, sẽ chuyển sang chế độ offline, trừ admin và các tài khoản ngoại lệ.'}</p>
+         <p>${d.active?'Tự tắt':'Nếu bật bây giờ, chế độ sẽ tự tắt'} lúc <b>${date(d.until)}</b>, khi hạn mức được đặt lại.</p>
+         <button id="emergency-toggle" class="${d.active?'p':'block-action'}">${d.active?'Tắt chế độ khẩn cấp':'Bật chế độ khẩn cấp'}</button>
+       </section>
+       <p role="status">${esc(message)}</p>
+       <h3>Tài khoản ngoại lệ (${d.exempt.length})</h3>
+       <div class="admin-list">${d.exempt.map(p=>row(p,false)).join('')||'<p class="admin-empty">Chưa có tài khoản ngoại lệ. Tài khoản admin luôn dùng được.</p>'}</div>
+       <h3>Thêm ngoại lệ</h3>
+       <form class="admin-search"><input name="query" type="search" required maxlength="100" aria-label="Tìm tài khoản theo tên hoặc email" placeholder="Tên, username hoặc email" value="${esc(query)}"><button class="p">Tìm kiếm</button></form>
+       ${query?`<div class="admin-list">${d.matches.map(p=>row(p,true)).join('')||'<p class="admin-empty">Không tìm thấy tài khoản phù hợp hoặc tài khoản đã có trong danh sách.</p>'}</div>`:''}`;
+       content.querySelector('#emergency-toggle').onclick=()=>{
+         if(!d.active&&!confirm(`Bật chế độ khẩn cấp? Mọi người sẽ chuyển sang offline, trừ admin và ${d.exempt.length} tài khoản ngoại lệ.`))return;
+         void update({active:!d.active},d.active?'Đã tắt chế độ khẩn cấp.':'Đã bật chế độ khẩn cấp.');
+       };
+       content.querySelectorAll('[data-user]').forEach(b=>b.onclick=()=>{
+         query='';void update({userId:b.dataset.user,exempt:b.dataset.exempt==='true'},'Đã cập nhật danh sách ngoại lệ.');
+       });
+       content.querySelector('form').onsubmit=e=>{e.preventDefault();query=e.target.elements.query.value.trim();void update();};
+     }
+     async function update(input,message){
+       content.querySelectorAll('button').forEach(b=>{b.disabled=true;});
+       const path='admin/emergency?q='+encodeURIComponent(query);
+       try{const next=await(input?post(path,input):apiRequest(path));if(!current())return;d=next;paint(message&&message+' Các máy chủ áp dụng trong khoảng 30 giây.');}
+       catch(e){if(current())paint(e.message);}
+     }
+     paint();
+   }catch(e){if(current())error(e);}
+ }
 
  async function adminConversations(offset=0,message){
    const current=start(message?null:{offset});

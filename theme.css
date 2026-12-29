@@ -357,6 +357,21 @@ main.quiz-screen.in-progress{padding-bottom:32px}
  #offline-bar b{display:block;margin:0}
 }
 @media(min-width:940px){#offline-bar:has(~.dashboard:not([hidden])){margin-left:236px}}
+#emergency-notice:not([hidden]){
+ position:fixed;z-index:42;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));
+ width:min(500px,calc(100% - 24px));max-height:calc(100dvh - 120px);overflow:auto;
+ display:grid;gap:14px;padding:20px;border:2px solid light-dark(#cf4a3c,#e27a6d);border-radius:16px;
+ background:light-dark(#fff4f2,#3b2220);color:light-dark(#5c1c14,#ffdcd6);box-shadow:0 10px 36px #35100a40;font-size:15px;line-height:1.55
+}
+#emergency-notice strong{display:block;font-size:17px;line-height:1.4}
+#emergency-notice p{margin:8px 0 0}
+#emergency-notice button{justify-self:end}
+.emergency-switch{display:grid;gap:10px;justify-items:start}
+.emergency-switch p{margin:0}
+.emergency-person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.emergency-person+.emergency-person{border-top:1px solid var(--bd)}
+.admin-content>h3{margin:22px 0 10px}
+.admin-list>.admin-empty{margin:0;border:0}
 [data-offline] .chat-ball,[data-offline] .save-label{display:none!important}
 #offline-ready{font-size:13px;margin:10px 0}
 #quota-warning:not([hidden]){

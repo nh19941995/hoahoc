@@ -1,5 +1,6 @@
 // A working network connection doesn't guarantee that the API has quota.
-export const offlineMessage='Đang học ngoại tuyến. Tiến độ được lưu trên máy.';
+const defaultMessage='Đang học ngoại tuyến. Tiến độ được lưu trên máy.';
+export let offlineMessage=defaultMessage;
 let paused=false;
 export const isOffline=()=>paused;
 let warningDay='',warningTimer;
@@ -23,7 +24,30 @@ function showQuotaWarning(headers){
   };
   warningTimer=setTimeout(()=>{notice.hidden=true;},remaining);
 }
+// The admin can reserve the remaining quota for a few accounts. Everyone else
+// keeps studying in the open tab and sends nothing until the quota resets.
+let emergencyEnd=0;
+export const emergencyUntil=()=>emergencyEnd>Date.now()?emergencyEnd:0;
+function showEmergency(on){
+  const notice=document.getElementById('emergency-notice'),bar=document.querySelector('#offline-bar [role=status]');
+  offlineMessage=on?'Đang ở chế độ offline vì hết hạn mức. Tiến độ được lưu trên máy.':defaultMessage;
+  bar.innerHTML=on?'<b>Đang offline vì hết hạn mức</b> Vui lòng đừng tải lại trang':'<b>Đang học ngoại tuyến</b> Lưu tiến độ trên máy';
+  notice.hidden=!on;
+  if(!on)return;
+  document.getElementById('quota-warning').hidden=true;
+  const end=new Date(emergencyEnd);
+  notice.querySelector('time').textContent=end.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' ngày '+end.getDate()+'/'+(end.getMonth()+1);
+  notice.querySelectorAll('button').forEach(b=>b.onclick=()=>{notice.hidden=true;});
+}
+export function enterEmergency({retryAfter}){
+  // Use the remaining time, since the clock on this device may be wrong.
+  emergencyEnd=Date.now()+Math.min(86400000,Math.max(0,Number(retryAfter)||0));
+  showEmergency(true);
+  if(paused)window.dispatchEvent(new Event('quiz-offline'));
+  else setOffline(true);
+}
 export function setOffline(value){
+  if(emergencyEnd&&(!value||!emergencyUntil())){emergencyEnd=0;showEmergency(false);}
   if(paused===value)return;
   paused=value;
   document.documentElement.toggleAttribute('data-offline',value);
@@ -36,6 +60,10 @@ export async function apiFetch(path,options,probe=false){
   try{
     const response=await fetch(path,options);
     showQuotaWarning(response.headers);
+    if(response.status===503&&response.headers.get('content-type')?.includes('application/json')){
+      const data=await response.clone().json();
+      if(data.code==='EMERGENCY')enterEmergency(data);
+    }
     // Cloudflare may serve an HTML quota page, even with a 200 status.
     // Application limits (e.g. a 429 for rapid submissions) are JSON.
     if(response.status>=500||!response.headers.get('content-type')?.includes('application/json')){
