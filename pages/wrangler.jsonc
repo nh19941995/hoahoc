@@ -2,6 +2,9 @@
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "tronghieu",
   "pages_build_output_dir": "../dist",
+  "durable_objects": {
+    "bindings": [{"name":"USAGE","class_name":"DailyUsage","script_name":"hoahoc"}]
+  },
   "compatibility_date": "2026-12-02",
   "vars": {
     "GOOGLE_CLIENT_ID": "361700955115-9ruia4vpcoilqj3oc0fltlu7kmhut96q.apps.googleusercontent.com",

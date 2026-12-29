@@ -12,6 +12,12 @@ Khi dịch vụ trở lại, web kiểm tra lại phiên trước khi đồng b�
 
 Lệnh `pnpm build` tạo `dist/sw.js` từ danh sách tài nguyên công khai. Khi tệp thay đổi, trình duyệt tải bản mới vào bộ nhớ đệm riêng. Nếu một tệp bị thiếu hoặc sai phiên bản, bản cũ vẫn hoạt động. Service Worker không lưu phản hồi API.
 
+### Cảnh báo hạn mức Cloudflare
+
+Khi web dùng đến 90% của một trong ba hạn mức miễn phí hằng ngày (90.000 lượt gọi, 4.500.000 dòng D1 đọc hoặc 90.000 dòng D1 ghi), web nhắc người học giữ tab mở. Cảnh báo đến cùng phản hồi API kế tiếp, kể cả khi học với tư cách khách. Có thể đóng cảnh báo cho đến hết ngày trên tab đó. Bộ đếm bắt đầu ngày mới lúc 07:00 giờ Việt Nam (00:00 UTC).
+
+Worker và Pages dùng chung Durable Object SQLite `DailyUsage`. Khi cài lần đầu, triển khai `pnpm deploy` trước `pnpm deploy:pages`. Bộ đếm chỉ lưu số tổng của ngày, tính lượt gọi API và tác vụ định kỳ, cộng số dòng do D1 trả về rồi dừng cộng khi chạm ngưỡng. Số liệu có thể lệch so với toàn tài khoản nếu có dự án khác, thao tác D1 ngoài web hoặc lỗi đo lường. Có thể khởi tạo ngày đầu qua biến Worker `USAGE_START` dạng `YYYY-MM-DD,lượt_gọi,dòng_đọc,dòng_ghi`, chỉ áp dụng khi chưa có dữ liệu.
+
 ## Đăng nhập và sao lưu tự động
 
 Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google được yêu cầu hiển thị tiếng Việt; màn hình chọn tài khoản do Google quản lý có thể theo ngôn ngữ tài khoản/trình duyệt.

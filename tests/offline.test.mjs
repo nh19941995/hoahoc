@@ -60,6 +60,34 @@ test('a quota page in place of a question file cannot replace the working releas
  assert.deepEqual([...w.stores.keys()],[w.old,'unrelated']);
 });
 
+test('quota warning stays out of the way after dismissal, expires at UTC midnight and leaves study online',async t=>{
+ const button={},notice={hidden:true,querySelector:()=>button};
+ const storage=new Map();
+ globalThis.sessionStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
+ globalThis.document={getElementById:id=>id==='quota-warning'?notice:null};
+ t.after(()=>{delete globalThis.document;delete globalThis.sessionStorage;});
+ t.mock.timers.enable({apis:['setTimeout']});
+ let day;
+ t.mock.method(globalThis,'fetch',async()=>Response.json({},{
+   headers:day?{'X-Quiz-Quota':day,Date:new Date(day+'T23:59:59Z').toUTCString()}:{}
+ }));
+ await apiFetch('/api/config');
+ assert(notice.hidden);
+ day='2026-12-29';
+ await apiFetch('/api/config');
+ assert(!notice.hidden);
+ assert(!isOffline());
+ button.onclick();
+ await apiFetch('/api/visit');
+ assert(notice.hidden);
+ day='2026-12-30';
+ await apiFetch('/api/config');
+ assert(!notice.hidden);
+ t.mock.timers.tick(1000);
+ assert(notice.hidden);
+ assert(!isOffline());
+});
+
 test('server outages pause requests, allow a reconnect probe, and leave ordinary rate limits alone',async t=>{
  const bar={hidden:true};
  t.mock.method(globalThis,'fetch',async()=>Response.json({error:'Retry later'},{status:429}));

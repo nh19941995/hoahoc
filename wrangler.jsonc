@@ -3,6 +3,10 @@
   "name": "hoahoc",
   "main": "backend/worker.mjs",
   "triggers": {"crons":["*/15 * * * *"]},
+  "durable_objects": {
+    "bindings": [{"name":"USAGE","class_name":"DailyUsage"}]
+  },
+  "migrations": [{"tag":"v1","new_sqlite_classes":["DailyUsage"]}],
   "compatibility_date": "2026-12-02",
   "assets": {
     "directory": "./dist",

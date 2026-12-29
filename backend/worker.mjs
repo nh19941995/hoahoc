@@ -9,6 +9,8 @@ import { game } from './game.mjs';
 import { chat,adminChats } from './chat.mjs';
 import {checkRetention} from '../retention.js';
 import {sweep} from './retention.mjs';
+import {withUsage} from './quota.mjs';
+export {DailyUsage} from './quota.mjs';
 const keys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'}});
 const hash = async token => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -39,6 +41,9 @@ async function body(request) {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 export async function api(request, env, authenticate = verify) {
+  return withUsage(env, current => handleApi(request, current, authenticate));
+}
+async function handleApi(request, env, authenticate) {
   const url = new URL(request.url), path = url.pathname;
   // Same-origin API: strict Origin checks for mutations and no cross-origin CORS grants.
   const origin = request.headers.get('origin');
@@ -137,6 +142,6 @@ export async function api(request, env, authenticate = verify) {
     return json({updatedAt:now});
   } catch { return json({error:'Cloud tạm thời không khả dụng hoặc đã hết hạn mức miễn phí. Tiến độ trên máy vẫn được giữ.'},503); }
 }
-export default {async scheduled(event,env){await sweep(env.DB);},fetch(request,env) {
+export default {async scheduled(event,env){await withUsage(env, current => sweep(current.DB));},fetch(request,env) {
   return new URL(request.url).pathname.startsWith('/api/') ? api(request,env) : env.ASSETS.fetch(request);
 }};

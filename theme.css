@@ -359,6 +359,27 @@ main.quiz-screen.in-progress{padding-bottom:32px}
 @media(min-width:940px){#offline-bar:has(~.dashboard:not([hidden])){margin-left:236px}}
 [data-offline] .chat-ball,[data-offline] .save-label{display:none!important}
 #offline-ready{font-size:13px;margin:10px 0}
+#quota-warning:not([hidden]){
+ position:fixed;z-index:41;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));
+ width:min(480px,calc(100% - 24px));display:grid;grid-template-columns:auto 1fr auto;align-items:start;
+ gap:10px;padding:16px;border:1px solid #eab65b;border-radius:16px;
+ background:#fff8e6;color:#663d09;box-shadow:0 8px 30px #3524092b;font-size:14px;line-height:1.55
+}
+#quota-warning svg{color:#ab5b00}
+#quota-warning strong{display:block;font-size:15px;margin-bottom:4px}
+#quota-warning button{
+ background:transparent;color:inherit;border:0;width:40px;height:40px;margin:-9px -10px 0 -6px;
+ min-height:0;padding:0;border-radius:12px;font-size:24px;line-height:1;box-shadow:none
+}
+#quota-warning button:is(:hover,:focus-visible){background:#b46a001a}
+@media(max-width:480px){
+ #quota-warning:not([hidden]){gap:8px;padding:14px;font-size:13px}
+ #quota-warning strong{font-size:14px}
+}
+@media(prefers-color-scheme:dark){
+ #quota-warning:not([hidden]){background:#392c16;border-color:#977137;color:#ffe9b9}
+ #quota-warning svg{color:#ffbe58}
+}
 @media(max-width:360px){
  .site-header .streak{padding:6px 8px}
  .site-header .streak .ui-icon{display:none}
