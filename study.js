@@ -1,7 +1,7 @@
 export function icon(id){
   return `<svg class="ui-icon" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="icons.svg#${id}"/></svg>`;
 }
-const courses={'hoa-dai-cuong':'flask-conical','xac-suat-thong-ke':'sigma','hoa-sinh':'activity','ly-sinh':'atom','sinh-hoc-di-truyen':'dna','tieng-anh-1':'languages','chinh-tri':'landmark'};
+const courses={'hoa-dai-cuong':'flask-conical','xac-suat-thong-ke':'sigma','hoa-sinh':'activity','ly-sinh':'atom','sinh-hoc-di-truyen':'dna','tieng-anh-1':'languages','chinh-tri':'landmark','vi-sinh-ky-sinh-trung':'microscope'};
 export const subjectIcon=id=>icon(courses[id]||'book-open');
 
 export function appearance(options){

@@ -115,6 +115,14 @@ Nguồn: `Bộ câu hỏi trắc nghiệm  gửi Sinh viên (1).docx`, Trường
 
 Danh mục backend được bổ sung bởi migration 0006_biology_catalog.sql để hỗ trợ PvP, streak, báo cáo và xếp hạng. Migration 0007_biology_confirmed_answers.sql bổ sung 8 câu được người dùng xác nhận vào danh mục chấm điểm; ghi chú đối chiếu giáo trình vẫn được giữ.
 
+## Bộ Vi sinh – Ký sinh trùng
+
+Nguồn: `200 CÂU CHO SV ĐIỀU DƯỠNG.docx`, đối tượng Cao đẳng Điều dưỡng. Đủ 200 câu theo thứ tự đề: 70 câu đúng/sai (1–70) và 130 câu chọn một đáp án (71–200). Giữ nguyên câu hỏi và phương án.
+
+- Tài liệu không có đáp án. Đáp án và lời giải do trợ lý tự giải (`answerOrigin: "assistant-solved"`), chưa được giảng viên xác nhận.
+- Câu 2, 7, 20 và 75 chưa chắc, có `needsTextbookReview` và ghi “Cần đối chiếu giáo trình” trong lời giải.
+- Mã `vskst-001` đến `vskst-200` ổn định theo số câu. Danh mục backend nằm ở migration `0020_microbiology_catalog.sql`; khi sửa đáp án phải sửa cả JSON và thêm migration mới.
+
 ## Bạn bè và online
 
 Đăng nhập rồi mở Hồ sơ để đặt username duy nhất (3–24 chữ ASCII, số hoặc dấu gạch dưới, không phân biệt hoa/thường). Menu Bạn bè hỗ trợ tìm theo tiền tố username, gửi/chấp nhận/từ chối/thu hồi lời mời và hủy kết bạn. Email không xuất hiện trong tìm kiếm. Trạng thái online hiển thị cho bạn bè, trên bảng xếp hạng và trong trò chuyện, dựa trên phiên kết nối trong 3 phút gần nhất. Tab hiển thị gửi tín hiệu mỗi 2 phút, server chỉ cập nhật khi cách lần trước ít nhất 100 giây; đóng tab tự hết online, đăng xuất xóa phiên đó, thiết bị khác không bị ảnh hưởng. Danh sách làm mới mỗi 30 giây khi hộp thoại hiển thị. Không dùng dịch vụ trả phí hay WebSocket. Giới hạn 30 lời mời mỗi ngày và 500 quan hệ gồm cả lời mời; tài khoản admin chặn không xuất hiện. Migration: 0008_friends.sql. Màn hình đăng nhập mô tả đồng bộ, xếp hạng, bạn bè, PvP, streak/coin/avatar và gửi góp ý.

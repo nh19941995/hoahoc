@@ -1,0 +1,3381 @@
+{
+  "title": "Vi sinh – Ký sinh trùng",
+  "subject": "vi-sinh-ky-sinh-trung",
+  "source": {
+    "file": "200 CÂU CHO SV ĐIỀU DƯỠNG.docx",
+    "sha256": "a8f199a2d1110b10112025887b6db27be489486d5a91fbb22c5b4afc184de2a2",
+    "documentQuestionCount": 200,
+    "questionCount": 200,
+    "reviewQuestionCount": 0,
+    "status": "complete",
+    "note": "Đủ 200 câu dành cho Cao đẳng Điều dưỡng: 70 câu đúng/sai và 130 câu chọn một đáp án. Tài liệu gốc không có đáp án. Đáp án và giải thích do trợ lý tự giải, chưa được giảng viên xác nhận. Có 4 câu chưa chắc được ghi “Cần đối chiếu giáo trình” trong lời giải.",
+    "textbookReviewQuestionCount": 4
+  },
+  "references": [],
+  "chapters": [
+    {
+      "name": "Phần I. Đúng/Sai (câu 1–35)",
+      "questions": [
+        {
+          "id": "vskst-001",
+          "sourceNo": 1,
+          "q": "Trong buồng bệnh, một miếng gạc thấm máu của người bệnh được bỏ vào thùng chất thải sinh hoạt màu xanh vì gạc không phải vật sắc nhọn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Gạc thấm máu là chất thải lây nhiễm không sắc nhọn, phải bỏ vào túi/thùng màu vàng. Thùng xanh chỉ dành cho chất thải thông thường.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-002",
+          "sourceNo": 2,
+          "q": "Khi phát hiện máu của người bệnh đổ xuống sàn phòng thủ thuật, NVYT xử lý chất đổ xong và gọi người bệnh khác vào. Cách xử trí này là phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Sau khi xử lý máu đổ còn phải khử khuẩn đủ thời gian tiếp xúc và kiểm tra khu vực đã an toàn rồi mới nhận người bệnh tiếp theo. Đề chỉ ghi “xử lý xong”, không nói rõ đã làm đủ các bước này. Cần đối chiếu giáo trình: câu hỏi không nêu rõ đã khử khuẩn hay chưa.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved",
+          "needsTextbookReview": true
+        },
+        {
+          "id": "vskst-003",
+          "sourceNo": 3,
+          "q": "Khi bị kim có máu đâm vào tay, nên bóp thật mạnh vết thương nhiều lần để cố đẩy hết máu có khả năng nhiễm ra ngoài.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Không nặn bóp mạnh vết thương vì có thể làm tổn thương mô thêm và không có bằng chứng giảm lây nhiễm. Cần rửa ngay bằng xà phòng và nước, rồi báo cáo để được đánh giá phơi nhiễm.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-004",
+          "sourceNo": 4,
+          "q": "Đặt ống bệnh phẩm trong túi áo blouse để vận chuyển là chấp nhận được nếu quãng đường ngắn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Bệnh phẩm phải để trong bao bì thứ cấp kín, chống rò rỉ, dù quãng đường ngắn. Túi áo blouse không bảo vệ được người vận chuyển khi ống vỡ hoặc rò.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-005",
+          "sourceNo": 5,
+          "q": "Nha bào của một số vi khuẩn có sức đề kháng cao hơn dạng sinh dưỡng; vì vậy quy trình khử khuẩn thông thường không thể được mặc nhiên xem là đã tiệt khuẩn dụng cụ.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nha bào chịu được nhiệt và nhiều hóa chất tốt hơn dạng sinh dưỡng. Khử khuẩn thông thường có thể không diệt được nha bào nên không đồng nghĩa với tiệt khuẩn.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-006",
+          "sourceNo": 6,
+          "q": "Một dụng cụ chịu nhiệt bị nghi nhiễm vi khuẩn sinh nha bào chỉ cần ngâm trong chất khử khuẩn mức thấp đủ thời gian là có thể sử dụng cho thủ thuật đi vào mô vô khuẩn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Chất khử khuẩn mức thấp không diệt được nha bào. Dụng cụ đi vào mô vô khuẩn phải được tiệt khuẩn; dụng cụ chịu nhiệt thường dùng hấp ướt áp lực cao.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-007",
+          "sourceNo": 7,
+          "q": "Vì sao vi khuẩn lao cần biện pháp kiểm soát nhiễm khuẩn đặc biệt. Điều dưỡng giải thích vi khuẩn có thành tế bào giàu lipid và có thể tồn tại trước một số tác nhân hóa học, do đó cần tuân thủ quy trình khử khuẩn đã được phê duyệt. Nhận định này phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Thành tế bào vi khuẩn lao giàu lipid (acid mycolic) nên bền hơn với một số hóa chất, vì vậy phải dùng quy trình khử khuẩn đã được phê duyệt. Ngoài ra lao còn cần phòng ngừa lây qua không khí, đề không nhắc tới ý này. Cần đối chiếu giáo trình: câu hỏi gộp hai ý khử khuẩn và kiểm soát nhiễm khuẩn.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved",
+          "needsTextbookReview": true
+        },
+        {
+          "id": "vskst-008",
+          "sourceNo": 8,
+          "q": "Tại khoa có hai người bệnh trùng họ tên. Điều dưỡng dùng số giường làm thông tin để xác nhận người bệnh trước khi thực hiện y lệnh. Cách định danh này là phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Số giường có thể thay đổi nên không phải thông tin định danh. Cần đối chiếu ít nhất hai thông tin riêng của người bệnh như họ tên, ngày sinh, mã người bệnh.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-009",
+          "sourceNo": 9,
+          "q": "Người bệnh lấy mẫu phân từ bồn cầu có ít nước và lẫn ít nước tiểu; mẫu vẫn có thể chấp nhận, gửi ngay nếu lượng đủ.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nước bồn cầu và nước tiểu làm nhiễm bẩn mẫu, có thể phá hủy thể hoạt động của ký sinh trùng. Cần lấy lại mẫu vào lọ sạch, khô, miệng rộng.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-010",
+          "sourceNo": 10,
+          "q": "Một người bệnh nghi nhiễm khuẩn huyết được lấy cấy máu trước khi dùng kháng sinh theo y lệnh. Chai cấy máu được giữ theo điều kiện quy định và chuyển sớm đến phòng xét nghiệm, không tự ý đặt vào tủ lạnh. Cách xử trí này là phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Cấy máu nên lấy trước khi dùng kháng sinh và chuyển sớm. Không để chai cấy máu vào tủ lạnh vì lạnh có thể làm giảm khả năng mọc của vi khuẩn.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-011",
+          "sourceNo": 11,
+          "q": "Ở người bệnh mang ống thông tiểu lưu, điều dưỡng thu nước tiểu từ túi dẫn lưu đã treo nhiều giờ để gửi cấy. Đây là vị trí lấy mẫu ưu tiên vì thuận tiện và đủ thể tích.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nước tiểu ứ trong túi dẫn lưu nhiều giờ đã có vi khuẩn sinh sôi nên cho kết quả sai. Phải lấy từ cổng lấy mẫu của ống thông sau khi sát khuẩn.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-012",
+          "sourceNo": 12,
+          "q": "Một người bệnh đã dùng kháng sinh trước khi lấy bệnh phẩm từ ổ tổn thương. Thông tin dùng kháng sinh cần được ghi nhận vì có thể làm giảm khả năng phát hiện vi khuẩn trong một số xét nghiệm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Kháng sinh dùng trước có thể ức chế vi khuẩn và làm kết quả nuôi cấy âm tính giả. Cần ghi tên thuốc và thời điểm dùng để hỗ trợ diễn giải.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-013",
+          "sourceNo": 13,
+          "q": "Khi phát hiện sai nhãn, tự sửa đè trên nhãn để tiết kiệm thời gian là phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Không được tự sửa đè lên nhãn. Phải dừng lại, báo người phụ trách và xử lý sai định danh theo quy trình, lấy lại mẫu khi cần.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-014",
+          "sourceNo": 14,
+          "q": "Người bệnh sốt cao, rét run đang được xử trí cấp cứu và có chỉ định cấy máu. Nếu không làm chậm điều trị cấp cứu cần thiết, bệnh phẩm nên được lấy sau khi sử dụng kháng sinh.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Bệnh phẩm cấy máu nên được lấy trước khi dùng kháng sinh nếu việc đó không làm chậm điều trị cấp cứu. Lấy sau kháng sinh làm giảm khả năng phát hiện vi khuẩn.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-015",
+          "sourceNo": 15,
+          "q": "Khi lam kính vỡ, có thể nhặt bằng tay mang găng rồi bỏ vào túi rác lây nhiễm không sắc nhọn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Mảnh lam kính là vật sắc nhọn, găng không chống được đâm thủng. Phải gắp bằng dụng cụ và bỏ vào hộp đựng vật sắc nhọn.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-016",
+          "sourceNo": 16,
+          "q": "Trên phiếu xét nghiệm chỉ mô tả 'trực khuẩn Gram âm'. Điều dưỡng giải thích với người bệnh rằng mô tả này mới mang tính định hướng, chưa đủ để xác định chính xác loài vi khuẩn. Cách giải thích này là phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nhuộm Gram chỉ cho biết hình thể và tính chất bắt màu. Muốn xác định loài cần nuôi cấy, thử nghiệm sinh hóa hoặc xét nghiệm phân tử.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-017",
+          "sourceNo": 17,
+          "q": "Người bệnh có sốt, bạch cầu tăng nhưng tiêu bản Gram không thấy vi khuẩn. Kết quả Gram âm tính đơn độc không đủ để loại trừ nhiễm khuẩn, kể cả khi chưa ghi nhận dùng kháng sinh.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Soi Gram có độ nhạy hạn chế và có thể âm tính khi lượng vi khuẩn ít hoặc vi khuẩn không bắt màu. Cần phối hợp lâm sàng và xét nghiệm khác.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-018",
+          "sourceNo": 18,
+          "q": "Tại khu chờ khám, một người bệnh nghi lao phổi ho nhiều và nói chuyện liên tục. Điều dưỡng cần coi đây là nguy cơ lây truyền qua không khí và áp dụng biện pháp kiểm soát nguồn, phân luồng theo quy định.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Lao phổi lây qua các hạt rất nhỏ lơ lửng trong không khí khi ho, nói. Cần cho đeo khẩu trang, phân luồng và giảm thời gian chờ.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-019",
+          "sourceNo": 19,
+          "q": "Người bệnh có kết quả soi AFB dương tính và triệu chứng gợi ý lao. Chỉ từ kết quả AFB dương tính, có thể khẳng định chắc chắn Mycobacterium tuberculosis và đồng thời xác định tình trạng kháng thuốc.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "AFB dương tính chỉ cho thấy có trực khuẩn kháng acid, có thể là Mycobacterium khác lao, và không cho biết tính kháng thuốc. Cần xét nghiệm phân tử hoặc nuôi cấy và thử độ nhạy.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-020",
+          "sourceNo": 20,
+          "q": "Sau khi lấy đờm, phải đóng nắp vặn chắc, làm sạch mặt ngoài nếu bẩn, ghi nhãn tại nơi lấy và chuyển sớm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Đóng chặt nắp, xử lý mặt ngoài bị bẩn, ghi nhãn ngay tại nơi lấy và chuyển sớm giúp tránh rò rỉ và nhầm mẫu. Một số cơ sở yêu cầu dán nhãn lên thân lọ trước khi lấy, nên theo quy trình tại chỗ. Cần đối chiếu giáo trình: thời điểm dán nhãn lọ đờm khác nhau giữa các quy trình.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved",
+          "needsTextbookReview": true
+        },
+        {
+          "id": "vskst-021",
+          "sourceNo": 21,
+          "q": "Khẩu trang y tế của nhân viên có thể thay thế N95/FFP2 khi tiếp xúc gần người nghi lao nếu đeo hai lớp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Khẩu trang y tế không ôm kín mặt và không lọc hạt nhỏ đạt chuẩn, đeo hai lớp vẫn không thay được N95/FFP2 khi tiếp xúc gần người nghi lao.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-022",
+          "sourceNo": 22,
+          "q": "Điều dưỡng nên tổ chức người bệnh khạc đờm trong nhà vệ sinh thông thường đóng kín cửa tránh lây ra bên ngoài.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nhà vệ sinh đóng kín, kém thông khí làm hạt chứa vi khuẩn lao tích tụ, tăng nguy cơ lây. Nên khạc đờm ở nơi quy định, thông thoáng.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-023",
+          "sourceNo": 23,
+          "q": "Người bệnh nghi lao hô hấp nên được kiểm soát nguồn lây và giảm thời gian chờ ở khu vực đông người.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Đeo khẩu trang, phân luồng và giảm thời gian chờ ở nơi đông người là biện pháp kiểm soát nguồn lây cơ bản với người nghi lao.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-024",
+          "sourceNo": 24,
+          "q": "Tổ chức khạc đờm trong phòng nhỏ đóng kín, ít thông khí là phù hợp vì thuận tránh để vi khuẩn lao phát tán.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Phòng nhỏ kín, ít thông khí làm tăng nồng độ hạt chứa vi khuẩn lao. Cần khu vực thông thoáng hoặc buồng lấy đờm có thông khí đạt yêu cầu.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-025",
+          "sourceNo": 25,
+          "q": "Trên phiếu kháng sinh đồ, kháng sinh A có vòng ức chế lớn hơn B. NVYT kết luận A chắc chắn điều trị tốt hơn B mà không cần đối chiếu breakpoint của từng thuốc. Kết luận này là đúng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Mỗi kháng sinh có điểm gãy (breakpoint) riêng nên không so trực tiếp đường kính vòng ức chế giữa các thuốc. Lựa chọn thuốc còn tùy vị trí nhiễm khuẩn và người bệnh.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-026",
+          "sourceNo": 26,
+          "q": "Điều dưỡng được tự ý thay đổi kháng sinh đang dùng của người bệnh chỉ dựa vào ký hiệu S/I/R trên kết quả kháng sinh đồ mà không cần y lệnh.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Điều dưỡng không tự thay đổi kháng sinh. Kết quả S/I/R phải được báo cho bác sĩ để cân nhắc và ra y lệnh.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-027",
+          "sourceNo": 27,
+          "q": "Người bệnh có triệu chứng nghi sởi nên được nhận diện sớm, hạn chế chờ đông và áp dụng phòng ngừa lây qua không khí theo quy định.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Sởi lây rất mạnh qua không khí. Nhận diện sớm, tách khỏi khu chờ đông và phòng ngừa lây qua không khí giúp hạn chế lây lan.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-028",
+          "sourceNo": 28,
+          "q": "Sau phơi nhiễm kim với máu, nhân viên có thể chờ có triệu chứng rồi mới báo cáo.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Phải sơ cứu và báo cáo ngay sau phơi nhiễm. Dự phòng HIV, viêm gan B có hiệu quả tốt nhất khi bắt đầu sớm, không chờ triệu chứng.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-029",
+          "sourceNo": 29,
+          "q": "Người bệnh có phơi nhiễm gần đây nhưng test nhanh sàng lọc âm tính. Điều dưỡng giải thích rằng kết quả âm tính trong giai đoạn cửa sổ có thể chưa loại trừ nhiễm và cần làm theo hướng dẫn xét nghiệm tiếp theo. Giải thích này phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Trong giai đoạn cửa sổ, kháng thể hoặc kháng nguyên có thể chưa đủ để phát hiện nên kết quả âm tính chưa loại trừ nhiễm. Cần xét nghiệm lại theo hướng dẫn.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-030",
+          "sourceNo": 30,
+          "q": "Người bệnh nghi sởi đã đeo khẩu trang y tế đúng quy định nên có thể tiếp tục ngồi chờ chung lâu với các người bệnh khác mà không cần phân luồng hay biện pháp bổ sung.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Khẩu trang chỉ giảm phát tán, không thay thế được phân luồng và phòng ngừa lây qua không khí. Người nghi sởi không nên ngồi chờ chung kéo dài.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-031",
+          "sourceNo": 31,
+          "q": "Một người bệnh ho kéo dài, đau ngực và ho ra máu có kết quả hình ảnh phổi bất thường. Chỉ dựa vào dữ kiện hình ảnh này, điều dưỡng có thể khẳng định người bệnh mắc sán lá phổi.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Ho ra máu và hình ảnh phổi bất thường còn gặp trong lao, ung thư và nhiều bệnh khác. Sán lá phổi cần thêm yếu tố dịch tễ và xét nghiệm tìm trứng hoặc huyết thanh.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-032",
+          "sourceNo": 32,
+          "q": "Người bệnh còn triệu chứng nghi nhiễm giun nhưng một tiêu bản phân không thấy trứng. Nếu soi ở vật kính 40× không thấy thì có thể loại trừ hoàn toàn nhiễm giun.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Một tiêu bản âm tính không loại trừ được nhiễm giun vì trứng có thể ít hoặc thải không đều. Cần lặp lại xét nghiệm hoặc dùng kỹ thuật tập trung.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-033",
+          "sourceNo": 33,
+          "q": "Khi học chu kỳ ký sinh trùng, sinh viên nhận thấy dạng xâm nhập vào người và dạng thường được tìm để chẩn đoán có thể không phải cùng một giai đoạn phát triển. Nhận xét này là đúng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Ví dụ giun móc xâm nhập bằng ấu trùng giai đoạn 3 nhưng thường được chẩn đoán bằng trứng trong phân. Hai giai đoạn này có thể khác nhau.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-034",
+          "sourceNo": 34,
+          "q": "Điều dưỡng có thể tự hướng dẫn người bệnh sử dụng thuốc tẩy giun khi kết quả xét nghiệm thấy trứng điển hình trên tiêu bản.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Điều dưỡng không tự chỉ định thuốc. Cần báo kết quả cho bác sĩ và tư vấn trong phạm vi y lệnh.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-035",
+          "sourceNo": 35,
+          "q": "Người bệnh đau vùng gan có tiền sử thường xuyên ăn rau thủy sinh sống. Yếu tố này phù hợp với nguy cơ nhiễm sán lá gan lớn do nuốt phải nang ấu trùng bám trên rau thủy sinh.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Người nhiễm sán lá gan lớn (Fasciola) do nuốt nang ấu trùng bám trên rau thủy sinh ăn sống như rau cần, cải xoong, ngổ.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        }
+      ]
+    },
+    {
+      "name": "Phần I. Đúng/Sai (câu 36–70)",
+      "questions": [
+        {
+          "id": "vskst-036",
+          "sourceNo": 36,
+          "q": "Một mẫu phân nghi sán lá được xử lý chỉ bằng kỹ thuật làm nổi nhưng kết quả âm tính. Do một số trứng sán nặng có thể thu hồi kém bằng làm nổi, kết quả này chưa đủ để loại trừ hoàn toàn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Trứng sán lá thường nặng và có nắp nên dễ chìm trong dung dịch làm nổi. Kỹ thuật lắng cặn phù hợp hơn, kết quả làm nổi âm tính chưa loại trừ.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-037",
+          "sourceNo": 37,
+          "q": "Người bệnh còn triệu chứng gan-mật nhưng kỹ thuật làm nổi phân một lần không thấy trứng. Chỉ kết quả âm tính này là đủ để loại trừ sán lá gan.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Làm nổi thu hồi kém trứng sán lá và một lần xét nghiệm có thể bỏ sót. Cần lắng cặn, lặp lại xét nghiệm hoặc dùng phương pháp khác.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-038",
+          "sourceNo": 38,
+          "q": "Tổn thương gan-đường mật trên hình ảnh không nên tự quy kết cho một loài sán nếu chưa đủ bằng chứng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Hình ảnh gan mật chỉ gợi ý, nhiều nguyên nhân cho hình ảnh tương tự. Cần kết hợp lâm sàng, dịch tễ và xét nghiệm mới xác định được loài.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-039",
+          "sourceNo": 39,
+          "q": "Điều dưỡng có thể tự tư vấn thuốc diệt sán dựa vào trứng quan sát được.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Tư vấn hoặc chỉ định thuốc diệt sán thuộc thẩm quyền của bác sĩ. Điều dưỡng báo kết quả và thực hiện theo y lệnh.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-040",
+          "sourceNo": 40,
+          "q": "Người bệnh chuẩn bị lấy mẫu phân được hướng dẫn dùng lọ sạch, khô, miệng rộng, nắp kín và tránh để mẫu lẫn nước tiểu, nước hoặc chất tẩy. Hướng dẫn này là phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Lọ sạch, khô, miệng rộng, nắp kín giúp tránh rò rỉ. Nước, nước tiểu và chất tẩy có thể làm hỏng cấu trúc ký sinh trùng trong mẫu.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-041",
+          "sourceNo": 41,
+          "q": "Một người bệnh nghi nhiễm sán lá phổi có tổn thương phổi trên thăm dò hình ảnh. Dữ kiện hình ảnh chỉ có giá trị hỗ trợ; để xác định nguyên nhân do ký sinh trùng cần kết hợp lâm sàng, dịch tễ và xét nghiệm phù hợp.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Hình ảnh phổi không đặc hiệu cho sán lá phổi. Cần kết hợp tiền sử ăn cua, tôm chưa chín, lâm sàng và xét nghiệm tìm trứng hoặc kháng thể.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-042",
+          "sourceNo": 42,
+          "q": "Người bệnh có triệu chứng nghi ký sinh trùng nhưng một lần soi phân không thấy cấu trúc ký sinh trùng. Nếu đã quét đủ trường ở tiêu bản đó thì có thể loại trừ hoàn toàn nhiễm ký sinh trùng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Ký sinh trùng có thể thải không đều hoặc có mật độ thấp. Một lần soi âm tính, dù đã quét đủ, vẫn chưa loại trừ được nhiễm.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-043",
+          "sourceNo": 43,
+          "q": "Một người bệnh có tổn thương dạng nang ở gan trên thăm dò hình ảnh, kèm tiền sử sống tại vùng có lưu hành bệnh ký sinh trùng. Chỉ cần hình ảnh điển hình và yếu tố dịch tễ phù hợp là có thể khẳng định chắc chắn nguyên nhân do ký sinh trùng mà không cần đối chiếu thêm xét nghiệm hoặc dữ kiện lâm sàng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nang gan còn có thể do nang đơn thuần, áp xe hoặc u. Hình ảnh và dịch tễ chỉ gợi ý, cần đối chiếu xét nghiệm và lâm sàng để xác định.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-044",
+          "sourceNo": 44,
+          "q": "Tại phòng khám có hai người bệnh cùng tên. Điều dưỡng phải đối chiếu ít nhất hai thông tin định danh với y lệnh trước khi thu thập bệnh phẩm, không dùng số giường thay thế.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Phải dùng ít nhất hai thông tin định danh riêng như họ tên đầy đủ, ngày sinh, mã người bệnh. Số giường không được dùng để định danh.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-045",
+          "sourceNo": 45,
+          "q": "Một phụ nữ được hướng dẫn lấy nước tiểu giữa dòng. Điều dưỡng hướng dẫn vệ sinh phù hợp và tránh chạm tay vào mặt trong lọ chứa để hạn chế nhiễm bẩn mẫu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Vệ sinh đúng và không chạm vào mặt trong lọ giúp giảm nhiễm bẩn từ da và tay, tránh kết quả cấy nước tiểu dương tính giả.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-046",
+          "sourceNo": 46,
+          "q": "Người bệnh nghi nhiễm khuẩn huyết đã dùng một liều kháng sinh trước khi lấy cấy máu. Điều dưỡng cần ghi nhận loại thuốc và thời điểm dùng để phối hợp diễn giải kết quả xét nghiệm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Một liều kháng sinh dùng trước cũng có thể làm giảm khả năng mọc của vi khuẩn. Ghi loại thuốc và thời điểm giúp diễn giải kết quả cấy.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-047",
+          "sourceNo": 47,
+          "q": "Chai cấy máu sau lấy nên tự động đặt vào tủ lạnh để hạn chế vi khuẩn phát triển quá mức trước khi vận chuyển.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Không để chai cấy máu trong tủ lạnh vì một số vi khuẩn nhạy với lạnh sẽ khó mọc. Cần giữ theo hướng dẫn và chuyển sớm đến phòng xét nghiệm.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-048",
+          "sourceNo": 48,
+          "q": "Khi người bệnh nghi lao ho nhiều, hướng dẫn đeo khẩu trang phù hợp và giảm thời gian chờ là một phần của kiểm soát nguồn lây.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Khẩu trang giữ bớt giọt và hạt tại nguồn, giảm thời gian chờ làm giảm số người tiếp xúc. Cả hai đều thuộc kiểm soát nguồn lây.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-049",
+          "sourceNo": 49,
+          "q": "Một điều dưỡng trực tiếp chăm sóc người bệnh nghi lao phổi cho rằng khẩu trang y tế luôn thay thế hoàn toàn khẩu trang lọc hạt đúng chuẩn trong các tình huống yêu cầu phòng ngừa lây qua không khí.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Khẩu trang y tế không lọc và không kín như khẩu trang lọc hạt. Khi yêu cầu phòng ngừa lây qua không khí phải dùng N95/FFP2 hoặc tương đương.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-050",
+          "sourceNo": 50,
+          "q": "Sau khi bị kim đã sử dụng đâm, bóp nặn mạnh vết thương nhiều lần là biện pháp ưu tiên để giảm nguy cơ lây nhiễm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Không nặn bóp mạnh. Việc ưu tiên là rửa vết thương bằng xà phòng và nước, báo cáo ngay và được đánh giá dự phòng sau phơi nhiễm.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-051",
+          "sourceNo": 51,
+          "q": "Gạc thấm máu được xem là chất thải sinh hoạt thông thường nếu không chứa kim hoặc mảnh thủy tinh.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Gạc thấm máu là chất thải lây nhiễm dù không có vật sắc nhọn. Phải bỏ vào túi/thùng màu vàng theo quy định.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-052",
+          "sourceNo": 52,
+          "q": "Thông tin người bệnh đã dùng kháng sinh trước khi lấy bệnh phẩm có thể có ý nghĩa khi diễn giải một số kết quả vi sinh.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Kháng sinh có thể làm nuôi cấy âm tính giả hoặc giảm số lượng vi khuẩn. Vì vậy thông tin này cần gửi kèm bệnh phẩm.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-053",
+          "sourceNo": 53,
+          "q": "Một kết quả nhuộm Gram mô tả hình thể và tính chất bắt màu luôn đủ để xác định chính xác loài vi khuẩn và thuốc điều trị.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nhuộm Gram chỉ định hướng nhóm vi khuẩn. Xác định loài và chọn thuốc cần nuôi cấy, định danh và kháng sinh đồ.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-054",
+          "sourceNo": 54,
+          "q": "Một người bệnh sốt xuất huyết Dengue và một người bệnh cúm cùng vào khoa. Điều dưỡng nhận định biện pháp kiểm soát nguồn lây Dengue cần chú ý muỗi truyền bệnh, khác với biện pháp phòng lây qua đường hô hấp ở cúm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Dengue lây qua muỗi Aedes nên cần diệt muỗi và tránh muỗi đốt. Cúm lây chủ yếu qua giọt đường hô hấp nên cần khẩu trang và giữ khoảng cách.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-055",
+          "sourceNo": 55,
+          "q": "Người bệnh nghi sởi có thể chờ chung ở khu vực đông người miễn là không sốt cao.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Người bệnh sởi có thể lây từ trước khi phát ban, kể cả khi không sốt cao. Cần tách khỏi khu đông người và phòng ngừa lây qua không khí.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-056",
+          "sourceNo": 56,
+          "q": "Trẻ ngứa hậu môn về đêm nên ưu tiên lấy mẫu phân bất kỳ thời điểm nào vì độ nhạy cao hơn băng dính hậu môn buổi sáng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Giun kim đẻ trứng ở nếp quanh hậu môn về đêm nên phân ít khi có trứng. Băng dính hậu môn vào buổi sáng, trước khi rửa, có độ nhạy cao hơn.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-057",
+          "sourceNo": 57,
+          "q": "Thói quen ăn cá nước ngọt sống hoặc chưa chín có thể liên quan nguy cơ nhiễm sán lá gan nhỏ ở vùng lưu hành.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nang ấu trùng sán lá gan nhỏ nằm trong thịt cá nước ngọt. Ăn gỏi hoặc cá chưa chín là đường lây chính ở vùng lưu hành.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-058",
+          "sourceNo": 58,
+          "q": "Khi xét nghiệm phân âm tính một lần, có thể loại trừ hoàn toàn mọi bệnh ký sinh trùng đường ruột dù triệu chứng và dịch tễ vẫn gợi ý.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Trứng và kén có thể thải không đều nên một lần âm tính chưa loại trừ được. Khi lâm sàng và dịch tễ còn gợi ý, cần xét nghiệm lại.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-059",
+          "sourceNo": 59,
+          "q": "Trong giờ cao điểm, điều dưỡng dự định gom các ống máu của ba người bệnh về bàn trực rồi mới dán nhãn. Việc dán nhãn chậm sau khi rời người bệnh làm tăng nguy cơ nhầm mẫu.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Rời người bệnh rồi mới dán nhãn dễ gây nhầm ống. Phải dán nhãn ngay tại chỗ lấy, trước mặt người bệnh và từng người một.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-060",
+          "sourceNo": 60,
+          "q": "Một sinh viên nhận định trứng giun kim có thể phát triển thành dạng gây nhiễm trong thời gian ngắn ở vùng quanh hậu môn, không cần trải qua giai đoạn phát triển lâu dài trong đất.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Trứng giun kim có thể gây nhiễm sau khoảng 4–6 giờ ở vùng quanh hậu môn, không cần giai đoạn phát triển trong đất như giun đũa, giun tóc.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-061",
+          "sourceNo": 61,
+          "q": "Một người ăn rau sống có nhiễm trứng giun đũa đã phát triển. Sinh viên nhận định ấu trùng giun đũa có giai đoạn di chuyển qua phổi trước khi trở về ruột non và trưởng thành.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Ấu trùng giun đũa nở ở ruột non, theo máu qua gan, tim đến phổi, lên hầu rồi được nuốt trở lại ruột non để trưởng thành.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-062",
+          "sourceNo": 62,
+          "q": "Một người ăn thịt bò chưa chín chứa nang ấu trùng sán dây bò. NVYT nhận định người này có thể mắc bệnh sán dây bò trưởng thành ở ruột.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Ăn thịt bò tái chứa nang ấu trùng (Cysticercus bovis) làm sán dây bò Taenia saginata trưởng thành phát triển trong ruột non người.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-063",
+          "sourceNo": 63,
+          "q": "Một người vô tình nuốt phải trứng sán dây lợn từ thực phẩm nhiễm phân. NVYT cho rằng người này chỉ có nguy cơ mắc sán trưởng thành ở ruột, hoàn toàn không có nguy cơ mắc bệnh ấu trùng sán lợn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nuốt trứng sán dây lợn chính là đường gây bệnh ấu trùng sán lợn ở cơ, não, mắt. Sán trưởng thành ở ruột do ăn thịt lợn có nang ấu trùng.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-064",
+          "sourceNo": 64,
+          "q": "Một gia đình thường xuyên ăn gỏi cá nước ngọt. Sinh viên cho rằng ăn cá chứa nang ấu trùng sán lá gan nhỏ chưa được nấu chín có thể gây nhiễm bệnh.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nang ấu trùng sán lá gan nhỏ trong cá sống vào ruột, thoát nang và di chuyển lên đường mật để trưởng thành, gây bệnh.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-065",
+          "sourceNo": 65,
+          "q": "Một người chế biến gỏi cá bằng cách ngâm cá trong nước chanh. NVYT khẳng định cách này chắc chắn diệt hết nang ấu trùng sán lá gan nhỏ và bảo đảm an toàn.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nước chanh không bảo đảm diệt hết nang ấu trùng trong thịt cá. Chỉ nấu chín kỹ mới là biện pháp phòng bệnh đáng tin cậy tại gia đình.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-066",
+          "sourceNo": 66,
+          "q": "Một người ăn rau cải xoong sống lấy từ vùng nước có nguy cơ ô nhiễm mầm bệnh. NVYT nhận định người này có thể nhiễm sán lá gan lớn nếu rau có nang ấu trùng.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Nang ấu trùng sán lá gan lớn bám trên cây thủy sinh như cải xoong. Ăn sống rau có nang thì có thể nhiễm bệnh.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-067",
+          "sourceNo": 67,
+          "q": "Trong bài học, sinh viên nhận định người mắc sán lá gan lớn chủ yếu do ăn gỏi cá nước ngọt chứa nang ấu trùng, giống hoàn toàn với sán lá gan nhỏ.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Sán lá gan lớn lây chủ yếu qua rau thủy sinh sống hoặc nước có nang ấu trùng. Ăn gỏi cá là đường lây của sán lá gan nhỏ.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-068",
+          "sourceNo": 68,
+          "q": "Một người có thói quen ăn cua suối chưa nấu chín. NVYT nhận định người này có nguy cơ nhiễm sán lá phổi do ăn phải nang ấu trùng trong cua.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Cua, tôm nước ngọt là vật chủ trung gian thứ hai của sán lá phổi Paragonimus. Ăn cua chưa chín có nang ấu trùng thì có thể nhiễm.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-069",
+          "sourceNo": 69,
+          "q": "Một bệnh nhân nhiễm sán lá phổi được phát hiện trứng trong phân. Sinh viên cho rằng kết quả này là không thể xảy ra vì trứng sán lá phổi chỉ được thải ra qua đờm.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Trứng sán lá phổi theo đờm lên họng, có thể được nuốt xuống ruột và thải ra phân. Vì vậy có thể tìm thấy trứng ở cả đờm và phân.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-070",
+          "sourceNo": 70,
+          "q": "Một địa phương có nhiều người nhiễm giun truyền qua đất và các loại sán truyền qua thực phẩm. Nhân viên y tế nhận định cần kết hợp vệ sinh phân, rửa tay, sử dụng thực phẩm nấu chín và bảo hộ phù hợp khi tiếp xúc đất để phòng bệnh.",
+          "options": [
+            "Đúng",
+            "Sai"
+          ],
+          "tags": [
+            "dung-sai",
+            "ly-thuyet"
+          ],
+          "explain": "Các biện pháp này cắt cả đường lây qua đất (vệ sinh phân, rửa tay, bảo hộ khi tiếp xúc đất) và đường lây qua thực phẩm (ăn chín).",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        }
+      ]
+    },
+    {
+      "name": "Phần II. An toàn và bệnh phẩm (câu 71–99)",
+      "questions": [
+        {
+          "id": "vskst-071",
+          "sourceNo": 71,
+          "q": "Một kim tiêm đã sử dụng bị rơi xuống sàn buồng tiêm. Hành động phù hợp nhất của sinh viên điều dưỡng là:",
+          "options": [
+            "Dùng phương tiện phù hợp thu gom kim vào hộp sắc nhọn.",
+            "Nhặt kim bằng tay có đeo găng rồi đặt lên khay dụng cụ.",
+            "Dùng chân đẩy kim sát tường rồi thu gom khi hết ca trực.",
+            "Phủ khăn giấy lên kim để cảnh báo cho nhân viên vệ sinh."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kim đã dùng phải được gắp bằng dụng cụ và bỏ ngay vào hộp sắc nhọn. Găng không chống được kim đâm, để lại trên sàn gây nguy hiểm cho người khác.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-072",
+          "sourceNo": 72,
+          "q": "Một người bệnh nhập khoa chưa có chẩn đoán nhiễm trùng và không biểu hiện sốt. Điều dưỡng vẫn thực hiện vệ sinh tay, xử lý vật sắc nhọn và phòng ngừa tiếp xúc dịch cơ thể theo quy định. Nguyên tắc nào giải thích đúng nhất?",
+          "options": [
+            "Chỉ áp dụng phòng ngừa chuẩn khi người bệnh có xét nghiệm vi sinh dương tính.",
+            "Phòng ngừa chuẩn được áp dụng cho mọi người bệnh, không phụ thuộc chẩn đoán nhiễm trùng.",
+            "Chỉ áp dụng phòng ngừa chuẩn cho người bệnh nội trú hoặc có thủ thuật xâm lấn.",
+            "Chỉ áp dụng phòng ngừa chuẩn khi điều dưỡng dự kiến tiếp xúc trực tiếp với máu."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phòng ngừa chuẩn áp dụng cho mọi người bệnh, mọi lúc, vì không phải ai mang mầm bệnh cũng có triệu chứng hoặc đã được chẩn đoán.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-073",
+          "sourceNo": 73,
+          "q": "Người bệnh ho kéo dài, được bác sĩ nghi lao và đang chờ ở khu vực đông người. Ưu tiên phù hợp nhất của điều dưỡng là:",
+          "options": [
+            "Cho người bệnh tiếp tục chờ nhưng ngồi cách xa người khác và đeo khẩu trang.",
+            "Chuyển người bệnh ra hành lang thoáng, giữ nguyên thứ tự chờ và chưa cần PPE.",
+            "Kiểm soát nguồn, bố trí luồng/khu chờ phù hợp và dùng PPE theo nguy cơ.",
+            "Cho người bệnh chờ riêng nhưng chỉ vệ sinh bề mặt sau khi kết thúc thăm khám."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Người nghi lao cần được kiểm soát nguồn, tách khỏi khu đông và nhân viên dùng PPE theo nguy cơ. Chỉ ngồi xa hoặc chỉ vệ sinh bề mặt là chưa đủ.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-074",
+          "sourceNo": 74,
+          "q": "Có hai người bệnh cùng tên và năm sinh giống nhau. Trước khi dùng thuốc hoặc thực hiện thủ thuật, điều dưỡng nên:",
+          "options": [
+            "Đối chiếu ít nhất hai thông tin định danh độc lập với hồ sơ hoặc y lệnh.",
+            "Xác nhận bằng họ tên rồi dùng vị trí giường để làm thông tin định danh thứ hai.",
+            "Hỏi người nhà ai được điều trị trước và dùng thứ tự đến khoa để phân biệt.",
+            "Nhận diện bằng khuôn mặt kết hợp màu quần áo người bệnh đang mặc."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi trùng cả tên và năm sinh, phải dùng ít nhất hai thông tin độc lập, ví dụ mã người bệnh và ngày sinh đầy đủ. Số giường hay ngoại hình không phải thông tin định danh.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-075",
+          "sourceNo": 75,
+          "q": "Bàn thủ thuật có vết dịch tiết nhìn thấy rõ. Trình tự xử lý phù hợp nhất là:",
+          "options": [
+            "Lau khô vết dịch rồi sử dụng lại bàn khi bề mặt không còn nhìn thấy bẩn.",
+            "Khử khuẩn ngay trên lớp dịch hữu cơ rồi làm sạch nếu vẫn còn vết bẩn.",
+            "Làm sạch trước, sau đó khử khuẩn bằng hóa chất và thời gian tiếp xúc phù hợp.",
+            "Phun hóa chất lên bề mặt và bỏ qua bước làm sạch để rút ngắn thời gian xử lý."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chất hữu cơ làm giảm tác dụng của hóa chất khử khuẩn nên cần làm sạch trước rồi khử khuẩn đủ thời gian. Với đám máu hoặc dịch lớn, một số quy trình có thêm bước phủ hóa chất trước khi lau, nên theo quy trình tại cơ sở. Cần đối chiếu giáo trình: thứ tự xử lý đám dịch khác nhau giữa các quy trình.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved",
+          "needsTextbookReview": true
+        },
+        {
+          "id": "vskst-076",
+          "sourceNo": 76,
+          "q": "Khi chuẩn bị xử lý một vùng sàn vừa bị nhiễm máu, NVYT cần:",
+          "options": [
+            "Chỉ mang khẩu trang vì máu trên sàn không tiếp xúc trực tiếp.",
+            "Chỉ mang găng nếu vùng dịch tràn có diện tích tương đối lớn.",
+            "Không cần phòng hộ nếu quá trình xử lý được thực hiện nhanh.",
+            "Mang phương tiện phòng hộ phù hợp với nguy cơ tiếp xúc dịch."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "PPE được chọn theo nguy cơ tiếp xúc: găng, khẩu trang, kính, áo choàng khi có thể văng bắn. Diện tích nhỏ hay làm nhanh không loại bỏ nguy cơ.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-077",
+          "sourceNo": 77,
+          "q": "Trong buồng thủ thuật, một ống thủy tinh chứa bệnh phẩm rơi vỡ làm máu tràn trên sàn. Trình tự xử trí nào phù hợp nhất?",
+          "options": [
+            "Dừng hoạt động/cảnh báo → mang PPE → thu mảnh vỡ bằng dụng cụ → làm sạch → khử khuẩn → kiểm tra an toàn.",
+            "Dừng hoạt động/cảnh báo → mang PPE → phun hóa chất lên dịch → nhặt mảnh bằng tay có găng → lau sạch → hoạt động lại.",
+            "Khoanh vùng/cảnh báo → lau dịch bằng khăn khô → thu mảnh vỡ sau → phun hóa chất cuối → hoạt động lại.",
+            "Dừng hoạt động → mang PPE → thu mảnh bằng chổi → làm sạch → khử khuẩn → không cần báo nếu chưa phơi nhiễm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trình tự này cảnh báo và bảo vệ người xử lý trước, thu mảnh vỡ bằng dụng cụ, làm sạch rồi mới khử khuẩn và kiểm tra lại. Các phương án khác nhặt mảnh bằng tay, lau trước khi thu mảnh hoặc bỏ qua báo cáo.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-078",
+          "sourceNo": 78,
+          "q": "Sau khi sơ cứu vết kim có máu đâm vào tay, điều dưỡng nên làm gì tiếp theo?",
+          "options": [
+            "Theo dõi tại nhà và báo cáo nếu vài ngày sau xuất hiện triệu chứng.",
+            "Báo cáo ngay sự cố và đến nơi được chỉ định đánh giá phơi nhiễm.",
+            "Tự tìm thông tin người bệnh rồi tự quyết định có điều trị hay không.",
+            "Chờ đến hết ca làm việc rồi thông báo nếu vết thương vẫn còn đau."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Báo cáo ngay để được đánh giá nguy cơ và dự phòng kịp thời. Dự phòng HIV cần bắt đầu càng sớm càng tốt, trong vòng 72 giờ.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-079",
+          "sourceNo": 79,
+          "q": "Sau khi tháo găng, điều dưỡng nhận thấy trên bàn tay có vết máu nhìn thấy rõ. Phương pháp vệ sinh tay phù hợp nhất là:",
+          "options": [
+            "Chà tay bằng dung dịch chứa cồn rồi lau lại bằng khăn giấy sạch.",
+            "Chỉ lau vị trí có máu bằng gạc sạch rồi tiếp tục công việc kế tiếp.",
+            "Mang ngay một đôi găng mới vì lớp găng mới sẽ che phủ vùng bẩn.",
+            "Rửa tay bằng xà phòng và nước sạch, thực hiện đầy đủ các bước."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi tay nhìn thấy bẩn hoặc dính máu phải rửa bằng xà phòng và nước. Dung dịch chứa cồn không loại bỏ được chất hữu cơ.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-080",
+          "sourceNo": 80,
+          "q": "Người bệnh nghi lao đang chờ được thăm khám và chăm sóc. Kế hoạch an toàn nhất là:",
+          "options": [
+            "Kiểm soát nguồn, hạn chế thời gian chờ, bố trí luồng phù hợp và sử dụng PPE theo nguy cơ.",
+            "Cho người bệnh chờ chung nhưng bố trí ngồi xa người khác và điều dưỡng chỉ mang găng khi tiếp xúc.",
+            "Ưu tiên khám thật nhanh nhưng không cần thay đổi khu chờ nếu người bệnh đã được hướng dẫn che miệng khi ho.",
+            "Trì hoãn mọi chăm sóc cho đến khi có kết quả xét nghiệm khẳng định lao."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kế hoạch này kết hợp kiểm soát nguồn, tổ chức luồng chờ và PPE nhưng không trì hoãn chăm sóc. Các phương án khác bỏ sót biện pháp hoặc làm chậm chăm sóc.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-081",
+          "sourceNo": 81,
+          "q": "Máy đo huyết áp điện tử dùng tại giường bị dính dịch và có dấu hiệu dịch ngấm vào khe thiết bị. Hành động phù hợp nhất là:",
+          "options": [
+            "Phun nhiều hóa chất trực tiếp vào khe thiết bị rồi tiếp tục sử dụng nếu màn hình vẫn hoạt động bình thường.",
+            "Dừng sử dụng khi chưa bảo đảm an toàn, báo người phụ trách và xử lý theo hướng dẫn nhà sản xuất/quy trình thiết bị.",
+            "Che vùng khe bằng khăn sạch rồi dùng thiết bị cho người bệnh khác vì dịch không còn nhìn thấy trên bề mặt.",
+            "Chỉ lau khô mặt ngoài, không cần báo sự cố nếu thiết bị chưa có dấu hiệu hỏng chức năng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dịch ngấm vào khe có thể gây lây nhiễm và hỏng thiết bị điện. Cần ngừng dùng, báo người phụ trách và xử lý theo hướng dẫn của nhà sản xuất.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-082",
+          "sourceNo": 82,
+          "q": "Điều dưỡng chuẩn bị chăm sóc tại giường cho người bệnh đang áp dụng phòng ngừa bổ sung. Phương án chuẩn bị nào giúp giảm nhiễm chéo tốt nhất mà vẫn bảo đảm chăm sóc?",
+          "options": [
+            "Chỉ mang vật che phủ cho một thiết bị chính; các vật dụng khác có thể đưa vào phòng rồi vệ sinh đồng loạt cuối ca.",
+            "Mang nhiều vật tư dự phòng vào phòng để tránh phải ra vào, kể cả những vật tư chưa chắc cần sử dụng.",
+            "Chỉ chuẩn bị găng và áo choàng; các tay nắm và thiết bị dùng chung có thể xử lý khi kết thúc ca trực.",
+            "Đánh giá nguy cơ, chuẩn bị đúng vật tư, chọn PPE phù hợp, hạn chế đồ mang vào, xử lý thiết bị và vệ sinh tay sau chăm sóc."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Đánh giá nguy cơ và chỉ mang đồ cần thiết giúp giảm số vật dụng bị nhiễm. Xử lý thiết bị và vệ sinh tay ngay sau chăm sóc cắt đường lây chéo.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-083",
+          "sourceNo": 83,
+          "q": "Điều dưỡng đang mang găng có dính máu và cần nhập thông tin trên máy tính tại buồng bệnh. Cách xử trí phù hợp nhất là:",
+          "options": [
+            "Tháo găng, vệ sinh tay, sau đó thao tác bàn phím bằng tay sạch và thay găng mới khi cần tiếp tục chăm sóc.",
+            "Giữ nguyên găng và nhập thông tin nhanh để tránh làm gián đoạn quy trình chăm sóc người bệnh.",
+            "Dùng găng bẩn chạm bàn phím rồi khử khuẩn bàn phím vào cuối ca nếu không thấy máu trên phím.",
+            "Mang thêm một đôi găng sạch bên ngoài găng bẩn rồi tiếp tục thao tác với máy tính."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Găng dính máu chạm vào bàn phím sẽ làm lây nhiễm bề mặt dùng chung. Phải tháo găng, vệ sinh tay rồi mới dùng máy, sau đó thay găng mới.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-084",
+          "sourceNo": 84,
+          "q": "Một người bệnh ho kéo dài, sốt nhẹ về chiều, sụt cân và đang được bác sĩ theo dõi lao phổi. Trong lúc chờ khám, người bệnh ho nhiều và chưa đeo khẩu trang. Xử trí nào của điều dưỡng là phù hợp nhất?",
+          "options": [
+            "Đưa người bệnh vào buồng khám ngay rồi mới hướng dẫn đeo khẩu trang để giảm thời gian chờ ở khu vực chung.",
+            "Hướng dẫn đeo khẩu trang phù hợp, giảm thời gian chờ và áp dụng quy trình phòng ngừa lây truyền của cơ sở.",
+            "Chuyển người bệnh xuống cuối danh sách để giảm tiếp xúc với nhân viên trong thời gian đông người.",
+            "Yêu cầu người bệnh đứng ngoài hành lang đến khi hết ho rồi mới được tiếp tục thăm khám."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cho đeo khẩu trang ngay tại chỗ, giảm thời gian chờ và áp dụng quy trình phòng lây. Phương án A để khẩu trang sau khi vào buồng khám nên vẫn phát tán mầm bệnh.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-085",
+          "sourceNo": 85,
+          "q": "Một người bệnh nhiễm vi khuẩn sinh nha bào đang được chăm sóc tại giường. Sau chăm sóc, thành giường và một số bề mặt thiết bị đã tiếp xúc vùng người bệnh. Điều dưỡng nên xử trí như thế nào là phù hợp nhất?",
+          "options": [
+            "Lau thiết bị bằng dung dịch sát khuẩn tay nhanh vì bề mặt không tiếp xúc trực tiếp với phân của người bệnh.",
+            "Chỉ thay vật che phủ dùng một lần vì lớp phủ luôn ngăn hoàn toàn mọi vi sinh vật tiếp xúc bề mặt bên dưới.",
+            "Tháo vật che phủ đúng quy trình, làm sạch và khử khuẩn các bề mặt liên quan bằng phương pháp phù hợp với tác nhân sinh nha bào.",
+            "Để thiết bị khô tự nhiên rồi sử dụng tiếp vì nha bào chủ yếu lây qua thức ăn và không tồn tại trên bề mặt."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nha bào tồn tại lâu trên bề mặt và không bị cồn tiêu diệt. Cần làm sạch rồi dùng hóa chất có tác dụng với nha bào.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-086",
+          "sourceNo": 86,
+          "q": "Sau khi phối hợp thủ thuật chọc hút, NVYT chuẩn bị gửi bệnh phẩm mủ sâu xuống phòng xét nghiệm. Thao tác nào KHÔNG phù hợp với nguyên tắc thu thập bệnh phẩm vi sinh?",
+          "options": [
+            "Đối chiếu đúng người bệnh và đúng vị trí lấy bệnh phẩm.",
+            "Ghi nhận thời điểm lấy và tình trạng điều trị kháng sinh khi có liên quan.",
+            "Để bệnh phẩm rời phòng thủ thuật đến nơi để bệnh phẩm mới ghi nhãn.",
+            "Chọn dụng cụ chứa và điều kiện vận chuyển phù hợp với loại bệnh phẩm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nhãn phải được ghi ngay tại nơi lấy, trước khi mẫu rời phòng thủ thuật. Để đến nơi nhận mới ghi nhãn dễ gây nhầm người bệnh.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-087",
+          "sourceNo": 87,
+          "q": "Người bệnh được hướng dẫn lấy nước tiểu giữa dòng để xét nghiệm vi sinh. Mục đích quan trọng nhất của việc bỏ phần đầu dòng và lấy phần giữa là:",
+          "options": [
+            "Giảm nhiễm bẩn từ da, niệu đạo ngoài và vùng sinh dục.",
+            "Tăng nồng độ vi khuẩn gây bệnh trong mọi trường hợp.",
+            "Làm mẫu ổn định lâu hơn ở nhiệt độ phòng.",
+            "Tăng thể tích mẫu để không cần bảo quản khi vận chuyển chậm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phần nước tiểu đầu cuốn trôi vi khuẩn ở niệu đạo ngoài và vùng sinh dục. Lấy phần giữa giúp giảm nhiễm bẩn mẫu cấy.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-088",
+          "sourceNo": 88,
+          "q": "Hai ống bệnh phẩm của hai người bệnh được đặt cạnh nhau và chưa ghi nhãn; nhân viên không chắc ống nào của ai. Xử trí phù hợp nhất:",
+          "options": [
+            "Ghi nhãn theo trí nhớ rồi đối chiếu lại hồ sơ sau khi mẫu đã được vận chuyển.",
+            "Dựa vào màu và đặc điểm mẫu để ghi nhãn trước, tránh làm chậm xét nghiệm.",
+            "Dừng quy trình, báo người phụ trách, xử lý sai định danh và lấy lại mẫu khi cần.",
+            "Dựa vào vị trí đặt hai ống rồi ghi nhãn theo thứ tự lấy mẫu ban đầu."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khi không chắc mẫu của ai, không được suy đoán. Phải dừng lại, báo người phụ trách và lấy lại mẫu khi cần.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-089",
+          "sourceNo": 89,
+          "q": "Người bệnh chỉ nhổ nước bọt trong vào cốc đờm. Nhân viên hướng dẫn lấy mẫu nên:",
+          "options": [
+            "Chấp nhận mẫu vì nước bọt vẫn đại diện đường hô hấp dưới nếu thu đủ thể tích.",
+            "Ghi chú là nước bọt nhưng vẫn coi là đờm đạt để hạn chế phải lấy lại mẫu.",
+            "Thêm ít nước muối sinh lý để mẫu đặc hơn rồi chuyển ngay đến nơi xét nghiệm.",
+            "Hướng dẫn lại cách hít sâu, ho sâu, khạc dịch từ ngực và đánh giá lại mẫu lấy được."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nước bọt không đại diện cho đường hô hấp dưới. Cần hướng dẫn hít sâu, ho sâu, khạc từ ngực rồi kiểm tra lại mẫu.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-090",
+          "sourceNo": 90,
+          "q": "Một mẫu nước tiểu lấy lúc 7 giờ nhưng đến 11 giờ mới phát hiện vẫn để trên bàn, không được bảo quản theo quy định. Xử trí phù hợp nhất là:",
+          "options": [
+            "Ghi nhận thời gian/điều kiện thực tế, liên hệ nơi xét nghiệm để đánh giá và lấy lại khi cần.",
+            "Đưa mẫu vào tủ lạnh lúc 11 giờ và tính thời gian bảo quản bắt đầu từ thời điểm đó.",
+            "Thêm chất bảo quản lúc 11 giờ rồi ghi lại thời gian lấy mới để mẫu đạt tiêu chuẩn.",
+            "Chuyển mẫu như bình thường vì nếu đủ thể tích thì thời gian trước đó không ảnh hưởng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nước tiểu để lâu ở nhiệt độ phòng làm vi khuẩn sinh sôi, kết quả sai lệch. Cần ghi đúng thực tế, hỏi nơi xét nghiệm và lấy lại khi cần.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-091",
+          "sourceNo": 91,
+          "q": "Khi ngoáy họng, đầu tăm bông chạm lưỡi và niêm mạc má trước khi ngoáy amidan. Nên:",
+          "options": [
+            "Tiếp tục lấy rồi chỉ cần ghi chú sau đó gửi mẫu.",
+            "Đổi tăm bông mới và lấy lại đúng kỹ thuật.",
+            "Rửa đầu tăm bông bằng nước rồi lấy lại đúng kỹ thuật.",
+            "Tiếp tục vì không ảnh hưởng gì đến kết quả."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tăm bông chạm lưỡi, má đã nhiễm vi khuẩn miệng. Phải thay que mới và lấy lại đúng vị trí amidan, thành sau họng.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-092",
+          "sourceNo": 92,
+          "q": "Một lọ bệnh phẩm từ phòng thủ thuật bị rò rỉ làm bẩn mặt ngoài bao bì. Xử trí nào phù hợp nhất trước khi tiếp tục vận chuyển?",
+          "options": [
+            "Lau khô mặt ngoài, cho vào túi mới và tiếp tục vận chuyển nếu mẫu còn đủ thể tích.",
+            "Mang PPE, cô lập/xử lý vùng nhiễm, kiểm tra độ kín, đóng gói lại và báo bất thường theo quy trình.",
+            "Dán băng kín vùng rò, đặt thêm nhãn cảnh báo rồi vận chuyển ngay để tránh chậm mẫu.",
+            "Đặt nguyên lọ rò vào hai túi lồng nhau rồi chuyển để nơi xét nghiệm tự khử nhiễm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần bảo vệ người xử lý, khử nhiễm mặt ngoài, kiểm tra nắp, đóng gói lại và báo bất thường. Chỉ bọc thêm hoặc dán kín không loại bỏ nguy cơ.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-093",
+          "sourceNo": 93,
+          "q": "Để giảm tỷ lệ mẫu đờm không đạt ở người bệnh nghi nhiễm trùng hô hấp, cách hướng dẫn hiệu quả nhất là:",
+          "options": [
+            "Cho người bệnh xem nhân viên tự ho vào cốc mẫu rồi yêu cầu thực hiện tương tự.",
+            "Yêu cầu người bệnh nhổ thêm nước bọt nếu lượng đờm chưa đạt thể tích mong muốn.",
+            "Hướng dẫn hít sâu - ho sâu - khạc đờm từ ngực bằng lời/hình và kiểm tra lại cách hiểu.",
+            "Giao cốc lấy mẫu và để người bệnh tự tìm nơi kín để lấy mà không cần hướng dẫn thêm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hướng dẫn từng bước bằng lời hoặc hình và yêu cầu người bệnh nhắc lại giúp lấy được đờm thật từ đường hô hấp dưới.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-094",
+          "sourceNo": 94,
+          "q": "Khoa lâm sàng xây dựng quy trình bàn giao bệnh phẩm lấy trong thủ thuật. Bộ yếu tố nào quan trọng nhất để giảm nhầm mẫu và bảo đảm chất lượng trước xét nghiệm?",
+          "options": [
+            "Định danh bằng ít nhất hai thông tin, bao gói đúng loại, bảo quản/vận chuyển đúng điều kiện, ghi thời điểm và xác nhận người giao - nhận.",
+            "Định danh bằng họ tên, dùng bao gói nhiều lớp giống nhau cho mọi mẫu, chuyển ngay và ghi người giao sau khi đến phòng xét nghiệm.",
+            "Ưu tiên chuyển nhanh nhất có thể; nếu mẫu khẩn có thể bổ sung nhãn và thời điểm lấy sau khi bàn giao.",
+            "Định danh bằng số giường và chẩn đoán, bảo quản lạnh tất cả bệnh phẩm để hạn chế vi sinh vật phát triển."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bộ yếu tố này bảo đảm đúng người bệnh, đúng điều kiện bảo quản và truy vết được mẫu. Các phương án khác thiếu định danh chuẩn hoặc ghi nhãn muộn.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-095",
+          "sourceNo": 95,
+          "q": "Hai người bệnh có họ tên gần giống nhau cùng điều trị tại khoa. Trước khi bàn giao bệnh phẩm, cách định danh an toàn nhất là:",
+          "options": [
+            "Đối chiếu ít nhất hai thông tin định danh độc lập với hồ sơ hoặc y lệnh trước khi bàn giao mẫu.",
+            "Dùng họ tên và số giường vì cả hai đều có thể đọc nhanh khi người bệnh đang nằm điều trị.",
+            "Dựa vào khuôn mặt và vị trí buồng bệnh vì điều dưỡng đã chăm sóc người bệnh từ đầu ca.",
+            "Hỏi người đi cùng xác nhận rồi ghi nhãn theo thông tin họ cung cấp nếu người bệnh đang mệt."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tên gần giống nhau rất dễ nhầm, phải đối chiếu ít nhất hai thông tin độc lập với hồ sơ. Số giường, khuôn mặt hay lời người đi cùng không đủ tin cậy.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-096",
+          "sourceNo": 96,
+          "q": "Sau thủ thuật chọc hút ổ áp-xe sâu do bác sĩ thực hiện, bệnh phẩm nào có giá trị nhất cho xét nghiệm vi sinh nếu được thu nhận đúng quy trình?",
+          "options": [
+            "Tăm bông quệt vùng da quanh vị trí chọc hút sau khi đã sát khuẩn bề mặt.",
+            "Gạc lau phần dịch còn lại trên bề mặt da sau khi kết thúc thủ thuật chọc hút.",
+            "Dịch hút hoặc mủ từ ổ tổn thương sâu trong dụng cụ chứa phù hợp và chuyển sớm.",
+            "Nước rửa mặt ngoài kim hoặc dụng cụ sau khi đã rút khỏi vị trí tổn thương."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dịch hoặc mủ hút từ ổ sâu chứa tác nhân thật và ít nhiễm vi khuẩn ngoài da. Tăm bông bề mặt thường chỉ lấy được vi khuẩn thường trú.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-097",
+          "sourceNo": 97,
+          "q": "Một mẫu dịch não tủy nghi viêm màng não vừa được lấy. Xử trí phù hợp nhất là:",
+          "options": [
+            "Để ở nhiệt độ phòng đến cuối ca rồi chuyển cùng các mẫu khác.",
+            "Đông lạnh ngay để bảo quản mọi vi sinh vật có thể có trong mẫu.",
+            "Mở nắp kiểm tra màu và mùi trước khi đóng gói vận chuyển.",
+            "Chuyển ngay đến phòng xét nghiệm và thông báo mẫu khẩn theo quy trình."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Viêm màng não là cấp cứu và một số vi khuẩn như não mô cầu, phế cầu rất dễ chết. Phải chuyển ngay và báo mẫu khẩn, không đông lạnh.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-098",
+          "sourceNo": 98,
+          "q": "Một ống bệnh phẩm đã đóng nắp nhưng mặt ngoài dính dịch. Trước khi vận chuyển, cần:",
+          "options": [
+            "Lau sơ mặt ngoài bằng giấy khô rồi cầm trực tiếp mẫu xuống nơi xét nghiệm.",
+            "Xử lý mặt ngoài theo quy trình, đặt trong bao bì thứ cấp kín và báo bất thường khi cần.",
+            "Cho ống vào túi áo blouse để tránh làm bẩn xe hoặc hộp vận chuyển mẫu chung.",
+            "Quấn phiếu chỉ định quanh ống để che vùng nhiễm bẩn rồi đặt vào khay vận chuyển."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mặt ngoài dính dịch là nguồn lây. Cần khử nhiễm theo quy trình, đặt trong bao bì thứ cấp kín và báo khi có bất thường.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-099",
+          "sourceNo": 99,
+          "q": "Người bệnh đã dùng kháng sinh trước khi lấy mẫu cấy. Thông tin này cần được xử lý thế nào?",
+          "options": [
+            "Không cần ghi vì kháng sinh không ảnh hưởng khả năng phát hiện vi khuẩn.",
+            "Tự ngừng kháng sinh cho người bệnh rồi lấy lại mẫu vào ngày hôm sau.",
+            "Ghi nhận và chuyển cùng thông tin lâm sàng để hỗ trợ diễn giải kết quả.",
+            "Pha loãng bệnh phẩm để giảm ảnh hưởng của thuốc còn trong mẫu."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kháng sinh có thể gây kết quả cấy âm tính giả. Điều dưỡng ghi nhận và chuyển thông tin, không tự ngừng thuốc.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        }
+      ]
+    },
+    {
+      "name": "Phần II. Vi khuẩn, kháng sinh, virus (câu 100–130)",
+      "questions": [
+        {
+          "id": "vskst-100",
+          "sourceNo": 100,
+          "q": "Phiếu soi Gram dịch não tủy ghi nhận song cầu Gram âm và người bệnh có biểu hiện viêm màng não. Hành động phù hợp nhất của nhân viên liên quan là:",
+          "options": [
+            "Tự chọn kháng sinh theo hình thể vi khuẩn rồi hướng dẫn người bệnh sử dụng ngay.",
+            "Báo kịp thời thông tin quan trọng cho người có thẩm quyền và phối hợp phòng ngừa theo chỉ định.",
+            "Chờ đủ kết quả nuôi cấy rồi mới truyền đạt vì kết quả soi Gram chỉ có giá trị tham khảo.",
+            "Không chuyển thông tin vì kết quả soi Gram chưa xác định chính xác tên loài vi khuẩn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Song cầu Gram âm trong dịch não tủy gợi ý não mô cầu, là kết quả cần báo ngay. Điều dưỡng phối hợp phòng ngừa và thực hiện theo chỉ định.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-101",
+          "sourceNo": 101,
+          "q": "Tiêu bản đờm có nhiều tế bào biểu mô lát, ít bạch cầu và nhiều loại vi khuẩn. Nhận định phù hợp:",
+          "options": [
+            "Gợi ý viêm phổi nặng vì số lượng loại vi khuẩn quan sát được nhiều trên cùng một tiêu bản.",
+            "Gợi ý chắc chắn đa nhiễm vì có nhiều hình thái vi khuẩn khác nhau trong mẫu đờm.",
+            "Cho thấy mẫu đường hô hấp dưới đạt chất lượng vì có nhiều tế bào biểu mô lát.",
+            "Mẫu có thể nhiễm nước bọt và không đại diện đường hô hấp dưới; cần đánh giá lại chất lượng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nhiều tế bào biểu mô lát và ít bạch cầu cho thấy mẫu lẫn nhiều nước bọt. Cần đánh giá lại chất lượng và thường phải lấy lại mẫu.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-102",
+          "sourceNo": 102,
+          "q": "Trên tiêu bản thấy cầu khuẩn Gram dương xếp thành từng đám. Cách ghi nhận phù hợp nhất ở bước nhuộm soi là:",
+          "options": [
+            "Khẳng định Staphylococcus aureus và tư vấn kháng sinh.",
+            "Khẳng định liên cầu vì mọi cầu khuẩn Gram dương đều giống nhau.",
+            "Mô tả “cầu khuẩn Gram dương xếp đám”, chưa khẳng định loài.",
+            "Không cần ghi hình thể vì màu Gram đã đủ để định danh."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ở bước soi chỉ mô tả hình thể, cách xếp và tính bắt màu. Cầu khuẩn Gram dương xếp đám gợi ý tụ cầu nhưng chưa xác định được loài.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-103",
+          "sourceNo": 103,
+          "q": "Trên tiêu bản thấy cầu khuẩn Gram dương xếp chuỗi. Nhận định phù hợp nhất là:",
+          "options": [
+            "Khẳng định Streptococcus pyogenes mà không cần xét nghiệm khác.",
+            "Kết luận nhiễm khuẩn huyết dù chưa biết loại bệnh phẩm.",
+            "Chọn kháng sinh dựa trực tiếp vào hình ảnh nhuộm Gram.",
+            "Mô tả hình thể và cách sắp xếp, xem đây là thông tin định hướng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xếp chuỗi gợi ý liên cầu nhưng chưa đủ để xác định loài hay chọn thuốc. Kết quả soi chỉ có giá trị định hướng.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-104",
+          "sourceNo": 104,
+          "q": "Tiêu bản Gram không thấy vi khuẩn nhưng người bệnh có dấu hiệu nhiễm khuẩn rõ. Cách hiểu phù hợp nhất là:",
+          "options": [
+            "Gram âm tính chưa loại trừ nhiễm khuẩn; cần phối hợp lâm sàng và xét nghiệm khác.",
+            "Gram âm tính đủ loại trừ nhiễm khuẩn nếu mẫu đã lấy đúng kỹ thuật và đủ thể tích.",
+            "Gram âm tính chứng minh người bệnh đã dùng kháng sinh trước thời điểm lấy mẫu.",
+            "Gram âm tính chứng minh căn nguyên là virus nên không cần đánh giá vi sinh thêm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Soi Gram có thể âm tính khi ít vi khuẩn hoặc vi khuẩn không bắt màu Gram. Kết quả này không chứng minh do virus hay do đã dùng kháng sinh.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-105",
+          "sourceNo": 105,
+          "q": "Người bệnh nghi lao liên tục tháo khẩu trang trong khu chờ đông. Ưu tiên của điều dưỡng:",
+          "options": [
+            "Tiếp tục để người bệnh chờ đúng thứ tự nhưng bố trí ngồi xa người khác trong khu vực chung.",
+            "Yêu cầu người bệnh về nhà ngay và quay lại khi hết ho để giảm nguy cơ lây trong khoa.",
+            "Hướng dẫn đeo khẩu trang, tách luồng hoặc giảm thời gian chờ và báo người phụ trách.",
+            "Chỉ vệ sinh ghế sau khi người bệnh rời đi vì biện pháp môi trường là đủ trong tình huống này."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần hướng dẫn lại việc đeo khẩu trang, tách luồng hoặc cho khám sớm và báo người phụ trách. Để chờ chung hoặc cho về đều không an toàn.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-106",
+          "sourceNo": 106,
+          "q": "Người bệnh có biểu hiện và yếu tố dịch tễ nghi lao nhưng AFB âm tính. Vì sao chưa được tự ý bỏ các biện pháp phòng lây?",
+          "options": [
+            "Nhuộm soi có độ nhạy hạn chế nên một kết quả âm tính không đủ để loại trừ lao khi nguy cơ lâm sàng còn cao.",
+            "AFB âm tính thường đồng nghĩa vi khuẩn lao đã kháng thuốc và dễ lây hơn bình thường.",
+            "Triệu chứng lâm sàng luôn chính xác hơn mọi xét nghiệm nên không cần quan tâm kết quả AFB.",
+            "Mọi người bệnh ho kéo dài đều được xem là mắc lao cho đến khi điều trị đủ thời gian."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Soi AFB cần lượng vi khuẩn khá lớn mới phát hiện được nên có thể âm tính giả. Khi còn nghi ngờ lâm sàng vẫn phải duy trì phòng lây.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-107",
+          "sourceNo": 107,
+          "q": "Người bệnh nghi lao được tiếp nhận tại khoa. Kế hoạch chăm sóc và kiểm soát lây phù hợp nhất là:",
+          "options": [
+            "Cho người bệnh chờ chung nhưng ngồi ở cuối khu vực và vệ sinh bề mặt sau khi người bệnh rời khoa.",
+            "Chỉ mở cửa sổ sau khi thăm khám; trong thời gian chờ không cần thay đổi luồng hoặc biện pháp kiểm soát nguồn.",
+            "Kiểm soát nguồn, giảm thời gian chờ, bố trí luồng phù hợp, dùng PPE theo nguy cơ và bảo đảm thông khí theo quy định.",
+            "Trì hoãn tiếp nhận đến cuối buổi để giảm số nhân viên phải tiếp xúc với người bệnh nghi lao."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kế hoạch này gồm đủ kiểm soát nguồn, tổ chức luồng, thông khí và PPE. Vệ sinh bề mặt hay mở cửa sổ sau khi khám là không đủ với bệnh lây qua không khí.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-108",
+          "sourceNo": 108,
+          "q": "Mẫu đờm không nhãn nhưng lượng đủ và rất “đẹp”. Nên:",
+          "options": [
+            "Ghi nhãn tại nơi xét nghiệm dựa trên phiếu chỉ định rồi tiếp tục xử lý mẫu như thường lệ.",
+            "Gửi xét nghiệm vì chất lượng đờm tốt có thể bù cho việc thiếu thông tin định danh trên nhãn.",
+            "Ghi tên theo giường/vị trí người bệnh rồi xác nhận lại sau khi có kết quả xét nghiệm.",
+            "Dừng và xử lý sai định danh theo quy trình; không tự hợp thức hóa mẫu không có nhãn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mẫu không nhãn có nguy cơ thuộc về người khác, dù chất lượng tốt. Không tự ghi nhãn bổ sung mà xử lý theo quy trình sai định danh.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-109",
+          "sourceNo": 109,
+          "q": "Một người bệnh AFB dương tính hỏi “tôi có lao kháng thuốc không?”. Cách giải thích phù hợp trong phạm vi điều dưỡng là:",
+          "options": [
+            "Có thể kết luận chưa kháng thuốc vì nhuộm ZN không cho thấy dấu hiệu bất thường của vi khuẩn.",
+            "Nhuộm AFB không đánh giá kháng thuốc; cần xét nghiệm phân tử/nuôi cấy và thử độ nhạy theo chỉ định.",
+            "AFB dương tính đồng nghĩa vi khuẩn đã kháng ít nhất một thuốc chống lao thường dùng.",
+            "Chỉ cần dựa vào triệu chứng và hình ảnh phổi là có thể xác định tình trạng kháng thuốc."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nhuộm AFB chỉ phát hiện trực khuẩn kháng acid. Muốn biết kháng thuốc cần xét nghiệm phân tử hoặc nuôi cấy và thử độ nhạy.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-110",
+          "sourceNo": 110,
+          "q": "Người bệnh nghi lao có biểu hiện lâm sàng và hình ảnh gợi ý nhưng AFB âm tính. Xét nghiệm nào thường được phối hợp để tăng khả năng xác định căn nguyên theo chỉ định?",
+          "options": [
+            "Lặp lại nhuộm Gram trên đờm để xác định trực tiếp Mycobacterium tuberculosis.",
+            "Làm kháng sinh đồ Kirby-Bauer trực tiếp trên mẫu đờm để chứng minh căn nguyên lao.",
+            "Xét nghiệm phân tử phát hiện M. tuberculosis và/hoặc nuôi cấy theo chỉ định chuyên môn.",
+            "Định lượng glucose máu để phân biệt lao phổi với các nhiễm khuẩn hô hấp khác."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Xét nghiệm phân tử như Xpert và nuôi cấy nhạy hơn soi AFB, giúp xác định M. tuberculosis. Nhuộm Gram và Kirby-Bauer không dùng cho mục đích này.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-111",
+          "sourceNo": 111,
+          "q": "Người bệnh hỏi “kết quả hình ảnh nghi lao có nghĩa chắc chắn tôi bị lao không?”. Cách giải thích nào của NVYT là phù hợp nhất:",
+          "options": [
+            "Hình ảnh giúp định hướng; chẩn đoán cần phối hợp lâm sàng và xét nghiệm vi sinh/phân tử theo chỉ định.",
+            "Hình ảnh bất thường đủ khẳng định lao khi người bệnh đồng thời có ho kéo dài và sụt cân.",
+            "Một lần AFB âm tính đủ loại trừ lao nếu người bệnh chưa từng điều trị thuốc chống lao.",
+            "Thăm dò hình ảnh ngực có thể đồng thời xác định lao và tình trạng kháng thuốc của vi khuẩn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Hình ảnh chỉ gợi ý, nhiều bệnh phổi có hình ảnh giống lao. Chẩn đoán cần phối hợp lâm sàng và xét nghiệm vi sinh hoặc phân tử.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-112",
+          "sourceNo": 112,
+          "q": "Trong hồ sơ một người bệnh nhiễm khuẩn, bác sĩ trao đổi kết quả MIC với nhóm chăm sóc. Cần hiểu MIC là:",
+          "options": [
+            "Đường kính nhỏ nhất của vùng ức chế quanh khoanh kháng sinh được đo trên môi trường thạch.",
+            "Nồng độ thấp nhất của kháng sinh ức chế được sự phát triển nhìn thấy của vi khuẩn khi thử nghiệm.",
+            "Nồng độ cao nhất của kháng sinh có thể sử dụng an toàn cho mọi người bệnh nhiễm khuẩn.",
+            "Mật độ vi khuẩn thấp nhất cần có trong huyền phù trước khi thực hiện kháng sinh đồ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "MIC là nồng độ kháng sinh thấp nhất ức chế sự phát triển nhìn thấy được của vi khuẩn. Đường kính vòng ức chế là chỉ số của phương pháp khoanh giấy.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-113",
+          "sourceNo": 113,
+          "q": "Người bệnh tự dùng lại kháng sinh từ đơn cũ mỗi khi ho sốt. Điều dưỡng nên:",
+          "options": [
+            "Gợi ý đổi sang một kháng sinh khác cùng nhóm vì thuốc cũ đã được người bệnh dùng nhiều lần.",
+            "Khuyến khích tiếp tục dùng đơn cũ nếu trước đây triệu chứng từng cải thiện sau vài ngày.",
+            "Giải thích nguy cơ dùng kháng sinh không hợp lý và hướng người bệnh đến BS khám để được chẩn đoán và điều trị",
+            "Khuyên tăng liều thuốc cũ trong vài ngày đầu để vượt qua tình trạng vi khuẩn đã quen thuốc."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tự dùng lại kháng sinh có thể sai bệnh, che lấp triệu chứng và làm tăng kháng thuốc. Cần giải thích và hướng người bệnh đi khám.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-114",
+          "sourceNo": 114,
+          "q": "Người bệnh hỏi “thuốc nào có vòng lớn nhất thì dùng thuốc đó được không?”. Trả lời phù hợp nhất:",
+          "options": [
+            "Có thể chọn thuốc nếu vòng ức chế lớn hơn một ngưỡng cố định như 20 mm ở mọi kháng sinh.",
+            "Nên chọn thuốc có vòng lớn nhất trong số những thuốc rẻ và sẵn có tại cơ sở điều trị.",
+            "Có thể dùng trực tiếp vì vòng càng lớn luôn đồng nghĩa thuốc có hiệu quả lâm sàng tốt hơn.",
+            "Không; phải đối chiếu breakpoint của từng thuốc và còn cần xem xét nhiều yếu tố lâm sàng khác."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mỗi thuốc có breakpoint riêng nên vòng lớn hơn chưa chắc tốt hơn. Còn phải xét vị trí nhiễm khuẩn, chức năng thận, dị ứng và tương tác thuốc.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-115",
+          "sourceNo": 115,
+          "q": "Người bệnh hỏi điều dưỡng nên mua kháng sinh nào sau khi có kết quả thăm khám. Câu trả lời tốt nhất là:",
+          "options": [
+            "Khuyên người bệnh ngừng toàn bộ thuốc hiện tại cho đến khi có kết quả nuôi cấy và kháng sinh đồ.",
+            "Giải thích lựa chọn kháng sinh cần do người có thẩm quyền đánh giá dựa trên lâm sàng và xét nghiệm khi cần.",
+            "Gợi ý dùng lại kháng sinh cũ nếu trước đây người bệnh từng thấy triệu chứng cải thiện với thuốc đó.",
+            "Đề nghị một kháng sinh phổ rộng để người bệnh dùng tạm trong khi chờ tái khám."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chọn kháng sinh thuộc thẩm quyền của bác sĩ. Điều dưỡng giải thích, không gợi ý thuốc và không khuyên tự ngừng thuốc.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-116",
+          "sourceNo": 116,
+          "q": "Trong giờ vi sinh, sinh viên so sánh cấu trúc virus với vi khuẩn. Mô tả nào phù hợp nhất với cấu trúc cơ bản của virus?",
+          "options": [
+            "Có ribosom 70S và hệ thống chuyển hóa riêng để tự tổng hợp protein và năng lượng.",
+            "Có vách peptidoglycan bao quanh tế bào chất và các bào quan chuyển hóa bên trong.",
+            "Có vật chất di truyền nằm trong capsid; một số virus còn có thêm lớp vỏ ngoài.",
+            "Có nhân thật và ty thể để tự nhân đôi vật chất di truyền và tạo năng lượng cho tế bào."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Virus gồm acid nucleic (ADN hoặc ARN) trong vỏ capsid, một số có thêm vỏ ngoài. Virus không có ribosom, ty thể hay chuyển hóa riêng.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-117",
+          "sourceNo": 117,
+          "q": "Sinh viên đọc một cassette test nhanh: vùng T chưa xuất hiện nhưng vùng C hiện rõ đúng thời gian đọc. Vai trò quan trọng nhất của vạch C là:",
+          "options": [
+            "Xác nhận quá trình chạy test đạt điều kiện hợp lệ theo thiết kế của bộ sinh phẩm.",
+            "Xác nhận tải lượng tác nhân đã vượt ngưỡng định lượng được quy định cho cassette.",
+            "Xác nhận người bệnh mắc bệnh ngay cả khi vùng T không xuất hiện vạch phản ứng.",
+            "Xác nhận mức độ nặng của bệnh dựa trực tiếp vào độ đậm của vạch kiểm soát C."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vạch C cho biết mẫu đã chảy đúng và thuốc thử hoạt động. Không có vạch C thì kết quả không hợp lệ, dù có hay không có vạch T.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-118",
+          "sourceNo": 118,
+          "q": "Người bệnh có test nhanh cúm phản ứng, đang ho và tháo khẩu trang ở khu chờ. Xử trí phù hợp:",
+          "options": [
+            "Giữ nguyên cách chờ vì đã có kết quả test, chỉ cần theo dõi thêm thân nhiệt trước khi khám.",
+            "Chỉ vệ sinh ghế và bề mặt sau khi người bệnh rời đi, không cần can thiệp trong thời gian chờ.",
+            "Hướng dẫn kiểm soát nguồn, giảm thời gian chờ/phân luồng và sử dụng PPE phù hợp nguy cơ.",
+            "Khuyên người bệnh tự mua thuốc điều trị cúm rồi quay lại khám nếu sau vài ngày không đỡ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Người có phản ứng cúm và đang ho là nguồn lây. Cần cho đeo lại khẩu trang, phân luồng và nhân viên dùng PPE phù hợp.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-119",
+          "sourceNo": 119,
+          "q": "Test nhanh huyết thanh chỉ có vạch C. Theo quy ước bộ test trong bài, kết quả là:",
+          "options": [
+            "Phản ứng vì vạch C xuất hiện chứng tỏ mẫu đã chứa chất cần được phát hiện.",
+            "Không hợp lệ vì muốn đọc kết quả phải đồng thời xuất hiện cả vạch C và vạch T.",
+            "Chưa xác định vì thiếu vạch T nên cần chờ thêm ngoài thời gian đọc quy định.",
+            "Không phản ứng vì có vạch C và không có vạch T trong đúng thời gian đọc quy định."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Có vạch C và không có vạch T trong thời gian đọc quy định là kết quả hợp lệ, không phản ứng. Không chờ thêm quá thời gian đọc.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-120",
+          "sourceNo": 120,
+          "q": "Test nhanh có C và T xuất hiện trong thời gian đọc quy định. Điều dưỡng nên ghi:",
+          "options": [
+            "Ghi kết quả phản ứng/sàng lọc và chuyển xử lý tiếp theo đúng quy trình, không tự coi là chẩn đoán xác định.",
+            "Ghi dương tính xác định vì cả vạch C và T đã xuất hiện đúng trong thời gian đọc của sinh phẩm.",
+            "Ghi âm tính nếu vạch T nhạt hơn vạch C vì cường độ hai vạch cần tương đương mới có ý nghĩa.",
+            "Ghi không hợp lệ vì test hợp lệ chỉ khi xuất hiện vạch C mà không có bất kỳ vạch T nào."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Test nhanh huyết thanh là xét nghiệm sàng lọc. Có C và T thì ghi “phản ứng” rồi chuyển làm xét nghiệm tiếp theo đúng quy trình.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-121",
+          "sourceNo": 121,
+          "q": "Người bị chó nghi dại cắn hỏi điều dưỡng có cần globulin kháng dại hay không. Cách trả lời phù hợp:",
+          "options": [
+            "Theo dõi tại nhà nếu vết cắn nhỏ và chỉ đến cơ sở y tế khi có sưng đau hoặc sốt.",
+            "Rửa vết thương rồi chờ xác định tình trạng con vật trước khi liên hệ cơ sở y tế.",
+            "Sơ cứu đúng cách và chuyển người bệnh đến nơi có thẩm quyền đánh giá dự phòng sau phơi nhiễm.",
+            "Tự quyết định dùng globulin dựa vào vị trí vết cắn và cân nặng mà không cần đánh giá thêm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cần rửa vết cắn ngay bằng xà phòng và nước chảy khoảng 15 phút rồi đến cơ sở tiêm phòng. Chỉ định vaccine và globulin do người có thẩm quyền quyết định.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-122",
+          "sourceNo": 122,
+          "q": "Người bệnh có IgM dương tính, IgG âm tính với một tác nhân. Nhận định thường gặp nhất:",
+          "options": [
+            "Chắc chắn không nhiễm vì IgG chưa xuất hiện và IgM đơn độc không có giá trị trong mọi bệnh cảnh.",
+            "Chỉ phản ánh đáp ứng sau vaccine vì IgM không xuất hiện trong nhiễm tự nhiên của các tác nhân thường gặp.",
+            "Khẳng định đã có miễn dịch lâu dài vì bất kỳ kháng thể dương tính nào cũng cho thấy bảo vệ bền vững.",
+            "Có thể gợi ý nhiễm gần đây hoặc giai đoạn sớm nhưng phải diễn giải theo tác nhân, thời điểm và xét nghiệm cụ thể."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "IgM thường xuất hiện sớm, IgG xuất hiện muộn hơn nên kết quả này gợi ý nhiễm gần đây. IgM có thể dương tính giả nên phải diễn giải theo bối cảnh.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-123",
+          "sourceNo": 123,
+          "q": "Một kết quả HIV sàng lọc phản ứng xuất hiện trong hồ sơ. Người nhà hỏi trực tiếp điều dưỡng về kết quả. Cách xử trí phù hợp nhất là:",
+          "options": [
+            "Bảo mật thông tin, không coi sàng lọc là chẩn đoán xác định và hướng theo quy trình xét nghiệm tiếp.",
+            "Thông báo ngay cho người nhà vì họ có quyền biết mọi kết quả để chủ động phòng ngừa lây nhiễm.",
+            "Khẳng định người bệnh nhiễm HIV vì test sàng lọc đã phản ứng và bố trí cách ly riêng.",
+            "Tạm hoãn các chăm sóc không cấp thiết cho đến khi có kết quả xét nghiệm khẳng định cuối cùng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kết quả HIV phải được bảo mật, không tự thông báo cho người nhà. Phản ứng sàng lọc cần xét nghiệm khẳng định và không làm gián đoạn chăm sóc.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-124",
+          "sourceNo": 124,
+          "q": "Dengue khác cúm về kiểm soát lây tại khoa lâm sàng vì:",
+          "options": [
+            "Cúm và dengue đều chủ yếu lây qua muỗi nên kiểm soát véc tơ là biện pháp chính cho cả hai bệnh.",
+            "Dengue chủ yếu do muỗi truyền, còn cúm chủ yếu lây qua đường hô hấp nên biện pháp kiểm soát khác nhau.",
+            "Dengue chủ yếu lây qua không khí nên cần áp dụng phòng ngừa đường không khí giống hoàn toàn bệnh sởi.",
+            "Cả dengue và cúm chỉ lây qua máu nên phòng ngừa chuẩn với vật sắc nhọn là biện pháp quyết định."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dengue lây qua muỗi Aedes nên phải kiểm soát véc tơ và chống muỗi đốt. Cúm cần các biện pháp phòng lây qua đường hô hấp.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-125",
+          "sourceNo": 125,
+          "q": "Vaccine và globulin có thể cùng được chỉ định trong một số tình huống. Điểm đúng là:",
+          "options": [
+            "Có thể trộn vaccine và globulin cùng một bơm tiêm nếu tổng thể tích không vượt dung tích bơm.",
+            "Nên tiêm cùng một vị trí giải phẫu để kháng thể thụ động hỗ trợ vaccine tạo miễn dịch nhanh hơn.",
+            "Không trộn chung một bơm tiêm và không tiêm cùng vị trí khi phối hợp theo chỉ định chuyên môn.",
+            "Vaccine và globulin luôn thay thế nhau nên chỉ cần chọn một trong hai để tránh tương tác."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trộn chung hoặc tiêm cùng vị trí làm globulin trung hòa vaccine và giảm đáp ứng miễn dịch. Phải dùng bơm tiêm riêng, vị trí khác nhau.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-126",
+          "sourceNo": 126,
+          "q": "Một cassette test nhanh xuất hiện vạch C rõ và vạch T rất mờ trong thời gian đọc quy định. Cách xử trí đúng nhất là:",
+          "options": [
+            "Ghi không phản ứng vì chỉ vạch T đậm rõ mới được xem là có ý nghĩa khi đọc test.",
+            "So độ đậm T với C; nếu T nhạt hơn C thì ghi kết quả không phản ứng cho người bệnh.",
+            "Giữ cassette thêm vài giờ rồi đọc lại khi màu vạch ổn định và nhìn rõ hơn ban đầu.",
+            "Đọc theo tiêu chí đúng bộ test trong đúng thời gian, không tự đặt ngưỡng đậm/nhạt ngoài hướng dẫn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Với nhiều bộ test định tính, vạch T mờ xuất hiện đúng thời gian vẫn có ý nghĩa. Phải theo hướng dẫn của bộ test, không tự đặt ngưỡng đậm nhạt.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-127",
+          "sourceNo": 127,
+          "q": "Người bệnh HBsAg âm, anti-HBs âm, total anti-HBc âm. Nhận định phù hợp:",
+          "options": [
+            "Chưa có bằng chứng nhiễm hoặc miễn dịch; cần được tư vấn tiêm vaccine theo quy định nếu không có chống chỉ định.",
+            "Không cần vaccine vì bộ dấu ấn âm tính chứng minh người bệnh có miễn dịch tế bào đầy đủ với HBV.",
+            "Đang nhiễm HBV giai đoạn cửa sổ vì HBsAg và anti-HBs cùng âm tính là đặc điểm chẩn đoán xác định.",
+            "Đã miễn dịch do nhiễm tự nhiên trước đây vì anti-HBc toàn phần âm tính không ảnh hưởng kết luận miễn dịch."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cả ba dấu ấn âm tính nghĩa là chưa từng nhiễm và chưa có miễn dịch với HBV, tức là còn cảm nhiễm. Nên được tư vấn tiêm vaccine.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-128",
+          "sourceNo": 128,
+          "q": "Một test nhanh được đọc muộn hơn nhiều so với khoảng thời gian nhà sản xuất quy định và xuất hiện thêm một vạch mờ. Cách xử trí phù hợp nhất là:",
+          "options": [
+            "Ghi nhận vạch mới vì đọc muộn giúp phản ứng hoàn tất đầy đủ hơn so với thời gian nhà sản xuất quy định.",
+            "Nếu vạch chứng C vẫn xuất hiện thì mọi vạch xuất hiện về sau đều được xem là có giá trị chẩn đoán.",
+            "Không diễn giải kết quả ngoài thời gian đọc quy định; thực hiện lại hoặc xử lý theo SOP khi cần.",
+            "Chụp lại cassette và chuyển người khác đọc kết quả, không cần quan tâm thời gian đã vượt quá quy định."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vạch xuất hiện sau thời gian quy định có thể là vạch bay hơi, không có giá trị. Cần làm lại hoặc xử lý theo SOP.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-129",
+          "sourceNo": 129,
+          "q": "Bạn xây dựng quy trình test nhanh huyết thanh mô phỏng. Chuỗi nào phù hợp nhất?",
+          "options": [
+            "Định danh mẫu → kiểm tra kit/hạn → dùng đúng mẫu/đệm → tính thời gian → đọc C/T đúng lúc → ghi kết quả.",
+            "Định danh mẫu → nhỏ mẫu → đọc trước khi thêm đệm → bổ sung đệm nếu vạch C chưa rõ → ghi kết quả.",
+            "Định danh mẫu → dùng đủ thể tích → bỏ qua vạch C nếu T rõ → đọc ngay → ghi kết quả sàng lọc.",
+            "Định danh mẫu → nhỏ mẫu/đệm → đọc ngay khi có bất kỳ vạch nào → không cần chờ đủ thời gian quy định."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chuỗi này đủ các bước định danh, kiểm tra kit, dùng đúng mẫu và đệm, canh thời gian rồi đọc cả C và T. Các chuỗi khác đọc sớm hoặc bỏ qua vạch C.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-130",
+          "sourceNo": 130,
+          "q": "Kế hoạch tiếp nhận và chăm sóc người bệnh nghi sởi nên gồm:",
+          "options": [
+            "Mang găng khi tiếp xúc vì sởi chủ yếu lây qua bàn tay và bề mặt trong quá trình chăm sóc.",
+            "Nhận diện sớm, kiểm soát nguồn, giảm thời gian chờ, bố trí luồng và phòng ngừa đường không khí.",
+            "Cho người bệnh chờ ngoài hành lang đến khi hết ho rồi mới thực hiện các chăm sóc cần thiết.",
+            "Bố trí người bệnh chờ chung nhưng khám cuối ngày để giảm số lần vệ sinh và khử khuẩn môi trường."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Sởi lây qua không khí nên cần nhận diện sớm, đeo khẩu trang cho người bệnh, tách luồng và nhân viên dùng khẩu trang lọc hạt.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        }
+      ]
+    },
+    {
+      "name": "Phần II. Ký sinh trùng và xét nghiệm phân (câu 131–154)",
+      "questions": [
+        {
+          "id": "vskst-131",
+          "sourceNo": 131,
+          "q": "Khi khảo sát tiêu bản phân tìm trứng giun, sinh viên muốn vừa quét được toàn bộ lam vừa quan sát chi tiết cấu trúc nghi ngờ. Trình tự phù hợp nhất là:",
+          "options": [
+            "Quét toàn bộ lam bằng 10× rồi kết luận dựa trên hình thể quan sát ở độ phóng đại này.",
+            "Bắt đầu bằng 100× dầu và quét toàn bộ lam để không bỏ sót các cấu trúc kích thước nhỏ.",
+            "Quét có hệ thống ở 10×, đưa cấu trúc nghi ngờ vào giữa trường rồi xác nhận chi tiết ở 40×.",
+            "Bắt đầu bằng 40× rồi chuyển 100× dầu cho mọi cấu trúc nghi ngờ để xác định hình thể."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vật kính 10× giúp quét hết lam nhanh, 40× cho đủ chi tiết để xác nhận trứng giun. Vật kính dầu 100× không phù hợp để quét tiêu bản phân ướt.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-132",
+          "sourceNo": 132,
+          "q": "Người bệnh thiếu máu, đi chân đất thường xuyên; phân có trứng giun móc. Tư vấn phòng bệnh phù hợp:",
+          "options": [
+            "Mang giày/dép, giữ vệ sinh môi trường và quản lý phân hợp vệ sinh để giảm tiếp xúc ấu trùng.",
+            "Đi chân trần thường xuyên để cơ thể thích nghi dần với ấu trùng có trong đất ẩm.",
+            "Chỉ rửa kỹ rau sống vì đây là biện pháp chủ yếu để ngăn ấu trùng giun móc xuyên da.",
+            "Không cần thay đổi hành vi nếu đã điều trị thuốc tẩy giun đủ liều theo hướng dẫn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ấu trùng giun móc trong đất ẩm xuyên qua da chân. Đi giày dép và quản lý phân hợp vệ sinh cắt đường lây này và phòng tái nhiễm sau điều trị.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-133",
+          "sourceNo": 133,
+          "q": "Người bệnh ho kéo dài, có tổn thương phổi thoáng qua và sống ở vùng vệ sinh kém. Liên hệ vòng đời giun đũa phù hợp là:",
+          "options": [
+            "Ấu trùng có thể chu du qua gan và phổi trước khi quay về ruột non phát triển thành giun trưởng thành.",
+            "Giun trưởng thành sống chủ yếu trong nhu mô phổi nên gây ho kéo dài trong suốt vòng đời của ký sinh trùng.",
+            "Tổn thương phổi không liên quan vòng đời giun đũa vì trứng chỉ phát triển hoàn toàn trong lòng ruột người.",
+            "Trứng giun đũa nở trực tiếp trong phổi rồi giun non được nuốt xuống ruột để tiếp tục phát triển."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ấu trùng giun đũa từ ruột qua gan, đến phổi rồi lên hầu và được nuốt lại xuống ruột non. Giai đoạn ở phổi có thể gây ho và thâm nhiễm thoáng qua (hội chứng Loeffler).",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-134",
+          "sourceNo": 134,
+          "q": "Sinh viên dùng găng bẩn cầm điện thoại trong khi soi phân. Đánh giá phù hợp:",
+          "options": [
+            "Chỉ cần lau mặt ngoài găng bằng dung dịch sát khuẩn rồi tiếp tục dùng điện thoại và soi tiêu bản như cũ.",
+            "Hành vi này có thể làm lây nhiễm bề mặt; cần dừng, xử lý điện thoại/bề mặt và vệ sinh tay đúng quy trình.",
+            "Không đáng lo vì găng đã ngăn vi sinh vật tiếp xúc trực tiếp với da tay của người đang thực hành.",
+            "Chỉ cần thay điện thoại khác; găng đang mang vẫn có thể tiếp tục dùng nếu chưa rách hoặc thủng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Găng bẩn làm lây mầm bệnh sang điện thoại rồi sang tay và mặt. Phải dừng lại, khử nhiễm điện thoại, tháo găng và vệ sinh tay.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-135",
+          "sourceNo": 135,
+          "q": "Bạn xây dựng bảng nhận dạng trứng giun. Nhóm tiêu chí nào cần có nhất?",
+          "options": [
+            "Tên bệnh thường gặp của từng loài và vị trí ký sinh chính trong cơ thể người bệnh.",
+            "Kích thước, hình dạng, đặc điểm vỏ, nút cực, phôi/cấu trúc bên trong và bệnh phẩm thường gặp.",
+            "Màu sắc của trứng trên tiêu bản vì đây là đặc điểm ổn định nhất để phân biệt các loài.",
+            "Độ phóng đại của kính hiển vi cần dùng vì chỉ cần thông tin này là đủ để định danh."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nhận dạng trứng dựa vào kích thước, hình dạng, vỏ, nút cực hoặc nắp và cấu trúc bên trong. Màu sắc hay độ phóng đại đơn lẻ không đủ.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-136",
+          "sourceNo": 136,
+          "q": "Một tiêu bản mẫu chuẩn có trứng rất lớn, hình bầu dục, vỏ tương đối mỏng và có nắp. Hình thể này gợi ý nhất đến nhóm nào?",
+          "options": [
+            "Giun kim.",
+            "Fasciola spp.",
+            "Taenia spp.",
+            "Giun móc/mỏ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trứng Fasciola rất lớn (khoảng 130–150 µm), bầu dục, vỏ mỏng, có nắp. Trứng giun kim, giun móc và Taenia đều nhỏ hơn và không có nắp.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-137",
+          "sourceNo": 137,
+          "q": "Người bệnh đau hạ sườn phải có thói quen ăn cá nước ngọt sống/tái. Yếu tố dịch tễ này đặc biệt gợi ý nguy cơ nhiễm:",
+          "options": [
+            "Sán dây bò, liên quan chủ yếu đến ăn thịt bò có nang ấu trùng chưa được nấu chín.",
+            "Giun móc/mỏ, liên quan chủ yếu đến ấu trùng trong đất xuyên qua da khi đi chân đất.",
+            "Sán lá gan nhỏ, liên quan ăn cá nước ngọt sống/tái và ký sinh chủ yếu ở đường mật.",
+            "Giun chỉ bạch huyết, liên quan muỗi truyền ấu trùng và tổn thương hệ bạch huyết."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cá nước ngọt sống chứa nang ấu trùng sán lá gan nhỏ (Clonorchis, Opisthorchis). Sán trưởng thành ký sinh trong đường mật, gây đau hạ sườn phải.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-138",
+          "sourceNo": 138,
+          "q": "Sinh viên nhận một tiêu bản phân nghi có trứng sán. Cách soi nào vừa giúp không bỏ sót vừa đủ chi tiết để nhận dạng?",
+          "options": [
+            "Bắt đầu bằng 100× dầu và quét toàn bộ lam để quan sát rõ mọi cấu trúc nghi ngờ.",
+            "Chỉ dùng 40× cho toàn bộ tiêu bản vì kích thước trứng sán thường tương đối lớn.",
+            "Quét toàn bộ lam ở 10× rồi chuyển thẳng 100× dầu cho mọi cấu trúc nghi ngờ.",
+            "Quét có hệ thống ở 10×, đưa cấu trúc nghi ngờ vào giữa trường rồi xác nhận ở 40×."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Quét ở 10× để không bỏ sót, sau đó xác nhận ở 40× để thấy nắp và cấu trúc bên trong. Trứng sán không cần quét bằng vật kính dầu.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-139",
+          "sourceNo": 139,
+          "q": "Người bệnh ăn rau thủy sinh sống, đau vùng gan. Trứng rất lớn, bầu dục, có nắp gợi ý:",
+          "options": [
+            "Giun kim.",
+            "Fasciola spp.",
+            "Giun móc.",
+            "Taenia spp."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Rau thủy sinh sống, đau vùng gan và trứng rất lớn có nắp đều phù hợp với sán lá gan lớn Fasciola spp.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-140",
+          "sourceNo": 140,
+          "q": "Người bệnh vàng da, đau hạ sườn phải và xét nghiệm gợi ý nhiễm sán lá. Vai trò phù hợp nhất của điều dưỡng là:",
+          "options": [
+            "Theo dõi dấu hiệu bất thường, thực hiện y lệnh, giáo dục người bệnh phù hợp và báo bác sĩ khi có dấu hiệu nặng hoặc thay đổi lâm sàng.",
+            "Tự kết luận loài sán dựa trên triệu chứng và ghi chẩn đoán xác định vào hồ sơ chăm sóc.",
+            "Tự chỉ định thuốc diệt sán sau khi xem kết quả xét nghiệm phân để giảm thời gian chờ điều trị.",
+            "Bỏ qua thông tin xét nghiệm ký sinh trùng vì dữ kiện này không ảnh hưởng theo dõi triệu chứng hay phối hợp chăm sóc."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vai trò điều dưỡng là theo dõi, thực hiện y lệnh, giáo dục sức khỏe và báo bác sĩ khi có diễn biến. Chẩn đoán và kê thuốc thuộc bác sĩ.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-141",
+          "sourceNo": 141,
+          "q": "Sinh viên thấy một trứng lớn, bầu dục, có nắp và muốn ghi ngay Fasciola spp. Để giảm nguy cơ nhầm với các trứng sán lớn khác, cách tiếp cận phù hợp nhất là:",
+          "options": [
+            "Chỉ dựa vào kích thước vì đây là tiêu chí đủ đặc hiệu để xác định trứng Fasciola đến mức loài.",
+            "Chuyển sang 100× dầu; nếu nhìn rõ nắp trứng thì có thể kết luận ngay Fasciola spp.",
+            "Đối chiếu kích thước, hình dạng, vỏ/nắp, cấu trúc bên trong cùng bệnh phẩm và dữ kiện dịch tễ.",
+            "Dựa vào triệu chứng đau vùng gan; nếu phù hợp thì có thể xác định trứng Fasciola trên tiêu bản."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trứng Fasciola rất giống trứng Fasciolopsis buski và một số sán khác. Phải đối chiếu nhiều đặc điểm cùng bệnh phẩm và dịch tễ.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-142",
+          "sourceNo": 142,
+          "q": "Người bệnh vàng da, đau dữ dội, xét nghiệm gợi ý sán lá. Điều dưỡng cần:",
+          "options": [
+            "Báo bác sĩ/người phụ trách ngay, theo dõi dấu hiệu nặng và phối hợp thực hiện các chỉ định cần thiết.",
+            "Tự cho thuốc giảm đau sẵn có rồi đánh giá lại sau vì vàng da và đau có thể theo dõi trước tại khoa.",
+            "Chờ đến hết buổi để báo tập trung cùng các vấn đề khác nếu huyết áp người bệnh chưa giảm.",
+            "Cho người bệnh về nghỉ và hẹn tái khám vì triệu chứng có thể chỉ liên quan rối loạn tiêu hóa thông thường."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vàng da kèm đau dữ dội có thể là tắc hoặc nhiễm trùng đường mật, cần báo ngay. Tự cho giảm đau hoặc chờ đợi có thể làm chậm xử trí.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-143",
+          "sourceNo": 143,
+          "q": "Tiêu bản phân có rất nhiều cặn làm che khuất cấu trúc, sinh viên đã soi một số vùng nhưng chưa thấy trứng. Cách xử trí phù hợp nhất là:",
+          "options": [
+            "Báo âm tính nếu đã soi một số vi trường bằng vật kính 40× dù nền tiêu bản còn nhiều cặn.",
+            "Chưa vội báo âm tính; cần cải thiện chất lượng tiêu bản hoặc dùng phương pháp phù hợp rồi đánh giá lại.",
+            "Chuyển sang 100× dầu để nhìn xuyên lớp cặn rồi kết luận trực tiếp trên cùng tiêu bản đó.",
+            "Báo âm tính nếu mẫu đủ thể tích vì lượng cặn nhiều không ảnh hưởng khả năng phát hiện trứng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tiêu bản nhiều cặn che khuất cấu trúc nên chưa đủ chất lượng để kết luận âm tính. Cần làm lại mỏng hơn hoặc dùng kỹ thuật tập trung.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-144",
+          "sourceNo": 144,
+          "q": "Một mẫu phân có mật độ ký sinh trùng thấp nên tiêu bản trực tiếp khó phát hiện. Mục tiêu chính của kỹ thuật tập trung là:",
+          "options": [
+            "Tăng tổng thể tích của mẫu để có nhiều vùng tiêu bản hơn phục vụ cho quá trình quan sát.",
+            "Tăng nồng độ thuốc nhuộm để các cấu trúc ký sinh trùng bắt màu đậm hơn khi soi kính.",
+            "Tập trung cấu trúc ký sinh trùng vào thể tích nhỏ hơn để làm tăng khả năng phát hiện.",
+            "Tăng độ phóng đại của kính hiển vi mà không cần thay đổi vật kính hoặc điều kiện quang học."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kỹ thuật tập trung gom trứng, kén vào thể tích nhỏ và loại bớt cặn, nhờ đó tăng khả năng phát hiện khi mật độ thấp.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-145",
+          "sourceNo": 145,
+          "q": "Trong kỹ thuật làm nổi, NVYT sử dụng dung dịch có tỷ trọng cao hơn nhiều cấu trúc ký sinh trùng. Nguyên lý giúp một số trứng nổi lên bề mặt là:",
+          "options": [
+            "Nhiệt làm các trứng giảm tỷ trọng nên nổi lên bề mặt của dung dịch trong quá trình thao tác.",
+            "Mọi cấu trúc nặng hơn nước đều tự nổi trong dung dịch ưu trương nếu thời gian đủ dài.",
+            "Dầu soi tạo sức căng bề mặt kéo trứng lên phía trên dung dịch trong kỹ thuật làm nổi.",
+            "Cấu trúc có tỷ trọng thấp hơn dung dịch làm nổi sẽ dịch chuyển lên lớp bề mặt của dung dịch."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trứng có tỷ trọng thấp hơn dung dịch sẽ nổi lên bề mặt và được vớt bằng lamen. Trứng nặng hơn, như nhiều trứng sán lá, sẽ chìm.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-146",
+          "sourceNo": 146,
+          "q": "Mẫu phân nghi có trứng sán nặng được chọn kỹ thuật tập trung. Ưu điểm khiến lắng cặn thường được cân nhắc trong tình huống này là:",
+          "options": [
+            "Có khả năng thu hồi nhiều loại trứng, kể cả một số trứng sán có tỷ trọng cao.",
+            "Tạo tiêu bản luôn sạch hơn làm nổi và không có cặn nền.",
+            "Không cần kiểm soát chất lượng hóa chất hay thao tác ly tâm/lắng.",
+            "Loại bỏ hoàn toàn dị vật nên không cần người đọc có kinh nghiệm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Lắng cặn thu hồi được cả trứng nặng, có nắp mà làm nổi dễ bỏ sót. Nhược điểm là còn nhiều cặn nền và vẫn cần kiểm soát chất lượng.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-147",
+          "sourceNo": 147,
+          "q": "Làm tiêu bản trực tiếp, lượng phân quá nhiều tạo lớp dày. Nên:",
+          "options": [
+            "Giữ nguyên tiêu bản và chuyển ngay sang 40× để tận dụng lớp phân dày làm tăng khả năng gặp trứng.",
+            "Nhỏ thêm dầu soi để làm tiêu bản trong hơn rồi tiếp tục quét ở vật kính thấp.",
+            "Tăng ánh sáng tối đa để nhìn xuyên lớp phân dày, không cần thay đổi lượng bệnh phẩm đã sử dụng.",
+            "Làm lại tiêu bản với lượng phân nhỏ hơn, dàn mỏng và đều để quan sát cấu trúc rõ hơn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Lớp phân dày cản sáng và che khuất trứng. Cần làm lại với lượng nhỏ, dàn mỏng, thường đủ để nhìn thấy chữ in qua tiêu bản.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-148",
+          "sourceNo": 148,
+          "q": "Khi soi tiêu bản phân, cách quét phù hợp:",
+          "options": [
+            "Quét có hệ thống ở 10× theo đường zíc zắc, đưa cấu trúc nghi ngờ vào giữa trường rồi chuyển 40× xác nhận.",
+            "Quét toàn bộ tiêu bản bằng 100× dầu để không bỏ sót các cấu trúc nhỏ nằm xen trong cặn phân.",
+            "Chỉ quan sát vùng giữa lam vì các cấu trúc ký sinh trùng thường tập trung nhiều nhất ở khu vực này.",
+            "Di chuyển tiêu bản ngẫu nhiên ở 40× để tiết kiệm thời gian và quay lại vùng đã nhìn thấy nếu cần."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Quét zíc zắc ở 10× giúp phủ hết tiêu bản mà không bỏ sót hay soi lặp. Khi thấy cấu trúc nghi ngờ thì chuyển 40× để xác nhận.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-149",
+          "sourceNo": 149,
+          "q": "Phân có vùng nhầy và máu nhưng nhân viên chỉ lấy phần bình thường. Hạn chế:",
+          "options": [
+            "Không ảnh hưởng vì tác nhân ký sinh trùng phân bố đồng đều giữa vùng phân bình thường và vùng nhầy máu.",
+            "Giúp tiêu bản sạch và dễ quan sát hơn nên luôn nên tránh phần phân có nhầy hoặc máu khi lấy mẫu.",
+            "Chỉ làm giảm thể tích bệnh phẩm nhưng không ảnh hưởng khả năng phát hiện cấu trúc ký sinh trùng.",
+            "Có thể bỏ sót vùng bất thường chứa nhiều tác nhân hoặc cấu trúc hơn nên cần chọn phần mẫu phù hợp."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vùng nhầy máu thường chứa nhiều tác nhân hơn, ví dụ thể hoạt động của Entamoeba histolytica. Bỏ qua vùng này dễ cho kết quả âm tính giả.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-150",
+          "sourceNo": 150,
+          "q": "Trong kỹ thuật làm nổi, sau thời gian tiếp xúc kéo dài với dung dịch ưu trương, sinh viên thấy một số cấu trúc biến dạng nhẹ. Giải thích phù hợp nhất là:",
+          "options": [
+            "Dung dịch ưu trương có thể làm biến đổi hình thể một số cấu trúc nếu thời gian/điều kiện không phù hợp.",
+            "Biến dạng là dấu hiệu chắc chắn mọi trứng trong mẫu đã nở thành ấu trùng trong thời gian làm nổi.",
+            "Biến dạng chỉ do sai mã bệnh phẩm và không liên quan đến đặc tính của dung dịch làm nổi.",
+            "Dung dịch làm nổi không ảnh hưởng hình thể nên cấu trúc biến dạng phải được loại là ký sinh trùng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dung dịch ưu trương rút nước làm trứng, kén co hoặc biến dạng nếu để lâu. Vì vậy cần đọc đúng thời gian quy định.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-151",
+          "sourceNo": 151,
+          "q": "Lọ phân không nhãn nhưng người bệnh nói chắc chắn là của mình. Nên:",
+          "options": [
+            "Chấp nhận lời người bệnh, ghi tên lên lọ và thực hiện xét nghiệm nếu thông tin nghe hợp lý.",
+            "Ghi tên theo vị trí chỗ ngồi/giường rồi đối chiếu lại sau khi xét nghiệm đã hoàn thành.",
+            "Chỉ làm tiêu bản trực tiếp trước, sau đó mới xác minh định danh nếu tìm thấy ký sinh trùng.",
+            "Dừng xử lý mẫu và xác minh theo quy trình; không suy đoán hoặc tự bổ sung định danh."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Lời khẳng định của người bệnh không thay được nhãn. Phải dừng và xác minh theo quy trình, thường là lấy lại mẫu có nhãn đúng.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-152",
+          "sourceNo": 152,
+          "q": "Lam bị vỡ trong lúc soi phân. Xử trí phù hợp:",
+          "options": [
+            "Dùng dụng cụ gắp mảnh vỡ, bỏ vào hộp vật sắc nhọn, khử khuẩn bề mặt và vệ sinh tay theo quy trình.",
+            "Bỏ mảnh vỡ vào rác thông thường nếu tiêu bản không còn nhìn thấy phân sau khi vỡ.",
+            "Nhặt mảnh vỡ bằng tay có mang găng vì găng đủ bảo vệ khỏi mọi nguy cơ do thủy tinh sắc nhọn.",
+            "Dùng bàn tay quét mảnh vỡ vào khay rồi mới đổ sang thùng rác để tránh làm rơi thêm mảnh kính."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mảnh lam vừa sắc nhọn vừa nhiễm phân. Phải gắp bằng dụng cụ, bỏ hộp sắc nhọn, khử khuẩn bề mặt và vệ sinh tay.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-153",
+          "sourceNo": 153,
+          "q": "Bạn xây dựng SOP tiêu bản trực tiếp. Chuỗi nào phù hợp?",
+          "options": [
+            "Soi trước toàn bộ mẫu rồi mới ghi mã lam để tránh mất thời gian nếu tiêu bản không có cấu trúc đáng chú ý.",
+            "Lấy nhiều phân, đặt lamen thật chặt rồi soi trực tiếp 100× dầu để quan sát chi tiết ngay từ đầu.",
+            "Chỉ dùng Lugol cho mọi tiêu bản vì dung dịch này vừa bảo tồn vừa cho phép quan sát vận động của ký sinh trùng.",
+            "Kiểm tra mẫu/PPE, ghi mã, dùng NaCl/Lugol phù hợp, dàn lượng phân nhỏ, đặt lamen tránh bọt, soi 10× rồi 40× và ghi nhận."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chuỗi này có đủ kiểm tra mẫu, PPE, ghi mã trước, dàn mỏng và soi 10× rồi 40×. Lugol làm chết thể hoạt động nên không dùng thay NaCl để xem vận động.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-154",
+          "sourceNo": 154,
+          "q": "Để chọn giữa làm nổi và lắng cặn trong tình huống mô phỏng, cách tiếp cận tốt nhất:",
+          "options": [
+            "Chọn phương pháp nhanh nhất theo kinh nghiệm cá nhân vì cả làm nổi và lắng cặn cho hiệu quả tương đương mọi cấu trúc.",
+            "Dựa vào cấu trúc cần tìm, tỷ trọng, ưu nhược điểm từng phương pháp và SOP/QC của cơ sở để lựa chọn.",
+            "Luôn chọn phương pháp làm nổi vì đây là kỹ thuật nhạy hơn cho tất cả trứng và ấu trùng ký sinh trùng.",
+            "Luôn chọn phương pháp lắng cặn vì mọi cấu trúc ký sinh trùng đều có tỷ trọng lớn hơn dung dịch sử dụng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Làm nổi hợp với cấu trúc nhẹ, lắng cặn hợp với cấu trúc nặng như trứng sán lá. Không có phương pháp nào tốt nhất cho mọi trường hợp.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        }
+      ]
+    },
+    {
+      "name": "Phần II. Tình huống tổng hợp (câu 155–200)",
+      "questions": [
+        {
+          "id": "vskst-155",
+          "sourceNo": 155,
+          "q": "Sau khi lấy mẫu nước tiểu giữa dòng, điều dưỡng phát hiện nắp lọ đã chạm vào bồn rửa trước khi đóng. Xử trí phù hợp nhất là:",
+          "options": [
+            "Lau nắp bằng cồn rồi dùng lại vì chỉ mặt ngoài của nắp bị chạm bẩn.",
+            "Đánh giá nguy cơ nhiễm bẩn và lấy lại mẫu bằng dụng cụ phù hợp nếu cần theo quy trình.",
+            "Đóng nắp và gửi mẫu ngay vì nước tiểu ở trong lọ chưa tiếp xúc trực tiếp với bồn rửa.",
+            "Đổ thêm nước tiểu cho đầy lọ để giảm ảnh hưởng của vi sinh vật ngoại lai trên nắp."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nắp chạm bồn rửa có thể mang vi khuẩn vào mẫu và gây dương tính giả. Cần đánh giá và lấy lại bằng lọ vô khuẩn mới khi cần.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-156",
+          "sourceNo": 156,
+          "q": "Trong lúc lấy cấy máu, điều dưỡng đã sát khuẩn da nhưng vô tình sờ lại vị trí chọc bằng ngón tay chưa vô khuẩn. Xử trí phù hợp nhất là:",
+          "options": [
+            "Tiếp tục chọc ngay vì vị trí đã được sát khuẩn trước đó và thời gian tiếp xúc rất ngắn.",
+            "Che vị trí bằng gạc khô vài giây rồi chọc qua gạc để giảm nguy cơ nhiễm bẩn.",
+            "Đổi sang găng mới nhưng không cần sát khuẩn lại vì găng là hàng rào bảo vệ chính.",
+            "Thực hiện lại bước sát khuẩn theo quy trình trước khi chọc để giảm nguy cơ nhiễm bẩn cấy máu."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chạm tay vào vị trí đã sát khuẩn làm mất vô khuẩn. Phải sát khuẩn lại và để khô trước khi chọc, tránh nhiễm bẩn cấy máu.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-157",
+          "sourceNo": 157,
+          "q": "Người bệnh nghi lao phổi tới khám, đang khó thở nên không chịu được khẩu trang liên tục. Khoa đang đông người. Điều dưỡng nên ưu tiên cách phối hợp nào?",
+          "options": [
+            "Đưa người bệnh đến khu vực phù hợp ít người, thông thoáng, báo nhân viên phụ trách để đánh giá sớm và áp dụng các biện pháp kiểm soát lây phù hợp.",
+            "Cho người bệnh ngồi sát các bệnh nhân khác vì không đeo khẩu trang được.",
+            "Cho người bệnh vào phòng nhỏ kín, không có thông khí, để giảm tiếng ho.",
+            "Hoãn mọi biện pháp vì bệnh chưa có kết quả xét nghiệm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Người bệnh khó thở không đeo khẩu trang được nên cần đưa đến nơi thoáng, ít người và được đánh giá sớm. Phòng kín không thông khí làm tăng nguy cơ lây.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-158",
+          "sourceNo": 158,
+          "q": "Một người bệnh đang cách ly tiếp xúc cần được đo huyết áp. Cách sử dụng thiết bị hợp lý nhất là:",
+          "options": [
+            "Dùng chung băng quấn huyết áp cho nhiều người bệnh và chỉ vệ sinh vào cuối ca trực.",
+            "Ưu tiên thiết bị riêng khi có thể hoặc làm sạch/khử khuẩn đúng quy trình trước khi dùng cho người khác.",
+            "Bọc băng quấn bằng khăn giấy rồi dùng lại vì khăn giấy đủ ngăn vi sinh vật tiếp xúc thiết bị.",
+            "Chỉ cần vệ sinh tay của điều dưỡng; thiết bị không cần xử lý nếu không thấy máu bằng mắt thường."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Với cách ly tiếp xúc nên dùng thiết bị riêng. Nếu buộc phải dùng chung thì làm sạch, khử khuẩn đúng quy trình giữa hai người bệnh.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-159",
+          "sourceNo": 159,
+          "q": "Người bệnh hỏi điều dưỡng “test HIV sàng lọc phản ứng có nghĩa là chắc chắn tôi nhiễm HIV phải không?”. Cách trả lời phù hợp nhất là:",
+          "options": [
+            "Khẳng định đã nhiễm vì test sàng lọc phản ứng có thể dùng như kết quả chẩn đoán xác định.",
+            "Giải thích đây là kết quả sàng lọc, cần xử lý/xét nghiệm tiếp theo theo quy trình và bảo mật thông tin.",
+            "Khuyên thông báo ngay cho mọi người thân trước khi có đánh giá hoặc xét nghiệm tiếp theo.",
+            "Giải thích test sàng lọc phản ứng thường là sai nên không cần thực hiện thêm xét nghiệm nào."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phản ứng sàng lọc chưa phải chẩn đoán xác định vì có thể dương tính giả. Cần xét nghiệm khẳng định, tư vấn và giữ bí mật thông tin.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-160",
+          "sourceNo": 160,
+          "q": "Người bệnh nghi sởi xuất hiện tại khu khám chung. Biện pháp nào phù hợp nhất?",
+          "options": [
+            "Để người bệnh chờ chung nhưng ngồi cách người khác ít nhất một ghế trống.",
+            "Chỉ yêu cầu người bệnh vệ sinh tay vì sởi chủ yếu lây qua tiếp xúc bề mặt.",
+            "Nhận diện sớm, kiểm soát nguồn, hạn chế chờ và áp dụng phòng ngừa đường không khí theo quy định.",
+            "Bố trí khám cuối ngày nhưng không cần thay đổi khu chờ hoặc phương tiện phòng hộ của nhân viên."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Virus sởi lơ lửng trong không khí nhiều giờ nên ngồi cách một ghế là không đủ. Cần nhận diện sớm, tách luồng và phòng ngừa đường không khí.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-161",
+          "sourceNo": 161,
+          "q": "Một người bệnh viêm phổi đã dùng kháng sinh trước khi lấy đờm cấy. Thông tin nào điều dưỡng cần lưu ý khi chuyển mẫu?",
+          "options": [
+            "Chỉ ghi màu sắc đờm vì kháng sinh không ảnh hưởng khả năng phát hiện vi khuẩn.",
+            "Ghi nhận việc đã dùng kháng sinh và thời điểm liên quan theo quy trình vì có thể ảnh hưởng kết quả.",
+            "Không gửi mẫu nữa vì mọi bệnh phẩm lấy sau kháng sinh đều không còn giá trị xét nghiệm.",
+            "Thêm thông tin về chế độ ăn của người bệnh thay cho lịch sử dùng kháng sinh."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Kháng sinh dùng trước có thể làm giảm khả năng mọc của vi khuẩn. Mẫu vẫn có thể có giá trị nhưng phải ghi rõ thuốc và thời điểm.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-162",
+          "sourceNo": 162,
+          "q": "Người bệnh bị kim đã sử dụng đâm vào tay khi tự thu gom đồ dùng sau thủ thuật. Điều dưỡng hướng dẫn bước tiếp theo phù hợp nhất là:",
+          "options": [
+            "Bóp mạnh vết thương cho chảy máu nhiều rồi tự theo dõi tại nhà nếu không sưng đau.",
+            "Sơ cứu theo quy trình, báo cáo ngay sự cố và chuyển đánh giá phơi nhiễm tại nơi được chỉ định.",
+            "Băng kín vết thương rồi chờ kết quả xét nghiệm của nguồn phơi nhiễm trước khi báo cáo.",
+            "Dùng dung dịch sát khuẩn đậm đặc kéo dài trên vết thương để thay cho đánh giá chuyên môn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Rửa vết thương bằng xà phòng và nước, báo cáo ngay và chuyển đánh giá phơi nhiễm. Không nặn bóp mạnh, không ngâm hóa chất đậm đặc, không chờ kết quả nguồn.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-163",
+          "sourceNo": 163,
+          "q": "Người bệnh thiếu máu, thường xuyên đi chân đất và sống ở vùng vệ sinh kém. Giáo dục sức khỏe phù hợp nhất để phòng giun móc/mỏ là:",
+          "options": [
+            "Mang giày dép, sử dụng nhà tiêu hợp vệ sinh và tránh để da tiếp xúc đất có nguy cơ nhiễm phân.",
+            "Chỉ rửa rau thật kỹ vì giun móc/mỏ chủ yếu lây khi ăn rau sống có trứng.",
+            "Uống thuốc tẩy giun hằng tuần để thay thế các biện pháp vệ sinh môi trường.",
+            "Tránh tiếp xúc người bệnh nhiễm giun vì bệnh lây chủ yếu qua giọt bắn đường hô hấp."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ấu trùng giun móc/mỏ chủ yếu xuyên qua da khi tiếp xúc đất nhiễm phân. Đi giày dép và dùng nhà tiêu hợp vệ sinh là biện pháp trực tiếp.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-164",
+          "sourceNo": 164,
+          "q": "Người bệnh từng nhiễm sán lá gan nhỏ hỏi làm thế nào hạn chế tái nhiễm khi địa phương có thói quen ăn gỏi cá nước ngọt. Điều dưỡng nên tư vấn gì?",
+          "options": [
+            "Ngâm cá với chanh hoặc rượu đủ lâu là an toàn để ăn sống.",
+            "Không ăn cá nước ngọt sống hoặc chưa chín, sử dụng cá đã nấu chín kỹ và vệ sinh môi trường.",
+            "Chỉ cần tránh rau thủy sinh vì sán lá gan nhỏ không liên quan cá.",
+            "Có thể tiếp tục ăn gỏi cá nếu cá được nuôi trong ao sạch."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nang ấu trùng nằm trong thịt cá nước ngọt, kể cả cá nuôi ao. Chanh, rượu không bảo đảm diệt nang nên phải nấu chín kỹ.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-165",
+          "sourceNo": 165,
+          "q": "Người bệnh viêm gan B lo lắng rằng có thể lây bệnh cho người khác chỉ vì dùng chung ghế ngồi. Cách giải thích phù hợp nhất là:",
+          "options": [
+            "HBV chủ yếu lây qua máu/dịch cơ thể, quan hệ tình dục và mẹ-con; ngồi chung ghế không phải đường lây thông thường.",
+            "HBV chủ yếu lây qua không khí nên cần tránh ngồi cùng phòng với người chưa tiêm vaccine.",
+            "HBV chủ yếu lây qua thức ăn nên ghế ngồi không liên quan nhưng bát đũa phải tiệt khuẩn sau mỗi lần dùng.",
+            "HBV chủ yếu do muỗi truyền nên nguy cơ phụ thuộc số lượng muỗi tại khu vực điều trị."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "HBV lây qua máu, dịch cơ thể, quan hệ tình dục và từ mẹ sang con. Tiếp xúc thông thường như ngồi chung ghế, ăn chung không lây.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-166",
+          "sourceNo": 166,
+          "q": "Một bệnh phẩm đờm được gửi xuống xét nghiệm nhưng lọ chứa dính dịch bên ngoài và phiếu chỉ định để chung trong túi. Cách xử trí phù hợp nhất là:",
+          "options": [
+            "Bọc thêm giấy quanh lọ và tiếp tục vận chuyển vì lớp giấy sẽ hút hết phần dịch bên ngoài.",
+            "Làm sạch/khử nhiễm mặt ngoài theo quy trình, kiểm tra nắp, bao gói thứ cấp kín và để phiếu ở ngăn riêng.",
+            "Đặt lọ vào túi áo blouse để tránh làm bẩn xe vận chuyển rồi giao trực tiếp cho phòng xét nghiệm.",
+            "Gửi nguyên trạng và ghi chú “cẩn thận mẫu bẩn” để phòng xét nghiệm tự xử lý khi tiếp nhận."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phải khử nhiễm mặt ngoài, kiểm tra nắp và dùng bao thứ cấp kín. Phiếu để ngăn riêng để không bị nhiễm bẩn và không làm lây cho người nhận.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-167",
+          "sourceNo": 167,
+          "q": "Người bệnh sốt cao, rét run, mạch nhanh và huyết áp giảm; bác sĩ chỉ định cấy máu. Ưu tiên phối hợp của điều dưỡng là:",
+          "options": [
+            "Trì hoãn lấy cấy máu đến khi người bệnh hạ sốt để số lượng vi khuẩn trong máu ổn định hơn.",
+            "Lấy cấy máu đúng thời điểm/kỹ thuật theo y lệnh, đồng thời theo dõi sát dấu hiệu nặng và báo diễn biến.",
+            "Chỉ lấy một chai cấy máu sau khi đã dùng kháng sinh vài giờ để giảm nguy cơ nhiễm bẩn mẫu.",
+            "Đặt chai cấy máu vào tủ lạnh ngay sau khi lấy để bảo quản tốt hơn trong thời gian chờ vận chuyển."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Người bệnh có dấu hiệu nhiễm khuẩn huyết nặng. Lấy cấy máu đúng kỹ thuật, trước kháng sinh nếu không làm chậm điều trị, đồng thời theo dõi sát và báo bác sĩ.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-168",
+          "sourceNo": 168,
+          "q": "Người bệnh đang ngủ khi điều dưỡng đến lấy máu thường quy. Trên đầu giường có bảng họ tên. Điều dưỡng cần làm gì để thực hiện đúng định danh trước lấy mẫu?",
+          "options": [
+            "Dựa vào tên trên đầu giường rồi tiến hành lấy máu.",
+            "Hỏi người nhà xác nhận tên rồi tiến hành lấy máu.",
+            "Đánh thức người bệnh, sử dụng các thông tin định danh theo quy định rồi mới lấy mẫu.",
+            "So sánh số giường với phiếu xét nghiệm rồi lấy máu."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Bảng tên đầu giường và số giường có thể sai. Cần đánh thức người bệnh, để họ tự nói tên, ngày sinh và đối chiếu vòng tay, phiếu chỉ định.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-169",
+          "sourceNo": 169,
+          "q": "Hai người bệnh cùng họ tên đang làm thủ tục xét nghiệm. Điều dưỡng cần hành động nào để tránh tráo đổi ống mẫu?",
+          "options": [
+            "Phân biệt dựa vào số giường của từng người bệnh.",
+            "Đối chiếu ít nhất hai thông tin định danh với vòng tay/hồ sơ và chỉ định xét nghiệm.",
+            "Nhờ người bệnh bên cạnh xác nhận tên người cần lấy mẫu.",
+            "Ghi tên lên ống trước rồi tìm đúng người bệnh tương ứng."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trùng họ tên thì phải đối chiếu ít nhất hai thông tin với vòng tay, hồ sơ và chỉ định. Ghi tên ống trước rồi mới tìm người dễ gây tráo mẫu.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-170",
+          "sourceNo": 170,
+          "q": "Một người bệnh từng choáng ngất khi lấy máu và rất lo lắng ở lần lấy này. Điều dưỡng nên chuẩn bị như thế nào?",
+          "options": [
+            "Không thông báo cho người bệnh để họ không lo lắng.",
+            "Cho người bệnh ở tư thế an toàn, giải thích và theo dõi trong quá trình lấy máu.",
+            "Cho người bệnh đứng để rút ngắn thời gian lấy máu.",
+            "Lấy máu thật nhanh khi người bệnh chưa kịp chú ý."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Cho người bệnh nằm hoặc ngồi tựa an toàn, giải thích và theo dõi giúp phòng ngất và té ngã. Lấy máu khi đứng rất nguy hiểm.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-171",
+          "sourceNo": 171,
+          "q": "Sau khi lấy máu, điều dưỡng thấy vùng chọc kim vẫn còn rỉ máu. Điều dưỡng nên ưu tiên:",
+          "options": [
+            "Ép trực tiếp vị trí chọc kim bằng vật liệu sạch cho đến khi cầm máu.",
+            "Xoa bóp mạnh quanh vị trí chọc kim.",
+            "Băng kín ngay dù máu vẫn đang chảy.",
+            "Yêu cầu người bệnh co gập khuỷu tay thật mạnh."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ép trực tiếp là cách cầm máu hiệu quả nhất và giảm tụ máu. Gập mạnh khuỷu tay hoặc xoa bóp có thể làm chảy máu và bầm tím thêm.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-172",
+          "sourceNo": 172,
+          "q": "Điều dưỡng lấy mẫu cho người bệnh A rồi nhận được yêu cầu hỗ trợ khẩn ở giường khác. Ba ống máu của A chưa ghi nhãn. Hành động phù hợp nhất trước khi rời vị trí lấy là:",
+          "options": [
+            "Để mẫu trên bàn và ghi nhãn khi quay lại.",
+            "Nhờ đồng nghiệp nhớ giúp mẫu của người bệnh A.",
+            "Hoàn thành nhận diện và ghi nhãn mẫu ngay tại nơi lấy trước khi rời đi.",
+            "Mang mẫu về phòng trực rồi ghi nhãn sau."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mẫu chưa nhãn không được rời khỏi tầm kiểm soát. Ghi nhãn ngay tại chỗ lấy trước khi rời đi giúp tránh nhầm mẫu.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-173",
+          "sourceNo": 173,
+          "q": "Nhân viên vận chuyển phát hiện tên và mã người bệnh trên lọ mẫu không khớp với phiếu chỉ định. Điều dưỡng tiếp nhận cần làm gì?",
+          "options": [
+            "Sửa nhãn theo thông tin trên phiếu xét nghiệm.",
+            "Chọn thông tin có vẻ hợp lý nhất để sử dụng.",
+            "Dừng quy trình, cách ly mẫu và báo người phụ trách để xử lý theo quy định.",
+            "Gửi mẫu sang xét nghiệm để kỹ thuật viên tự quyết định."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nhãn không khớp phiếu là sai định danh nghiêm trọng. Không tự sửa hay chọn thông tin, phải dừng, cách ly mẫu và báo người phụ trách.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-174",
+          "sourceNo": 174,
+          "q": "Một nữ người bệnh hỏi cách hạn chế nhiễm bẩn mẫu nước tiểu giữa dòng. Điều dưỡng nên hướng dẫn:",
+          "options": [
+            "Chạm miệng lọ vào vùng sinh dục để dễ hứng nước tiểu.",
+            "Vệ sinh theo hướng dẫn, tránh chạm mặt trong lọ và lấy đúng phần giữa dòng.",
+            "Thu nước tiểu từ bô đã sử dụng nếu bô trông sạch.",
+            "Lấy bất kỳ thời điểm nào, sau đó pha thêm nước sạch."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vệ sinh đúng, không chạm mặt trong lọ và lấy phần giữa dòng giúp giảm vi khuẩn từ da và vùng sinh dục lẫn vào mẫu.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-175",
+          "sourceNo": 175,
+          "q": "Một mẫu nước tiểu không ghi giờ lấy đã được đưa đến khoa. Điều dưỡng nên xử trí thế nào để bảo đảm tính chính xác trước xét nghiệm?",
+          "options": [
+            "Tự ước lượng thời gian dựa vào màu sắc nước tiểu.",
+            "Ghi thời gian nhận mẫu thay cho thời gian lấy mẫu.",
+            "Xác minh thông tin và xử lý theo quy định về mẫu thiếu thông tin.",
+            "Gửi ngay vì thời gian lấy mẫu không ảnh hưởng xét nghiệm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Thời gian lấy quyết định mẫu còn giá trị hay không. Không tự ước lượng hoặc thay bằng giờ nhận, phải xác minh và xử lý theo quy định.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-176",
+          "sourceNo": 176,
+          "q": "Trong quá trình thu nước tiểu 24 giờ, người bệnh vô ý đổ bỏ một lần đi tiểu. Hướng xử trí phù hợp là:",
+          "options": [
+            "Tiếp tục thu đến đủ 24 giờ rồi gửi mẫu.",
+            "Thêm nước vào bình để bù lượng bị thiếu.",
+            "Báo người phụ trách và thường phải thực hiện lại việc thu mẫu theo hướng dẫn.",
+            "Ước tính lượng nước tiểu thiếu rồi ghi bổ sung."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Mất một lần nước tiểu làm tổng thể tích và lượng chất bài tiết 24 giờ bị sai. Thường phải bỏ và thu lại từ đầu theo hướng dẫn.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-177",
+          "sourceNo": 177,
+          "q": "Một người bệnh viêm phổi được chỉ định lấy đờm để xét nghiệm. Điều dưỡng nên hướng dẫn thao tác nào?",
+          "options": [
+            "Khạc nước bọt trong miệng vào lọ bệnh phẩm.",
+            "Lấy dịch tiết ở miệng ngay sau khi ăn sáng.",
+            "Hít sâu, ho sâu để đưa đờm từ đường hô hấp dưới ra dụng cụ thích hợp.",
+            "Súc miệng bằng dung dịch sát khuẩn mạnh rồi khạc vào lọ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Đờm cần lấy từ đường hô hấp dưới bằng cách hít sâu, ho sâu. Nước bọt không đạt và dung dịch sát khuẩn mạnh có thể ức chế vi khuẩn.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-178",
+          "sourceNo": 178,
+          "q": "Khoa cần bố trí nơi cho người bệnh nghi lao khạc đờm để hạn chế lây nhiễm. Nơi phù hợp nhất là:",
+          "options": [
+            "Trong phòng bệnh đông người và đóng kín cửa.",
+            "Tại hành lang đông người để dễ quan sát.",
+            "Khu vực lấy đờm được quy định, thông thoáng và bảo đảm biện pháp kiểm soát lây nhiễm.",
+            "Trong nhà vệ sinh chung của khoa nếu đang vắng người."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Khu vực lấy đờm được quy định, thông thoáng giúp pha loãng hạt chứa vi khuẩn lao. Phòng đông người, hành lang và nhà vệ sinh chung đều làm tăng nguy cơ lây.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-179",
+          "sourceNo": 179,
+          "q": "Khi lấy mẫu ngoáy họng, điều dưỡng vô tình để đầu que lấy mẫu chạm vào lưỡi và niêm mạc miệng nhiều lần trước khi đến vị trí cần lấy. Vấn đề chính là:",
+          "options": [
+            "Làm que lấy mẫu hấp thu quá ít bệnh phẩm.",
+            "Có thể gây nhiễm tạp và làm giảm chất lượng bệnh phẩm.",
+            "Làm người bệnh mất phản xạ nuốt.",
+            "Làm chất vận chuyển mất tác dụng hoàn toàn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Que chạm lưỡi, niêm mạc miệng sẽ mang theo vi khuẩn thường trú, làm khó phát hiện tác nhân ở họng. Nên thay que và lấy lại.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-180",
+          "sourceNo": 180,
+          "q": "Trước khi lấy cấy máu, yếu tố nào có vai trò đặc biệt quan trọng trong việc hạn chế mẫu nhiễm bẩn?",
+          "options": [
+            "Chọn kim có kích thước lớn nhất.",
+            "Sát khuẩn da đúng kỹ thuật và tuân thủ vô khuẩn khi lấy mẫu.",
+            "Lắc mạnh chai cấy sau khi bơm máu.",
+            "Để chai cấy mở nắp trong vài phút trước khi lấy."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Phần lớn cấy máu nhiễm bẩn do vi khuẩn trên da. Sát khuẩn da đúng cách và giữ vô khuẩn là biện pháp quan trọng nhất.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-181",
+          "sourceNo": 181,
+          "q": "Trước khi lấy cấy máu, điều dưỡng làm rơi dụng cụ vô khuẩn xuống sàn sau khi đã chuẩn bị. Cách xử trí phù hợp nhất là:",
+          "options": [
+            "Nhặt lên và sử dụng tiếp vì vừa mới rơi.",
+            "Chỉ lau nhanh bằng khăn khô rồi lấy máu.",
+            "Thay vật tư không còn bảo đảm vô khuẩn và chuẩn bị lại theo đúng quy trình.",
+            "Bỏ qua sự cố nếu người bệnh đang sốt cao."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Dụng cụ rơi xuống sàn không còn vô khuẩn, phải bỏ và thay mới. Lau khô không khôi phục được tình trạng vô khuẩn.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-182",
+          "sourceNo": 182,
+          "q": "Trong khi bơm máu vào chai cấy, điều dưỡng vô tình chạm tay vào vị trí vô khuẩn đã chuẩn bị. Hành động thích hợp nhất là:",
+          "options": [
+            "Tiếp tục vì điều dưỡng đang mang găng.",
+            "Lau qua bằng gạc khô rồi tiếp tục.",
+            "Thực hiện lại bước chuẩn bị vô khuẩn thích hợp trước khi tiếp tục.",
+            "Bơm thêm nhiều máu để giảm ảnh hưởng của nhiễm bẩn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Vị trí vô khuẩn bị chạm thì coi như nhiễm bẩn, kể cả khi mang găng. Cần chuẩn bị vô khuẩn lại trước khi tiếp tục.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-183",
+          "sourceNo": 183,
+          "q": "Một đồng nghiệp nói: “Ống nào cũng đựng được máu, chỉ khác màu nắp.” Nhận định đúng nhất là:",
+          "options": [
+            "Đúng, màu nắp chỉ dùng để phân biệt hãng sản xuất.",
+            "Đúng, miễn là lấy đủ lượng máu thì kết quả giống nhau.",
+            "Không đúng; các ống có thể chứa chất phụ gia khác nhau và phải chọn theo loại xét nghiệm.",
+            "Không đúng; nhưng chỉ xét nghiệm huyết học mới cần chọn đúng ống."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Màu nắp cho biết chất phụ gia như EDTA, citrat, heparin hoặc chất kích đông. Chọn sai ống làm sai kết quả ở nhiều loại xét nghiệm.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-184",
+          "sourceNo": 184,
+          "q": "Sau khi lấy máu, điều dưỡng phát hiện thể tích máu trong ống có chất chống đông thấp hơn nhiều so với mức yêu cầu. Điều cần quan tâm nhất là:",
+          "options": [
+            "Mẫu sẽ luôn bị đông hoàn toàn.",
+            "Tỷ lệ máu và chất phụ gia có thể không phù hợp, ảnh hưởng một số kết quả xét nghiệm.",
+            "Máu sẽ tự động chuyển thành huyết thanh.",
+            "Mọi xét nghiệm đều vẫn chính xác nếu ống đã được đảo trộn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ống chống đông cần đúng tỷ lệ máu và phụ gia. Thiếu máu làm thừa chất chống đông, sai lệch kết quả, rõ nhất ở xét nghiệm đông máu.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-185",
+          "sourceNo": 185,
+          "q": "Điều dưỡng lấy máu rất khó, phải chọc kim nhiều lần và mẫu có dấu hiệu tan máu. Cách xử trí phù hợp nhất là:",
+          "options": [
+            "Che dấu tình trạng mẫu để tránh lấy lại máu.",
+            "Lắc mẫu để màu trở lại bình thường.",
+            "Nhận biết nguy cơ mẫu không đạt, báo và xử lý theo quy định của cơ sở xét nghiệm.",
+            "Pha mẫu với nước muối sinh lý để giảm màu đỏ."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Tan máu làm sai một số chỉ số như kali, AST, LDH. Cần báo và xử lý theo quy định, thường là lấy lại mẫu, không pha loãng hay che giấu.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-186",
+          "sourceNo": 186,
+          "q": "Sau khi rút kim lấy máu, điều dưỡng định đậy lại nắp kim bằng hai tay trước khi bỏ vào hộp sắc nhọn. Đồng nghiệp nên:",
+          "options": [
+            "Khuyến khích vì giúp bảo vệ nhân viên thu gom.",
+            "Ngăn việc đậy lại nắp kim không cần thiết và bỏ ngay kim vào hộp vật sắc nhọn thích hợp.",
+            "Yêu cầu bẻ cong kim trước khi bỏ đi.",
+            "Đặt kim lên khay rồi thu gom vào cuối ca."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Đậy nắp kim bằng hai tay là nguyên nhân thường gặp gây kim đâm. Cần bỏ ngay cả kim vào hộp sắc nhọn, không bẻ cong hay để trên khay.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-187",
+          "sourceNo": 187,
+          "q": "Trong khi lấy máu, điều dưỡng bị kim đã sử dụng đâm vào tay. Hành động phù hợp nhất là:",
+          "options": [
+            "Che kín vết thương và tiếp tục công việc, không báo cáo.",
+            "Nặn bóp thật mạnh để máu chảy càng nhiều càng tốt.",
+            "Xử trí phơi nhiễm ban đầu theo quy trình và báo ngay để được đánh giá, quản lý phơi nhiễm.",
+            "Ngâm vết thương trong dung dịch sát khuẩn đậm đặc càng lâu càng tốt."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Rửa vết thương bằng xà phòng và nước, báo cáo ngay để được đánh giá và dự phòng. Không nặn bóp mạnh hay ngâm sát khuẩn đậm đặc.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-188",
+          "sourceNo": 188,
+          "q": "Tại một trường mầm non, nhiều trẻ cùng lớp bị nhiễm giun kim. Giáo viên cho rằng trứng giun kim phải ở trong đất vài tuần mới lây nhiễm được. Nhận định nào chính xác nhất?",
+          "options": [
+            "Trứng phải phát triển trong ốc nước ngọt.",
+            "Trứng chỉ gây nhiễm sau 30 ngày trong đất.",
+            "Trứng có thể trở thành dạng gây nhiễm sau khoảng 4–6 giờ ở vùng quanh hậu môn trong điều kiện thích hợp.",
+            "Trứng chỉ gây nhiễm khi có vật chủ trung gian là cá."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trứng giun kim trở thành dạng gây nhiễm sau khoảng 4–6 giờ quanh hậu môn. Vì vậy bệnh dễ lây nhanh trong lớp học và gia đình, không cần đất.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-189",
+          "sourceNo": 189,
+          "q": "Một gia đình trồng rau tại vườn, thường sử dụng phân người chưa xử lý để bón rau. Sau một thời gian, trẻ trong nhà được phát hiện nhiễm giun tóc. Nguồn lây phù hợp nhất là gì?",
+          "options": [
+            "Ấu trùng xuyên da khi đi chân đất.",
+            "Ăn rau bị nhiễm trứng giun tóc đã phát triển đến giai đoạn gây nhiễm.",
+            "Ăn cá nước ngọt chưa chín.",
+            "Uống nước có ấu trùng từ cua."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trứng giun tóc phát triển trong đất rồi bám vào rau bón phân tươi. Người nhiễm khi nuốt trứng đã có ấu trùng, không qua da hay qua cá.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-190",
+          "sourceNo": 190,
+          "q": "Khi xét nghiệm phân, kỹ thuật viên phát hiện trứng giun tóc mới được thải ra ngoài. Sinh viên nhận định trứng này có thể gây nhiễm ngay cho người khác. Nhận định nào đúng nhất?",
+          "options": [
+            "Trứng phải vào cơ thể cá mới gây nhiễm.",
+            "Trứng gây nhiễm ngay khi vừa được thải ra.",
+            "Trứng phải nở thành ấu trùng tự do mới lây qua da.",
+            "Trứng cần phát triển ở môi trường đất thích hợp mới có khả năng gây nhiễm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trứng giun tóc mới thải chưa có ấu trùng. Cần vài tuần trong đất ẩm, ấm để phát triển đến giai đoạn gây nhiễm.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-191",
+          "sourceNo": 191,
+          "q": "Một bệnh nhân có thói quen ăn rau sống rửa không kỹ. Sau đó xét nghiệm phân phát hiện trứng giun đũa. Con đường nhiễm phù hợp nhất là:",
+          "options": [
+            "Ấu trùng chui qua da.",
+            "Muỗi truyền ấu trùng.",
+            "Ăn thịt bò có nang ấu trùng.",
+            "Nuốt phải trứng giun đũa đã có ấu trùng gây nhiễm."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Giun đũa lây qua đường tiêu hóa khi nuốt trứng đã có ấu trùng bám trên rau sống. Giun đũa không xuyên da và không do muỗi truyền.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-192",
+          "sourceNo": 192,
+          "q": "Trong quá trình thực tập, sinh viên hỏi tại sao giun đũa có thể gây biểu hiện ở đường hô hấp mặc dù giun trưởng thành ký sinh trong ruột. Lý do chính là:",
+          "options": [
+            "Trứng giun luôn nở trong phổi.",
+            "Ấu trùng có giai đoạn di chuyển qua phổi trong chu kỳ phát triển.",
+            "Giun trưởng thành bắt buộc sống trong phế quản.",
+            "Giun đũa lây chủ yếu qua đường hô hấp."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ấu trùng giun đũa đi qua phổi trước khi về ruột, có thể gây ho, khò khè và thâm nhiễm phổi thoáng qua.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-193",
+          "sourceNo": 193,
+          "q": "Một nông dân thường xuyên làm ruộng, đi chân đất trên nền đất ẩm bị ô nhiễm phân. Sau đó được chẩn đoán nhiễm giun móc/mỏ. Đường xâm nhập điển hình của ký sinh trùng là:",
+          "options": [
+            "Ấu trùng giai đoạn 3 xuyên qua da.",
+            "Nuốt trứng giun mới theo rau sống.",
+            "Ăn thịt lợn chứa nang ấu trùng.",
+            "Muỗi đốt truyền giun."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ấu trùng giai đoạn 3 (dạng sợi) của giun móc/mỏ trong đất ẩm xuyên qua da chân, theo máu đến phổi rồi xuống ruột non.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-194",
+          "sourceNo": 194,
+          "q": "Một sinh viên cho rằng trứng giun móc/mỏ trong phân có thể trực tiếp chui qua da. Nhận định nào phù hợp nhất?",
+          "options": [
+            "Trứng là dạng trực tiếp xuyên qua da.",
+            "Giun trưởng thành ở đất mới xuyên qua da.",
+            "Trứng cần nở và ấu trùng phát triển trong đất đến giai đoạn gây nhiễm.",
+            "Trứng cần đi vào cơ thể cá mới gây bệnh."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trứng giun móc/mỏ không xuyên được da. Trứng nở trong đất ẩm và ấu trùng phát triển đến giai đoạn 3 mới gây nhiễm.",
+          "answer": "C",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-195",
+          "sourceNo": 195,
+          "q": "Tại một công trường, nhiều công nhân làm việc trên nền đất ẩm không có bảo hộ chân. Biện pháp dự phòng trực tiếp nhất đối với đường lây giun móc/mỏ là:",
+          "options": [
+            "Chỉ tránh ăn cá sống.",
+            "Sử dụng giày, ủng bảo hộ khi tiếp xúc với đất có nguy cơ ô nhiễm.",
+            "Chỉ ngủ màn.",
+            "Không uống nước lạnh."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Giày, ủng ngăn da tiếp xúc trực tiếp với ấu trùng trong đất. Ngủ màn hay tránh cá sống không liên quan đường lây giun móc/mỏ.",
+          "answer": "B",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-196",
+          "sourceNo": 196,
+          "q": "Một sinh viên cho rằng ăn thịt lợn có nang ấu trùng và nuốt trứng sán dây lợn đều gây ra cùng một thể bệnh. Cách giải thích nào chính xác nhất?",
+          "options": [
+            "Cả hai đều chỉ gây sán trưởng thành ở ruột.",
+            "Cả hai đều chỉ gây bệnh ở gan.",
+            "Cả hai đều không gây bệnh ở người.",
+            "Ăn nang ấu trùng có thể gây sán trưởng thành ở ruột; nuốt trứng có thể gây bệnh ấu trùng sán lợn ở mô."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Ăn nang ấu trùng trong thịt lợn gây sán trưởng thành ở ruột. Nuốt trứng gây bệnh ấu trùng sán lợn ở cơ, não, mắt, thường nặng hơn.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-197",
+          "sourceNo": 197,
+          "q": "Một người cho rằng chỉ cần vắt nhiều chanh hoặc ngâm cá trong rượu là có thể ăn gỏi cá an toàn. Lời khuyên phù hợp nhất là:",
+          "options": [
+            "Nên nấu chín kỹ cá nước ngọt, không dựa vào chanh hoặc rượu để loại bỏ nguy cơ nhiễm sán.",
+            "Chỉ cần ngâm cá với nước muối loãng vài phút.",
+            "Chỉ cần bỏ da cá là loại bỏ được toàn bộ nang sán.",
+            "Có thể ăn sống nếu cá mới đánh bắt."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Chanh, rượu, nước muối loãng hay bỏ da đều không bảo đảm diệt nang ấu trùng trong thịt cá. Nấu chín kỹ mới an toàn.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-198",
+          "sourceNo": 198,
+          "q": "Một người thường ăn rau cải xoong sống hái từ khu vực có gia súc chăn thả. Sau đó được chẩn đoán nhiễm sán lá gan lớn. Yếu tố nào giải thích phù hợp nhất?",
+          "options": [
+            "Rau chứa trứng sán dây bò.",
+            "Rau có giun trưởng thành sống trên lá.",
+            "Rau chứa ấu trùng giun móc.",
+            "Rau có thể mang nang ấu trùng sán lá gan lớn."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Gia súc nhiễm sán thải trứng ra vùng nước, ấu trùng qua ốc rồi tạo nang bám trên cải xoong. Người ăn rau sống sẽ nhiễm sán lá gan lớn.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-199",
+          "sourceNo": 199,
+          "q": "Một bệnh nhân có trứng sán lá phổi trong mẫu phân. Sinh viên hỏi vì sao ký sinh trùng ở phổi lại có trứng trong phân. Lời giải thích đúng nhất là:",
+          "options": [
+            "Trứng tự hình thành trong đại tràng.",
+            "Sán trưởng thành luôn ở ruột già.",
+            "Trứng từ ngoài da đi vào phân.",
+            "Trứng trong đờm có thể được nuốt xuống đường tiêu hóa rồi thải qua phân."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Trứng theo đờm từ phổi lên họng, người bệnh nuốt đờm nên trứng đi qua ống tiêu hóa và xuất hiện trong phân.",
+          "answer": "D",
+          "answerOrigin": "assistant-solved"
+        },
+        {
+          "id": "vskst-200",
+          "sourceNo": 200,
+          "q": "Một địa phương có thói quen ăn cua suối sống ngâm gia vị. Biện pháp phòng bệnh sán lá phổi hiệu quả nhất là:",
+          "options": [
+            "Nấu chín kỹ cua và các loài giáp xác nước ngọt có nguy cơ mang nang sán.",
+            "Chỉ ngâm cua với chanh.",
+            "Chỉ uống thuốc tẩy giun định kỳ mà không thay đổi thói quen ăn uống.",
+            "Chỉ rửa tay trước khi ăn nhưng vẫn ăn cua sống."
+          ],
+          "tags": [
+            "ly-thuyet"
+          ],
+          "explain": "Nang ấu trùng sán lá phổi nằm trong cua, tôm nước ngọt. Nấu chín kỹ diệt được nang, còn ngâm chanh hoặc gia vị không bảo đảm.",
+          "answer": "A",
+          "answerOrigin": "assistant-solved"
+        }
+      ]
+    }
+  ]
+}

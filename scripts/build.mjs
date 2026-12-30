@@ -23,7 +23,7 @@ for(const weight of [400,500,600,700]){
 await writeFile('dist/fonts/type.css',css.replace(/, url\([^)]*\.woff\) format\('woff'\)/g,''));
 const lucide='node_modules/lucide-static';
 await copyFile(lucide+'/LICENSE','dist/lucide-license.txt');
-const names='book-open search chart-no-axes-column users user-round flame settings-2 chevrons-up-down arrow-right shuffle list-ordered rotate-ccw circle-dashed star timer calendar-check pencil-line atom flask-conical dna languages landmark sigma activity chevron-left chevron-right x trophy message-circle swords coins shield-check clock check history grid-2x2 list layers send-horizontal messages-square user-plus user-check'.split(' ');
+const names='book-open search chart-no-axes-column users user-round flame settings-2 chevrons-up-down arrow-right shuffle list-ordered rotate-ccw circle-dashed star timer calendar-check pencil-line atom flask-conical dna languages landmark microscope sigma activity chevron-left chevron-right x trophy message-circle swords coins shield-check clock check history grid-2x2 list layers send-horizontal messages-square user-plus user-check'.split(' ');
 let symbols='';
 for(const name of names){
   const file=await readFile(lucide+'/icons/'+name+'.svg','utf8');
