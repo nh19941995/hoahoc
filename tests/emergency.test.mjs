@@ -6,8 +6,8 @@ import {apiFetch,isOffline,setOffline,emergencyUntil} from '../offline.js';
 beforeEach(forgetEmergency);
 
 test('emergency mode blocks guests and accounts, but never the admin or exempt accounts',async t=>{
- const {call,login,visit,sql}=setup();t.after(()=>sql.close());
- const admin=await login('admin'),friend=await login('friend'),other=await login('other'),guest=await visit();
+ const {call,login,sql}=setup();t.after(()=>sql.close());
+ const admin=await login('admin'),friend=await login('friend'),other=await login('other'),guest='__Host-quiz-device='+crypto.randomUUID();
  assert.equal((await call('admin/emergency','GET',other)).status,403);
  assert.equal((await call('admin/emergency','POST',other,{active:true})).status,403);
  assert.equal((await call('admin/emergency','POST',admin,{userId:'missing',exempt:true})).status,404);

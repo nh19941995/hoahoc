@@ -1,7 +1,6 @@
 import {icon} from './study.js';
 import {avatarMarkup} from './avatars.js';
 import {currentUser} from './cloud.js';
-import {registerVisit} from './devices.js';
 import {apiFetch,isOffline,offlineMessage} from './offline.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -38,7 +37,7 @@ export function initChat(choose){
    if(state?.status&&!state.closed)state.status.textContent='Trò chuyện cần kết nối mạng.';
  });
  window.addEventListener('quiz-reconnected',()=>refresh(state));
- // Wait for the initial session lookup before checking the guest inbox.
+ // Shown once the session lookup finds an account.
  root.hidden=true;
 }
 
@@ -67,9 +66,16 @@ function draggable(button){
 }
 
 function resetIdentity(){
- const user=currentUser(),next=user?'u:'+user.userId:'guest';
- if(next===viewer&&admin===!!user?.isAdmin)return;
- root.hidden=false;viewer=next;admin=!!user?.isAdmin;
+ const user=currentUser();
+ if(!user){
+   clearTimeout(timer);
+   root.hidden=true;panel.hidden=true;panel.replaceChildren();
+   viewer=admin=state=undefined;
+   return;
+ }
+ const next='u:'+user.userId;
+ if(next===viewer&&admin===!!user.isAdmin)return;
+ root.hidden=false;viewer=next;admin=!!user.isAdmin;
  setCount(0);minimize('');
 }
 function setCount(n){
@@ -101,6 +107,7 @@ function failure(s,e){
 
 export function openChat(thread='',offset=0){
  if(!viewer)resetIdentity();
+ if(!viewer)return;
  clearTimeout(timer);
  const inbox=thread==='inbox'||(admin&&!thread);
  if(inbox)thread='';
@@ -144,8 +151,6 @@ async function refresh(s){
  if(s.loading){s.again=true;return;}
  s.loading=true;
  try{
-   if(s.viewer==='guest'&&!s.ready)await registerVisit();
-   if(s!==state)return;
    const query=s.closed?'?summary':s.inbox?'?inbox=1&offset='+s.offset+'&latest='+(s.latest||0):s.last?'?since='+s.last:'';
    const data=await request(s,query);
    if(s!==state)return;

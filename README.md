@@ -2,11 +2,20 @@
 
 Địa chỉ chính: **https://tronghieu.pages.dev** (Cloudflare Pages + Functions + D1). Triển khai cập nhật bằng `pnpm deploy:pages`. Link Workers cũ vẫn hoạt động và dùng chung bản sao lưu D1. Khi chuyển sang link mới, đăng nhập lại cùng tài khoản Google để tải tiến độ đã đồng bộ; dữ liệu chỉ lưu trên máy ở link cũ cần xuất/nhập trong Cài đặt.
 
-Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh, Vật lý đại cương – Lý sinh và Sinh học đại cương và Di truyền. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Tiến độ luôn được lưu trong trình duyệt bằng localStorage. Có thể vào học không đăng nhập; đăng nhập Google để tự động đồng bộ qua Cloudflare Workers + D1.
+Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa sinh, Vật lý đại cương – Lý sinh và Sinh học đại cương và Di truyền. Giao diện tự điều chỉnh theo điện thoại/máy tính và chế độ sáng/tối của thiết bị. Cần đăng nhập Google để vào học. Tiến độ luôn được lưu trong trình duyệt bằng localStorage và tự động đồng bộ qua Cloudflare Workers + D1.
+
+## Bắt buộc đăng nhập
+
+- Khách chỉ thấy màn hình đăng nhập, kể cả khi mở thẳng một địa chỉ như `#tra-cuu`. Đăng nhập xong, web mở đúng trang đó. Trang giới thiệu môn `/on-tap/` và trang quyền riêng tư vẫn mở.
+- Mọi API trả 401 khi chưa có phiên, trừ `/api/config` và `POST /api/session`. Chế độ khẩn cấp được kiểm tra trước nên vẫn trả 503.
+- Người từng đăng nhập trên trình duyệt (khóa `quiz-signed-in-v1`) vẫn học được khi mất mạng hoặc hết hạn mức. Khi phiên hết hạn, đăng xuất hoặc bị chặn, màn hình đăng nhập hiện lại.
+- Tiến độ khách trong trình duyệt được giữ và gộp vào tài khoản khi đăng nhập. Dữ liệu khách cũ trong D1 không bị xóa.
+- Cổng này không giấu tệp tĩnh: `mon-hoc/*.json` vẫn tải được bằng link trực tiếp.
+- Đặt biến `ALLOW_GUESTS` bằng `1` chỉ mở lại API cho khách (dùng khi kiểm thử dữ liệu khách cũ), không mở lại giao diện.
 
 ## Học ngoại tuyến
 
-Mở trang một lần khi có mạng bằng trình duyệt hỗ trợ Service Worker. Trong **Cá nhân**, đợi thông báo đã tải các môn học. Khi mất mạng hoặc Cloudflare tạm hết hạn mức, mở lại đúng địa chỉ trong cùng trình duyệt. Bạn vẫn luyện tập, thi thử, tra cứu và xem tiến độ trên máy được. Xóa dữ liệu trang web có thể làm mất bản ngoại tuyến và tiến độ chưa đồng bộ.
+Mở trang một lần khi có mạng bằng trình duyệt hỗ trợ Service Worker. Trong **Cá nhân**, đợi thông báo đã tải các môn học. Khi mất mạng hoặc Cloudflare tạm hết hạn mức, mở lại đúng địa chỉ trong cùng trình duyệt. Nếu đã đăng nhập trên trình duyệt đó, bạn vẫn luyện tập, thi thử, tra cứu và xem tiến độ trên máy được. Xóa dữ liệu trang web có thể làm mất bản ngoại tuyến và tiến độ chưa đồng bộ.
 
 Khi dịch vụ trở lại, web kiểm tra lại phiên trước khi đồng bộ. Nếu phiên đã hết hạn, đăng nhập lại đúng tài khoản. Có thể dùng **Thử kết nối** để kiểm tra ngay. Đăng nhập, bảng xếp hạng, PvP, tin nhắn và các chức năng quản trị cần có mạng và máy chủ hoạt động.
 
@@ -36,7 +45,7 @@ Vào **Cài đặt → Đăng nhập và sao lưu tự động**. Nút Google đ
 - Lưu kết quả đã nộp, lịch sử, câu đánh dấu và XP. Thoát bài hoặc tải lại trang sẽ mất các lựa chọn chưa nộp. Môn tự nhập và tùy chọn âm thanh vẫn ở máy.
 - Để tìm lại kết quả bị ghi đè, mở Cài đặt trên trình duyệt từng làm bài, chọn Gộp tiến độ từ bản dự phòng trên máy. Bản dự phòng cũ chưa gắn tài khoản có nút riêng nếu còn trên máy. Chỉ gộp bản của chính mình.
 - Phiên đăng nhập tối đa 30 ngày, cookie Secure/HttpOnly/SameSite. Google ID token được xác minh chữ ký, audience, issuer, thời hạn; chủ sở hữu dữ liệu lấy từ `sub` đã xác minh. Không có Client Secret ở phía trình duyệt.
-- Khi cloud lỗi/hết hạn mức hoặc chưa cấu hình, phần học và lưu trên máy vẫn hoạt động. Màn hình đầu có nút Vào học không đăng nhập và danh sách các môn; cần Cloudflare Pages Functions hoặc Worker để có `/api/*`. GitHub Pages riêng lẻ không hỗ trợ luồng này.
+- Khi cloud lỗi/hết hạn mức hoặc chưa cấu hình, phần học và lưu trên máy vẫn hoạt động. Người chưa từng đăng nhập trên trình duyệt đó phải chờ kết nối lại. Cần Cloudflare Pages Functions hoặc Worker để có `/api/*`; GitHub Pages riêng lẻ không hỗ trợ đăng nhập nên không vào học được.
 
 Web đang hoạt động tại https://hoahoc.goc-on-tap.workers.dev, đã kết nối D1 và bật đăng nhập Google. Google Auth Platform ở trạng thái Production. Đã kiểm tra đăng nhập thực tế, giữ phiên sau tải lại và bản sao lưu trong D1 ngày 04/12/2026. Hướng dẫn cấu hình: [CLOUDFLARE.md](CLOUDFLARE.md).
 

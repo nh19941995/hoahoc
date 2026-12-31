@@ -23,7 +23,7 @@ async function rankGuest(t){
  return {cookie,contact:(await board(t,cookie)).mine.contact};
 }
 test('online guests can message one another and accounts, without credentials, names or offline sends',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const a=await rankGuest(t),b=await rankGuest(t);
  const member=await t.login('private-id'),admin=await t.login('admin');
  await t.call('profile','PUT',member,{displayName:'Tên cá nhân'});
@@ -61,7 +61,7 @@ test('online guests can message one another and accounts, without credentials, n
 });
 
 test('account chat works offline, scopes histories to two peers and uses the original support inbox for admin',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const a=await t.login('alice'),b=await t.login('bob'),third=await t.login('third'),admin=await t.login('admin');
  for(const [cookie,displayName] of [[a,'An'],[b,'Bình'],[admin,'Hỗ trợ']])await t.call('profile','PUT',cookie,{displayName});
  const code=async cookie=>(await board(t,cookie)).mine.contact;
@@ -87,7 +87,7 @@ test('account chat works offline, scopes histories to two peers and uses the ori
 });
 
 test('ranking friend actions work before choosing a username, only between authenticated accounts',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const a=await t.login('alice'),b=await t.login('bob'),guest=await rankGuest(t);
  await t.call('profile','PUT',a,{displayName:'An'});
  await t.call('profile','PUT',b,{displayName:'Bình'});
@@ -106,7 +106,7 @@ test('ranking friend actions work before choosing a username, only between authe
 });
 
 test('only the verified admin can review complete pairs without sending or marking messages as read',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const a=await rankGuest(t),b=await rankGuest(t),user=await t.login('member'),admin=await t.login('admin');
  const conversation=chat(t,a.cookie,'guest','c:'+b.contact);
  await conversation.post({body:'Thử A'});
@@ -128,7 +128,7 @@ test('only the verified admin can review complete pairs without sending or marki
 });
 
 test('admin starts separate guest and account chats, replies and unread receipts are scoped',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const d=await t.visit(),member=await t.login('member'),admin=await t.login('admin');
  const target='d:'+d.split('=')[1];
  const guest=chat(t,d,'guest'),user=chat(t,member,'u:member'),box=chat(t,admin,'u:admin');
@@ -162,7 +162,7 @@ test('admin starts separate guest and account chats, replies and unread receipts
 });
 
 test('chat uses session and device cookies, blocks forged identities and keeps guest history separate at login',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const d=await t.visit(),other=await t.visit(),member=await t.login('member'),admin=await t.login('admin');
  const guest=chat(t,d,'guest'),signed=chat(t,d+'; '+member,'u:member');
  const target='d:'+d.split('=')[1];
@@ -189,7 +189,7 @@ test('chat uses session and device cookies, blocks forged identities and keeps g
 });
 
 test('chat validates text, throttles sends and paginates old messages without overlap',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const d=await t.visit(),guest=chat(t,d,'guest');
  for(const body of ['  ','x'.repeat(2001),{},'abc\u0000'])assert.equal((await guest.post({body})).status,400);
  for(let i=0;i<20;i++)assert.equal((await guest.post({body:'A'})).status,200);
@@ -203,7 +203,7 @@ test('chat validates text, throttles sends and paginates old messages without ov
 });
 
 test('the global daily limit starts over on the next UTC day',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const guest=chat(t,await t.visit(),'guest');
  const seed=t.sql.prepare(`WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<7999)
    INSERT INTO chat_messages(thread,from_admin,body,created_at) SELECT 'u:seed',1,'test',? FROM n`);

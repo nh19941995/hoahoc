@@ -26,7 +26,6 @@ main#login-gate{max-width:990px;padding-top:clamp(20px,7vh,80px);display:grid;gr
 #google-signin{max-width:100%;overflow:auto}
 #cloud-login{width:100%;color:var(--on-ac,#fff);background:var(--ac);border:0}
 .login-benefits{font-size:13px;margin:10px 0}.login-benefits summary{font-weight:600;color:var(--ac)}
-#guest-entry{margin-top:10px;color:var(--ac);background:var(--acbg);border-color:transparent}
 #login-gate .community-menu{margin:18px 0 0}
 #login-gate h2{margin-top:0}
 ul#login-subjects{gap:0;margin-bottom:0}

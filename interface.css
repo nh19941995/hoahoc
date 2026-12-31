@@ -37,7 +37,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 #login-subjects { list-style: none; padding: 0; display: grid; gap: 8px; }
 #login-subjects li { padding: 12px; border: 1px solid var(--bd); border-radius: 12px; }
 #login-subjects span { display: block; color: var(--mut); font-size: .88rem; }
-#guest-entry { width: 100%; margin-top: 14px; font-weight: 600; }
 .community-menu { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
 .community-menu button { flex:1 1 160px; }
 .community-dialog { width:min(760px,94vw); max-height:90dvh; overflow:auto; border:1px solid var(--bd); border-radius:20px; background:var(--bg); color:var(--fg); padding:20px; }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setup} from './api-fixture.mjs';
 test('device IDs persist for guests, count sessions, link verified accounts and stay admin-only',async()=>{
- const t=setup(),d=await t.visit(),id=d.split('=')[1];assert.equal(await t.visit(d),d);
+ const t=setup({guests:true}),d=await t.visit(),id=d.split('=')[1];assert.equal(await t.visit(d),d);
  let row=t.sql.prepare('SELECT * FROM visitor_devices WHERE id=?').get(id);assert.equal(row.visits,1);assert.equal(row.kind,'Điện thoại');assert.equal(row.os,'Android');assert.equal(row.user_id,null);
  t.sql.prepare('UPDATE visitor_devices SET last_seen=? WHERE id=?').run(Date.now()-31*60000,id);await t.visit(d);assert.equal(t.sql.prepare('SELECT visits FROM visitor_devices WHERE id=?').get(id).visits,2);
  assert.notEqual(await t.visit(),d,'same user-agent is not enough to merge people');
@@ -18,7 +18,7 @@ test('device IDs persist for guests, count sessions, link verified accounts and 
  assert.equal('user_agent'in row,false);assert.equal('ip'in row,false);
 });
 test('only signed-in viewers receive per-subject totals for ranked accounts and anonymous learners',async()=>{
- const t=setup(),viewer=await t.login('viewer'),learner=await t.login('privateLearner'),guest=await t.visit();
+ const t=setup({guests:true}),viewer=await t.login('viewer'),learner=await t.login('privateLearner'),guest=await t.visit();
  await t.call('profile','PUT',viewer,{displayName:'Người xem'});
  await t.call('profile','PUT',learner,{displayName:'Người học thử'});
  const [a,b]=t.sql.prepare("SELECT id FROM question_catalog WHERE subject='Chính trị' LIMIT 2").all();
@@ -52,7 +52,7 @@ test('only signed-in viewers receive per-subject totals for ranked accounts and 
 });
 
 test('off-page personal progress does not change the page size or break ties',async()=>{
- const t=setup(),viewer=await t.login('zzz');
+ const t=setup({guests:true}),viewer=await t.login('zzz');
  await t.call('profile','PUT',viewer,{displayName:'Người xem'});
  const insert=t.sql.prepare('INSERT INTO profiles(user_id,email,display_name,created_at) VALUES(?,?,?,0)');
  for(let i=0;i<31;i++)insert.run('a'+i,'user'+i+'@example.test','Học viên '+i);
@@ -67,7 +67,7 @@ test('off-page personal progress does not change the page size or break ties',as
 });
 
 test('leaderboard counts tied learners, paginates by position, and recovers if the last page disappears',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const get=async offset=>(await t.call('leaderboard?limit=10&subject='+encodeURIComponent('Hóa sinh')+'&offset='+offset)).json();
  assert.equal((await get(0)).total,0);
  const insert=t.sql.prepare('INSERT INTO profiles(user_id,email,display_name,created_at) VALUES(?,?,?,0)');
@@ -83,7 +83,7 @@ test('leaderboard counts tied learners, paginates by position, and recovers if t
 });
 
 test('guest rankings hide names server-side and use other subjects to break ties',async()=>{
- const t=setup(),a=await t.login('a'),b=await t.login('b'),g=await t.visit();
+ const t=setup({guests:true}),a=await t.login('a'),b=await t.login('b'),g=await t.visit();
  await t.call('profile','PUT',a,{displayName:'Tên thật A'});await t.call('profile','PUT',b,{displayName:'Tên thật B'});
  const p=t.sql.prepare("SELECT id FROM question_catalog WHERE subject='Chính trị' LIMIT 2").all().map(q=>q.id);
  const other=t.sql.prepare("SELECT id FROM question_catalog WHERE subject<>'Chính trị' LIMIT 3").all().map(q=>q.id);
@@ -103,7 +103,7 @@ test('guest rankings hide names server-side and use other subjects to break ties
 });
 
 test('admin learner list includes guests with official progress, filters and no signed-in duplicate',async()=>{
- const t=setup(),admin=await t.login('admin'),member=await t.login('member');
+ const t=setup({guests:true}),admin=await t.login('admin'),member=await t.login('member');
  const guest=await t.visit(),empty=await t.visit(),id=guest.split('=')[1];
  const list=async(query='')=>await (await t.call('admin/users?'+query,'GET',admin)).json();
  assert.equal((await t.call('admin/users','GET',guest)).status,401);
@@ -146,7 +146,7 @@ test('admin learner list includes guests with official progress, filters and no 
 });
 
 test('admin learner pagination uses stable account and device keys even at identical timestamps',async()=>{
- const t=setup(),admin=await t.login('admin');
+ const t=setup({guests:true}),admin=await t.login('admin');
  for(let i=0;i<33;i++)await t.visit();
  t.sql.exec('UPDATE visitor_devices SET first_seen=1');
  const page=async offset=>await (await t.call('admin/users?scope=guests&offset='+offset,'GET',admin)).json();
@@ -158,7 +158,7 @@ test('admin learner pagination uses stable account and device keys even at ident
 });
 
 test('only verified admin sees guest progress per browser and subject, without account or answer data',async()=>{
- const t=setup(),admin=await t.login('admin'),member=await t.login('other'),g=await t.visit();
+ const t=setup({guests:true}),admin=await t.login('admin'),member=await t.login('other'),g=await t.visit();
  const id=g.split('=')[1],path='admin/guest-progress?deviceId='+id;
  const view=async()=>await (await t.call(path,'GET',admin)).json();
  assert.equal((await t.call(path,'GET',g)).status,401);

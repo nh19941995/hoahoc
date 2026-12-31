@@ -70,7 +70,7 @@ test('explicit reset is preserved and old snapshots cannot restore deleted quest
 });
 
 test('backup revisions guard concurrent updates, mismatched sessions, old clients and deletion',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const a=await t.login('student'),b=await t.login('other'),start=Date.now()-1000;
  const write=(cookie,revision,dt,data,schema=2)=>t.call('backup','PUT',cookie,
    {schema,userId:'student',revision,modifiedAt:start+dt,data});
@@ -94,7 +94,7 @@ test('backup revisions guard concurrent updates, mismatched sessions, old client
 });
 
 test('unnamed learners get a stable alias and their exact progress without exposing account fields',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const cookie=await t.login('privateStudent'),admin=await t.login('admin');
  const ids=t.sql.prepare("SELECT id FROM question_catalog WHERE subject='Chính trị' LIMIT 120").all();
  const stats=Object.fromEntries(ids.map(({id},i)=>[id,stat(i%2,Date.now())]));
@@ -116,7 +116,7 @@ test('unnamed learners get a stable alias and their exact progress without expos
 });
 
 test('every official question can be backed up with an answer timestamp, a review and a star',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const cookie=await t.login('full');
  const ids=t.sql.prepare('SELECT id FROM question_catalog').all();
  const now=Date.now();

@@ -33,7 +33,7 @@ test('a stale device cannot restore an expired course or remove work kept active
 });
 
 test('worker removes only due subjects for accounts and guests, reranks everyone and accepts new answers',async ctx=>{
- const t=setup();ctx.after(()=>t.sql.close());
+ const t=setup({guests:true});ctx.after(()=>t.sql.close());
  const member=await t.login('student'),visitor=await t.visit();
  await t.call('profile','PUT',member,{displayName:'Học sinh'});
  const id=name=>t.sql.prepare('SELECT id FROM question_catalog WHERE subject=? LIMIT 1').get(name).id;

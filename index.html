@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-locked>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -109,9 +109,10 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
 <aside id="emergency-notice" hidden aria-label="Thông báo chế độ offline">
  <div role="status"><strong>Bạn đang ở chế độ offline vì web đã hết hạn mức</strong>
  <p>Hôm nay lượt truy cập quá đông, vượt khả năng phục vụ miễn phí của máy chủ trong ngày.</p>
- <p><b>Vui lòng đừng tải lại trang web</b> vì sẽ không sử dụng tiếp được.</p>
- <p>Bạn vẫn luyện tập và tra cứu trên trang đang mở. Thi thử tạm khóa. Kết quả được lưu trên máy và tự đồng bộ khi web hoạt động lại, dự kiến sau <time></time>.</p></div>
- <button type="button" class="p">Đã hiểu, học tiếp</button>
+ <p data-studying><b>Vui lòng đừng tải lại trang web</b> vì sẽ không sử dụng tiếp được.</p>
+ <p data-studying>Bạn vẫn luyện tập và tra cứu trên trang đang mở. Thi thử tạm khóa. Kết quả được lưu trên máy và tự đồng bộ khi web hoạt động lại.</p>
+ <p>Web dự kiến hoạt động lại sau <time></time>.</p></div>
+ <button type="button" class="p">Đã hiểu</button>
 </aside>
 <aside id="offline-bar" hidden>
  <span role="status"><b>Đang học ngoại tuyến</b> Lưu tiến độ trên máy</span>
@@ -121,12 +122,10 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
  <div class="welcome">
   <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ui-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="icons.svg#book-open"/></svg></span><span>Góc ôn tập <small>Cao đẳng Y tế Hà Tĩnh</small></span></div>
   <h1>Chào bạn, hôm&nbsp;nay ôn&nbsp;môn&nbsp;nào?</h1>
-  <p>Luyện trắc nghiệm và thi thử miễn phí cho sinh viên Cao đẳng Y tế Hà Tĩnh. Đăng nhập để đồng bộ tiến độ và xem thứ hạng của bạn bè.</p>
+  <p>Luyện trắc nghiệm và thi thử miễn phí cho sinh viên Cao đẳng Y tế Hà Tĩnh. Đăng nhập bằng Google để vào học.</p>
   <div id="login-content">Đang kiểm tra đăng nhập…</div>
-  <button id="guest-entry" disabled>Vào học không đăng nhập</button>
-  <p class="mut">Khách lưu tiến độ trên trình duyệt này. Sau 3 tháng không nộp bài một môn, tiến độ môn đó sẽ bị xóa cho cả khách và tài khoản.</p>
-  <p class="mut visitor-notice">Web ghi nhận ID trình duyệt, loại thiết bị và tiến độ để thống kê, xếp hạng. Khi học không đăng nhập, admin có thể xem các câu đã làm và từng trả lời đúng theo ID này. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
-  <nav class="community-menu" data-community-menu="gate"></nav>
+  <p class="mut">Tiến độ đã học không đăng nhập trên trình duyệt này được gộp vào tài khoản ở lần đăng nhập đầu tiên.</p>
+  <p class="mut visitor-notice">Sau khi bạn đăng nhập, web ghi nhận ID trình duyệt, loại thiết bị và tiến độ để thống kê, xếp hạng. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
  </div>
  <section class="welcome-list"><h2>Môn học hiện có</h2><ul id="login-subjects"><li>Đang tải danh sách môn…</li></ul><p class="independent">Trang ôn tập độc lập, không phải website chính thức của trường.</p></section>
 </main>
@@ -136,19 +135,25 @@ import {prepareOffline,showCacheStatus,emergencyUntil} from './offline.js';
 import {icon, subjectIcon, navigation, bindNav, appearance, appearancePanel, activity} from './study.js';
 import {mountAttempt, mountReview, closePrompt} from './attempt.js';
 import {mountLookup} from './lookup.js';
-import {guestSubmitted} from './devices.js';
 import { answerIndices, selected, hasChoice, isCorrect, toggleChoice, answerLabel } from './answers.js';
 import { review, dueQuestions, masteryProgress } from './sm2.js';
 import {checkRetention} from './retention.js';
 import { sm2State } from './progress.js';
 import { recordStudy } from './game.js';
 import { initCommunity, mountCommunity, reportQuestion, mountRanking, mountAdmin, adminSections } from './community.js';
-document.getElementById('guest-entry').onclick=()=>tab==='admin'?openTab('study'):enterApp();
-function enterApp(){
-  const main=document.getElementById('app');main.dataset.guest='true';main.hidden=false;main.inert=false;
-  document.getElementById('login-gate').hidden=true;
-  document.getElementById('login-content').replaceChildren();scrollTo(0,0);
-}
+// cloud.js alone opens the login gate. Nothing is drawn behind it before that.
+const locked=()=>!document.getElementById('login-gate').hidden;
+let loadNote='';
+window.addEventListener('quiz-access',()=>{
+  // After signing in, continue at the requested page, or with the attempt still open here.
+  if(locked()||attempt)return;
+  if(!SUBJ.length)empty(loadNote);
+  else{
+    const page=pageFromHash()||(screen==='set'?'account':tab);
+    if(page==='study')home(loadNote);else renderTab(page);
+  }
+  loadNote='';
+});
 const KEY="hoa-dai-cuong-quiz-v1",DKEY="hoa-dai-cuong-data-v1",L="ABCDEF";
 const AUTHOR={name:"Nguyễn Trung Hiếu"};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -272,7 +277,7 @@ function openTab(next,hash=pageHashes[next]||''){
   const page=pageFromHash();
   if((hash||page)&&hash!==location.hash){
     if(!page){
-      const from=!document.getElementById('login-gate').hidden?'gate':screen==='set'?'account':tab;
+      const from=screen==='set'?'account':tab;
       history.replaceState({page:from,tab},'');
     }
     history.pushState({page:next,from:page},'',location.pathname+location.search+hash);
@@ -283,21 +288,12 @@ function openTab(next,hash=pageHashes[next]||''){
   renderTab(next);
 }
 function renderTab(next){
-  if(next==='gate'){
-    tab='study';home();
-    if(!cloudModule?.currentUser()){
-      delete $.dataset.guest;
-      cloudModule?.mount(document.getElementById('login-content'));
-    }
-  }else{
-    if($.hidden&&next!=='admin')enterApp();
-    if(next==='account')settings();
-    else{tab=next;home()}
-  }
+  if(next==='account')settings();
+  else{tab=next;home()}
   scrollTo(0,0);
 }
 window.addEventListener('popstate',event=>{
-  if(!SUBJ.length)return;
+  if(!SUBJ.length||locked())return;
   const page=pageFromHash();
   if(page){
     if(attempt&&!attempt.sub&&!confirm('Thoát bài? Các câu trả lời chưa nộp sẽ mất.')){
@@ -308,7 +304,7 @@ window.addEventListener('popstate',event=>{
     renderTab(page);
   }else if(pageHashes[tab]){
     tab=event.state?.tab||'study';
-    renderTab(event.state?.page||'study');
+    renderTab(event.state?.page==='account'?'account':'study');
   }
 });
 let adminOwner=null,viewerId=null;
@@ -316,6 +312,8 @@ window.addEventListener('quiz-account-changed',({detail:user})=>{
   const previous=viewerId;
   viewerId=user?.userId??null;
   const owner=user?.isAdmin?user.userId:null;
+  // The page is drawn again when the gate opens.
+  if(!user||locked()){adminOwner=owner;return}
   if(previous&&previous!==viewerId&&tab==='ranking'&&screen==='home'){
     adminOwner=owner;
     home();
@@ -545,7 +543,6 @@ function submitQuiz(){
     S.hist=S.hist.slice(-200);
     if(cloudModule?.currentUser()||S.owner)S.pending=[...(S.pending||[]),batch].slice(-200);
     ss.sub=true;ss.rec=rec;ss.love=love;save("submit");quiz();scrollTo(0,0);showResult(c,tot,rec,rw,love);void recordStudy(ss);
-    if($.dataset.guest==='true')guestSubmitted(ss.ids.filter(id=>ss.ans[id]!==undefined).map(id=>[id,isCorrect(ss.ans[id],BY[id].a)]));
 }
 // Emergency mode locks new exams for blocked learners. A running exam can finish.
 function lockExam(){
@@ -561,7 +558,7 @@ function lockExam(){
 }
 window.addEventListener('quiz-emergency',lockExam);
 function examTick(){
- const ss=attempt;if(!ss?.deadline||ss.sub||!ss.ids.every(id=>BY[id]))return;
+ const ss=attempt;if(locked()||!ss?.deadline||ss.sub||!ss.ids.every(id=>BY[id]))return;
  const remaining=Math.max(0,Math.ceil((ss.deadline-Date.now())/1000));
  const el=document.getElementById('exam-clock');if(el){el.textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');el.classList.toggle('urgent',remaining<=60)}
  if(!remaining){submitQuiz();toast('Hết giờ thi thử. Bài đã được chấm.');}
@@ -711,7 +708,6 @@ function empty(msg){
   document.getElementById("qf2").onchange=e=>{const f=[...e.target.files];if(f.length)loadFiles(f)};
 }
 async function boot(){
-  $.innerHTML='<div class="card">Đang nạp dữ liệu các môn...</div>';
   let names=[];
   try{const r=await fetch("mon-hoc/danh-sach.json",{cache:"no-store"});if(r.ok){const l=await r.json();if(Array.isArray(l))names=l.map(String)}}catch(e){}
   if(!names.length)try{const r=await fetch("mon-hoc/",{cache:"no-store"});if(r.ok){const t=await r.text();[...t.matchAll(/href="([^"?#]+\.json)"/gi)].forEach(m=>names.push(decodeURIComponent(m[1]).split("/").pop()))}}catch(e){}
@@ -728,11 +724,7 @@ async function boot(){
   }
   rebuild();
   document.getElementById('login-subjects').innerHTML=SUBJ.length?SUBJ.map(s=>`<li>${subjectIcon(s.id)}<b>${BASEL.some(d=>sid(d)===s.id)?`<a href="/on-tap/${s.id}/">${esc(s.title)}</a>`:esc(s.title)}</b><span>${s.chs.reduce((n,c)=>n+c.q.length,0)} câu luyện tập</span></li>`).join(''):'<li>Chưa tải được môn học. Hãy kiểm tra kết nối.</li>';
-  document.getElementById('guest-entry').disabled=false;
-  const m=LOADERR.length?"Không nạp được: "+LOADERR.join(" | "):"";
-  const page=pageFromHash();
-  if(page&&SUBJ.length)renderTab(page);
-  else SUBJ.length?home(m):empty(m);
+  loadNote=LOADERR.length?"Không nạp được: "+LOADERR.join(" | "):"";
 }
 initCommunity({login:()=>openTab('account'),navigate:openTab,lookup:id=>BY[id]});
 void prepareOffline();

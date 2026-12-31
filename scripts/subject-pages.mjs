@@ -39,7 +39,7 @@ span{white-space:nowrap}small,span{color:#506762}nav{display:flex;gap:10px 20px;
 <a href="/">← ${brand}</a>
 <section><h1>Trắc nghiệm ${c.title}</h1><p>${intro}</p>
 <a class="start" href="/?mon=${c.id}">Vào ôn ${c.title} →</a>
-<p><small>Bạn có thể học miễn phí ở chế độ khách hoặc đăng nhập để đồng bộ tiến độ.</small></p>
+<p><small>Miễn phí. Cần đăng nhập bằng Google để vào học.</small></p>
 <h2>Nội dung ôn tập</h2><ul>${c.chapters.map(ch=>`<li>${esc(ch.name)}<span>${ch.questions.length} câu</span></li>`).join('')}</ul></section>
 <h2>Các môn khác</h2><nav>${courses.filter(x=>x!==c).map(x=>`<a href="${x.path}">${x.title}</a>`).join('')}</nav>
 <small>Trang ôn tập độc lập. Hãy đối chiếu đáp án với giáo trình của bạn. <a href="/privacy.html">Quyền riêng tư</a></small>

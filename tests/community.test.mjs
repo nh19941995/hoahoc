@@ -15,7 +15,7 @@ function setup(){
 }
 test('profiles, private ranking, distinct official scores, admin progress and blocking',async()=>{
  const {sql,call,login}=setup();
- assert.equal((await call('leaderboard')).status,200);assert.equal((await (await call('leaderboard')).json()).namesVisible,false);
+ assert.equal((await call('leaderboard')).status,401);
  const a=(await login('a')).cookie,b=(await login('b')).cookie,admin=(await login('admin')).cookie;
  const unverified=await login('unverified');
  assert.equal((await unverified.r.json()).isAdmin,false);

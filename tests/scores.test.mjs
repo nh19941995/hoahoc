@@ -38,7 +38,7 @@ SELECT * FROM ranked WHERE (position>? AND position<=?) OR (total<=? AND positio
 
 const row=r=>({...r,counts:Object.fromEntries(Object.entries(JSON.parse(r.counts)).sort())});
 function harness(){
- const t=setup();
+ const t=setup({guests:true});
  const subjects=t.sql.prepare("SELECT subject,COUNT(*) total,MIN(substr(id,1,instr(id,'|')-1)) slug FROM question_catalog GROUP BY subject ORDER BY subject");
  const same=async label=>{
    const catalog=subjects.all();

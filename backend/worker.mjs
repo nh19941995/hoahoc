@@ -1,5 +1,5 @@
 import {leaderboard,guestProgress} from './rankings.mjs';
-import {recordVisit,listDevices} from './devices.mjs';
+import {recordVisit,listDevices,visitorProfile} from './devices.mjs';
 import { friends } from './friends.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { progress, MAX_BYTES } from '../progress.js';
@@ -63,6 +63,12 @@ async function handleApi(request, env, authenticate) {
     try { allowed = await emergencyAccess(env, emergency, /^[a-f0-9]{64}$/.test(token || '') ? await hash(token) : null); }
     catch { return json({error:'Cloud tạm thời không khả dụng hoặc đã hết hạn mức miễn phí. Tiến độ trên máy vẫn được giữ.'},503); }
     if (!allowed) return emergencyResponse(emergency);
+  }
+  // These endpoints also know guests by a device cookie. Learning now needs an account,
+  // so they are closed unless ALLOW_GUESTS is set. Every other endpoint checks the session below.
+  if (env.ALLOW_GUESTS !== '1' && ['/api/leaderboard','/api/visitor-progress','/api/visit','/api/chat'].includes(path)) {
+    try { if (!await visitorProfile(request,env.DB)) return json({error:'Hãy đăng nhập Google để tiếp tục.'},401); }
+    catch { return json({error:'Cloud tạm thời không khả dụng hoặc đã hết hạn mức miễn phí. Tiến độ trên máy vẫn được giữ.'},503); }
   }
   if(path==='/api/leaderboard'||path==='/api/visitor-progress'){try{return path==='/api/leaderboard'?await leaderboard(request,env):await guestProgress(request,env,body)}catch{return json({error:'Bảng xếp hạng tạm thời không khả dụng.'},503)}}
   if(path==='/api/visit'){try{return await recordVisit(request,env)}catch{return json({error:'Thống kê tạm thời không khả dụng.'},503)}}

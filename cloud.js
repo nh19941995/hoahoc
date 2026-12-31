@@ -2,8 +2,8 @@ import {checkRetention} from './retention.js';
 import { progress } from './progress.js';
 import {mergeProgress} from './sync-progress.js';
 import {apiFetch,isOffline,setOffline,offlineMessage,enterEmergency,emergencyUntil} from './offline.js';
-const META='quiz-cloud-modified-v1', UNDO='quiz-cloud-before-restore-v1';
-let app, host, config, user, busy=false, generation=0, timer, status='Chưa đăng nhập · tiến độ lưu trên máy', lastAt=null;
+const META='quiz-cloud-modified-v1', UNDO='quiz-cloud-before-restore-v1', MEMBER='quiz-signed-in-v1';
+let app, host, config, user, busy=false, generation=0, timer, status='Đang kiểm tra đăng nhập…', lastAt=null;
 let offset=0, modified=0;
 let lastSnapshot='',inFlight,queued=false;
 try {const m=JSON.parse(localStorage.getItem(META)); modified=m?.modified || 0; offset=m?.offset || 0;} catch {}
@@ -29,15 +29,25 @@ async function request(path, options={},probe=false) {
   if(!r.ok) {const e=new Error(data.error || 'Không kết nối được cloud.');e.status=r.status;e.code=data.code;throw e;}
   return data;
 }
+// Learning needs an account. This mark only keeps someone who signed in on this browser
+// from being locked out by a network failure or an exhausted quota. The server never trusts it.
+let member='';
+function remember(id){
+  member=id;
+  try{localStorage.setItem(MEMBER,id);}catch{}
+}
+function signedOut(message){user=null;remember('');status=message;}
+const lockedMessage='Chưa kết nối được máy chủ để đăng nhập. Hãy kiểm tra mạng rồi thử lại.';
 function render() {
   window.dispatchEvent(new CustomEvent('quiz-account-changed',{detail:user||null}));
   const gate=document.getElementById('login-gate'), main=document.getElementById('app');
   if(gate && main) {
-    if(user)delete main.dataset.guest;
-    else if(isOffline())main.dataset.guest='true';
-    const allowed=!!user || main.dataset.guest==='true';
-    if(gate.hidden!==allowed)scrollTo(0,0);
+    const allowed=!!user || !!member&&isOffline();
+    const switched=gate.hidden!==allowed;
     gate.hidden=allowed; main.hidden=!allowed; main.inert=!allowed;
+    document.documentElement.toggleAttribute('data-locked',!allowed);
+    if(switched){scrollTo(0,0);window.dispatchEvent(new Event('quiz-access'));}
+    if(!allowed&&isOffline())status=emergencyUntil()?'Web tạm hết hạn mức trong ngày. Hãy quay lại sau.':lockedMessage;
     if(allowed)document.getElementById('login-content').replaceChildren();
     if(!allowed)host=document.getElementById('login-content');
     else if(host?.id==='login-content')host=document.getElementById('cloud-settings');
@@ -47,12 +57,12 @@ function render() {
   if(!host?.isConnected) return;
   host.innerHTML=`<h2>Đăng nhập và sao lưu tự động</h2><div class="card cloud-card">
   <p>Kết quả được gộp theo từng câu giữa các thiết bị. Lần trả lời gần nhất quyết định trạng thái đúng, sai.</p>
-  ${!user?'<details class="login-benefits"><summary>Quyền lợi khi đăng nhập</summary><ul><li><b>Đồng bộ mọi thiết bị:</b> tự lưu kết quả đã nộp và lịch ôn SM-2.</li><li><b>Bảng xếp hạng:</b> đặt tên riêng và chọn người học để xem tiến độ từng môn.</li><li><b>Kết bạn:</b> gửi lời mời ngay trên bảng xếp hạng hoặc tìm bạn theo username.</li><li><b>Nhắn tin:</b> gửi tin cho tài khoản khác kể cả khi họ ngoại tuyến.</li><li><b>PvP 1v1:</b> tạo phòng có mật khẩu, vào sảnh chờ và đấu cùng bạn bè bằng coin.</li><li><b>Streak và avatar:</b> hoàn thành bài mỗi ngày để nhận coin, dùng coin mua avatar. Tài khoản mới nhận 10 coin.</li><li><b>Góp ý và hỗ trợ:</b> báo cáo đáp án sai, nhắn tin cho admin và xem phản hồi.</li></ul><p class="mut">Không đăng nhập vẫn luyện tập, thi thử và ôn SM-2 được; tiến độ lưu trên trình duyệt đang dùng.</p></details>':''}
+  ${!user?'<details class="login-benefits"><summary>Quyền lợi khi đăng nhập</summary><ul><li><b>Đồng bộ mọi thiết bị:</b> tự lưu kết quả đã nộp và lịch ôn SM-2.</li><li><b>Bảng xếp hạng:</b> đặt tên riêng và chọn người học để xem tiến độ từng môn.</li><li><b>Kết bạn:</b> gửi lời mời ngay trên bảng xếp hạng hoặc tìm bạn theo username.</li><li><b>Nhắn tin:</b> gửi tin cho tài khoản khác kể cả khi họ ngoại tuyến.</li><li><b>PvP 1v1:</b> tạo phòng có mật khẩu, vào sảnh chờ và đấu cùng bạn bè bằng coin.</li><li><b>Streak và avatar:</b> hoàn thành bài mỗi ngày để nhận coin, dùng coin mua avatar. Tài khoản mới nhận 10 coin.</li><li><b>Góp ý và hỗ trợ:</b> báo cáo đáp án sai, nhắn tin cho admin và xem phản hồi.</li></ul><p class="mut">Tiến độ đã lưu trên trình duyệt này được gộp vào tài khoản khi bạn đăng nhập.</p></details>':''}
   <p role="status" aria-live="polite">${esc(status)}</p>
   ${user?`<p><b>${esc(user.email || 'Tài khoản Google')}</b></p><div class="row"><button id="cloud-sync" ${busy?'disabled':''}>Đồng bộ ngay</button><button id="cloud-logout" ${busy?'disabled':''}>Đăng xuất</button><button id="cloud-delete" ${busy?'disabled':''}>Xóa bản cloud và đăng xuất</button></div>`:
   `<div id="google-signin"></div><button id="cloud-login" ${!config?.enabled?'disabled':''}>Đăng nhập bằng Google</button>`}
   ${user?'<div class="row" style="margin-top:12px"><button id="cloud-undo">Gộp tiến độ từ bản dự phòng trên máy</button><button hidden id="cloud-legacy">Gộp bản dự phòng từ phiên bản cũ</button></div>':''}
-  ${!user && !config?.enabled?'<button id="cloud-retry">Thử lại kết nối</button>':''}
+  ${!user && (!config?.enabled || isOffline())?'<button id="cloud-retry">Thử lại kết nối</button>':''}
   <p class="mut">Tự đồng bộ ngay khi nộp bài. Các thay đổi khác được lưu sau khoảng 15 giây. Khi mất mạng, bạn vẫn học và lưu trên máy; web sẽ thử lại khi có mạng. Sau 3 tháng không nộp bài, tiến độ của môn đó sẽ bị xóa. Môn tự nhập chỉ có trên thiết bị đã nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`;
   host.querySelector('#cloud-sync')?.addEventListener('click',()=>resume());
   host.querySelector('#cloud-logout')?.addEventListener('click',()=>logout());
@@ -82,7 +92,7 @@ function recover(legacy){
     }catch(e){status=e.message;render();}
 }
 async function logout() {
-  try {await request('session',{method:'DELETE'});generation++;user=null;clearTimeout(timer);window.google?.accounts.id.disableAutoSelect();status='Đã đăng xuất · tiến độ vẫn lưu trên máy';}
+  try {await request('session',{method:'DELETE'});generation++;clearTimeout(timer);window.google?.accounts.id.disableAutoSelect();signedOut('Đã đăng xuất. Tiến độ vẫn lưu trên máy.');}
   catch(e){status='Chưa đăng xuất được. '+e.message;}
   render();
 }
@@ -101,6 +111,7 @@ async function login() {
         // An admin or exempt account can sign in while this tab is offline.
         const recovering=isOffline();
         user=await request('session',{method:'POST',headers:{Authorization:'Bearer '+result.credential}},true);
+        remember(user.userId);
         generation++;setOffline(false);delay=60000;retryAt=0;
         await sync();
         if(recovering&&!isOffline())window.dispatchEvent(new Event('quiz-reconnected'));
@@ -187,7 +198,7 @@ async function runSync(run,id){
     status='Đang chờ đồng bộ với thiết bị khác…';schedule(30000);
   }catch(e){
     if(!active())return;
-    if(e.status===401||e.code==='BLOCKED'){user=null;status=e.code==='BLOCKED'?e.message:'Phiên đăng nhập hết hạn. Vào Cài đặt để đăng nhập lại; tiến độ vẫn lưu trên máy.';}
+    if(e.status===401||e.code==='BLOCKED')signedOut(e.code==='BLOCKED'?e.message:'Phiên đăng nhập hết hạn. Hãy đăng nhập lại để học tiếp. Tiến độ vẫn lưu trên máy.');
     else if(isOffline())status=offlineMessage;
     else {status='Chưa đồng bộ · '+e.message;schedule(60000);}
   }
@@ -197,7 +208,7 @@ export function syncStatus(){return status;}
 export function currentUser(){return user||null;}
 export async function apiRequest(path,options={}){
   try{return await request(path,options);}catch(e){
-    if(e.status===401||e.code==='BLOCKED'){user=null;status=e.message;render();}
+    if(e.status===401||e.code==='BLOCKED'){signedOut(e.message);render();}
     throw e;
   }
 }
@@ -223,17 +234,18 @@ async function connect(){
     let verified=null;
     try{verified=await request('session',{},true);}
     catch(e){if(e.status!==401)throw e;}
-    if(recovering){
-      // Config can still succeed when D1 is out of quota, even for guests.
+    if(recovering&&verified){
+      // The session can still be read when D1 is out of its write quota.
       await request('visit',{method:'POST',body:'{}'},true);
     }
     if(user?.userId!==verified?.userId)generation++;
-    user=verified;setOffline(false);
+    const expired=!verified&&member;
+    user=verified;setOffline(false);remember(user?.userId||'');
     if(user)await sync();
-    else status='Chưa đăng nhập · tiến độ lưu trên máy';
+    else status=expired?'Phiên đăng nhập hết hạn. Hãy đăng nhập lại để học tiếp. Tiến độ vẫn lưu trên máy.':'Đăng nhập để vào học.';
     if(!isOffline()&&recovering)window.dispatchEvent(new Event('quiz-reconnected'));
   }catch(e){
-    if(e.code==='BLOCKED'){user=null;status=e.message;setOffline(false);}
+    if(e.code==='BLOCKED'){signedOut(e.message);setOffline(false);}
     else {setOffline(true);status=offlineMessage;}
   }finally{
     const emergency=emergencyUntil();
@@ -250,6 +262,8 @@ async function connect(){
 }
 export async function init(adapter) {
   app=adapter;
+  // Accounts that synced before this mark existed are recognised by the owner of their progress.
+  try{member=localStorage.getItem(MEMBER)??(app.edits().owner||'');}catch{}
   window.addEventListener('quiz-progress-changed',changed);
   // Old installations have no edit timestamp. Preserve progress as the initial local version.
   if(!modified && Object.keys(app.snapshot().stats || {}).length)changed();

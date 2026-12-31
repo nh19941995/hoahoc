@@ -1,5 +1,5 @@
 import {icon} from './study.js';
-import {syncGuestRanking,registerVisit} from './devices.js';
+import {registerVisit} from './devices.js';
 import {initFriends,openFriends} from './friends.js';
 import {initGame,openGame,coinLabel} from './game.js';
 import {avatars,avatarMarkup} from './avatars.js';
@@ -24,7 +24,7 @@ function show(title){
 function error(e){content.innerHTML=`<p role="alert">${esc(e.message)}</p>`;}
 function requireLogin(){
  if(currentUser())return true;
- content.innerHTML='<div class="locked-ranking"><h3>Đăng nhập để xem bảng xếp hạng</h3><p>Đặt tên của bạn, xem thành tích của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p" id="community-login">Đăng nhập bằng Google</button><p class="mut">Bạn vẫn có thể làm bài và lưu tiến độ trên máy khi chưa đăng nhập.</p></div>';
+ content.innerHTML='<div class="locked-ranking"><h3>Cần kết nối tài khoản</h3><p>Phần này cần mạng và phiên đăng nhập. Hãy thử lại khi web kết nối được máy chủ.</p><button class="p" id="community-login">Đăng nhập bằng Google</button></div>';
  content.querySelector('button').onclick=()=>{dialog.close();loginAction();};return false;
 }
 function pager(offset,count,limit,load,host=content){
@@ -41,7 +41,7 @@ export function mountCommunity(){
  document.querySelectorAll('[data-member]').forEach(el=>{
    el.innerHTML=account
      ?'<div class="member-info">'+avatarMarkup(account.avatar,60)+'<div><b>'+esc(account.displayName||'Người học')+'</b><div class="mut">'+(account.username?'@'+esc(account.username):'Tài khoản Google')+'</div></div></div>'
-     :'<div class="member-info">'+icon('users')+'<div><b>Đang học với tư cách khách</b><div class="mut">Đăng nhập để đặt tên, xem tên trên bảng xếp hạng, kết bạn và đấu PvP.</div></div></div>';
+     :'<div class="member-info">'+icon('users')+'<div><b>Đang học ngoại tuyến</b><div class="mut">Hồ sơ, bạn bè và PvP hiện lại khi web kết nối được máy chủ.</div></div></div>';
  });
  document.querySelectorAll('[data-community-menu]').forEach(el=>{
    const u=account,scope=el.dataset.communityMenu;
@@ -64,7 +64,7 @@ export function initCommunity({login,lookup,navigate}){
  window.addEventListener('quiz-account-changed',()=>{
    mountCommunity();const u=currentUser();
    if(u&&!u.displayName&&prompted!==u.userId){prompted=u.userId;queueMicrotask(profile);}
-   if(!u){prompted='';if(dialog?.open){show('Đăng nhập');requireLogin();}}
+   if(!u){prompted='';if(dialog?.open)dialog.close();}
  });
  mountCommunity();
 }
@@ -280,7 +280,7 @@ export function mountRanking(host){
    refresh.disabled=true;
    content.setAttribute('aria-busy','true');
    try{
-     await registerVisit(true);await syncGuestRanking();await waitForSubmission();
+     await registerVisit(true);await waitForSubmission();
      if(!current())return;
      const d=await apiRequest('leaderboard?limit=10&offset='+start+'&subject='+encodeURIComponent(course));
      if(!current())return;

@@ -104,8 +104,7 @@ main#login-gate{max-width:none;min-height:100dvh;padding:0;gap:0;grid-template-c
 #login-gate .mut{font-size:13px;line-height:1.55}
 #login-content .cloud-card{background:none}
 #login-content .cloud-card p[role=status]{font-size:13px}
-#cloud-login,#guest-entry{min-height:50px;font-size:15px}
-#guest-entry{background:var(--card);border:1px solid var(--bd);color:var(--fg)}
+#cloud-login{min-height:50px;font-size:15px}
 #login-gate .community-menu{gap:4px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
 .community-menu[data-community-menu=gate] button{flex:1 1 auto;justify-content:center;border:0;background:none;color:var(--ac);font-size:13.5px}
 .community-menu[data-community-menu=gate] :is(.ui-icon,[data-panel] .ui-icon){background:none;color:inherit}
@@ -372,6 +371,7 @@ main.quiz-screen.in-progress{padding-bottom:32px}
 .emergency-person+.emergency-person{border-top:1px solid var(--bd)}
 .admin-content>h3{margin:22px 0 10px}
 .admin-list>.admin-empty{margin:0;border:0}
+[data-locked] :is(#offline-bar,[data-studying]){display:none!important}
 [data-offline] .chat-ball,[data-offline] .save-label{display:none!important}
 #offline-ready{font-size:13px;margin:10px 0}
 #quota-warning:not([hidden]){
