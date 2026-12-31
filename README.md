@@ -78,6 +78,14 @@ Nguồn: `Ngan_hang_cau_hoi_trac_nghiem_Ly_sinh_2026 tình huống ngắn.docx`,
 
 Mục câu cần đối chiếu và nguồn tham khảo nằm trong **Cài đặt → Tài liệu**, theo môn đang chọn.
 
+## Thẻ ghi nhớ
+
+Mở môn Hóa sinh rồi bấm **Thẻ ghi nhớ**, hoặc mở thẳng `/#the-ghi-nho`. Cần đăng nhập như các trang học khác. Lật thẻ bằng cách bấm hoặc phím cách, phím 1 là chưa nhớ, phím 2 là đã nhớ, phím ← → chuyển thẻ.
+
+- Nội dung nằm trong `flashcard-decks.js`, theo mã môn. Thêm môn mới bằng một mục mới; giữ nguyên `id` thẻ vì trình duyệt lưu trạng thái theo mã này.
+- Trạng thái chỉ lưu trên trình duyệt (khóa `goc-on-tap-the-ghi-nho-v1`), không đồng bộ và không tính vào tiến độ, XP hay xếp hạng.
+- Ảnh nằm trong `anh-the/`, nguồn và giấy phép trong `flashcard-images.js`. Chỉ dùng ảnh phạm vi công cộng, CC0, CC BY hoặc CC BY-SA từ Wikimedia Commons. Ảnh không nằm trong bản ngoại tuyến; khi thiếu ảnh, thẻ vẫn hiện nghĩa.
+
 ## Ôn tập SM-2
 
 Sau khi nộp bài, đánh giá mức nhớ từng câu: 0–2 cho câu sai, 3–5 cho câu đúng. Điểm bài vẫn là số câu đúng; SM-2 dùng điểm nhớ để lên lịch. Hệ số ban đầu 2,5, tối thiểu 1,3; các lượt nhớ đạt bắt đầu ở 1 ngày, 6 ngày, sau đó nhân hệ số và làm tròn lên. Điểm dưới 3 đặt lại chuỗi ôn. Có nút ôn lại trong ngày cho điểm dưới 4 và nút Ôn đến hạn trên trang chính.

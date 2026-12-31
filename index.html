@@ -135,6 +135,7 @@ import {prepareOffline,showCacheStatus,emergencyUntil} from './offline.js';
 import {icon, subjectIcon, navigation, bindNav, appearance, appearancePanel, activity} from './study.js';
 import {mountAttempt, mountReview, closePrompt} from './attempt.js';
 import {mountLookup} from './lookup.js';
+import {flashcardEntry,mountFlashcards} from './flashcards.js';
 import { answerIndices, selected, hasChoice, isCorrect, toggleChoice, answerLabel } from './answers.js';
 import { review, dueQuestions, masteryProgress } from './sm2.js';
 import {checkRetention} from './retention.js';
@@ -268,7 +269,7 @@ function loadText(t){
 }
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-const pageHashes={ranking:'#xep-hang',lookup:'#tra-cuu',admin:adminSections[0].hash};
+const pageHashes={ranking:'#xep-hang',lookup:'#tra-cuu',cards:'#the-ghi-nho',admin:adminSections[0].hash};
 const adminSection=()=>adminSections.findIndex(item=>item.hash===location.hash);
 const adminTitle=()=>adminSections[adminSection()].label+' · Quản trị – Góc ôn tập Cao đẳng Y tế Hà Tĩnh';
 const pageFromHash=()=>adminSection()>=0?'admin':
@@ -369,6 +370,12 @@ function home(msg){
     mountLookup($.querySelector('.lookup'),SUBJ,{esc,formula});
     return;
   }
+  if(tab==='cards'){
+    document.title='Thẻ ghi nhớ – Góc ôn tập Cao đẳng Y tế Hà Tĩnh';
+    mountDashboard(dashboardStart(sn)+'<section class="cards-page" aria-labelledby="cards-title"></section></div></div>');
+    mountFlashcards($.querySelector('.cards-page'),SUBJ[cur].id,{esc,back:()=>openTab('study')});
+    return;
+  }
   if(tab==='ranking'){
     mountDashboard(dashboardStart(sn)+`
       <section class="rank-shell" aria-labelledby="ranking-title">
@@ -397,6 +404,7 @@ function home(msg){
     <div class="mastery-bar"><div><span>Đã thuộc ${mastery.learned}/${mastery.total} câu</span><b>${mastery.percent}%</b></div><div class="prog"><i style="width:${mastery.percent}%"></i></div></div>
     <div class="quick-actions"><button id="quick" ${pool.length?'':'disabled'}>Luyện nhanh · ${Math.min(10,pool.length)} câu ${icon('arrow-right')}</button><button id="switch-course" aria-expanded="false" aria-controls="subjects">Đổi môn ${icon('chevrons-up-down')}</button></div>
   </div>`;
+  h+=flashcardEntry(current.id);
   if(msg)h+=`<div class="card">${esc(msg)}</div>`;
   const nmax=Math.max(1,pool.length),nv=Math.min(Math.max(1,(S.set&&S.set.n)||nmax),nmax);
   if(ALL.length&&ALL.every(q=>S.stats[q.id]&&S.stats[q.id].ok>0))h+=`<div class="card" style="border-left:5px solid #ff6b9d"><b>💖 Vợ iu đã làm đúng mọi câu hỏi ít nhất 1 lần của môn học ${esc(SUBJ[cur].title)}.</b></div>`;
@@ -420,6 +428,7 @@ function home(msg){
   h+=`</section></div></section><section ${tab==="social"?"":"hidden"}><h1>Cộng đồng</h1><div data-member></div><nav class="community-menu" data-community-menu="social"></nav></section><div class="foot">Tác giả: <b>${esc(au.name||"")}</b><div class="mut" style="margin-top:10px">Liên hệ nếu bạn muốn làm bài học tương tự cho môn học của mình:<br><a href="https://www.facebook.com/profile.php?id=61593373552027" target="_blank" rel="noopener noreferrer">Facebook của tác giả</a></div></div></div></div>`;
   mountDashboard(h);
   const g=id=>document.getElementById(id);
+  if(g("open-cards"))g("open-cards").onclick=()=>openTab('cards');
   g("switch-course").onclick=()=>{
     const list=g("subjects");
     list.hidden=!list.hidden;

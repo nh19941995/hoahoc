@@ -30,6 +30,8 @@ export function appearancePanel(options,onChange){
   return section;
 }
 export function navigation(current,isAdmin=false){
+  // Flashcards belong to a course, so they sit under the home destination.
+  if(current==='cards')current='study';
   const items=[['study','book-open','Trang chủ'],['stats','chart-no-axes-column','Tiến độ'],['ranking','trophy','Xếp hạng'],['lookup','search','Tra cứu'],['social','users','Cộng đồng'],['account','user-round','Cá nhân']];
   if(isAdmin)items.push(['admin','shield-check','Quản trị']);
   return `<nav class="site-nav" aria-label="Điều hướng chính">`+

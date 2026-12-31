@@ -22,7 +22,8 @@ test('navigation selects exactly one destination and custom courses use a local 
     assert.doesNotMatch(html,/aria-haspopup/);
     assert.ok(html.includes(`data-tab="${tab}" aria-current="page"`));
   }
-  assert.equal(subjectIcon('new-course'),subjectIcon(''));
+  assert.match(navigation('cards'),/data-tab="study" aria-current="page"/);
+ assert.equal(subjectIcon('new-course'),subjectIcon(''));
   assert.match(subjectIcon('new-course'),/icons.svg#book-open/);
 });
 

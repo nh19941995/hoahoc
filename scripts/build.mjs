@@ -2,11 +2,12 @@ import { mkdir, cp, copyFile, readFile, writeFile, readdir } from 'node:fs/promi
 import {createHash} from 'node:crypto';
 // Explicit allowlist: never publish backend source, credentials, or dependencies.
 await mkdir('dist', { recursive: true });
-const files=['index.html', 'interface.css', 'study.css', 'study.js', 'lookup.js', 'attempt.js', 'book.svg', 'cloud.js', 'offline.js', 'progress.js', 'sync-progress.js', 'retention.js', 'sm2.js', 'answers.js', 'question-map.js', 'devices.js', 'community.js', 'chat.js', 'chat.css', 'theme.css', 'icon.svg', 'friends.js', 'game.js', 'avatars.js', 'privacy.html', '_headers'];
+const files=['index.html', 'interface.css', 'study.css', 'study.js', 'lookup.js', 'flashcards.js', 'flashcard-decks.js', 'flashcard-images.js', 'attempt.js', 'book.svg', 'cloud.js', 'offline.js', 'progress.js', 'sync-progress.js', 'retention.js', 'sm2.js', 'answers.js', 'question-map.js', 'devices.js', 'community.js', 'chat.js', 'chat.css', 'theme.css', 'icon.svg', 'friends.js', 'game.js', 'avatars.js', 'privacy.html', '_headers'];
 for (const file of files) {
   await copyFile(file, `dist/${file}`);
 }
-for (const dir of ['mon-hoc', 'am-thanh', 'avatars']) await cp(dir, `dist/${dir}`, { recursive: true });
+// Flashcard pictures are not part of the offline copy below: cards work without them.
+for (const dir of ['mon-hoc', 'am-thanh', 'avatars', 'anh-the']) await cp(dir, `dist/${dir}`, { recursive: true });
 
 // Serve only the fonts and icons used by this UI, without remote requests.
 const fonts = 'node_modules/@fontsource/be-vietnam-pro';
