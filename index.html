@@ -122,7 +122,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac)}
  <div class="welcome">
   <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="ui-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><use href="icons.svg#book-open"/></svg></span><span>Góc ôn tập <small>Cao đẳng Y tế Hà Tĩnh</small></span></div>
   <h1>Chào bạn, hôm&nbsp;nay ôn&nbsp;môn&nbsp;nào?</h1>
-  <p>Luyện trắc nghiệm và thi thử miễn phí cho sinh viên Cao đẳng Y tế Hà Tĩnh. Đăng nhập bằng Google để vào học.</p>
+  <p>Luyện trắc nghiệm và thi thử miễn phí cho sinh viên Cao đẳng Y tế Hà Tĩnh.</p>
   <div id="login-content">Đang kiểm tra đăng nhập…</div>
   <p class="mut">Tiến độ đã học không đăng nhập trên trình duyệt này được gộp vào tài khoản ở lần đăng nhập đầu tiên.</p>
   <p class="mut visitor-notice">Sau khi bạn đăng nhập, web ghi nhận ID trình duyệt, loại thiết bị và tiến độ để thống kê, xếp hạng. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
@@ -742,6 +742,8 @@ boot().then(async()=>{
     cloudModule=await import('./cloud.js');
     const snapshot=()=>{const {stats,hist,star,pf,xp,dy,resetAt,expired}=S;return {stats,hist,star,pf,xp,dy,resetAt,expired}};
     await cloudModule.init({snapshot,
+      destination:()=>({ranking:'Bảng xếp hạng',lookup:'trang Tra cứu',cards:'Thẻ ghi nhớ'})[pageFromHash()]||
+        (new URLSearchParams(location.search).get('mon')===SUBJ[cur]?.id?'môn '+SUBJ[cur].title:''),
       edits:()=>({owner:S.owner,pending:S.pending||[],stars:S.starEdits||{}}),
       acknowledge:owner=>{
         if(S.owner===owner&&!S.pending&&!S.starEdits)return;
@@ -756,7 +758,7 @@ boot().then(async()=>{
     }});
     if(screen==="set")cloudModule.mount(document.getElementById('cloud-settings'));
   } catch(e) {
-    document.getElementById('login-content').innerHTML='<p>Chưa kết nối được dịch vụ đăng nhập. Hãy kiểm tra mạng rồi tải lại trang.</p><button onclick="location.reload()">Thử lại</button>';
+    document.getElementById('login-content').innerHTML='<p><b>Bắt buộc đăng nhập để sử dụng.</b> Chưa kết nối được dịch vụ đăng nhập. Hãy kiểm tra mạng rồi tải lại trang.</p><button onclick="location.reload()">Thử lại</button>';
   }
 });
 

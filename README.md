@@ -7,6 +7,7 @@ Web luyện trắc nghiệm Hóa đại cương, Xác suất thống kê, Hóa s
 ## Bắt buộc đăng nhập
 
 - Khách chỉ thấy màn hình đăng nhập, kể cả khi mở thẳng một địa chỉ như `#tra-cuu`. Đăng nhập xong, web mở đúng trang đó. Trang giới thiệu môn `/on-tap/` và trang quyền riêng tư vẫn mở.
+- Khung cảnh báo trên nút Google do `gateNotice()` trong `cloud.js` tạo: bắt buộc đăng nhập, trang sẽ mở sau khi đăng nhập, hoặc phiên đã hết.
 - Mọi API trả 401 khi chưa có phiên, trừ `/api/config` và `POST /api/session`. Chế độ khẩn cấp được kiểm tra trước nên vẫn trả 503.
 - Người từng đăng nhập trên trình duyệt (khóa `quiz-signed-in-v1`) vẫn học được khi mất mạng hoặc hết hạn mức. Khi phiên hết hạn, đăng xuất hoặc bị chặn, màn hình đăng nhập hiện lại.
 - Tiến độ khách trong trình duyệt được giữ và gộp vào tài khoản khi đăng nhập. Dữ liệu khách cũ trong D1 không bị xóa.

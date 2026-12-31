@@ -1,4 +1,5 @@
 import {checkRetention} from './retention.js';
+import {icon} from './study.js';
 import { progress } from './progress.js';
 import {mergeProgress} from './sync-progress.js';
 import {apiFetch,isOffline,setOffline,offlineMessage,enterEmergency,emergencyUntil} from './offline.js';
@@ -36,7 +37,16 @@ function remember(id){
   member=id;
   try{localStorage.setItem(MEMBER,id);}catch{}
 }
-function signedOut(message){user=null;remember('');status=message;}
+// The session ended without the learner signing out.
+let ended=false;
+function signedOut(message,expired=false){user=null;ended=expired;remember('');status=message;}
+function gateNotice(){
+  if(ended)return ['Phiên đăng nhập đã hết','Đăng nhập lại bằng tài khoản Google để học tiếp. Tiến độ vẫn lưu trên máy.'];
+  const page=app?.destination?.();
+  // While the server is unreachable, the status line below explains why signing in fails.
+  return ['Bắt buộc đăng nhập để sử dụng',isOffline()?'':
+    'Vui lòng đăng nhập bằng tài khoản Google để vào học.'+(page?` Đăng nhập xong, web mở ngay ${page}.`:'')];
+}
 const lockedMessage='Chưa kết nối được máy chủ để đăng nhập. Hãy kiểm tra mạng rồi thử lại.';
 function render() {
   window.dispatchEvent(new CustomEvent('quiz-account-changed',{detail:user||null}));
@@ -55,12 +65,14 @@ function render() {
   const badge=document.getElementById('cloud-status');
   if(badge) badge.textContent=status;
   if(!host?.isConnected) return;
+  const locked=!!gate&&!gate.hidden,notice=gateNotice();
   host.innerHTML=`<h2>Đăng nhập và sao lưu tự động</h2><div class="card cloud-card">
   <p>Kết quả được gộp theo từng câu giữa các thiết bị. Lần trả lời gần nhất quyết định trạng thái đúng, sai.</p>
   ${!user?'<details class="login-benefits"><summary>Quyền lợi khi đăng nhập</summary><ul><li><b>Đồng bộ mọi thiết bị:</b> tự lưu kết quả đã nộp và lịch ôn SM-2.</li><li><b>Bảng xếp hạng:</b> đặt tên riêng và chọn người học để xem tiến độ từng môn.</li><li><b>Kết bạn:</b> gửi lời mời ngay trên bảng xếp hạng hoặc tìm bạn theo username.</li><li><b>Nhắn tin:</b> gửi tin cho tài khoản khác kể cả khi họ ngoại tuyến.</li><li><b>PvP 1v1:</b> tạo phòng có mật khẩu, vào sảnh chờ và đấu cùng bạn bè bằng coin.</li><li><b>Streak và avatar:</b> hoàn thành bài mỗi ngày để nhận coin, dùng coin mua avatar. Tài khoản mới nhận 10 coin.</li><li><b>Góp ý và hỗ trợ:</b> báo cáo đáp án sai, nhắn tin cho admin và xem phản hồi.</li></ul><p class="mut">Tiến độ đã lưu trên trình duyệt này được gộp vào tài khoản khi bạn đăng nhập.</p></details>':''}
+  ${locked?`<div id="login-notice" class="login-notice" role="${ended?'alert':'note'}">${icon('lock')}<div><b>${notice[0]}</b><p>${esc(notice[1])}</p></div></div>`:''}
   <p role="status" aria-live="polite">${esc(status)}</p>
   ${user?`<p><b>${esc(user.email || 'Tài khoản Google')}</b></p><div class="row"><button id="cloud-sync" ${busy?'disabled':''}>Đồng bộ ngay</button><button id="cloud-logout" ${busy?'disabled':''}>Đăng xuất</button><button id="cloud-delete" ${busy?'disabled':''}>Xóa bản cloud và đăng xuất</button></div>`:
-  `<div id="google-signin"></div><button id="cloud-login" ${!config?.enabled?'disabled':''}>Đăng nhập bằng Google</button>`}
+  `<div id="google-signin"></div><button id="cloud-login" ${locked?'aria-describedby="login-notice"':''} ${!config?.enabled?'disabled':''}>Đăng nhập bằng Google</button>`}
   ${user?'<div class="row" style="margin-top:12px"><button id="cloud-undo">Gộp tiến độ từ bản dự phòng trên máy</button><button hidden id="cloud-legacy">Gộp bản dự phòng từ phiên bản cũ</button></div>':''}
   ${!user && (!config?.enabled || isOffline())?'<button id="cloud-retry">Thử lại kết nối</button>':''}
   <p class="mut">Tự đồng bộ ngay khi nộp bài. Các thay đổi khác được lưu sau khoảng 15 giây. Khi mất mạng, bạn vẫn học và lưu trên máy; web sẽ thử lại khi có mạng. Sau 3 tháng không nộp bài, tiến độ của môn đó sẽ bị xóa. Môn tự nhập chỉ có trên thiết bị đã nhập. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p></div>`;
@@ -111,7 +123,7 @@ async function login() {
         // An admin or exempt account can sign in while this tab is offline.
         const recovering=isOffline();
         user=await request('session',{method:'POST',headers:{Authorization:'Bearer '+result.credential}},true);
-        remember(user.userId);
+        remember(user.userId);ended=false;
         generation++;setOffline(false);delay=60000;retryAt=0;
         await sync();
         if(recovering&&!isOffline())window.dispatchEvent(new Event('quiz-reconnected'));
@@ -198,7 +210,7 @@ async function runSync(run,id){
     status='Đang chờ đồng bộ với thiết bị khác…';schedule(30000);
   }catch(e){
     if(!active())return;
-    if(e.status===401||e.code==='BLOCKED')signedOut(e.code==='BLOCKED'?e.message:'Phiên đăng nhập hết hạn. Hãy đăng nhập lại để học tiếp. Tiến độ vẫn lưu trên máy.');
+    if(e.status===401||e.code==='BLOCKED')signedOut(e.code==='BLOCKED'?e.message:'',e.code!=='BLOCKED');
     else if(isOffline())status=offlineMessage;
     else {status='Chưa đồng bộ · '+e.message;schedule(60000);}
   }
@@ -208,7 +220,7 @@ export function syncStatus(){return status;}
 export function currentUser(){return user||null;}
 export async function apiRequest(path,options={}){
   try{return await request(path,options);}catch(e){
-    if(e.status===401||e.code==='BLOCKED'){signedOut(e.message);render();}
+    if(e.status===401||e.code==='BLOCKED'){signedOut(e.code==='BLOCKED'?e.message:'',e.code!=='BLOCKED');render();}
     throw e;
   }
 }
@@ -239,10 +251,11 @@ async function connect(){
       await request('visit',{method:'POST',body:'{}'},true);
     }
     if(user?.userId!==verified?.userId)generation++;
-    const expired=!verified&&member;
+    if(verified)ended=false;
+    else if(member)ended=true;
     user=verified;setOffline(false);remember(user?.userId||'');
     if(user)await sync();
-    else status=expired?'Phiên đăng nhập hết hạn. Hãy đăng nhập lại để học tiếp. Tiến độ vẫn lưu trên máy.':'Đăng nhập để vào học.';
+    else status='';
     if(!isOffline()&&recovering)window.dispatchEvent(new Event('quiz-reconnected'));
   }catch(e){
     if(e.code==='BLOCKED'){signedOut(e.message);setOffline(false);}
@@ -273,6 +286,11 @@ export async function init(adapter) {
     // Spread the reconnects so every open tab does not return at once.
     if(until){delay=60000;retryAt=until+Math.random()*300000;}
     status=offlineMessage;render();
+  });
+  // Another address can be opened while the login screen is showing.
+  window.addEventListener('hashchange',()=>{
+    const text=document.querySelector('#login-notice p');
+    if(text)text.textContent=gateNotice()[1];
   });
   window.addEventListener('offline',()=>setOffline(true));
   window.addEventListener('online',()=>{if(!emergencyUntil())void resume();});

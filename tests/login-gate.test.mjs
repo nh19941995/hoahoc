@@ -26,9 +26,9 @@ test('without a valid session every API except sign-in answers 401 and writes no
 
 // Run the real client against a small page and a scripted server.
 let copy=0;
-async function open(t,{stored={},owner,server}){
+async function open(t,{stored={},owner,server,destination}){
  const element=(extra={})=>({hidden:true,isConnected:false,innerHTML:'',textContent:'',toggleAttribute(){},replaceChildren(){},querySelector:()=>({}),querySelectorAll:()=>[],...extra});
- const nodes={'login-gate':element({hidden:false}),app:element({inert:true})};
+ const nodes={'login-gate':element({hidden:false}),app:element({inert:true}),'login-content':element({isConnected:true,querySelector:()=>null})};
  const storage=new Map(Object.entries(stored)),root=new Set(['data-locked']),opened=[];
  const globals={
    window:new EventTarget(),scrollTo(){},navigator:{onLine:true},setInterval:()=>0,
@@ -45,8 +45,9 @@ async function open(t,{stored={},owner,server}){
  window.addEventListener('quiz-access',()=>opened.push(nodes['login-gate'].hidden?'open':'locked'));
  t.mock.method(globalThis,'fetch',async(path,options={})=>server(path.slice(5),options.method||'GET'));
  const cloud=await import('../cloud.js?copy='+(++copy));
- await cloud.init({snapshot:()=>({stats:{},hist:[]}),edits:()=>({owner,pending:[],stars:{}}),acknowledge(){},restore(){}});
- return {cloud,nodes,opened,storage,isLocked:()=>!nodes['login-gate'].hidden&&nodes.app.hidden&&nodes.app.inert&&root.has('data-locked')};
+ await cloud.init({destination,snapshot:()=>({stats:{},hist:[]}),edits:()=>({owner,pending:[],stars:{}}),acknowledge(){},restore(){}});
+ const notice=()=>/id="login-notice".*?<b>(.*?)<\/b><p>(.*?)<\/p>/s.exec(nodes['login-content'].innerHTML)?.slice(1);
+ return {cloud,nodes,opened,storage,notice,isLocked:()=>!nodes['login-gate'].hidden&&nodes.app.hidden&&nodes.app.inert&&root.has('data-locked')};
 }
 const json=(data,status=200)=>Response.json(data,{status});
 const config=()=>json({enabled:true,clientId:'x',serverTime:Date.now()});
@@ -58,16 +59,21 @@ const mark='quiz-signed-in-v1';
 test('a guest stays at the login screen and sends nothing beyond the session check',async t=>{
  const page=await open(t,{server:signedOutServer});
  assert(page.isLocked());assert.deepEqual(page.opened,[]);
+ assert.deepEqual(page.notice(),['Bắt buộc đăng nhập để sử dụng','Vui lòng đăng nhập bằng tài khoản Google để vào học.']);
+ const cards=await open(t,{server:signedOutServer,destination:()=>'Thẻ ghi nhớ'});
+ assert.match(cards.notice()[1],/Đăng nhập xong, web mở ngay Thẻ ghi nhớ\.$/);
+ fetch.mock.resetCalls();await open(t,{server:signedOutServer});
  assert.deepEqual(fetch.mock.calls.map(c=>c.arguments[0]),['/api/config','/api/session']);
 });
 test('a signed-in learner gets in, and an expired session locks the page again',async t=>{
  let expired=false;
  const page=await open(t,{server:(p,m)=>expired?signedOutServer(p):memberServer(p,m)});
- assert(!page.isLocked());assert.equal(page.storage.get(mark),'m');
+ assert(!page.isLocked());assert.equal(page.storage.get(mark),'m');assert.equal(page.notice(),undefined);
  expired=true;
  await assert.rejects(page.cloud.apiRequest('friends'));
  assert(page.isLocked());assert.equal(page.storage.get(mark),'');
  assert.deepEqual(page.opened,['open','locked']);
+ assert.equal(page.notice()[0],'Phiên đăng nhập đã hết');
 });
 test('a server failure locks out guests but not someone who signed in on this browser',async t=>{
  const down=()=>new Response('<html>quota</html>',{status:503});
@@ -82,5 +88,6 @@ test('emergency mode keeps members studying and guests at the login screen',asyn
  const member=await open(t,{server:path=>path==='config'?config():emergency(),stored:{[mark]:'m'}});
  assert(!member.isLocked());setOffline(false);
  const guest=await open(t,{server:path=>path==='config'?json({enabled:true,clientId:'x',serverTime:Date.now(),emergency:{retryAfter:3600000}}):emergency()});
- assert(guest.isLocked());setOffline(false);
+ assert(guest.isLocked());assert.deepEqual(guest.notice(),['Bắt buộc đăng nhập để sử dụng','']);
+ assert.match(guest.nodes['login-content'].innerHTML,/Web tạm hết hạn mức/);setOffline(false);
 });

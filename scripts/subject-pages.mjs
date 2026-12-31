@@ -35,11 +35,12 @@ h1,h2{line-height:1.3;margin-top:0}h1{font-size:clamp(26px,5vw,38px)}h2{font-siz
 ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-top:1px solid #dce6e1;display:flex;gap:12px;justify-content:space-between}
 span{white-space:nowrap}small,span{color:#506762}nav{display:flex;gap:10px 20px;flex-wrap:wrap;margin:18px 0}
 .start{background:#096c5b;border-radius:14px;display:inline-block;padding:12px 20px;color:white;font-weight:600;text-decoration:none}
+.need-login{display:inline-block;margin:14px 0 24px;padding:10px 14px;border:1px solid #e3a93a;border-radius:12px;background:#fff3d9}
 </style></head><body><main>
 <a href="/">← ${brand}</a>
 <section><h1>Trắc nghiệm ${c.title}</h1><p>${intro}</p>
 <a class="start" href="/?mon=${c.id}">Vào ôn ${c.title} →</a>
-<p><small>Miễn phí. Cần đăng nhập bằng Google để vào học.</small></p>
+<p class="need-login"><b>Bắt buộc đăng nhập để làm bài.</b> Dùng tài khoản Google, miễn phí.</p>
 <h2>Nội dung ôn tập</h2><ul>${c.chapters.map(ch=>`<li>${esc(ch.name)}<span>${ch.questions.length} câu</span></li>`).join('')}</ul></section>
 <h2>Các môn khác</h2><nav>${courses.filter(x=>x!==c).map(x=>`<a href="${x.path}">${x.title}</a>`).join('')}</nav>
 <small>Trang ôn tập độc lập. Hãy đối chiếu đáp án với giáo trình của bạn. <a href="/privacy.html">Quyền riêng tư</a></small>
