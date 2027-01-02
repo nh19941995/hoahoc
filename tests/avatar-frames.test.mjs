@@ -19,6 +19,15 @@ test('frame names are allowlisted and the four preview assets are available',()=
  assert.doesNotMatch(avatarMarkup('default',36,'none'),/data-frame/);
 });
 
+test('ranked faces supply the same base size with or without a decorative frame',()=>{
+ for(const {id} of avatarFrames){
+   const markup=avatarMarkup('phoenix',34,id);
+   assert.match(markup,/--avatar-base:34px/);
+   assert.match(markup,/width="34" height="34"/);
+   assert.equal(markup.includes('--avatar-frame:'),id!=='none');
+ }
+});
+
 test('only verified admins can add, replace or clear a frame independently of avatar ownership',async t=>{
  const {sql,call,login}=setup();t.after(()=>sql.close());
  const admin=await login('admin'),student=await login('student');

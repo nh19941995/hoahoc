@@ -16,6 +16,7 @@ export function avatarMarkup(id,size=48,frame='none'){
  const a=avatars.find(item=>item.id===id)||avatars[0];
  const ring=avatarFrames.find(item=>item.id===frame&&item.id!=='none');
  const face=`avatars/${a.id}.svg`;
- const layer=ring?` data-frame="${ring.id}" style="--avatar-base:${size}px;--avatar-frame:url('avatars/frame-${ring.id}.svg')"`:'';
- return `<img class="game-avatar" src="${face}"${layer} width="${size}" height="${size}" alt="${a.name}${ring?', viền '+ring.name:''}">`;
+ const layer=ring?` data-frame="${ring.id}"`:'';
+ const style=`--avatar-base:${size}px`+(ring?`;--avatar-frame:url('avatars/frame-${ring.id}.svg')`:'');
+ return `<img class="game-avatar" src="${face}"${layer} style="${style}" width="${size}" height="${size}" alt="${a.name}${ring?', viền '+ring.name:''}">`;
 }
