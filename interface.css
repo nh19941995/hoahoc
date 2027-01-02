@@ -50,6 +50,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .rank-mine { background:var(--acbg); font-weight:600; }
 .report-answer { margin-top:12px; font-size:.88rem; }
 .game-avatar { display:inline-block; object-fit:contain; vertical-align:middle; flex-shrink:0; }
+.game-avatar[data-frame]{background:var(--avatar-face) center / 66% 66% no-repeat}
+@media(prefers-color-scheme:dark){
+ .game-avatar[data-frame="lua-den"]{filter:drop-shadow(0 0 1.5px #b9afff)}
+}
+.rank-portrait:has([data-frame]){box-shadow:none;background:transparent}
 .game-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; background:var(--acbg); border-radius:16px; padding:18px; margin:18px 0; }
 .game-banner>div { display:flex; align-items:center; gap:12px; }
 .game-banner>strong { font-size:1.5rem; }
@@ -175,6 +180,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .admin-avatar-options label:has(:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
 .admin-avatar-options input{position:absolute;top:7px;right:7px;margin:0;width:16px;height:16px;accent-color:var(--ac);cursor:pointer}
 .admin-avatar-actions{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:939px){
+ .admin-avatar-editor{scroll-margin-bottom:calc(145px + env(safe-area-inset-bottom,0px))}
+ .admin-avatar-actions{padding-right:40px}
+ .admin-avatar-actions button{padding-inline:8px;white-space:nowrap}
+}
 .admin-user>p[role=status]{margin:0;font-size:13px}
 @media(min-width:801px) and (max-width:1080px){
  .admin-user{grid-template-columns:minmax(0,1fr) 98px 100px 252px;gap:8px;padding-inline:10px}
@@ -184,7 +194,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
  .admin-avatar-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .admin-avatar-options label{padding:20px 4px 8px;font-size:12px}
  .admin-avatar-options img{width:54px;height:54px}
- .admin-avatar-actions button{flex:1}
+ .admin-avatar-actions button{flex:1 0 auto}
  .admin-actions button{font-size:12px;padding-inline:4px;flex:auto}
 }
 .admin-score progress{appearance:none;border:0;border-radius:8px;background:var(--bd);overflow:hidden}

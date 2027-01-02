@@ -124,7 +124,7 @@ async function handleApi(request, env, authenticate) {
     if(path!=='/api/backup')return await community(request,env,profile,body);
     if (request.method === 'GET') {
       const row = await env.DB.prepare('SELECT payload, revision, updated_at, modified_at FROM backups WHERE user_id = ?').bind(user.sub).first();
-      return json({userId:user.sub,email:typeof user.email === 'string' ? user.email : '', avatar:profile.avatar_id, revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? checkRetention(progress(JSON.parse(row.payload))).data : null});
+      return json({userId:user.sub,email:typeof user.email === 'string' ? user.email : '', avatar:profile.avatar_id, frame:profile.avatar_frame||'none', revision:row?.revision || 0, updatedAt:row?.updated_at || null, modifiedAt:row?.modified_at || 0, data:row?.payload ? checkRetention(progress(JSON.parse(row.payload))).data : null});
     }
     if (!['PUT','DELETE'].includes(request.method)) return json({error:'Không hỗ trợ thao tác.'},405);
     let input, payload = null, nextExpiry=null;

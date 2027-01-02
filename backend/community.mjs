@@ -1,18 +1,19 @@
 import {normalizeUsername,validUsername} from './friends.mjs';
 import {guestAlias} from './identity.mjs';
+import {avatarFrames} from '../avatars.js';
 export const isAdmin = (profile,env) => !!env.ADMIN_EMAIL && profile.email_verified === 1 && profile.email.toLowerCase() === env.ADMIN_EMAIL.toLowerCase();
-export const publicSession = (profile,env) => ({userId:profile.user_id,email:profile.email,displayName:profile.display_name,username:profile.username||null,avatar:profile.avatar_id||'default',isAdmin:isAdmin(profile,env)});
+export const publicSession = (profile,env) => ({userId:profile.user_id,email:profile.email,displayName:profile.display_name,username:profile.username||null,avatar:profile.avatar_id||'default',frame:profile.avatar_frame||'none',isAdmin:isAdmin(profile,env)});
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const fail=(message,status=400)=>json({error:message},status);
 const text=(v,min,max)=>typeof v==='string' && v.trim().length>=min && v.trim().length<=max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
 const rows=async stmt=>(await stmt.all()).results;
 // A browser with a signed-in account already appears through its profile.
 const learners=`WITH people AS (
- SELECT user_id,NULL device_id,display_name,email,blocked,created_at,avatar_id,
+ SELECT user_id,NULL device_id,display_name,email,blocked,created_at,avatar_id,avatar_frame,
         NULL browser,NULL os,NULL rank_user_id
  FROM profiles WHERE instr(lower(display_name||' '||email||' '||user_id),lower(?))>0
  UNION ALL
- SELECT NULL,id,NULL,NULL,0,first_seen,'default',browser,os,rank_user_id
+ SELECT NULL,id,NULL,NULL,0,first_seen,'default','none',browser,os,rank_user_id
  FROM visitor_devices WHERE user_id IS NULL AND
    (instr(lower(id),lower(?))>0 OR id IN (SELECT value FROM json_each(?)))
 )`;
@@ -106,13 +107,15 @@ export async function community(request,env,profile,readBody) {
    return json({person,updatedAt:backup?.updated_at||null,data:backup?.payload?JSON.parse(backup.payload):null});
  }
  if(path==='/api/admin/avatar'&&method==='POST'){
-   if(!text(input?.userId,1,255)||!text(input?.avatar,1,64))return fail('Thiếu tài khoản hoặc avatar hợp lệ.');
-   const {userId,avatar}=input;
-   if(avatar!=='default'&&!await db.prepare('SELECT id FROM avatar_catalog WHERE id=?').bind(avatar).first())return fail('Avatar không tồn tại.');
-   // Assign the displayed avatar only. Adding ownership would trigger a coin purchase.
-   const result=await db.prepare('UPDATE profiles SET avatar_id=? WHERE user_id=?').bind(avatar,userId).run();
-   if(!result.meta.changes)return fail('Không tìm thấy tài khoản.',404);
-   return json({ok:true,avatar});
+   const {userId,avatar,frame}=input||{};
+   if(!text(userId,1,255)||(avatar===undefined&&frame===undefined))return fail('Thiếu tài khoản, avatar hoặc viền.');
+   if(frame!==undefined&&!avatarFrames.some(item=>item.id===frame))return fail('Viền avatar không hợp lệ.');
+   if(avatar!==undefined&&(!text(avatar,1,64)||(avatar!=='default'&&!await db.prepare('SELECT id FROM avatar_catalog WHERE id=?').bind(avatar).first())))return fail('Avatar không tồn tại.');
+   // Leave omitted fields intact, including an avatar equipped while the editor was open.
+   const updated=await db.prepare(`UPDATE profiles SET avatar_id=coalesce(?,avatar_id),avatar_frame=coalesce(?,avatar_frame)
+     WHERE user_id=? RETURNING avatar_id avatar,avatar_frame frame`).bind(avatar??null,frame??null,userId).first();
+   if(!updated)return fail('Không tìm thấy tài khoản.',404);
+   return json({ok:true,...updated});
  }
  if(path==='/api/admin/block'&&method==='POST'){
    if(typeof input?.blocked!=='boolean'||!text(input.userId,1,255))return fail('Yêu cầu không hợp lệ.');

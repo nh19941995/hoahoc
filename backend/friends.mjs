@@ -11,7 +11,7 @@ export async function friends(request,env,profile,readBody,tokenHash){
  }
  const presence=`EXISTS(SELECT 1 FROM sessions s WHERE s.user_id=p.user_id AND s.expires_at>? AND s.last_seen>?)`;
  const relationJoin='LEFT JOIN friendships f ON (f.user_low=? AND f.user_high=p.user_id) OR (f.user_high=? AND f.user_low=p.user_id)';
- const fields=`(SELECT code FROM chat_contacts WHERE identity='u:'||p.user_id) contact,p.username,p.display_name AS name,p.avatar_id AS avatar,CASE WHEN f.status='accepted' THEN 'accepted' WHEN f.requested_by=? THEN 'outgoing' WHEN f.status='pending' THEN 'incoming' ELSE 'none' END AS relation,CASE WHEN f.status='accepted' THEN ${presence} ELSE 0 END AS online`;
+ const fields=`(SELECT code FROM chat_contacts WHERE identity='u:'||p.user_id) contact,p.username,p.display_name AS name,p.avatar_id AS avatar,p.avatar_frame AS frame,CASE WHEN f.status='accepted' THEN 'accepted' WHEN f.requested_by=? THEN 'outgoing' WHEN f.status='pending' THEN 'incoming' ELSE 'none' END AS relation,CASE WHEN f.status='accepted' THEN ${presence} ELSE 0 END AS online`;
  if(path==='/api/friends/search'&&method==='GET'){
   const q=normalizeUsername(url.searchParams.get('q'));
   if(!validUsername(q))return fail('Nhập ít nhất 3 ký tự: chữ không dấu, số hoặc dấu gạch dưới.');

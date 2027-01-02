@@ -171,10 +171,11 @@ async function runSync(run,id){
     activateAccount(id);
     status='Đang đồng bộ tiến độ…';render();
     for(let attempt=0;attempt<4;attempt++){
-      const previousAvatar=user.avatar;
+      const {avatar:previousAvatar,frame:previousFrame}=user;
       const remote=await request('backup');if(!active())return;
       if(remote.userId!==id)throw new Error('Tài khoản đã thay đổi. Hãy tải lại trang.');
       if(remote.avatar&&user.avatar===previousAvatar&&remote.avatar!==previousAvatar)user={...user,avatar:remote.avatar};
+      if(remote.frame&&user.frame===previousFrame&&remote.frame!==previousFrame)user={...user,frame:remote.frame};
       const local=progress(app.snapshot()),edits=app.edits();
       const before=modified;
       if(!remote.data&&remote.modifiedAt&&before<=remote.modifiedAt){

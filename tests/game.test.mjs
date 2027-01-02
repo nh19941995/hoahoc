@@ -7,7 +7,7 @@ import {vietnamDay} from '../backend/game.mjs';
 import {createPassword,checkPassword} from '../backend/room-password.mjs';
 function setup(){
  const sql=new DatabaseSync(':memory:');
- for(const f of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql','0004_pvp_coins.sql','0005_duel_lobby.sql','0008_friends.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+f,import.meta.url),'utf8'));
+ for(const f of ['0001_progress.sql','0002_community.sql','0003_question_catalog.sql','0004_pvp_coins.sql','0005_duel_lobby.sql','0008_friends.sql','0021_avatar_frames.sql'])sql.exec(readFileSync(new URL('../backend/migrations/'+f,import.meta.url),'utf8'));
  const DB={prepare(q){return {bind(...args){return {first:async()=>sql.prepare(q).get(...args)||null,all:async()=>({results:sql.prepare(q).all(...args)}),run:async()=>({meta:sql.prepare(q).run(...args)})}}}},batch(s){return Promise.all(s.map(x=>x.run()))}};
  const call=(p,method='GET',cookie='',data)=>api(new Request('https://quiz.test/api/'+p,{method,headers:{Origin:'https://quiz.test','Content-Type':'application/json',Cookie:cookie,...(p==='session'&&method==='POST'?{Authorization:'Bearer '+data}: {})},body:method==='GET'||p==='session'?undefined:JSON.stringify(data)}),{DB,GOOGLE_CLIENT_ID:'test'},async token=>({sub:token,email:token+'@gmail.com',email_verified:true}));
  const login=async id=>{const r=await call('session','POST','',id),cookie=r.headers.get('set-cookie').split(';')[0];await call('profile','PUT',cookie,{displayName:'Người '+id});return cookie;};

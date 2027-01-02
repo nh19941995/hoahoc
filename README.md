@@ -108,7 +108,8 @@ Thuật toán: https://super-memory.org/english/ol/sm2.htm. Kiểm tra: 6 bài k
 
 ## PvP, coin và avatar
 
-- Trong Quản trị → Tài khoản và tiến độ, chọn Đổi avatar rồi Lưu avatar để đặt ảnh hiển thị cho tài khoản. Admin có thể chọn mẫu mặc định hoặc mẫu trong cửa hàng. Thao tác này giữ nguyên số coin và bộ sưu tập. Nếu đổi sang ảnh khác, người học chỉ tự chọn lại được những mẫu đã sở hữu và mẫu mặc định.
+- Trong **Quản trị → Tài khoản và tiến độ**, chọn **Avatar và viền** ở tài khoản muốn chỉnh. Chọn ảnh hoặc viền rồi bấm **Lưu thay đổi**. Thao tác này giữ nguyên số coin và bộ sưu tập. Người học có thể tự đổi sang avatar đã sở hữu hoặc mẫu mặc định.
+- Chỉ quản trị viên được gán bốn viền **Lửa**, **Hướng dương**, **Mặt trời**, **Lửa đen** hoặc gỡ bằng **Không viền**. Viền gắn với tài khoản nên vẫn giữ khi đổi ảnh. Triển khai lần đầu cần áp dụng bản cập nhật D1 `0021_avatar_frames.sql` trước khi cập nhật Worker và Pages.
 
 - Đăng nhập và đặt tên rồi chọn PvP 1v1. Tạo phòng theo môn, đặt mật khẩu tùy ý (kể cả để trống) và mức cược. Người khác chọn phòng trong sảnh công khai dành cho người đã đăng nhập rồi nhập mật khẩu. Mỗi tài khoản chỉ có một phòng đang chờ/đang đấu.
 - Ví cấp 10 coin một lần cho mỗi tài khoản (bao gồm tài khoản hiện có khi mở tính năng). Phòng mới: mỗi bên đặt cùng số coin (bội số 5, từ 5 đến 100.000). Thắng nhận lại tiền cược +20%, thua mất tiền cược. Ví dụ cược 10: giữ 10, thắng trả 12. Cơ chế này thay phí 5/thưởng 7 cũ. Phòng chờ tối đa 10 phút, hủy/hết hạn được hoàn toàn bộ cược.

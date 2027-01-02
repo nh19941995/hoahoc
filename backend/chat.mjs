@@ -51,8 +51,8 @@ async function recipient(db,thread){
    const d=await db.prepare('SELECT id,rank_user_id,user_id FROM visitor_devices WHERE id=?').bind(id).first();
    if(d)return {name:await guestAlias(id,d.rank_user_id),detail:'Khách · ID '+id.slice(0,8),guest:true,away:!!d.user_id};
  }else if(thread.startsWith('u:')){
-   const p=await db.prepare('SELECT display_name,email,avatar_id,blocked FROM profiles WHERE user_id=?').bind(id).first();
-   if(p)return {name:p.display_name||'Chưa đặt tên',detail:p.email,avatar:p.avatar_id,blocked:!!p.blocked};
+   const p=await db.prepare('SELECT display_name,email,avatar_id,avatar_frame,blocked FROM profiles WHERE user_id=?').bind(id).first();
+   if(p)return {name:p.display_name||'Chưa đặt tên',detail:p.email,avatar:p.avatar_id,frame:p.avatar_frame,blocked:!!p.blocked};
  }
  return null;
 }
@@ -65,15 +65,15 @@ async function inbox(db,params){
    SELECT thread,MAX(id) AS last_id FROM chat_messages GROUP BY thread
    ORDER BY last_id DESC LIMIT 21 OFFSET ?
  )
- SELECT m.thread,m.body,m.from_admin,m.created_at,p.display_name,p.email,p.avatar_id,d.id,d.rank_user_id,
+ SELECT m.thread,m.body,m.from_admin,m.created_at,p.display_name,p.email,p.avatar_id,p.avatar_frame,d.id,d.rank_user_id,
    (SELECT COUNT(*) FROM chat_messages WHERE thread=m.thread AND from_admin=0 AND read_at IS NULL) unread
  FROM latest l JOIN chat_messages m ON m.id=l.last_id
  LEFT JOIN profiles p ON m.thread LIKE 'u:%' AND p.user_id=substr(m.thread,3)
  LEFT JOIN visitor_devices d ON m.thread LIKE 'd:%' AND d.id=substr(m.thread,3)
  ORDER BY m.id DESC`).bind(offset));
- const page=await Promise.all(list.slice(0,20).map(async ({display_name,email,avatar_id,id,rank_user_id,...row})=>{
+ const page=await Promise.all(list.slice(0,20).map(async ({display_name,email,avatar_id,avatar_frame,id,rank_user_id,...row})=>{
    const person=id?{name:await guestAlias(id,rank_user_id),detail:'Khách · ID '+id.slice(0,8)}:
-     email?{name:display_name||'Chưa đặt tên',detail:email,avatar:avatar_id}:null;
+     email?{name:display_name||'Chưa đặt tên',detail:email,avatar:avatar_id,frame:avatar_frame}:null;
    return {...row,person};
  }));
  return json({rows:page,more:list.length>20,latest});

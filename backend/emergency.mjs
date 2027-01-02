@@ -66,8 +66,8 @@ export async function adminEmergency(request,env,profile,readBody){
  }else if(request.method!=='GET')return json({error:'Không hỗ trợ thao tác.'},405);
  const query=(new URL(request.url).searchParams.get('q')||'').trim().slice(0,100);
  const mode=await db.prepare('SELECT active_until,auto_at FROM emergency_mode WHERE id=1').bind().first();
- const exempt=(await db.prepare('SELECT p.user_id,p.display_name,p.email,p.avatar_id FROM emergency_exempt e JOIN profiles p ON p.user_id=e.user_id ORDER BY e.created_at,p.user_id').bind().all()).results;
- const matches=query?(await db.prepare(`SELECT user_id,display_name,email,avatar_id FROM profiles
+ const exempt=(await db.prepare('SELECT p.user_id,p.display_name,p.email,p.avatar_id,p.avatar_frame FROM emergency_exempt e JOIN profiles p ON p.user_id=e.user_id ORDER BY e.created_at,p.user_id').bind().all()).results;
+ const matches=query?(await db.prepare(`SELECT user_id,display_name,email,avatar_id,avatar_frame FROM profiles
    WHERE blocked=0 AND instr(lower(display_name||' '||email||' '||COALESCE(username,'')),lower(?))>0
      AND lower(email)<>lower(?) AND user_id NOT IN (SELECT user_id FROM emergency_exempt)
    ORDER BY created_at DESC LIMIT 10`).bind(query,env.ADMIN_EMAIL||'').all()).results:[];

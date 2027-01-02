@@ -2,7 +2,7 @@ import {icon} from './study.js';
 import {registerVisit} from './devices.js';
 import {initFriends,openFriends} from './friends.js';
 import {initGame,openGame,coinLabel} from './game.js';
-import {avatars,avatarMarkup} from './avatars.js';
+import {avatars,avatarFrames,avatarMarkup} from './avatars.js';
 import {currentUser,apiRequest,updateProfile,waitForSubmission} from './cloud.js';
 import {initChat,openChat} from './chat.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -36,11 +36,11 @@ function pager(offset,count,limit,load,host=content){
 export function mountCommunity(){
  const account=currentUser();
  document.querySelectorAll('[data-account-icon]').forEach(el=>{
-   el.innerHTML=account?avatarMarkup(account.avatar,36):'';
+   el.innerHTML=account?avatarMarkup(account.avatar,36,account.frame):'';
  });
  document.querySelectorAll('[data-member]').forEach(el=>{
    el.innerHTML=account
-     ?'<div class="member-info">'+avatarMarkup(account.avatar,60)+'<div><b>'+esc(account.displayName||'Người học')+'</b><div class="mut">'+(account.username?'@'+esc(account.username):'Tài khoản Google')+'</div></div></div>'
+     ?'<div class="member-info">'+avatarMarkup(account.avatar,60,account.frame)+'<div><b>'+esc(account.displayName||'Người học')+'</b><div class="mut">'+(account.username?'@'+esc(account.username):'Tài khoản Google')+'</div></div></div>'
      :'<div class="member-info">'+icon('users')+'<div><b>Đang học ngoại tuyến</b><div class="mut">Hồ sơ, bạn bè và PvP hiện lại khi web kết nối được máy chủ.</div></div></div>';
  });
  document.querySelectorAll('[data-community-menu]').forEach(el=>{
@@ -70,7 +70,7 @@ export function initCommunity({login,lookup,navigate}){
 }
 async function profile(){
  show('Hồ sơ của bạn');if(!requireLogin())return;
- content.innerHTML=`<div class="member-info">${avatarMarkup(currentUser().avatar,74)}<div><b>${esc(currentUser().displayName||"Người học")}</b><p class="mut">Người đã đăng nhập có thể xem tên và tiến độ từng môn của bạn trên bảng xếp hạng. Email được giữ riêng tư.</p></div></div><form class="profile-form"><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><label>Username để bạn bè tìm<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" autocomplete="username" placeholder="Ví dụ: trong_hieu" value="${esc(currentUser().username||'')}"></label><p class="mut">Username là duy nhất, gồm 3–24 chữ không dấu, số hoặc dấu gạch dưới. Không phân biệt chữ hoa/thường.</p><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
+ content.innerHTML=`<div class="member-info">${avatarMarkup(currentUser().avatar,74,currentUser().frame)}<div><b>${esc(currentUser().displayName||"Người học")}</b><p class="mut">Người đã đăng nhập có thể xem tên và tiến độ từng môn của bạn trên bảng xếp hạng. Email được giữ riêng tư.</p></div></div><form class="profile-form"><label>Tên hiển thị<input name="displayName" required minlength="2" maxlength="40" autocomplete="nickname" value="${esc(currentUser().displayName)}"></label><label>Username để bạn bè tìm<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" autocomplete="username" placeholder="Ví dụ: trong_hieu" value="${esc(currentUser().username||'')}"></label><p class="mut">Username là duy nhất, gồm 3–24 chữ không dấu, số hoặc dấu gạch dưới. Không phân biệt chữ hoa/thường.</p><p class="mut">Đăng nhập giúp xem xếp hạng của mọi người và đồng bộ tiến độ trên mọi thiết bị.</p><button class="p">Lưu tên</button><p role="status"></p></form>`;
  const form=content.querySelector('form');form.onsubmit=async e=>{
    e.preventDefault();const b=form.querySelector('button');b.disabled=true;
    try{const u=await post('profile',{displayName:form.elements.displayName.value,...(form.elements.username.value.trim()?{username:form.elements.username.value}:{})},'PUT');updateProfile(u);dialog.close();}
@@ -78,7 +78,7 @@ async function profile(){
  };
 }
 function rankAvatar(r,size){
- return avatarMarkup(r.avatar,size).replace(/alt="[^"]*"/,'alt=""');
+ return avatarMarkup(r.avatar,size,r.frame).replace(/alt="[^"]*"/,'alt=""');
 }
 function rankName(name){
  const match=/^Người học (#[A-F0-9]{10})$/.exec(name);
@@ -415,7 +415,7 @@ export function mountAdmin(host,active){
    try{
      let d=await apiRequest('admin/emergency'),query='';
      if(!current())return;
-     const row=(p,exempt)=>`<div class="emergency-person"><div class="admin-person">${avatarMarkup(p.avatar_id,42)}<div><b>${esc(p.display_name||'Chưa đặt tên')}</b><small>${esc(p.email)}</small></div></div>
+     const row=(p,exempt)=>`<div class="emergency-person"><div class="admin-person">${avatarMarkup(p.avatar_id,42,p.avatar_frame)}<div><b>${esc(p.display_name||'Chưa đặt tên')}</b><small>${esc(p.email)}</small></div></div>
        <button data-user="${esc(p.user_id)}" data-exempt="${exempt}">${exempt?'Thêm':'Bỏ'}</button></div>`;
      const percent=n=>(n*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
      const usage=()=>d.usage?`<div class="admin-metrics">${[['Lượt gọi máy chủ','requests'],['Lượt đọc dữ liệu','reads'],['Lượt ghi dữ liệu','writes']].map(([label,key])=>
@@ -533,36 +533,55 @@ export function mountAdmin(host,active){
     status.textContent='';
     form=document.createElement('form');
     form.className='admin-avatar-editor';
-    form.innerHTML=`<fieldset>
-      <legend>Chọn avatar cho ${esc(person.display_name||person.email)}</legend>
-      <small>Chỉ đổi ảnh hiển thị. Số coin và bộ sưu tập của người học vẫn giữ nguyên.</small>
-      <div class="admin-avatar-options">${avatars.map(a=>`
+    const originalFrame=person.avatar_frame||'none';
+    const preview=(id,frame)=>avatarMarkup(id,76,frame).replace(/alt="[^"]*"/,'alt=""');
+    function options(name,items,selected){
+      return `<div class="admin-avatar-options">${items.map(a=>`
         <label>
-          <input type="radio" name="avatar" value="${a.id}" ${a.id===person.avatar_id?'checked':''}>
-          ${avatarMarkup(a.id,72).replace(/alt="[^"]*"/,'alt=""')}
-          <span>${a.id==='default'?'Mặc định':esc(a.name)}</span>
-        </label>`).join('')}</div>
-      <div class="admin-avatar-actions"><button type="button">Hủy</button><button class="p" type="submit" disabled>Lưu avatar</button></div>
+          <input type="radio" name="${name}" value="${a.id}" ${a.id===selected?'checked':''}>
+          ${name==='frame'?preview(person.avatar_id,a.id):preview(a.id,originalFrame)}
+          <span>${esc(a.name)}</span>
+        </label>`).join('')}</div>`;
+    }
+    form.innerHTML=`<fieldset>
+      <legend>Avatar của ${esc(person.display_name||person.email)}</legend>
+      <small>Thay đổi này giữ nguyên số coin và bộ sưu tập của người học.</small>
+      ${options('avatar',avatars,person.avatar_id)}
+      <fieldset>
+        <legend>Viền avatar</legend>
+        <small>Chỉ quản trị viên có thể gán hoặc gỡ viền. Viền vẫn giữ khi người học đổi avatar.</small>
+        ${options('frame',avatarFrames,originalFrame)}
+      </fieldset>
+      <div class="admin-avatar-actions"><button type="button">Hủy</button><button class="p" type="submit" disabled>Lưu thay đổi</button></div>
     </fieldset>`;
     status.before(form);
     toggle.setAttribute('aria-expanded','true');
     const fieldset=form.querySelector('fieldset'),save=form.querySelector('[type=submit]');
     form.querySelector('[type=button]').onclick=close;
     form.onkeydown=e=>{if(e.key==='Escape'&&!fieldset.disabled)close();};
-    form.onchange=()=>{save.disabled=form.elements.avatar.value===person.avatar_id;};
+    form.onchange=()=>{
+      const avatar=form.elements.avatar.value,frame=form.elements.frame.value;
+      save.disabled=avatar===person.avatar_id&&frame===originalFrame;
+      for(const input of form.querySelectorAll('input[type=radio]')){
+        input.nextElementSibling.outerHTML=input.name==='frame'?preview(avatar,input.value):preview(input.value,frame);
+      }
+    };
     form.onsubmit=async e=>{
       e.preventDefault();
       if(!current()||save.disabled||fieldset.disabled)return;
-      const avatar=form.elements.avatar.value;
+      const changes={userId:person.user_id};
+      if(form.elements.avatar.value!==person.avatar_id)changes.avatar=form.elements.avatar.value;
+      if(form.elements.frame.value!==originalFrame)changes.frame=form.elements.frame.value;
       toggle.disabled=fieldset.disabled=true;
       status.textContent='Đang lưu avatar…';
       try{
-        await post('admin/avatar',{userId:person.user_id,avatar});
-        if(currentUser()?.userId===person.user_id)updateProfile({...currentUser(),avatar});
+        const {avatar,frame}=await post('admin/avatar',changes);
+        if(currentUser()?.userId===person.user_id)updateProfile({...currentUser(),avatar,frame});
         if(!current())return;
         person.avatar_id=avatar;
-        card.querySelector('.admin-person .game-avatar').outerHTML=avatarMarkup(avatar,42);
-        status.textContent='Đã cập nhật avatar.';
+        person.avatar_frame=frame;
+        card.querySelector('.admin-person .game-avatar').outerHTML=avatarMarkup(avatar,42,frame);
+        status.textContent='Đã lưu thay đổi.';
         toggle.disabled=false;
         close();
       }catch(err){
@@ -595,10 +614,10 @@ export function mountAdmin(host,active){
     const card=document.createElement('article');card.className='admin-user';
     const guest=!!r.device_id;
     const subtitle=guest?`${r.browser} · ${r.os} · ID ${r.device_id.slice(0,8)}`:r.email;
-    card.innerHTML=`<div class="admin-person">${avatarMarkup(r.avatar_id,42)}<div><b>${esc(r.display_name||'Chưa đặt tên')}</b><small>${esc(subtitle)}</small></div></div>
+    card.innerHTML=`<div class="admin-person">${avatarMarkup(r.avatar_id,42,r.avatar_frame)}<div><b>${esc(r.display_name||'Chưa đặt tên')}</b><small>${esc(subtitle)}</small></div></div>
      <div class="admin-score"><b>${r.correct}</b> / ${r.answered}<progress value="${r.correct}" max="${r.answered||1}" aria-label="Số câu từng đúng trên số câu đã làm"></progress></div>
      <div><span class="admin-state ${guest?'guest':r.blocked?'blocked':''}">${guest?'Khách':r.blocked?'Đã chặn':'Hoạt động'}</span></div>
-     <div class="admin-actions"><button class="admin-progress">Xem tiến độ</button>${guest?'':`<button class="admin-avatar-toggle" aria-expanded="false">Đổi avatar</button><button class="block-action" ${r.user_id===currentUser().userId?'disabled':''}>${r.blocked?'Bỏ chặn':'Chặn'}</button>`}</div><p role="status"></p>`;
+     <div class="admin-actions"><button class="admin-progress">Xem tiến độ</button>${guest?'':`<button class="admin-avatar-toggle" aria-expanded="false">Avatar và viền</button><button class="block-action" ${r.user_id===currentUser().userId?'disabled':''}>${r.blocked?'Bỏ chặn':'Chặn'}</button>`}</div><p role="status"></p>`;
     card.querySelector('.admin-progress').onclick=()=>showDetail(guest?r.device_id:r.user_id,guest);
     if(!r.blocked&&r.user_id!==currentUser().userId){
       const button=document.createElement('button');

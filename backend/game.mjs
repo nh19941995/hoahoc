@@ -32,8 +32,8 @@ async function room(db,code,id,now){
  let r=await db.prepare('SELECT * FROM duels WHERE code=?').bind(code).first();
  if(!r||![r.host_id,r.guest_id].includes(id))return null;
  await settle(db,code,now);r=await db.prepare('SELECT * FROM duels WHERE code=?').bind(code).first();
- const people=await rows(db.prepare('SELECT user_id,display_name,avatar_id FROM profiles WHERE user_id IN (?,?)').bind(r.host_id,r.guest_id||''));
- const person=uid=>{const p=people.find(x=>x.user_id===uid);return p?{name:p.display_name||'Người học',avatar:p.avatar_id}:null;};
+ const people=await rows(db.prepare('SELECT user_id,display_name,avatar_id,avatar_frame FROM profiles WHERE user_id IN (?,?)').bind(r.host_id,r.guest_id||''));
+ const person=uid=>{const p=people.find(x=>x.user_id===uid);return p?{name:p.display_name||'Người học',avatar:p.avatar_id,frame:p.avatar_frame}:null;};
  const host=r.host_id===id,finished=['finished','cancelled'].includes(r.status);
  const q=JSON.parse(r.questions),ownAnswers=host?r.host_answers:r.guest_answers;
  return {code:r.code,status:r.status,subject:r.subject,host:person(r.host_id),guest:person(r.guest_id),isHost:host,
@@ -53,7 +53,7 @@ export async function game(request,env,profile,readBody){
    const wallet=await db.prepare('SELECT coins,streak,last_day FROM wallets WHERE user_id=?').bind(id).first();
    const today=vietnamDay(now),yesterday=vietnamDay(now-86400000);
    return json({...wallet,streak:[today,yesterday].includes(wallet.last_day)?wallet.streak:0,claimedToday:wallet.last_day===today,today,
-     avatar:profile.avatar_id,owned:(await rows(db.prepare('SELECT avatar_id FROM owned_avatars WHERE user_id=?').bind(id))).map(x=>x.avatar_id),
+     avatar:profile.avatar_id,frame:profile.avatar_frame,owned:(await rows(db.prepare('SELECT avatar_id FROM owned_avatars WHERE user_id=?').bind(id))).map(x=>x.avatar_id),
      shop:await rows(db.prepare('SELECT id,price FROM avatar_catalog ORDER BY price').bind()),
      active:(await db.prepare('SELECT code FROM duel_seats WHERE user_id=?').bind(id).first())?.code||null,
      recent:await rows(db.prepare('SELECT code,subject,status,created_at FROM duels WHERE host_id=? OR guest_id=? ORDER BY created_at DESC LIMIT 10').bind(id,id)),
@@ -83,7 +83,7 @@ export async function game(request,env,profile,readBody){
  if(path==='/api/game/subjects'&&method==='GET')return json({subjects:await rows(db.prepare('SELECT subject,COUNT(*) count FROM question_catalog GROUP BY subject HAVING COUNT(*)>=10 ORDER BY subject').bind())});
  if(path==='/api/game/lobby'&&method==='GET'){
    const offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
-   const rooms=await rows(db.prepare("SELECT d.code,d.subject,d.stake,d.entry_cost AS entryCost,d.win_payout AS winPayout,d.expires_at AS expiresAt,p.display_name AS hostName,p.avatar_id AS avatar,d.host_id=? AS mine FROM duels d JOIN profiles p ON p.user_id=d.host_id WHERE d.status='waiting' AND d.rules_version=2 AND d.expires_at>? AND p.blocked=0 ORDER BY d.created_at DESC,d.code LIMIT 30 OFFSET ?").bind(id,now,offset));
+   const rooms=await rows(db.prepare("SELECT d.code,d.subject,d.stake,d.entry_cost AS entryCost,d.win_payout AS winPayout,d.expires_at AS expiresAt,p.display_name AS hostName,p.avatar_id AS avatar,p.avatar_frame AS frame,d.host_id=? AS mine FROM duels d JOIN profiles p ON p.user_id=d.host_id WHERE d.status='waiting' AND d.rules_version=2 AND d.expires_at>? AND p.blocked=0 ORDER BY d.created_at DESC,d.code LIMIT 30 OFFSET ?").bind(id,now,offset));
    return json({rooms,offset,next:rooms.length===30?offset+30:null,serverTime:now});
  }
  if(path==='/api/game/create'&&method==='POST'){

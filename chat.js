@@ -174,7 +174,7 @@ function showInbox(s,{rows,more,latest,supportUnread}){
    icon('shield-check')+'Nhắn tin cho admin'+(supportUnread?' ('+badge(supportUnread)+' chưa đọc)':'');
  const html=`<button class="chat-new">${action}</button>`+rows.map((r,i)=>!r.person?'':`
    <button class="chat-contact" data-index="${i}">
-     ${avatarMarkup(r.person.avatar,42)}
+     ${avatarMarkup(r.person.avatar,42,r.person.frame)}
      <span><b>${esc(r.person.name)}</b><small>${esc(r.person.detail)}</small>
      <span>${(admin?r.from_admin:r.mine)?'Bạn: ':''}${esc(r.body)}</span></span>
      <span><small>${stamp(r.created_at)}</small>${r.unread?`<strong>${badge(r.unread)}</strong>`:''}</span>
@@ -199,7 +199,11 @@ function showThread(s,{person,messages,more,direct}){
  if(person){
    panel.querySelector('header b').textContent=person.name;
    panel.querySelector('header small').textContent=person.detail;
-   if(!s.ready)panel.querySelector('.chat-face').innerHTML=avatarMarkup(person.avatar,38);
+   const face=avatarMarkup(person.avatar,38,person.frame);
+   if(!s.ready||s.face!==face){
+     panel.querySelector('.chat-face').innerHTML=face;
+     s.face=face;
+   }
  }else if(!s.ready){
    panel.querySelector('header b').textContent='Quản trị viên';
    panel.querySelector('header small').textContent='Góc ôn tập Cao đẳng Y tế Hà Tĩnh';

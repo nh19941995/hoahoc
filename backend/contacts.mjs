@@ -3,7 +3,7 @@ import {rankingAlias} from './identity.mjs';
 // Batch lookups also let an open leaderboard refresh just its visible rows.
 export async function contacts(db,{codes=[],identities=[],friendOf=null}){
  const now=Date.now();
- const {results}=await db.prepare(`SELECT c.identity,c.code,p.display_name,p.avatar_id,p.email,p.email_verified,
+ const {results}=await db.prepare(`SELECT c.identity,c.code,p.display_name,p.avatar_id,p.avatar_frame,p.email,p.email_verified,
    CASE WHEN f.status='accepted' THEN 'accepted' WHEN f.requested_by=? THEN 'outgoing'
      WHEN f.status='pending' THEN 'incoming' ELSE 'none' END relation,
    CASE WHEN p.user_id IS NOT NULL THEN EXISTS(
@@ -31,5 +31,5 @@ export async function chatPerson(viewer,other){
  const visible=viewer.identity.startsWith('u:');
  return {...availability(viewer,other),guest:other.identity.startsWith('d:'),
    name:visible&&other.display_name||await rankingAlias(other.identity),
-   avatar:visible&&other.avatar_id||'default',detail:other.online?'Đang online':'Ngoại tuyến'};
+   avatar:visible&&other.avatar_id||'default',frame:visible&&other.avatar_frame||'none',detail:other.online?'Đang online':'Ngoại tuyến'};
 }

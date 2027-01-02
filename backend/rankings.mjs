@@ -90,6 +90,7 @@ export async function leaderboard(request,env){
    const person=people.get(r.identity);
    if(person)Object.assign(row,state(people,person));
    if(profile){
+     row.frame=person?.avatar_frame||'none';
      const counts=JSON.parse(r.counts);
      row.progress=catalog.map(({subject,total})=>{
        const [answered,correct]=counts[subject]||[0,0];
