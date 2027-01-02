@@ -375,7 +375,7 @@ sup{line-height:0}
 #game-content .card>p:last-child{margin-bottom:0}
 @media(max-width:380px){
   .game-banner{padding:12px;gap:6px}
-  .game-banner .game-avatar{width:47px;height:47px}
+  .game-banner .game-avatar{--avatar-size:47px;width:var(--avatar-size);height:var(--avatar-size)}
   #game-content .game-banner strong{font-size:17px}
 }
 

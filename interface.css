@@ -50,16 +50,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .rank-mine { background:var(--acbg); font-weight:600; }
 .report-answer { margin-top:12px; font-size:.88rem; }
 .game-avatar { display:inline-block; object-fit:contain; vertical-align:middle; flex-shrink:0; }
-.game-avatar[data-frame]{background:var(--avatar-face) center / 66% 66% no-repeat}
+/* The 320-unit frames have a 208-unit opening. Reserve the other 56 units
+   on each side outside the image, including when a mobile rule resizes it. */
+.game-avatar[data-frame]{
+ box-sizing:content-box;
+ padding:calc(var(--avatar-size,var(--avatar-base)) * 56 / 208);
+ background:var(--avatar-frame) center / 100% 100% no-repeat
+}
 @media(prefers-color-scheme:dark){
  .game-avatar[data-frame="lua-den"]{filter:drop-shadow(0 0 1.5px #b9afff)}
 }
-.rank-portrait:has([data-frame]){box-shadow:none;background:transparent}
+.rank-portrait:has([data-frame]){box-shadow:none;background:transparent;width:fit-content;height:auto;line-height:1}
+.rank-portrait:has([data-frame]) img{display:block}
 .game-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; background:var(--acbg); border-radius:16px; padding:18px; margin:18px 0; }
 .game-banner>div { display:flex; align-items:center; gap:12px; }
 .game-banner>strong { font-size:1.5rem; }
 .game-dialog select { width:100%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid var(--bd); color:var(--fg); background:var(--card); font:inherit; }
 .avatar-shop { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+.avatar-shop:has([data-frame]){grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .avatar-card { text-align:center; padding:20px 14px; border:1px solid var(--bd); border-radius:18px; background:var(--card); display:flex; flex-direction:column; align-items:center; }
 .avatar-card p { font-size:.88rem; color:var(--mut); flex:1; }
 .avatar-card button { margin-top:12px; width:100%; }
@@ -81,7 +89,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .lobby-room p { margin:4px 0; font-size:.88rem; }
 .lobby-room button { flex:1 1 120px; }
 .duel-questions .opt:disabled { opacity:1; cursor:default; }
-@media(max-width:420px){.avatar-shop{grid-template-columns:1fr 1fr}.avatar-card{padding:14px 8px}.avatar-card .game-avatar{width:110px;height:110px}.avatar-card h3{font-size:1rem}}
+@media(max-width:420px){
+ .avatar-shop,.avatar-shop:has([data-frame]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .avatar-card:has([data-frame]){grid-column:1/-1}
+ .avatar-card{padding:14px 8px}
+ .avatar-card .game-avatar{--avatar-size:110px;width:var(--avatar-size);height:var(--avatar-size)}
+ .avatar-card h3{font-size:1rem}
+}
 
 /* Fill each subject card to its remembered-question percentage. */
 .subjects button,.subjects button.p{overflow:hidden;background:var(--card);isolation:isolate}
@@ -174,8 +188,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .admin-avatar-editor{grid-column:1/-1;border-top:1px solid var(--bd);padding-top:14px;scroll-margin-bottom:95px}
 .admin-avatar-editor fieldset{margin:0;padding:0;border:0;min-width:0}
 .admin-avatar-editor legend{font-size:15px;font-weight:600;padding:0;margin-bottom:4px;max-width:100%;overflow-wrap:anywhere}
-.admin-avatar-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
-.admin-avatar-options label{display:flex;position:relative;align-items:center;flex-direction:column;gap:8px;cursor:pointer;border:1px solid var(--bd);border-radius:12px;padding:16px 6px 10px;font-size:13px;text-align:center;font-weight:500}
+.admin-avatar-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:10px;margin:14px 0}
+.admin-avatar-options label{display:grid;position:relative;place-items:center;grid-template-rows:117px auto;gap:8px;cursor:pointer;border:1px solid var(--bd);border-radius:12px;padding:16px 6px 10px;font-size:13px;text-align:center;font-weight:500}
 .admin-avatar-options label:has(:checked){background:var(--acbg);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);color:var(--ac)}
 .admin-avatar-options label:has(:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
 .admin-avatar-options input{position:absolute;top:7px;right:7px;margin:0;width:16px;height:16px;accent-color:var(--ac);cursor:pointer}
@@ -191,9 +205,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
  .admin-actions button{font-size:12px;padding-inline:7px}
 }
 @media(max-width:640px){
- .admin-avatar-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .admin-avatar-options label{padding:20px 4px 8px;font-size:12px}
- .admin-avatar-options img{width:54px;height:54px}
+ .admin-avatar-options{grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:6px}
+ .admin-avatar-options label{grid-template-rows:84px auto;padding:20px 4px 8px;font-size:12px}
+ .admin-avatar-options img{--avatar-size:54px;width:var(--avatar-size);height:var(--avatar-size)}
  .admin-avatar-actions button{flex:1 0 auto}
  .admin-actions button{font-size:12px;padding-inline:4px;flex:auto}
 }
@@ -224,6 +238,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .rank-podium .place-1{grid-column:2;grid-row:1;padding-bottom:33px}
 .rank-podium .place-2{grid-column:1;grid-row:1}
 .rank-portrait{position:relative;width:60px;height:60px;border-radius:50%;background:var(--card);box-shadow:0 0 0 3px var(--medal),0 6px 16px #172e3520;margin:-20px auto 16px}
+/* Reserve equal space for all three faces so a frame cannot change the podium order. */
+.rank-podium:has([data-frame]) .rank-portrait:not(:has([data-frame])){
+ --rim:calc(var(--avatar-size,60px) * 56 / 208);
+ margin-block:calc(-20px + var(--rim)) calc(16px + var(--rim))
+}
 .rank-portrait svg{position:absolute;bottom:calc(100% + 4px);width:27px;left:50%;transform:translateX(-50%)}
 .rank-portrait b,.rank-num{display:inline-grid;place-items:center;font-size:13px;min-width:28px;height:28px;border-radius:10px;background:var(--tint,transparent);color:var(--ink,var(--mut))}
 .rank-portrait b{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);border-radius:50%;border:2px solid var(--card)}
@@ -250,9 +269,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
  .rank-heading button{font-size:12px;padding-inline:9px}
  .rank-summary,.rank-join{gap:8px;padding:11px;font-size:13px}.rank-summary strong{padding-right:8px;font-size:17px}
  .rank-podium{gap:6px;margin-top:38px}.rank-podium>div{padding:0 4px 10px;border-radius:12px}.rank-podium .place-1{padding-bottom:23px}
- .rank-portrait,.rank-portrait img{width:44px;height:44px}.rank-podium strong,.rank-podium span{font-size:11px}
+ .rank-portrait,.rank-portrait img{--avatar-size:44px;width:var(--avatar-size);height:var(--avatar-size)}.rank-podium strong,.rank-podium span{font-size:11px}
  .rank-table th,.rank-table td{font-size:12px;padding:10px 4px;line-height:1.45}.rank-table th:first-child,.rank-table td:first-child{width:40px}
- .rank-table td:nth-child(2)>div{gap:5px}.rank-table th:nth-child(2),.rank-table td:nth-child(2){width:40%}.rank-table .game-avatar{width:26px;height:26px}
+ .rank-table td:nth-child(2)>div{gap:5px}.rank-table th:nth-child(2),.rank-table td:nth-child(2){width:40%}.rank-table .game-avatar{--avatar-size:26px;width:var(--avatar-size);height:var(--avatar-size)}
  .rank-shell .rank-num{min-width:24px;height:24px;font-size:12px}
 }
 

@@ -52,6 +52,7 @@ body:has(#app.quiz-screen) #support-chat{display:none}
 #chat-panel header b{font-size:15px}
 #chat-panel header small{color:#e0f8f1;margin-top:2px}
 .chat-face{width:38px;height:38px;flex:none;display:grid;place-items:center;background:#ffffff24;border-radius:50%}
+.chat-face:has([data-frame]){width:auto;height:auto;background:transparent}
 #chat-panel header button{background:transparent;border:none;padding:0;border-radius:50%;color:#fff;width:36px;min-height:36px}
 #chat-panel header .chat-back{margin-inline:-10px -6px}
 #support-chat header button:focus-visible{outline-color:white}
@@ -104,6 +105,6 @@ body:has(#app.quiz-screen) #support-chat{display:none}
   #chat-panel header .chat-back{margin-left:-6px}
   #chat-panel .chat-new{font-size:13px;padding-inline:6px}
   #chat-panel .chat-contact{gap:6px;padding:10px 7px}
-  #chat-panel .chat-contact img{width:32px;height:32px}
+  #chat-panel .chat-contact img{--avatar-size:32px;width:var(--avatar-size);height:var(--avatar-size)}
   #support-chat:has(#chat-panel:not([hidden])){--chat-inset:calc(10px + env(safe-area-inset-bottom,0px))}
 }

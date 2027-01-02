@@ -10,7 +10,10 @@ test('frame names are allowlisted and the four preview assets are available',()=
    const src='avatars/frame-'+id+'.svg';
    assert(readFileSync(new URL('../'+src,import.meta.url),'utf8').startsWith('<svg'));
    const markup=avatarMarkup('nebula',48,id);
-   assert(markup.includes(src)&&markup.includes('avatars/nebula.svg'));
+   assert(markup.includes(src));
+   assert.match(markup,/src="avatars\/nebula\.svg"/);
+   assert.match(markup,/width="48" height="48"/);
+   assert.match(markup,/--avatar-base:48px/);
  }
  assert.equal(avatarMarkup('default',36,'../lua.svg'),avatarMarkup('default',36));
  assert.doesNotMatch(avatarMarkup('default',36,'none'),/data-frame/);
